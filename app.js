@@ -1997,6 +1997,476 @@
   document.addEventListener("DOMContentLoaded", loadGrid);
 })();
 
+/* ---------------- London Now ----------------
+ *
+ * Renders data/london.json: the capital's own instruments, relayed
+ * as published — TfL JamCams, road status and disruptions, line
+ * statuses, measured air from Defra's UK-AIR/AURN network, one
+ * featured station's crowding, and cycle-hire counts. Nothing here
+ * is a XieCast forecast (the design prints that separation on the
+ * board itself, from the artefact's standing lines). The one
+ * derived figure — the network gauge's share of lines at Good
+ * Service — is our count of TfL's statuses, with its method
+ * printed under the gauge. Every panel is independently
+ * fail-closed: an unavailable panel renders its reason and no
+ * figures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  /* LN-PURE-BEGIN — pure helpers: no DOM access, no state. The
+   * pipeline's test suite extracts this block and runs it under
+   * node (tests/test_london_board.py in xie-london-board). Keep it
+   * DOM-free. */
+
+  // Zone colours for the network gauge: fewest lines at Good
+  // Service on the left (red) to nearly all on the right (green).
+  var LN_ZONE_COLOURS = ["#ff4040", "#ff7a29", "#ffb224", "#a6c838", "#35c759"];
+
+  // Defra's DAQI bands, in order, with their colours.
+  var LN_AIR_BANDS = ["Low", "Moderate", "High", "Very High"];
+  var LN_AIR_COLOURS = {
+    "Low": "#35c759", "Moderate": "#ffb224",
+    "High": "#ff7a29", "Very High": "#ff4040"
+  };
+
+  function lnZoneIndex(pct, edges) {
+    var i = 0;
+    while (i < edges.length && pct > edges[i]) i += 1;
+    return i;
+  }
+
+  function lnPolar(cx, cy, r, angleDeg) {
+    var a = angleDeg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+
+  function lnArcPath(cx, cy, r, a0, a1) {
+    var p0 = lnPolar(cx, cy, r, a0), p1 = lnPolar(cx, cy, r, a1);
+    var large = a0 - a1 > 180 ? 1 : 0;
+    return "M " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A " + r + " " + r + " 0 " + large + " 1 " +
+      p1[0].toFixed(2) + " " + p1[1].toFixed(2);
+  }
+
+  // The network gauge: five zones from the artefact's brackets and
+  // a continuous needle at the counted share — the share itself is
+  // TfL-status arithmetic, printed beneath with its method.
+  function lnGaugeSVG(pct, edges, words) {
+    var cx = 118, cy = 112, r = 80, i, a0, a1, lp;
+    var zone = lnZoneIndex(pct, edges);
+    var zones = "", labels = "";
+    for (i = 0; i < words.length; i += 1) {
+      var lo = i === 0 ? 0 : edges[i - 1];
+      var hi = i === words.length - 1 ? 100 : edges[i];
+      a0 = 180 - lo * 1.8; a1 = 180 - hi * 1.8;
+      zones += '<path class="ln-zone" data-zone="' + i + '" d="' +
+        lnArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        LN_ZONE_COLOURS[i] + '" stroke-width="17" opacity="' +
+        (i === zone ? "1" : "0.35") + '"/>';
+      lp = lnPolar(cx, cy, 99, 180 - (lo + hi) / 2 * 1.8);
+      labels += '<text class="ln-zone-word" x="' + lp[0].toFixed(1) +
+        '" y="' + (lp[1] - 2).toFixed(1) +
+        '" text-anchor="middle" font-size="9.5" fill="' +
+        (i === zone ? "#e9f2fd" : "#5f7392") + '">' + words[i] + "</text>";
+    }
+    var angle = 180 - Math.max(0, Math.min(100, pct)) * 1.8;
+    var tp = lnPolar(cx, cy, 58, angle), bp = lnPolar(cx, cy, -13, angle);
+    return '<svg viewBox="0 0 236 128" role="img" aria-label="' +
+      'Lines at Good Service gauge: ' + pct + '%">' + zones + labels +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#0d1628" stroke="#e9f2fd" stroke-width="2.5"/>' +
+      "</svg>";
+  }
+
+  // A four-segment scale for Defra's DAQI bands; the station's own
+  // band is lit, the rest dimmed. The bands are the publisher's
+  // scale, shown in the publisher's words.
+  function lnAirScaleSVG(band) {
+    var idx = LN_AIR_BANDS.indexOf(band);
+    if (idx < 0) return "";
+    var segs = "";
+    for (var i = 0; i < 4; i += 1) {
+      segs += '<rect x="' + (i * 25) + '" y="0" width="23" height="12" rx="2" fill="' +
+        LN_AIR_COLOURS[LN_AIR_BANDS[i]] + '" opacity="' +
+        (i === idx ? "1" : "0.3") + '"/>';
+      segs += '<text x="' + (i * 25 + 11.5) + '" y="26" text-anchor="middle" ' +
+        'font-size="7.5" fill="' + (i === idx ? "#e9f2fd" : "#5f7392") + '">' +
+        LN_AIR_BANDS[i] + "</text>";
+    }
+    return '<svg viewBox="0 0 100 30" class="ln-airscale" role="img" ' +
+      'aria-label="Air quality band scale: ' + band + '">' + segs + "</svg>";
+  }
+
+  function lnAgeWords(minutes) {
+    if (minutes === null || minutes === undefined) return null;
+    if (minutes < 1) return "under a minute old";
+    if (minutes === 1) return "1 minute old";
+    if (minutes < 60) return minutes + " minutes old";
+    var h = Math.floor(minutes / 60), m = minutes % 60;
+    return h + (h === 1 ? " hour" : " hours") +
+      (m ? " " + m + " minutes" : "") + " old";
+  }
+
+  /* LN-PURE-END */
+
+  function panelShell(title, panel) {
+    var box = el("div", "ln-panel");
+    box.appendChild(el("h3", "cellbox", title));
+    if (panel.status !== "ok") {
+      box.appendChild(el("p", "ln-unavailable cellbox", "Not available right now"));
+      if (panel.reason) {
+        box.appendChild(el("p", "ln-reason cellbox", panel.reason));
+      }
+      return box;
+    }
+    if (panel.updated_utc) {
+      box.appendChild(el("p", "ln-source-line cellbox",
+        "Fetched " + fmtStamp(panel.updated_utc) +
+        " \u00b7 source: " + panel.source));
+    }
+    return box;
+  }
+
+  function attributionLine(panel) {
+    if (panel && panel.attribution) {
+      return el("p", "ln-attribution cellbox", panel.attribution);
+    }
+    return null;
+  }
+
+  function renderCameras(panel, body) {
+    var box = panelShell("Cameras \u2014 the nearest traffic cameras", panel);
+    if (panel.status === "ok") {
+      var grid = el("div", "ln-cams");
+      panel.cameras.forEach(function (cam) {
+        var card = el("figure", "ln-cam");
+        var img = document.createElement("img");
+        img.src = cam.image_url;
+        img.alt = cam.name + " \u2014 TfL traffic camera still";
+        img.loading = "lazy";
+        card.appendChild(img);
+        var cap = el("figcaption", "ln-cam-cap");
+        cap.appendChild(el("span", "cellbox", cam.name));
+        var when = cam.image_last_modified_utc
+          ? "Image from " + fmtTime(cam.image_last_modified_utc)
+          : "Image time not reported";
+        var age = lnAgeWords(cam.image_age_minutes_at_build);
+        cap.appendChild(el("span", "cellbox",
+          cam.distance_km + " km from Westminster \u00b7 " + when +
+          (age ? " (" + age + " when this board was built)" : "")));
+        card.appendChild(cap);
+        grid.appendChild(card);
+      });
+      box.appendChild(grid);
+      var obs = panel.observation || {};
+      box.appendChild(el("p", "ln-note cellbox",
+        "What the cameras see: " +
+        (obs.status === "ok" && obs.text ? obs.text : (obs.reason ||
+          "Machine observations are not published yet."))));
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderRoads(panel, body) {
+    var box = panelShell("Roads \u2014 TfL's corridors", panel);
+    if (panel.status === "ok") {
+      box.appendChild(el("p", "ln-count cellbox",
+        panel.corridors_good + " of " + panel.corridors_total +
+        " corridors at \u201cGood \u2014 No Exceptional Delays\u201d; " +
+        panel.disruptions_total + " active disruptions published, " +
+        panel.serious_disruptions.length + " at the serious end."));
+      panel.corridors_not_good.forEach(function (c) {
+        var row = el("p", "ln-row cellbox");
+        row.appendChild(el("strong", null, c.name + ": "));
+        row.appendChild(el("span", null, c.status_description || c.status));
+        box.appendChild(row);
+      });
+      panel.serious_disruptions.forEach(function (d) {
+        var card = el("div", "ln-disruption");
+        var head = el("p", "ln-row cellbox");
+        head.appendChild(el("strong", null,
+          (d.severity || "") + " \u00b7 " + (d.category || "") + " \u00b7 "));
+        head.appendChild(el("span", null, d.location || ""));
+        card.appendChild(head);
+        if (d.comments) {
+          card.appendChild(el("p", "ln-note cellbox", d.comments));
+        }
+        if (d.current_update) {
+          card.appendChild(el("p", "ln-note cellbox",
+            "TfL's latest update: " + d.current_update));
+        }
+        box.appendChild(card);
+      });
+      box.appendChild(el("p", "ln-note cellbox", panel.count_note));
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderNetwork(panel, brackets, body) {
+    var box = panelShell("The network \u2014 TfL's line statuses", panel);
+    if (panel.status === "ok") {
+      var g = panel.gauge;
+      var words = (brackets && brackets.zone_words) ||
+        ["Very few", "Few", "About half", "Most", "Nearly all"];
+      var edges = (brackets && brackets.edges) || [20, 40, 60, 80];
+      var top = el("div", "ln-top");
+      var gauge = el("div", "ln-gauge");
+      gauge.innerHTML = lnGaugeSVG(g.share_good_pct, edges, words);
+      top.appendChild(gauge);
+      var gtext = el("div", "ln-gauge-text");
+      gtext.appendChild(el("p", "ln-big cellbox",
+        words[lnZoneIndex(g.share_good_pct, edges)]));
+      gtext.appendChild(el("p", "ln-value cellbox",
+        g.share_good_pct + "% of lines at Good Service \u2014 " +
+        g.lines_good + " of " + g.lines_total + " lines"));
+      gtext.appendChild(el("p", "ln-note cellbox", g.method));
+      top.appendChild(gtext);
+      box.appendChild(top);
+      panel.lines.forEach(function (line) {
+        var row = el("p", "ln-row cellbox");
+        row.appendChild(el("strong", null, line.name + ": "));
+        row.appendChild(el("span", null, line.statuses.join("; ")));
+        box.appendChild(row);
+        (line.reasons || []).forEach(function (reason) {
+          box.appendChild(el("p", "ln-note cellbox",
+            line.name + " \u2014 " + reason));
+        });
+      });
+      var lifts = panel.lifts || {};
+      if (lifts.status === "ok") {
+        box.appendChild(el("p", "ln-count cellbox",
+          lifts.count + " lift disruptions across " +
+          lifts.stations_affected + " stations (TfL's lift feed)."));
+        (lifts.messages || []).forEach(function (msg) {
+          box.appendChild(el("p", "ln-note cellbox", msg));
+        });
+      } else {
+        box.appendChild(el("p", "ln-note cellbox",
+          "Lift disruptions: " + (lifts.reason || "not available.")));
+      }
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderAir(panel, body) {
+    var box = panelShell("The air \u2014 measured, not forecast", panel);
+    if (panel.status === "ok") {
+      panel.stations.forEach(function (st) {
+        var card = el("div", "ln-station");
+        if (st.status !== "ok") {
+          card.appendChild(el("p", "ln-row cellbox",
+            (st.site_name || st.site_code) + ": not available"));
+          if (st.reason) {
+            card.appendChild(el("p", "ln-reason cellbox", st.reason));
+          }
+          box.appendChild(card);
+          return;
+        }
+        var head = el("p", "ln-row cellbox");
+        head.appendChild(el("strong", null, st.site_name + " "));
+        head.appendChild(el("span", null,
+          "(" + st.role + ") \u00b7 latest hour ending " +
+          fmtTime(st.latest_hour_utc) +
+          (st.provisional ? " \u00b7 provisional measurements" : "")));
+        card.appendChild(head);
+        var top = el("div", "ln-top");
+        var scale = el("div", "ln-airscale-wrap");
+        scale.innerHTML = lnAirScaleSVG(st.band);
+        top.appendChild(scale);
+        var gtext = el("div", "ln-gauge-text");
+        gtext.appendChild(el("p", "ln-big cellbox", st.band));
+        gtext.appendChild(el("p", "ln-value cellbox",
+          "Daily Air Quality Index " + st.index + " of 10"));
+        top.appendChild(gtext);
+        card.appendChild(top);
+        st.pollutants.forEach(function (p) {
+          var row = el("p", "ln-row cellbox");
+          row.appendChild(el("strong", null, p.name + ": "));
+          row.appendChild(el("span", null,
+            p.value + " " + p.unit + " \u00b7 " + p.basis.toLowerCase() +
+            " \u00b7 index " + p.index + " (" + p.band + ")"));
+          card.appendChild(row);
+        });
+        box.appendChild(card);
+      });
+      box.appendChild(el("p", "ln-note cellbox", panel.method));
+      box.appendChild(el("p", "ln-note cellbox", panel.so2_note));
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderStation(panel, body) {
+    var box = panelShell("Featured station", panel);
+    if (panel.status === "ok") {
+      var head = el("p", "ln-row cellbox");
+      head.appendChild(el("strong", null, panel.name + " "));
+      head.appendChild(el("span", null,
+        "\u00b7 Zone " + (panel.zone || "\u2014") + " \u00b7 lines: " +
+        panel.lines.join(", ")));
+      box.appendChild(head);
+      var fac = panel.facilities || {};
+      box.appendChild(el("p", "ln-note cellbox",
+        "From TfL's station record: " +
+        (fac.lifts !== null && fac.lifts !== undefined
+          ? fac.lifts + " lifts" : "lift count not stated") + ", " +
+        (fac.escalators !== null && fac.escalators !== undefined
+          ? fac.escalators + " escalators" : "escalator count not stated") +
+        "."));
+      if (panel.step_free) {
+        box.appendChild(el("p", "ln-note cellbox", panel.step_free.note));
+      }
+      var live = panel.crowding_live || {};
+      if (live.status === "ok") {
+        box.appendChild(el("p", "ln-value cellbox",
+          "Live crowding: " + live.pct_of_usual +
+          "% of the usual level for this time \u00b7 measured " +
+          fmtTime(live.time_utc)));
+      } else {
+        box.appendChild(el("p", "ln-note cellbox",
+          "Live crowding: " + (live.reason || "not available.")));
+      }
+      var typ = panel.crowding_typical || {};
+      if (typ.status === "ok") {
+        var t = "Typical crowding today (" + typ.day + "): ";
+        if (typ.current_band) {
+          t += "about " + typ.current_band.pct_of_baseline +
+            "% of baseline in the " + typ.current_band.time_band +
+            " band";
+        }
+        if (typ.am_peak || typ.pm_peak) {
+          t += " \u00b7 usual peaks " +
+            [typ.am_peak, typ.pm_peak].filter(Boolean).join(" and ");
+        }
+        box.appendChild(el("p", "ln-note cellbox", t + "."));
+      } else {
+        box.appendChild(el("p", "ln-note cellbox",
+          "Typical crowding: " + (typ.reason || "not available.")));
+      }
+      box.appendChild(el("p", "ln-note cellbox",
+        panel.crowding_distinction));
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderBikes(panel, body) {
+    var box = panelShell("Cycle hire \u2014 the docks", panel);
+    if (panel.status === "ok") {
+      box.appendChild(el("p", "ln-count cellbox",
+        panel.bikes_available + " bikes available now across " +
+        panel.stations + " docking stations" +
+        (panel.spaces_free !== null && panel.spaces_free !== undefined
+          ? "; " + panel.spaces_free + " docks free" : "") + "."));
+      panel.nearest.forEach(function (b) {
+        var row = el("p", "ln-row cellbox");
+        row.appendChild(el("strong", null, b.name + ": "));
+        row.appendChild(el("span", null,
+          b.bikes + " bikes" +
+          (b.spaces !== null && b.spaces !== undefined
+            ? ", " + b.spaces + " docks free" : "") +
+          " \u00b7 " + b.distance_km + " km from Westminster"));
+        box.appendChild(row);
+      });
+      box.appendChild(el("p", "ln-note cellbox", panel.count_note));
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderLondon(data) {
+    var status = document.getElementById("london-status");
+    var body = document.getElementById("london-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    (data.standing_lines || []).forEach(function (line) {
+      body.appendChild(el("p", "ln-standing cellbox", line));
+    });
+
+    var panels = data.panels || {};
+    renderCameras(panels.cameras || {}, body);
+    renderRoads(panels.roads || {}, body);
+    renderNetwork(panels.network || {},
+      (data.gauge_brackets || {}).network_share_good_pct, body);
+    renderAir(panels.air || {}, body);
+    renderStation(panels.station || {}, body);
+    renderBikes(panels.bikes || {}, body);
+
+    if (status) {
+      if (data.status === "ok") {
+        status.textContent = "Updated " + fmtStamp(data.generated_utc) + ".";
+        status.classList.remove("error");
+      } else if (data.status === "partial") {
+        status.textContent = "Updated " + fmtStamp(data.generated_utc) +
+          " \u2014 some panels could not be built; each one says why, " +
+          "and nothing stale is shown in their place.";
+        status.classList.remove("error");
+      } else {
+        status.textContent = "The London board could not be built " +
+          "from the latest data. Nothing stale is shown in its place.";
+        status.classList.add("error");
+      }
+    }
+  }
+
+  function loadLondon() {
+    var status = document.getElementById("london-status");
+    if (!document.getElementById("london-body")) return;
+    fetch("data/london.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderLondon)
+      .catch(function () {
+        if (status) {
+          status.textContent = "London data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadLondon);
+})();
+
 /* ---------------- Rivers & Groundwater ----------------
  *
  * Renders data/rivers.json: England's river flows and groundwater

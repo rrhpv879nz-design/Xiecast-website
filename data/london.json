@@ -1,0 +1,710 @@
+{
+  "board": "london-now",
+  "version": 1,
+  "generated_utc": "2026-12-12T14:27:28Z",
+  "status": "ok",
+  "featured_place": {
+    "name": "Westminster, London",
+    "lat": 51.4995,
+    "lon": -0.1248
+  },
+  "standing_lines": [
+    "Weather forecasts on XieCast are our own, made and scored by us.",
+    "Transport, road and crowding information is published by Transport for London and is shown here as published, with the time it was fetched. We do not originate transport information or travel advice — for journey planning and official status, TfL's own site is the authority.",
+    "Air measurements are Defra's, from the UK-AIR network. A camera shows one street, not a forecast."
+  ],
+  "panels": {
+    "cameras": {
+      "status": "ok",
+      "source": "TfL JamCams (Place API)",
+      "attribution": "Powered by TfL Open Data · Contains OS data © Crown copyright and database rights 2016 · Contains Geomni UK Map data © and database rights 2019",
+      "cameras": [
+        {
+          "id": "JamCams_00001.04250",
+          "name": "Lambeth Plc Rd/Royal St",
+          "distance_km": 0.5,
+          "image_url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04250.jpg",
+          "view": "SOUTH-twds Lambeth Bridge",
+          "image_last_modified_utc": "2026-12-12T14:23:41Z",
+          "image_age_minutes_at_build": 3
+        },
+        {
+          "id": "JamCams_00001.04502",
+          "name": "Westminster Bridge/York Rd",
+          "distance_km": 0.5,
+          "image_url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04502.jpg",
+          "view": "Zoom - Bridge Street jct Vic Emb",
+          "image_last_modified_utc": "2026-12-12T14:23:42Z",
+          "image_age_minutes_at_build": 3
+        },
+        {
+          "id": "JamCams_00001.04235",
+          "name": "Horseferry Rd/Marsham St",
+          "distance_km": 0.6,
+          "image_url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04235.jpg",
+          "view": "North - Marsham St twds P Sq",
+          "image_last_modified_utc": "2026-12-12T14:23:20Z",
+          "image_age_minutes_at_build": 4
+        },
+        {
+          "id": "JamCams_00001.04227",
+          "name": "Westminster Bridge / South",
+          "distance_km": 0.6,
+          "image_url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04227.jpg",
+          "view": "WEST - Addington St",
+          "image_last_modified_utc": "2026-12-12T14:23:45Z",
+          "image_age_minutes_at_build": 3
+        }
+      ],
+      "observation": {
+        "status": "not_yet_available",
+        "reason": "Machine observations from cameras are being scored against official station reports before anything is published; no observation is shown until that check is passed."
+      },
+      "updated_utc": "2026-12-12T14:27:28Z"
+    },
+    "roads": {
+      "status": "ok",
+      "source": "TfL road status and disruptions (Road API)",
+      "attribution": "Powered by TfL Open Data · Contains OS data © Crown copyright and database rights 2016",
+      "corridors_total": 24,
+      "corridors_good": 16,
+      "corridors_not_good": [
+        {
+          "id": "a12",
+          "name": "A12",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "a21",
+          "name": "A21",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "a40",
+          "name": "A40",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "blackwall tunnel",
+          "name": "Blackwall Tunnel",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "city route",
+          "name": "City Route",
+          "status": "Serious",
+          "status_description": "Serious"
+        },
+        {
+          "id": "inner ring",
+          "name": "Inner Ring",
+          "status": "Serious",
+          "status_description": "Serious"
+        }
+      ],
+      "disruptions_total": 61,
+      "disruptions_by_severity": {
+        "Serious": 7,
+        "Moderate": 3,
+        "Minimal": 49,
+        "No impact": 2
+      },
+      "serious_disruptions": [
+        {
+          "id": "TIMS-239602",
+          "severity": "Serious",
+          "category": "Collisions",
+          "sub_category": "Vehicle collision",
+          "location": "[A12] EASTERN AVENUE (E11 ,IG1 ,IG4 ) (Redbridge)",
+          "comments": "[A12] Eastern Avenue (Eastbound) at the junction of Preston Drive - Road is closed due to a collision. ",
+          "current_update": "Traffic is stationary eastbound with delays back towards Green Man Roundabout.  Use other route.",
+          "last_modified_utc": "2026-12-12T14:06:04Z",
+          "corridors": [
+            "a12"
+          ]
+        },
+        {
+          "id": "TIMS-239592",
+          "severity": "Serious",
+          "category": "Collisions",
+          "sub_category": "Vehicle collision",
+          "location": "[A12] A12 (E10 ,E11 ,E15 ,E20 ) (Waltham Forest)",
+          "comments": "[A12] A 12 (Southbound) at the junction of [A112] High Road Leyton - A12 is now closed southbound from Green Man Underpass due to a collision. ",
+          "current_update": "A12 Eastern Avenue southbound delays from Green Man Roundabout back towards Redbridge Roundabout. Seek alternative route. Expect delays in the area. ",
+          "last_modified_utc": "2026-12-12T14:04:44Z",
+          "corridors": [
+            "a12"
+          ]
+        },
+        {
+          "id": "TIMS-239598",
+          "severity": "Serious",
+          "category": "Works",
+          "sub_category": "Utility works",
+          "location": "[A21] BROMLEY ROAD (SE6 ) (Lewisham)",
+          "comments": "[A21] Bromley Road (Both directions) at the junction of Arran Road - Temporary traffic signals are in place due to Thames Water works.",
+          "current_update": "Northbound traffic is slow from Southend Lane. Southbound traffic is slow from Penerley Road. Expect delays.",
+          "last_modified_utc": "2026-12-12T13:52:29Z",
+          "corridors": [
+            "a21"
+          ]
+        },
+        {
+          "id": "TIMS-235104",
+          "severity": "Serious",
+          "category": "Works",
+          "sub_category": "Utility works",
+          "location": "[A243] LEATHERHEAD ROAD (KT9 ) (Kingston upon Thames)",
+          "comments": "[A243] Leatherhead Road (All directions) at the junction of [B280] Fairoak Lane - Temporary traffic signals are in place to facilitate UKPN works.",
+          "current_update": "Northbound traffic is slow moving from Chessington Garden Centre. Southbound traffic is slow from Chalky Lane. Expect delays.",
+          "last_modified_utc": "2026-12-12T13:52:49Z",
+          "corridors": [
+            "a3"
+          ]
+        },
+        {
+          "id": "TIMS-239551",
+          "severity": "Serious",
+          "category": "Works",
+          "sub_category": "Utility works",
+          "location": "[A3205] BATTERSEA PARK ROAD (SW11 ,SW8 ) (Wandsworth)",
+          "comments": "[A3205] Battersea Park Road (All directions) at the junction of Prince Of Wales Drive - Temporary traffic signals in place to facilitate emergency gas works. ",
+          "current_update": "Westbound traffic is slow moving from Nine Elms Lane at Cringle Street. Expect delays.",
+          "last_modified_utc": "2026-12-12T13:52:35Z",
+          "corridors": [
+            "a3"
+          ]
+        },
+        {
+          "id": "TIMS-239351",
+          "severity": "Serious",
+          "category": "Works",
+          "sub_category": "Utility works",
+          "location": "[A240] KINGSTON ROAD (KT19 ,KT4 ,KT5 ,KT9 ) (Kingston upon Thames,UNK)",
+          "comments": "[A240] Kingston Road (All approaches) between Jubilee Way and Old Kingston Road - Temporary traffic signals are in operation due to utility works.",
+          "current_update": "Northbound traffic is slow moving from the junction of Tealing Drive. Southbound traffic is slow on approach. Expect delays.",
+          "last_modified_utc": "2026-12-12T14:01:40Z",
+          "corridors": [
+            "a3"
+          ]
+        },
+        {
+          "id": "TIMS-230857",
+          "severity": "Serious",
+          "category": "Works",
+          "sub_category": "TfL works",
+          "location": "[A40] WESTWAY (W2 ) (Westminster)",
+          "comments": "[A40] Westway (Westbound) between [A5] Edgware Road and [A3220] Northern Roundabout  - [A40] Westway (Westbound) between [A5] Edgware Road and [A3220] Northern Roundabout is reduced to two lanes for infrastructure inspection works. ",
+          "current_update": "No reported delays.",
+          "last_modified_utc": "2026-12-12T13:21:45Z",
+          "corridors": [
+            "a40"
+          ]
+        }
+      ],
+      "count_note": "Counts are our arithmetic on TfL's published list at the time shown, not a TfL product.",
+      "updated_utc": "2026-12-12T14:27:28Z"
+    },
+    "network": {
+      "status": "ok",
+      "source": "TfL line status (Line API)",
+      "attribution": "Powered by TfL Open Data",
+      "lines": [
+        {
+          "id": "waterloo-city",
+          "name": "Waterloo & City",
+          "mode": "tube",
+          "statuses": [
+            "Planned Closure"
+          ],
+          "reasons": [
+            "Waterloo & City line: service operates 0600 until 0030, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays. Services finish at around 2320 Christmas Eve. The line does not run from Christmas Day, 25 December to Monday 28 December, or on New Years Eve and New Years Day."
+          ],
+          "worst_severity": 4,
+          "good_service": false
+        },
+        {
+          "id": "central",
+          "name": "Central",
+          "mode": "tube",
+          "statuses": [
+            "Severe Delays",
+            "Minor Delays"
+          ],
+          "reasons": [
+            "Central Line: Severe delays between North Acton and Ealing Broadway/West Ruislip and between Leytonstone and Epping/Hainault via Newbury Park due to train cancellations. MINOR DELAYS on the rest of the line. "
+          ],
+          "worst_severity": 6,
+          "good_service": false
+        },
+        {
+          "id": "circle",
+          "name": "Circle",
+          "mode": "tube",
+          "statuses": [
+            "Severe Delays"
+          ],
+          "reasons": [
+            "Circle Line: Severe delays due to train cancellations. Tickets accepted on London Buses via any reasonable route. "
+          ],
+          "worst_severity": 6,
+          "good_service": false
+        },
+        {
+          "id": "hammersmith-city",
+          "name": "Hammersmith & City",
+          "mode": "tube",
+          "statuses": [
+            "Severe Delays"
+          ],
+          "reasons": [
+            "Hammersmith and City Line: Severe delays due to train cancellations. Tickets being accepted on London Buses.  "
+          ],
+          "worst_severity": 6,
+          "good_service": false
+        },
+        {
+          "id": "metropolitan",
+          "name": "Metropolitan",
+          "mode": "tube",
+          "statuses": [
+            "Severe Delays",
+            "Minor Delays"
+          ],
+          "reasons": [
+            "Metropolitan Line: Severe delays between Aldgate and Uxbridge / Moor Park. MINOR DELAYS between Moor Park and Watford due to train cancellations. Tickets are being accepted on London Buses, Lioness Line, Chiltern Railways and Thameslink. GOOD SERVICE on the rest of the line.  "
+          ],
+          "worst_severity": 6,
+          "good_service": false
+        },
+        {
+          "id": "elizabeth",
+          "name": "Elizabeth line",
+          "mode": "elizabeth-line",
+          "statuses": [
+            "Minor Delays"
+          ],
+          "reasons": [
+            "Minor delays between Paddington and Heathrow Airport / Reading due to an earlier signal system failure. GOOD SERVICE on the rest of the line. "
+          ],
+          "worst_severity": 9,
+          "good_service": false
+        },
+        {
+          "id": "bakerloo",
+          "name": "Bakerloo",
+          "mode": "tube",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "dlr",
+          "name": "DLR",
+          "mode": "dlr",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "district",
+          "name": "District",
+          "mode": "tube",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "jubilee",
+          "name": "Jubilee",
+          "mode": "tube",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "liberty",
+          "name": "Liberty",
+          "mode": "overground",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "lioness",
+          "name": "Lioness",
+          "mode": "overground",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "mildmay",
+          "name": "Mildmay",
+          "mode": "overground",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "northern",
+          "name": "Northern",
+          "mode": "tube",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "piccadilly",
+          "name": "Piccadilly",
+          "mode": "tube",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "suffragette",
+          "name": "Suffragette",
+          "mode": "overground",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "tram",
+          "name": "Tram",
+          "mode": "tram",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "victoria",
+          "name": "Victoria",
+          "mode": "tube",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "weaver",
+          "name": "Weaver",
+          "mode": "overground",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        },
+        {
+          "id": "windrush",
+          "name": "Windrush",
+          "mode": "overground",
+          "statuses": [
+            "Good Service"
+          ],
+          "reasons": [],
+          "worst_severity": 10,
+          "good_service": true
+        }
+      ],
+      "gauge": {
+        "share_good_pct": 70,
+        "lines_good": 14,
+        "lines_total": 20,
+        "method": "Counted from TfL's line statuses at the time shown: a line counts as at Good Service only if every status TfL publishes for it is Good Service. The share is our summary of TfL's statuses, not a TfL measure."
+      },
+      "lifts": {
+        "status": "ok",
+        "count": 17,
+        "stations_affected": 14,
+        "messages": [
+          "Canada Water: Step free access is not available between the ticket hall and the Jubilee line and southbound Windrush line platforms due to a faulty lift. Call us on 0343 222 1234 for further information.",
+          "Mill Hill East: No Step Free Access - Step free access is not available due to unavailability of station staff. Call us on 0343 222 1234 if you need help planning your journey.",
+          "Kilburn: No Step Free Access - Step free access is not available due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "Upminster: No Step Free Access - Step free access is not available to District line trains starting / terminating on platforms 4 and 5 due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "Imperial Wharf: No Step Free Access - Step free access is not available for trains towards Clapham Junction due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "South Tottenham: No Step Free Access - Step free access is not available to the westbound platform due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "Harrow & Wealdstone: No Step Free Access - Step free access is not available to the southbound Lioness line and southbound Bakerloo line (platforms 2 and 3) due to a faulty lift. Call 0343 222 1234 for help planning your journey.",
+          "Harrow & Wealdstone: No Step Free Access - Step free access is not available between the car park entrance (platform 1 - northbound Bakerloo line / Lioness line) and the overbridge. Use Wealdstone High St entrance for step free access to other platforms",
+          "West Brompton: No Step Free Access - Step free access is not available to the eastbound District line and southbound Mildmay line / Southern platform due to a faulty lift. Call us on 0343 222 1234 for more help",
+          "Wembley Central: No Step Free Access-Step free access is not available to the northbound Southern / London Northwestern platform due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "Slough: Step free access is not available between the overbridge and platforms 1 and 2 (towards Windsor / Oxford) due to a faulty lift. For step free access to platforms 1 and 2, use the entrance on Brunel Way.",
+          "Denmark Hill: Step free access is not available to the northbound platform due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "CANARY WHARF UNDERGROUND STATION: Until spring 2027, no step-free access to/from the Jubilee line. Step-free access remains available at the Docklands Light Railway and Elizabeth line stations.",
+          "East Ham: No Step Free Access - Step free access is not available to the eastbound platform due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "Imperial Wharf: No Step Free Access - Step free access is not available for trains towards Willesden Junction due to a faulty lift. Call us on 0343 222 1234 if you need help planning your journey.",
+          "LIVERPOOL STREET NATIONAL RAIL STATION: From Sunday 22 November until mid-February the lift between the NR concourse and Tube ticket hall (for step-free access to the Elizabeth line and the eastbound Circle and Hammersmith & City lines) will be out of service for replacement work. For step-free access to enter Liverpool Street, an alternative lift is available in the Broadgate shops which will take you to street level and step-free entry to the station is available via the Broadgate entrance",
+          "CANADA WATER STATION: Until Spring 2027, no step-free access between street and ticket hall level at this station. This is while we carry out lift replacement work. For step-free access to the Jubilee line, take bus 47 or 188 from stop B1 in the bus station to Bermondsey. For step-free access to the Windrush line, take any bus from stop B2, or bus 1 or 381 from stop C in the bus station to Surrey Quays. Alternatively, it is about an 800m journey to Surrey Quays at street level via Deal Porters Way. You will not be able to use the lift between the street and ticket hall to enter the station. Please plan ahead and allow more time for your journey"
+        ]
+      },
+      "updated_utc": "2026-12-12T14:27:28Z"
+    },
+    "air": {
+      "status": "ok",
+      "source": "UK-AIR / AURN measured data (Defra)",
+      "attribution": "© Crown copyright Defra via uk-air.defra.gov.uk, licenced under the Open Government Licence (OGL)",
+      "updated_utc": "2026-12-12T14:27:28Z",
+      "stations": [
+        {
+          "status": "ok",
+          "site_code": "KC1",
+          "site_name": "London N. Kensington",
+          "role": "Urban background station",
+          "latest_hour_utc": "2026-12-12T00:00:00Z",
+          "index": 1,
+          "band": "Low",
+          "pollutants": [
+            {
+              "code": "NO2",
+              "name": "Nitrogen dioxide",
+              "value": 53.9,
+              "unit": "µg/m³",
+              "basis": "Hourly mean",
+              "hour_ending_utc": "2026-12-12T00:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            },
+            {
+              "code": "PM25",
+              "name": "PM2.5 particles",
+              "value": 5.9,
+              "unit": "µg/m³",
+              "basis": "Running 24-hour mean",
+              "hour_ending_utc": "2026-12-12T00:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            },
+            {
+              "code": "PM10",
+              "name": "PM10 particles",
+              "value": 10.0,
+              "unit": "µg/m³",
+              "basis": "Running 24-hour mean",
+              "hour_ending_utc": "2026-12-12T00:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            },
+            {
+              "code": "O3",
+              "name": "Ozone",
+              "value": 11.1,
+              "unit": "µg/m³",
+              "basis": "Running 8-hour mean",
+              "hour_ending_utc": "2026-12-12T00:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            }
+          ],
+          "provisional": true
+        },
+        {
+          "status": "ok",
+          "site_code": "MY1",
+          "site_name": "London Marylebone Road",
+          "role": "Roadside station",
+          "latest_hour_utc": "2026-12-11T20:00:00Z",
+          "index": 1,
+          "band": "Low",
+          "pollutants": [
+            {
+              "code": "NO2",
+              "name": "Nitrogen dioxide",
+              "value": 56.6,
+              "unit": "µg/m³",
+              "basis": "Hourly mean",
+              "hour_ending_utc": "2026-12-11T20:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            },
+            {
+              "code": "PM25",
+              "name": "PM2.5 particles",
+              "value": 7.0,
+              "unit": "µg/m³",
+              "basis": "Running 24-hour mean",
+              "hour_ending_utc": "2026-12-11T20:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            },
+            {
+              "code": "PM10",
+              "name": "PM10 particles",
+              "value": 11.2,
+              "unit": "µg/m³",
+              "basis": "Running 24-hour mean",
+              "hour_ending_utc": "2026-12-11T20:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            },
+            {
+              "code": "O3",
+              "name": "Ozone",
+              "value": 30.1,
+              "unit": "µg/m³",
+              "basis": "Running 8-hour mean",
+              "hour_ending_utc": "2026-12-11T20:00:00Z",
+              "index": 1,
+              "band": "Low",
+              "provisional": true
+            }
+          ],
+          "provisional": true
+        }
+      ],
+      "method": "The index is the Daily Air Quality Index, worked out from the hourly measurements using Defra's published breakpoints: nitrogen dioxide on the latest hour, PM2.5 and PM10 on a running 24-hour mean, ozone on a running 8-hour mean. The station's index is the highest of its pollutant indices.",
+      "so2_note": "Sulphur dioxide is not indexed: Defra's band for it rests on 15-minute means, which the hourly published file cannot support."
+    },
+    "station": {
+      "status": "ok",
+      "source": "TfL station record and crowding (StopPoint / Crowding APIs)",
+      "attribution": "Powered by TfL Open Data",
+      "name": "Westminster",
+      "naptan": "HUBWSM",
+      "zone": "1",
+      "lines": [
+        "Circle",
+        "District",
+        "Jubilee"
+      ],
+      "facilities": {
+        "lifts": 5,
+        "escalators": 17
+      },
+      "step_free": {
+        "stated": false,
+        "note": "Step-free access is not stated in the TfL station record this board uses, so we do not claim it either way."
+      },
+      "crowding_distinction": "“Live” is a measurement taken at the time shown. “Typical” is the usual pattern for this weekday, published by TfL — a pattern, not a measurement.",
+      "crowding_live": {
+        "status": "ok",
+        "pct_of_usual": 26,
+        "time_utc": "2026-12-12T14:16:00.000Z"
+      },
+      "crowding_typical": {
+        "status": "ok",
+        "day": "SAT",
+        "current_band": {
+          "time_band": "14:15-14:30",
+          "pct_of_baseline": 45
+        },
+        "am_peak": "11:45-13:45",
+        "pm_peak": "16:30-18:30"
+      },
+      "updated_utc": "2026-12-12T14:27:28Z"
+    },
+    "bikes": {
+      "status": "ok",
+      "source": "TfL cycle hire (BikePoint API)",
+      "attribution": "Powered by TfL Open Data",
+      "stations": 794,
+      "bikes_available": 8176,
+      "docks_total": 20867,
+      "spaces_free": 10837,
+      "spaces_reported_by": 794,
+      "nearest": [
+        {
+          "name": "Abingdon Green, Westminster",
+          "distance_km": 0.22,
+          "bikes": 17,
+          "docks": 20,
+          "spaces": 1
+        },
+        {
+          "name": "Westminster Pier, Westminster",
+          "distance_km": 0.23,
+          "bikes": 25,
+          "docks": 27,
+          "spaces": 0
+        },
+        {
+          "name": "Storey's Gate, Westminster",
+          "distance_km": 0.36,
+          "bikes": 10,
+          "docks": 21,
+          "spaces": 7
+        }
+      ],
+      "count_note": "Network totals are our count of TfL's per-dock figures at the time shown.",
+      "updated_utc": "2026-12-12T14:27:28Z"
+    }
+  },
+  "gauge_brackets": {
+    "network_share_good_pct": {
+      "edges": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "zone_words": [
+        "Very few",
+        "Few",
+        "About half",
+        "Most",
+        "Nearly all"
+      ],
+      "note": "Zones for the needle summary only; the counted share and its method print beneath the gauge."
+    }
+  }
+}

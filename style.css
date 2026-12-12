@@ -1664,3 +1664,56 @@ body {
 
 .ds-unavailable { font-weight: 600; }
 .ds-reason { color: var(--muted); }
+
+/* London Now (ln-): the capital's own instruments, relayed as
+ * published — gauges first, numbers underneath, every piece of
+ * writing in its own .cellbox, in the same pattern as the other
+ * boards. Panels fail closed individually: reason shown, no
+ * figures. */
+.london-board .ln-panel { margin-top: 1.0rem; }
+.ln-standing { margin: 0.35rem 0; color: var(--muted); }
+.ln-source-line { margin: 0.35rem 0; color: var(--muted); font-size: 0.94rem; }
+.ln-top {
+  display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center;
+  margin: 0.5rem 0;
+}
+.ln-gauge { flex: 0 0 auto; width: 218px; }
+.ln-gauge svg { display: block; width: 100%; height: auto; }
+.ln-gauge-text {
+  flex: 1 1 220px; display: flex; flex-direction: column;
+  gap: 0.35rem; align-items: stretch;
+}
+.ln-big {
+  margin: 0; font-size: 1.45rem; font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ln-value { margin: 0; font-weight: 600; }
+.ln-count { margin: 0.35rem 0; font-weight: 600; }
+.ln-row { margin: 0.35rem 0; }
+.ln-row strong { color: var(--text); }
+.ln-note { margin: 0.35rem 0; color: var(--muted); font-size: 0.94rem; }
+.ln-unavailable { font-weight: 600; }
+.ln-reason { color: var(--muted); }
+.ln-attribution {
+  margin-top: 0.6rem; color: var(--muted); font-size: 0.88rem;
+}
+.ln-cams {
+  display: grid; gap: 0.8rem; margin: 0.5rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.ln-cam { margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.ln-cam img {
+  display: block; width: 100%; height: auto;
+  border-radius: 6px; border: 1px solid var(--line); background: #000;
+}
+.ln-cam-cap { display: flex; flex-direction: column; gap: 0.35rem; }
+.ln-cam-cap span { font-size: 0.9rem; }
+.ln-disruption { margin: 0.4rem 0; }
+.ln-station { margin: 0.4rem 0; }
+.ln-airscale-wrap { flex: 0 0 auto; width: 218px; }
+.ln-airscale { display: block; width: 100%; height: auto; }
+
+@media (max-width: 560px) {
+  .ln-gauge { width: 190px; }
+  .ln-airscale-wrap { width: 190px; }
+}
