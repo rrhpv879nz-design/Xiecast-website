@@ -2856,3 +2856,268 @@
 
   document.addEventListener("DOMContentLoaded", loadSunSky);
 })();
+
+/* ---------------- Asteroids passing by ----------------
+ *
+ * Renders data/asteroids.json: the next 30 days of Earth close
+ * approaches from NASA/JPL's Center for Near-Earth Object Studies
+ * (CNEOS), plus NASA's Sentry panel. Every figure is NASA/JPL's
+ * published number, carried in the artefact; the page's only
+ * work is presentation. The graspable number leads — the miss
+ * distance in lunar distances (LD), large — with the checkable
+ * number beneath it (the same distance in km). A size is shown
+ * only where NASA publishes a measured diameter; where none is
+ * published the row says so, and no size is ever estimated from
+ * the magnitude. The artefact's honesty lines and the NASA/JPL
+ * credit line are printed verbatim. An "unavailable" artefact
+ * renders its reason and no figures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  var AS_MONTHS = ["January", "February", "March", "April", "May",
+    "June", "July", "August", "September", "October", "November",
+    "December"];
+  var AS_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var AS_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday"];
+  var AS_WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu",
+    "Fri", "Sat"];
+
+  // "2026-12-14T01:02:00Z" parsed by hand so no timezone can
+  // shift the day; the weekday comes from the UTC calendar date.
+  function parseIso(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso));
+    if (!m) return null;
+    return {
+      year: Number(m[1]), month: Number(m[2]), day: Number(m[3]),
+      hh: m[4], mm: m[5],
+      weekday: new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1,
+        Number(m[3]))).getUTCDay()
+    };
+  }
+
+  // "Monday 14 December 2026, 01:02 UTC" — the headline form.
+  function fmtWhenLong(iso) {
+    var p = parseIso(iso);
+    if (!p) return String(iso);
+    return AS_WEEKDAYS[p.weekday] + " " + p.day + " " +
+      AS_MONTHS[p.month - 1] + " " + p.year + ", " + p.hh + ":" +
+      p.mm + " UTC";
+  }
+
+  // "Mon 14 Dec 2026, 01:02 UTC" — the table-row form.
+  function fmtWhenShort(iso) {
+    var p = parseIso(iso);
+    if (!p) return String(iso);
+    return AS_WEEKDAYS_SHORT[p.weekday] + " " + p.day + " " +
+      AS_MONTHS_SHORT[p.month - 1] + " " + p.year + ", " + p.hh +
+      ":" + p.mm + " UTC";
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtKm(km) {
+    return Number(km).toLocaleString("en-GB") + " km";
+  }
+
+  function fmtLd(ld) {
+    return Number(ld).toFixed(2) + " LD";
+  }
+
+  function fmtVel(v) {
+    return String(Math.round(Number(v) * 100) / 100) + " km/s";
+  }
+
+  function fmtCount(n) {
+    return Number(n).toLocaleString("en-GB");
+  }
+
+  // A size only where NASA publishes a measured diameter: the
+  // range where a ±sigma is published, the single measured value
+  // otherwise, and the plain absence everywhere else.
+  function sizeText(a) {
+    if (a.diameter_range_m) {
+      return "Measured size: about " + a.diameter_range_m[0] +
+        "\u2013" + a.diameter_range_m[1] + " m across";
+    }
+    if (a.diameter_m !== null && a.diameter_m !== undefined) {
+      return "Measured size: about " + a.diameter_m + " m across";
+    }
+    return "No measured size published";
+  }
+
+  function headlineCard(cw) {
+    var card = el("article", "as-headline");
+    card.appendChild(el("p", "as-head-label cellbox",
+      "Closest approach this week"));
+    var dist = el("p", "as-head-dist cellbox");
+    dist.appendChild(el("span", "as-bigld", fmtLd(cw.miss_distance_ld)));
+    card.appendChild(dist);
+    card.appendChild(el("p", "as-head-name cellbox", cw.designation));
+    card.appendChild(el("p", "as-head-when cellbox",
+      fmtWhenLong(cw.approach_time_utc)));
+    card.appendChild(el("p", "as-head-km cellbox",
+      fmtKm(cw.miss_distance_km) + " from Earth at closest"));
+    card.appendChild(el("p", "as-head-vel cellbox",
+      "Passing at " + fmtVel(cw.relative_velocity_km_s)));
+    card.appendChild(el("p", "as-head-size cellbox", sizeText(cw)));
+    return card;
+  }
+
+  function approachRow(a) {
+    var row = el("article", "as-row");
+    row.appendChild(el("p", "as-desig cellbox", a.designation));
+    row.appendChild(el("p", "as-when cellbox",
+      fmtWhenShort(a.approach_time_utc)));
+    var dist = el("p", "as-dist cellbox");
+    dist.appendChild(el("span", "as-ld", fmtLd(a.miss_distance_ld)));
+    dist.appendChild(el("span", "as-km", fmtKm(a.miss_distance_km)));
+    row.appendChild(dist);
+    row.appendChild(el("p", "as-vel cellbox",
+      fmtVel(a.relative_velocity_km_s)));
+    row.appendChild(el("p", "as-size cellbox", sizeText(a)));
+    return row;
+  }
+
+  // NASA's Sentry panel, deliberately quieter than the table:
+  // NASA's count, NASA's highest-listed object with NASA's own
+  // figure, a link to NASA's pages, and the artefact's honesty
+  // line verbatim. Never styled as an alert, never re-scored.
+  function sentryPanel(sen) {
+    var wrap = el("div", "as-sentry");
+    wrap.appendChild(el("h3", "cellbox", "NASA\u2019s Sentry watch list"));
+    if (!sen || sen.status !== "ok") {
+      wrap.appendChild(el("p", "as-unavailable cellbox",
+        "Not available right now"));
+      if (sen && sen.reason) {
+        wrap.appendChild(el("p", "as-reason cellbox", sen.reason));
+      }
+      return wrap;
+    }
+    wrap.appendChild(el("p", "as-sentry-count cellbox",
+      "NASA\u2019s Sentry system is monitoring " +
+      fmtCount(sen.objects_monitored) + " objects."));
+    var top = sen.highest_palermo_cumulative;
+    if (top) {
+      var line = el("p", "as-sentry-top cellbox");
+      line.appendChild(document.createTextNode(
+        "The highest cumulative Palermo Scale value on NASA\u2019s " +
+        "list belongs to " + top.fullname + ": " +
+        String(top.palermo_cumulative) +
+        " \u2014 NASA\u2019s figure, exactly as published, on "));
+      var link = el("a", null, "NASA\u2019s Sentry pages");
+      link.href = sen.source_site;
+      link.target = "_blank";
+      link.rel = "noopener";
+      line.appendChild(link);
+      line.appendChild(document.createTextNode("."));
+      wrap.appendChild(line);
+    }
+    if (sen.honesty_line) {
+      wrap.appendChild(el("p", "as-sentry-honesty cellbox",
+        sen.honesty_line));
+    }
+    return wrap;
+  }
+
+  function renderAsteroids(data) {
+    var status = document.getElementById("asteroids-status");
+    var body = document.getElementById("asteroids-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    if (data.status !== "ok") {
+      body.appendChild(el("p", "as-unavailable cellbox",
+        "Not available right now"));
+      if (data.reason) {
+        body.appendChild(el("p", "as-reason cellbox", data.reason));
+      }
+      if (status) {
+        status.textContent = "The asteroid board could not be " +
+          "built from the latest NASA/JPL data. Nothing stale is " +
+          "shown in its place.";
+        status.classList.add("error");
+      }
+    } else {
+      var summary = data.summary || {};
+      if (summary.closest_this_week) {
+        body.appendChild(headlineCard(summary.closest_this_week));
+      }
+
+      var counts = el("div", "as-counts");
+      counts.appendChild(el("p", "as-count cellbox",
+        fmtCount(summary.total_approaches) +
+        " close approaches in the next 30 days"));
+      counts.appendChild(el("p", "as-count cellbox",
+        fmtCount(summary.within_7_5_ld) +
+        " of them inside 7.5 LD"));
+      counts.appendChild(el("p", "as-count cellbox",
+        fmtCount(summary.within_1_ld) +
+        " inside 1 LD \u2014 inside the Moon\u2019s orbit"));
+      body.appendChild(counts);
+
+      body.appendChild(el("h3", "cellbox",
+        "The next 30 days, soonest first"));
+      var rows = el("div", "as-rows");
+      (data.approaches || []).forEach(function (a) {
+        rows.appendChild(approachRow(a));
+      });
+      body.appendChild(rows);
+
+      body.appendChild(sentryPanel(data.sentry));
+
+      if (data.time_note) {
+        body.appendChild(el("p", "as-note cellbox", data.time_note));
+      }
+      (data.honesty_lines || []).forEach(function (line) {
+        body.appendChild(el("p", "as-honesty cellbox", line));
+      });
+
+      if (status) {
+        status.textContent = "Updated " +
+          fmtStamp(data.generated_utc) + ".";
+        status.classList.remove("error");
+      }
+    }
+
+    if (data.credit) {
+      body.appendChild(el("p", "as-credit cellbox", data.credit));
+    }
+  }
+
+  function loadAsteroids() {
+    var status = document.getElementById("asteroids-status");
+    if (!document.getElementById("asteroids-body")) return;
+    fetch("data/asteroids.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderAsteroids)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Asteroid data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadAsteroids);
+})();
