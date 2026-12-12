@@ -1,88 +1,88 @@
 {
-  "panel": "XieCast Climate Trackers — Global Vital Signs",
-  "register": "Measured, not predicted.",
-  "generated_utc": "2026-12-12T04:02:59Z",
-  "entries": {
-    "co2": {
-      "id": "co2",
-      "title": "Atmospheric CO₂",
-      "status": "ok",
-      "value": 426.69,
-      "unit": "ppm",
-      "value_label": "426.69 ppm",
-      "value_date": "2026-10",
-      "trend": {
-        "label": "vs same month last year",
-        "value": 1.82,
-        "value_label": "+1.82 ppm"
-      },
-      "weekly": {
-        "value": 430.81,
-        "value_label": "430.81 ppm",
-        "week_ending": "2026-11-29"
-      },
-      "method": "Monthly mean CO₂ measured at Mauna Loa Observatory. Change is against the same month last year — the seasonal cycle makes month-on-month changes meaningless. Recent values are preliminary.",
-      "source": "NOAA Global Monitoring Laboratory, Mauna Loa Observatory",
-      "data_through": "2026-10",
-      "updated_utc": "2026-12-12T04:02:17Z",
-      "attribution": "Data: NOAA Global Monitoring Laboratory, Mauna Loa Observatory (CC0 1.0). Citation as requested by NOAA GML; recent values preliminary."
-    },
-    "temperature": {
-      "id": "temperature",
-      "title": "Global temperature anomaly",
-      "status": "ok",
-      "value": 1.4,
-      "unit": "°C vs 1850–1900",
-      "value_label": "+1.40 °C",
-      "value_date": "2026-07",
-      "trend": {
-        "label": "latest month (2026-07)",
-        "value": 1.45,
-        "value_label": "+1.45 °C"
-      },
-      "method": "HadCRUT5 monthly surface-temperature anomalies, rebased from their native 1961–1990 reference to 1850–1900. The headline is the mean of the last 12 months; a single month is weather noise, the year is the signal.",
-      "source": "Met Office Hadley Centre / UEA CRU — HadCRUT5 analysis",
-      "data_through": "2026-07",
-      "updated_utc": "2026-12-12T04:02:18Z",
-      "attribution": "HadCRUT.5.1.0.0 data were obtained from http://www.metoffice.gov.uk/hadobs/hadcrut5 on 2026-12-12 and are © British Crown Copyright, Met Office 2026, provided under an Open Government License"
-    },
-    "sea_ice": {
-      "id": "sea_ice",
-      "title": "Arctic sea-ice extent",
-      "status": "ok",
-      "value": 8.93,
-      "unit": "million km²",
-      "value_label": "8.93 million km²",
-      "value_date": "2026-11",
-      "trend": {
-        "label": "November average 1978–2026 and rank in the satellite record",
-        "value": -1.41,
-        "value_label": "-1.41 million km² vs the November average; rank 3 of 49 (1 = lowest)",
-        "month_average": 10.34,
-        "rank_lowest": 3,
-        "years_compared": 49
-      },
-      "method": "Monthly mean Arctic sea-ice extent from the NSIDC Sea Ice Index. “On record” always means the satellite record, which for November begins in 1978.",
-      "source": "NSIDC Sea Ice Index, Version 4",
-      "data_through": "2026-11",
-      "updated_utc": "2026-12-12T04:02:20Z",
-      "attribution": "Fetterer, F., K. Knowles, W. N. Meier, M. Savoie and A. K. Windnagel (2025). Sea Ice Index, Version 4. NSIDC. doi:10.7265/a98x-0f50."
-    },
-    "sea_level": {
-      "id": "sea_level",
-      "title": "Global mean sea level",
-      "status": "unavailable",
-      "reason": "The publisher now serves this file only behind an Earthdata Login (HTTP 401). This panel is built from public, account-free sources only, so no value is published rather than an unverified one. Detail: https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52/GMSL_TPJAOS_5.2.txt -> HTTP 401 (definitive; not retried)",
-      "method": "Satellite altimetry (TOPEX/Poseidon to Sentinel-6), integrated multi-mission series with the glacial-isostatic-adjustment correction applied.",
-      "source": "NASA PO.DAAC — MEaSUREs GMSL, Version 5.2",
-      "data_through": null,
-      "updated_utc": null,
-      "attribution": "Beckley, B., et al. (2024). Global Mean Sea Level Trend from Integrated Multi-Mission Ocean Altimeters, Version 5.2. PO.DAAC. doi:10.5067/GMSLM-TJ152. Accessed 2026-12-12."
-    }
+ "panel": "XieCast Climate Trackers — Global Vital Signs",
+ "register": "Measured, not predicted.",
+ "generated_utc": "2026-12-12T04:02:59Z",
+ "entries": {
+  "co2": {
+   "id": "co2",
+   "title": "Atmospheric CO₂",
+   "status": "ok",
+   "value": 426.69,
+   "unit": "ppm",
+   "value_label": "426.69 ppm",
+   "value_date": "2026-10",
+   "trend": {
+    "label": "vs same month last year",
+    "value": 1.82,
+    "value_label": "+1.82 ppm"
+   },
+   "weekly": {
+    "value": 430.81,
+    "value_label": "430.81 ppm",
+    "week_ending": "2026-11-29"
+   },
+   "method": "Monthly mean CO₂ measured at Mauna Loa Observatory. Change is against the same month last year — the seasonal cycle makes month-on-month changes meaningless. Recent values are preliminary.",
+   "source": "NOAA Global Monitoring Laboratory, Mauna Loa Observatory",
+   "data_through": "2026-10",
+   "updated_utc": "2026-12-12T04:02:17Z",
+   "attribution": "Data: NOAA Global Monitoring Laboratory, Mauna Loa Observatory (CC0 1.0). Citation as requested by NOAA GML: Pétron, G., et al. (2026). Atmospheric Carbon Dioxide Dry Air Mole Fractions from continuous measurements at Mauna Loa. NOAA Global Monitoring Laboratory. doi:10.15138/yaf1-bk21. Recent values preliminary."
   },
-  "build_notes": {
-    "co2": "{'monthly_rows': 824, 'monthly_missing_sentinel_rows': 0, 'weekly_rows': 2742, 'monthly_latest': '2026-10', 'weekly_latest': '2026-11-29'}",
-    "hadcrut": "{'version': '5.1.0.0', 'rows': 2119, 'rebase_offset_c': -0.3574, 'latest_month': '2026-07'}",
-    "seaice": "{'rows': 575, 'per_month_counts': {1: 47, 2: 48, 3: 48, 4: 48, 5: 48, 6: 48, 7: 48, 8: 48, 9: 48, 10: 48, 11: 49, 12: 47}, 'missing_sentinel_rows': 2, 'latest': '2026-11'}"
+  "temperature": {
+   "id": "temperature",
+   "title": "Global temperature anomaly",
+   "status": "ok",
+   "value": 1.4,
+   "unit": "°C vs 1850–1900",
+   "value_label": "+1.40 °C",
+   "value_date": "2026-07",
+   "trend": {
+    "label": "latest month (2026-07)",
+    "value": 1.45,
+    "value_label": "+1.45 °C"
+   },
+   "method": "HadCRUT5 monthly surface-temperature anomalies, rebased from their native 1961–1990 reference to 1850–1900. The headline is the mean of the last 12 months; a single month is weather noise, the year is the signal.",
+   "source": "Met Office Hadley Centre / UEA CRU — HadCRUT5 analysis",
+   "data_through": "2026-07",
+   "updated_utc": "2026-12-12T04:02:18Z",
+   "attribution": "HadCRUT.5.1.0.0 data were obtained from http://www.metoffice.gov.uk/hadobs/hadcrut5 on 2026-12-12 and are © British Crown Copyright, Met Office 2021, provided under an Open Government License, http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "sea_ice": {
+   "id": "sea_ice",
+   "title": "Arctic sea-ice extent",
+   "status": "ok",
+   "value": 8.93,
+   "unit": "million km²",
+   "value_label": "8.93 million km²",
+   "value_date": "2026-11",
+   "trend": {
+    "label": "November average 1978–2026 and rank in the satellite record",
+    "value": -1.41,
+    "value_label": "-1.41 million km² vs the November average; rank 3 of 49 (1 = lowest)",
+    "month_average": 10.34,
+    "rank_lowest": 3,
+    "years_compared": 49
+   },
+   "method": "Monthly mean Arctic sea-ice extent from the NSIDC Sea Ice Index. “On record” always means the satellite record, which for November begins in 1978.",
+   "source": "NSIDC Sea Ice Index, Version 4",
+   "data_through": "2026-11",
+   "updated_utc": "2026-12-12T04:02:20Z",
+   "attribution": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index. (G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50"
+  },
+  "sea_level": {
+   "id": "sea_level",
+   "title": "Global mean sea level",
+   "status": "unavailable",
+   "reason": "The publisher now serves this file only behind an Earthdata Login (HTTP 401). This panel is built from public, account-free sources only, so no value is published rather than an unverified one. Detail: https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52/GMSL_TPJAOS_5.2.txt -> HTTP 401 (definitive; not retried)",
+   "method": "Satellite altimetry (TOPEX/Poseidon to Sentinel-6), integrated multi-mission series with the glacial-isostatic-adjustment correction applied.",
+   "source": "NASA PO.DAAC — MEaSUREs GMSL, Version 5.2",
+   "data_through": null,
+   "updated_utc": null,
+   "attribution": "Beckley, B., et al. (2024). Global Mean Sea Level Trend from Integrated Multi-Mission Ocean Altimeters, Version 5.2. PO.DAAC. doi:10.5067/GMSLM-TJ152. Accessed 2026-12-12."
   }
+ },
+ "build_notes": {
+  "co2": "{'monthly_rows': 824, 'monthly_missing_sentinel_rows': 0, 'weekly_rows': 2742, 'monthly_latest': '2026-10', 'weekly_latest': '2026-11-29'}",
+  "hadcrut": "{'version': '5.1.0.0', 'rows': 2119, 'rebase_offset_c': -0.3574, 'latest_month': '2026-07'}",
+  "seaice": "{'rows': 575, 'per_month_counts': {1: 47, 2: 48, 3: 48, 4: 48, 5: 48, 6: 48, 7: 48, 8: 48, 9: 48, 10: 48, 11: 49, 12: 47}, 'missing_sentinel_rows': 2, 'latest': '2026-11'}"
+ }
 }
