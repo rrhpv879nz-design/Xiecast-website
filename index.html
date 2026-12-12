@@ -33,47 +33,72 @@
       <p class="lw-place-sub" id="lw-place-sub">Loading the latest snapshot&hellip;</p>
       <p class="lw-run" id="lw-run"></p>
     </div>
-    <div class="lw-dial">
-      <div class="lw-segments" id="lw-segments" aria-hidden="true">
-        <span class="lw-seg"></span><span class="lw-seg"></span><span class="lw-seg"></span><span class="lw-seg"></span><span class="lw-seg"></span>
+    <div class="lw-gauge-block">
+      <div class="lw-gauge" id="lw-gauge" role="img"
+           aria-label="Today's severity gauge"></div>
+      <div class="lw-gauge-text">
+        <p class="lw-dial-label" id="lw-dial-label">&mdash;</p>
+        <p class="lw-dial-drivers" id="lw-dial-drivers"></p>
+        <p class="lw-standing">A summary of the forecast, not a warning. For
+        official warnings, check your national weather service.</p>
       </div>
-      <p class="lw-dial-label" id="lw-dial-label">&mdash;</p>
-      <p class="lw-dial-drivers" id="lw-dial-drivers"></p>
-      <p class="lw-standing">A summary of the forecast, not a warning. For
-      official warnings, check your national weather service.</p>
     </div>
-    <dl class="lw-today" id="lw-today"></dl>
     <div class="lw-controls">
       <button id="lw-locate" type="button">Use my location</button>
       <label class="visually-hidden" for="lw-place-select">Choose a place from the snapshot</label>
       <select id="lw-place-select"></select>
     </div>
   </div>
+  <div class="lw-panel" id="lw-panel" aria-label="Today's instruments"></div>
   <div class="lw-days" id="lw-days"></div>
   <details class="lw-method">
-    <summary>How this dial works</summary>
-    <p>The dial has five steps &mdash; <strong>Quiet, Noticeable, Rough,
-    Severe, Extreme</strong> &mdash; and shows the highest band reached by
-    any of today&rsquo;s values shown above: wind gust, rain, heat, cold,
-    and UV when UV data is available. The bands are: gusts under 25&nbsp;mph
-    Quiet, 25&ndash;38 Noticeable, 39&ndash;55 Rough, 56&ndash;73 Severe,
-    74+ Extreme; rain under 2&nbsp;mm Quiet, 2&ndash;10 Noticeable,
-    10&ndash;25 Rough, 25&ndash;50 Severe, 50+ Extreme; heat under
-    25&nbsp;&deg;C Quiet, then 30, 35 and 40&nbsp;&deg;C mark Rough, Severe
-    and Extreme; cold above 2&nbsp;&deg;C Quiet, frost (down to
-    &minus;2&nbsp;&deg;C) Noticeable, then &minus;8 and &minus;15&nbsp;&deg;C
-    mark Severe and Extreme. The lowest step reads &ldquo;Quiet &mdash;
-    nothing unusual in the forecast&rdquo;. The dial never says
-    &ldquo;safe&rdquo;, and it is not a warning.</p>
-    <p>Feels-like is worked out from the forecast temperature, dewpoint
-    and wind with the standard apparent-temperature formula &mdash; a
-    calculation, not a measurement. Days run midnight to midnight UTC in
-    this snapshot.</p>
+    <summary>How this gauge works</summary>
+    <p>The gauge summarises today&rsquo;s forecast values on a smooth
+    five-zone arc &mdash; <strong>Quiet, Noticeable, Rough, Severe,
+    Extreme</strong> &mdash; and the needle shows the highest band reached
+    by any of the values in the instrument row: wind gust, rain, heat,
+    cold, and UV when UV data is available. The bands are: gusts under
+    25&nbsp;mph Quiet, 25&ndash;38 Noticeable, 39&ndash;55 Rough,
+    56&ndash;73 Severe, 74+ Extreme; rain under 2&nbsp;mm Quiet,
+    2&ndash;10 Noticeable, 10&ndash;25 Rough, 25&ndash;50 Severe,
+    50+ Extreme; heat under 25&nbsp;&deg;C Quiet, then 30, 35 and
+    40&nbsp;&deg;C mark Rough, Severe and Extreme; cold above
+    2&nbsp;&deg;C Quiet, frost (down to &minus;2&nbsp;&deg;C) Noticeable,
+    then &minus;8 and &minus;15&nbsp;&deg;C mark Severe and Extreme. The
+    lowest zone reads &ldquo;Quiet &mdash; nothing unusual in the
+    forecast&rdquo;. The gauge never says &ldquo;safe&rdquo;, and it is
+    not a warning.</p>
+    <p>Each day&rsquo;s symbol and word are worked out from that
+    day&rsquo;s own forecast fields, by a fixed rule: a thunderstorm day
+    needs the forecast&rsquo;s instability measure (most-unstable CAPE)
+    at 1,000&nbsp;J/kg or more with at least 2&nbsp;mm of rain; snow
+    needs precipitation on a day whose high stays at or below
+    1&nbsp;&deg;C; heavy rain is 25&nbsp;mm or more, rain 10&nbsp;mm or
+    more, showers 2&nbsp;mm or more; drier days are named by their mean
+    cloud cover &mdash; under a quarter sunny, under five-eighths partly
+    cloudy, under seven-eighths cloudy, otherwise overcast. A day whose
+    gusts reach 39&nbsp;mph is also marked windy. The words are chosen
+    from daily totals by these bands &mdash; a simplification, stated
+    openly.</p>
+    <p>The instruments: wind shows today&rsquo;s strongest gust (arc
+    scaled to 40&nbsp;m/s), rain today&rsquo;s total (bar scaled to
+    50&nbsp;mm), feels-like the apparent temperature at today&rsquo;s
+    warmest forecast point, worked out from the forecast temperature,
+    dewpoint and wind with the standard apparent-temperature formula
+    &mdash; a calculation, not a measurement. Humidity is the
+    day&rsquo;s mean relative humidity from the same forecast fields.
+    Pressure is the day&rsquo;s mean sea-level pressure (arc scaled
+    970&ndash;1050&nbsp;hPa); its direction word compares the first and
+    last days of this five-day forecast only. Sun and moon figures are
+    worked out astronomically for this place and date &mdash; no data
+    feed is involved. Days run midnight to midnight UTC in this
+    snapshot, and sun times are UTC.</p>
     <p id="lw-uv-note">UV and air-pollution figures come from the
     Copernicus Atmosphere Monitoring Service (CAMS). They are not
-    published yet, so those rows read &ldquo;not yet available&rdquo;
-    rather than showing a substitute number &mdash; and while they are
-    missing, the dial is worked out from the values that are shown.</p>
+    published yet, so those two instruments read &ldquo;not yet
+    available&rdquo; rather than showing a substitute number &mdash;
+    and while they are missing, the gauge is worked out from the
+    values that are shown.</p>
     <p>Your place is estimated from your connection (IP address) by
     BigDataCloud&rsquo;s free client-side service, whose terms allow
     this use, and matched to the nearest place in our snapshot. Nothing

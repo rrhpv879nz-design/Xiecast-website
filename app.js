@@ -880,6 +880,218 @@
     });
   }
 
+  function fmtClock(minutes) {
+    if (typeof minutes !== "number") return "\u2014";
+    var m = ((Math.round(minutes) % 1440) + 1440) % 1440;
+    var hh = Math.floor(m / 60), mm = m % 60;
+    return (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+
+  function fmtDaylight(minutes) {
+    if (typeof minutes !== "number") return "\u2014";
+    var h = Math.floor(minutes / 60), m = Math.round(minutes % 60);
+    return h + " h " + (m < 10 ? "0" : "") + m + " min";
+  }
+
+  /* LW-PURE-BEGIN — pure string/geometry helpers: no DOM access,
+   * no state. The pipeline's test suite extracts this block and
+   * runs it under node (tests/test_localweather.py in
+   * xie-local-weather). Keep it DOM-free. */
+
+  // The gauge's five zones, brand palette: electric blues rising
+  // to amber; the strongest colour is reserved for Extreme.
+  var LW_STEP_COLOURS = ["#2f7fc4", "#3aa7ff", "#6fd2ff", "#ffb224", "#ff4040"];
+  var LW_STEP_WORDS = ["Quiet", "Noticeable", "Rough", "Severe", "Extreme"];
+
+  function lwPolar(cx, cy, r, angleDeg) {
+    var a = angleDeg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+
+  function lwArcPath(cx, cy, r, a0, a1) {
+    // Arc over the top from angle a0 down to a1 (a0 > a1, degrees).
+    var p0 = lwPolar(cx, cy, r, a0), p1 = lwPolar(cx, cy, r, a1);
+    var large = a0 - a1 > 180 ? 1 : 0;
+    return "M " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A " + r + " " + r + " 0 " + large + " 1 " +
+      p1[0].toFixed(2) + " " + p1[1].toFixed(2);
+  }
+
+  // Needle angle for a step: the centre of its zone (degrees).
+  function lwGaugeAngle(step) {
+    return 180 - (step - 0.5) * 36;
+  }
+
+  // 0-based band index of a value against ascending edges — the
+  // same edges the snapshot's dial publishes.
+  function lwBandIndex(value, edges) {
+    var i = 0;
+    while (i < edges.length && value >= edges[i]) i += 1;
+    return i;
+  }
+
+  // The petrol gauge: one smooth semicircular arc of five
+  // contiguous coloured zones with their words along the arc, and
+  // a needle into the current step's zone. No segmented blocks.
+  function lwGaugeSVG(step) {
+    var cx = 118, cy = 112, r = 80, i, a0, a1, lp, tp, bp;
+    var zones = "", labels = "";
+    for (i = 1; i <= 5; i += 1) {
+      a0 = 180 - (i - 1) * 36; a1 = 180 - i * 36;
+      zones += '<path class="lw-zone" data-step="' + i + '" d="' +
+        lwArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        LW_STEP_COLOURS[i - 1] + '" stroke-width="17" opacity="' +
+        (i === step ? "1" : "0.35") + '"/>';
+      lp = lwPolar(cx, cy, 99, lwGaugeAngle(i));
+      labels += '<text class="lw-zone-word" x="' + lp[0].toFixed(1) +
+        '" y="' + (lp[1] - 2).toFixed(1) +
+        '" text-anchor="middle" font-size="9.5" fill="' +
+        (i === step ? "#e9f2fd" : "#5f7392") + '">' +
+        LW_STEP_WORDS[i - 1] + "</text>";
+    }
+    tp = lwPolar(cx, cy, 58, lwGaugeAngle(step));
+    bp = lwPolar(cx, cy, -13, lwGaugeAngle(step));
+    return '<svg viewBox="0 0 236 128" role="img" aria-label="Severity gauge: ' +
+      LW_STEP_WORDS[step - 1] + '">' + zones + labels +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#0d1628" stroke="#e9f2fd" stroke-width="2.5"/>' +
+      "</svg>";
+  }
+
+  // Small semicircular gauge for the instrument windows: a track
+  // arc and a filled fraction of it.
+  function lwMiniArc(frac, colour) {
+    var f = Math.max(0, Math.min(1, frac)), value = "";
+    if (f > 0.004) {
+      value = '<path d="' + lwArcPath(36, 38, 29, 180, 180 - f * 180) +
+        '" fill="none" stroke="' + colour +
+        '" stroke-width="7" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 72 44"><path d="' +
+      lwArcPath(36, 38, 29, 180, 0) +
+      '" fill="none" stroke="#1c2c4a" stroke-width="7" stroke-linecap="round"/>' +
+      value + "</svg>";
+  }
+
+  // Small horizontal bar for the instrument windows.
+  function lwMiniBar(frac, colour) {
+    var f = Math.max(0, Math.min(1, frac));
+    return '<svg viewBox="0 0 72 12"><rect x="1" y="2" width="70" height="8" rx="4" fill="#1c2c4a"/>' +
+      (f > 0.004
+        ? '<rect x="1" y="2" width="' + (70 * f).toFixed(1) +
+          '" height="8" rx="4" fill="' + colour + '"/>'
+        : "") + "</svg>";
+  }
+
+  // The sun window's arc: the sun's path, sun at its peak.
+  function lwSunArc() {
+    return '<svg viewBox="0 0 72 44"><path d="' +
+      lwArcPath(36, 38, 29, 180, 0) +
+      '" fill="none" stroke="#ffb224" stroke-width="2.5" stroke-dasharray="3 3.5" opacity="0.75"/>' +
+      '<line x1="2" y1="38" x2="70" y2="38" stroke="#1c2c4a" stroke-width="2"/>' +
+      '<circle cx="36" cy="9" r="5" fill="#ffb224"/></svg>';
+  }
+
+  // The moon drawn at its illumination: a dark disc plus the lit
+  // part — the classic outer-limb + terminator-ellipse shape.
+  // Waxing moons are lit on the right (northern view); southern
+  // places see the mirror image.
+  function lwMoonSVG(illum, waxing, southern) {
+    var k = Math.max(0, Math.min(1, illum));
+    var rx = Math.max(0.01, 17 * Math.abs(2 * k - 1));
+    var sweep = k > 0.5 ? 1 : 0;
+    var lit = '<path d="M 24 7 A 17 17 0 0 1 24 41 A ' + rx.toFixed(2) +
+      " 17 0 0 " + sweep + ' 24 7 Z" fill="#ffe9a8"/>';
+    var mirror = waxing === southern;
+    return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#101a2e" stroke="#3a4f74" stroke-width="1.5"/>' +
+      (mirror
+        ? '<g transform="translate(48 0) scale(-1 1)">' + lit + "</g>"
+        : lit) + "</svg>";
+  }
+
+  var LW_CLOUD =
+    '<path d="M13.5 35a7.5 7.5 0 0 1 .7-14.95 9.8 9.8 0 0 1 18.9-1.3A7 7 0 0 1 34.5 35Z" fill="#0e1930" stroke="#9fc3e8" stroke-width="2.4" stroke-linejoin="round"/>';
+
+  function lwSunRays(cx, cy, r0, r1) {
+    var s = "", i, p0, p1;
+    for (i = 0; i < 8; i += 1) {
+      p0 = lwPolar(cx, cy, r0, i * 45);
+      p1 = lwPolar(cx, cy, r1, i * 45);
+      s += '<line x1="' + p0[0].toFixed(1) + '" y1="' + p0[1].toFixed(1) +
+        '" x2="' + p1[0].toFixed(1) + '" y2="' + p1[1].toFixed(1) + '"/>';
+    }
+    return '<g stroke="#ffb224" stroke-width="2.6" stroke-linecap="round">' + s + "</g>";
+  }
+
+  function lwDrops(slant, long) {
+    var s = "";
+    [17.5, 24, 30.5].forEach(function (x) {
+      s += '<line x1="' + x + '" y1="39" x2="' + (x - slant) +
+        '" y2="' + (long ? 45.5 : 43.5) + '"/>';
+    });
+    return '<g stroke="#3aa7ff" stroke-width="2.6" stroke-linecap="round">' + s + "</g>";
+  }
+
+  var LW_FLAKES = [18, 25, 32].map(function (x, i) {
+    var y = i === 1 ? 43 : 41.5;
+    return '<g stroke="#cfe8ff" stroke-width="1.7" stroke-linecap="round">' +
+      '<line x1="' + (x - 3) + '" y1="' + y + '" x2="' + (x + 3) + '" y2="' + y + '"/>' +
+      '<line x1="' + x + '" y1="' + (y - 3) + '" x2="' + x + '" y2="' + (y + 3) + '"/>' +
+      '<line x1="' + (x - 2.1) + '" y1="' + (y - 2.1) + '" x2="' + (x + 2.1) + '" y2="' + (y + 2.1) + '"/>' +
+      '<line x1="' + (x - 2.1) + '" y1="' + (y + 2.1) + '" x2="' + (x + 2.1) + '" y2="' + (y - 2.1) + '"/></g>';
+  }).join("");
+
+  // The classic weather pictograms, drawn in the site's style.
+  function lwGlyph(key) {
+    var open = '<svg viewBox="0 0 48 48" aria-hidden="true">';
+    switch (key) {
+      case "sunny":
+        return open + '<circle cx="24" cy="24" r="7" fill="#ffb224"/>' +
+          lwSunRays(24, 24, 11, 15.5) + "</svg>";
+      case "partly-cloudy":
+        return open + '<circle cx="17.5" cy="16.5" r="5" fill="#ffb224"/>' +
+          lwSunRays(17.5, 16.5, 8, 11) +
+          '<g transform="translate(7 8)">' + LW_CLOUD + "</g></svg>";
+      case "cloudy":
+        return open + '<g transform="translate(3 3) scale(0.94)">' +
+          LW_CLOUD + "</g></svg>";
+      case "overcast":
+        return open +
+          '<g transform="translate(-6 -7) scale(0.88)" opacity="0.55">' + LW_CLOUD + "</g>" +
+          '<g transform="translate(8 6) scale(0.94)">' + LW_CLOUD + "</g></svg>";
+      case "showers":
+        return open + '<g transform="translate(3 -2) scale(0.94)">' +
+          LW_CLOUD + "</g>" + lwDrops(0, false) + "</svg>";
+      case "rain":
+        return open + '<g transform="translate(3 -2) scale(0.94)">' +
+          LW_CLOUD + "</g>" + lwDrops(2, true) + "</svg>";
+      case "heavy-rain":
+        return open + '<g transform="translate(3 -3) scale(0.94)">' +
+          LW_CLOUD + "</g>" + lwDrops(2.5, true) +
+          '<g stroke="#3aa7ff" stroke-width="2.6" stroke-linecap="round">' +
+          '<line x1="11" y1="39" x2="9" y2="45.5"/><line x1="37" y1="39" x2="35" y2="45.5"/></g></svg>';
+      case "snow":
+        return open + '<g transform="translate(3 -3) scale(0.94)">' +
+          LW_CLOUD + "</g>" + LW_FLAKES + "</svg>";
+      case "thunder":
+        return open + '<g transform="translate(3 -3) scale(0.94)">' +
+          LW_CLOUD + "</g>" +
+          '<polygon points="26,32 19.5,43 24,43 21.8,47.5 31.5,36.5 26.8,36.5 29.5,32" fill="#ffb224"/></svg>';
+      case "wind":
+        return open +
+          '<g fill="none" stroke="#6fd2ff" stroke-width="2.8" stroke-linecap="round">' +
+          '<path d="M6 18h21a5 5 0 1 0-5-5"/>' +
+          '<path d="M4 26.5h28.5a5 5 0 1 1-5 5"/>' +
+          '<path d="M9 35h14"/></g></svg>';
+      default:
+        throw new Error("unknown condition glyph: " + key);
+    }
+  }
+
+  /* LW-PURE-END */
+
   var snapshot = null;
   var byId = {};
   var currentId = null;
@@ -903,55 +1115,127 @@
     runEl.textContent = "From our latest forecast run \u2014 ECMWF, " +
       fmtDateTime(snapshot.run_base_utc) + ".";
 
-    var segs = document.getElementById("lw-segments");
-    segs.setAttribute("data-step", String(today.dial.step));
-    Array.prototype.forEach.call(segs.children, function (seg, i) {
-      seg.className = "lw-seg" + (i < today.dial.step ? " on" : "");
-    });
+    // The petrol gauge + its word and drivers.
+    var gauge = document.getElementById("lw-gauge");
+    gauge.innerHTML = lwGaugeSVG(today.dial.step);
+    gauge.setAttribute("aria-label",
+      "Today's severity gauge: " + today.dial.label);
     document.getElementById("lw-dial-label").textContent = today.dial.reading;
     document.getElementById("lw-dial-drivers").textContent =
       "What moved it: " + today.dial.drivers.join(", ") + ".";
 
-    var dl = document.getElementById("lw-today");
-    dl.innerHTML = "";
-    function row(term, value) {
-      dl.appendChild(el("dt", null, term));
-      dl.appendChild(el("dd", null, value));
+    // The instrument panel: small gauges first, numbers beneath.
+    var panel = document.getElementById("lw-panel");
+    panel.innerHTML = "";
+    function win(label, vizSVG, lines, extraClass) {
+      var w = el("div", "lw-win" + (extraClass ? " " + extraClass : ""));
+      var viz = el("div", "lw-win-viz");
+      viz.innerHTML = vizSVG;
+      w.appendChild(viz);
+      lines.forEach(function (line, i) {
+        w.appendChild(el("p", i === 0 ? "lw-win-value" : "lw-win-sub", line));
+      });
+      w.appendChild(el("p", "lw-win-label", label));
+      panel.appendChild(w);
     }
-    row("High", today.tmax_c.toFixed(1) + " \u00b0C");
-    row("Low", today.tmin_c.toFixed(1) + " \u00b0C");
-    if (typeof today.feels_like_c === "number") {
-      row("Feels like", today.feels_like_c.toFixed(1) +
-        " \u00b0C at today\u2019s warmest point");
+    var gustColour = LW_STEP_COLOURS[lwBandIndex(today.gust_ms, [11, 17, 25, 33])];
+    win("Wind gust",
+      lwMiniArc(today.gust_ms / 40, gustColour),
+      [mph(today.gust_ms) + " mph", today.gust_word + " \u00b7 " +
+        today.gust_ms.toFixed(1) + " m/s"]);
+    win("Rain today",
+      lwMiniBar(today.rain_mm / 50, "#3aa7ff"),
+      [today.rain_mm.toFixed(1) + " mm", "total today"]);
+    win("Feels like",
+      lwMiniArc((today.feels_like_c + 10) / 50, "#6fd2ff"),
+      [today.feels_like_c.toFixed(1) + " \u00b0C", "at today's warmest point"]);
+    win("Humidity",
+      lwMiniBar(today.humidity_pct / 100, "#6fd2ff"),
+      [today.humidity_pct + "%", "day's mean"]);
+    win("Pressure",
+      lwMiniArc((today.pressure_hpa - 970) / 80, "#3aa7ff"),
+      [Math.round(today.pressure_hpa) + " hPa",
+       place.pressure_trend.direction + " over the 5 days"]);
+    var sun = place.astro && place.astro.sun;
+    if (sun && typeof sun.sunrise_min === "number") {
+      var change = typeof sun.daylight_change_min === "number"
+        ? (sun.daylight_change_min > 0 ? "+" : "") +
+          sun.daylight_change_min + " min vs yesterday"
+        : "day length steady";
+      win("Sun", lwSunArc(),
+        [fmtClock(sun.sunrise_min) + "\u2013" + fmtClock(sun.sunset_min),
+         "Daylight " + fmtDaylight(sun.daylight_min),
+         change + " \u00b7 dusk " + fmtClock(sun.civil_dusk_min)]);
+    } else {
+      win("Sun", lwSunArc(), ["\u2014", "No sunrise on this date"], "off");
     }
-    row("Rain today", today.rain_mm.toFixed(1) + " mm");
-    row("Gusts", mph(today.gust_ms) + " mph (" +
-      today.gust_ms.toFixed(1) + " m/s)");
-    row("UV", typeof today.uv === "number" ? String(today.uv)
-      : "Not yet available");
-    row("Air (PM2.5)", typeof today.pm25_ugm3 === "number"
-      ? today.pm25_ugm3.toFixed(0) + " \u00b5g/m\u00b3 \u2014 " + today.pm25_band
-      : "Not yet available");
+    var moon = place.astro && place.astro.moon;
+    if (moon) {
+      win("Moon",
+        lwMoonSVG(moon.illumination_pct / 100, moon.waxing, moon.southern),
+        [moon.illumination_pct + "% lit", moon.name], "moonwin");
+    }
+    win("UV", lwMiniArc(0, "#5f7392"),
+      typeof today.uv === "number" ? [String(today.uv), "index today"]
+        : ["\u2014", "Not yet available"],
+      typeof today.uv !== "number" ? "off" : "");
+    win("Air (PM2.5)", lwMiniBar(0, "#5f7392"),
+      typeof today.pm25_ugm3 === "number"
+        ? [today.pm25_ugm3.toFixed(0) + " \u00b5g/m\u00b3", today.pm25_band]
+        : ["\u2014", "Not yet available"],
+      typeof today.pm25_ugm3 !== "number" ? "off" : "");
 
+    // The five days as cards.
+    var wettest = 0;
+    place.days.forEach(function (d) {
+      if (d.rain_mm > wettest) wettest = d.rain_mm;
+    });
     var days = document.getElementById("lw-days");
     days.innerHTML = "";
     place.days.forEach(function (day) {
       var cell = el("div", "lw-day");
-      cell.appendChild(el("p", "lw-day-dow",
+      var head = el("div", "lw-day-head");
+      var glyph = el("span", "lw-glyph");
+      glyph.innerHTML = lwGlyph(day.condition.key);
+      head.appendChild(glyph);
+      var headText = el("div", "lw-day-headtext");
+      headText.appendChild(el("p", "lw-day-dow",
         fmtDow(day.date) + " " + fmtDayShort(day.date)));
+      var condLine = day.condition.label;
+      var cond = el("p", "lw-day-cond", condLine);
+      if (day.condition.windy) {
+        var windChip = el("span", "lw-windchip");
+        windChip.innerHTML = lwGlyph("wind");
+        cond.appendChild(windChip);
+        cond.appendChild(document.createTextNode(" windy"));
+      }
+      headText.appendChild(cond);
+      head.appendChild(headText);
+      cell.appendChild(head);
       cell.appendChild(el("p", "lw-day-temps",
         day.tmax_c.toFixed(0) + "\u00b0 / " + day.tmin_c.toFixed(0) + "\u00b0"));
-      cell.appendChild(el("p", "lw-day-detail",
-        "Rain " + day.rain_mm.toFixed(1) + " mm \u00b7 gusts " +
-        mph(day.gust_ms) + " mph"));
-      var mini = el("div", "lw-segments mini");
-      mini.setAttribute("data-step", String(day.dial.step));
-      for (var i = 0; i < 5; i++) {
-        mini.appendChild(el("span",
-          "lw-seg" + (i < day.dial.step ? " on" : "")));
+      if (typeof day.feels_like_c === "number") {
+        cell.appendChild(el("p", "lw-day-feels",
+          "Feels like " + day.feels_like_c.toFixed(0) + "\u00b0"));
       }
-      cell.appendChild(mini);
-      cell.appendChild(el("p", "lw-day-dial", day.dial.label));
+      var rainRow = el("div", "lw-day-rain");
+      rainRow.appendChild(el("span", "lw-day-rainlabel",
+        "Rain " + day.rain_mm.toFixed(1) + " mm"));
+      var bar = el("span", "lw-rainbar");
+      var fill = el("i", null);
+      fill.style.width = wettest > 0
+        ? Math.round(day.rain_mm / wettest * 100) + "%" : "0%";
+      bar.appendChild(fill);
+      rainRow.appendChild(bar);
+      cell.appendChild(rainRow);
+      cell.appendChild(el("p", "lw-day-detail",
+        "Gusts " + mph(day.gust_ms) + " mph \u00b7 " + day.gust_word));
+      var dialLine = el("p", "lw-day-dial");
+      var dot = el("span", "lw-dot");
+      dot.style.background = LW_STEP_COLOURS[day.dial.step - 1];
+      dialLine.appendChild(dot);
+      dialLine.appendChild(document.createTextNode(day.dial.label));
+      cell.appendChild(dialLine);
       days.appendChild(cell);
     });
 

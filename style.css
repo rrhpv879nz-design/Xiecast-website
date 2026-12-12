@@ -798,62 +798,87 @@ body {
   color: var(--muted);
 }
 
-.lw-dial { flex: 0 1 250px; min-width: 210px; }
-
-.lw-segments {
+.lw-gauge-block {
   display: flex;
-  gap: 4px;
-  margin-top: 0.3rem;
+  align-items: center;
+  gap: 1.1rem;
+  flex: 1.2 1 400px;
+  min-width: 300px;
 }
 
-.lw-seg {
-  display: block;
-  width: 34px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-}
+.lw-gauge { flex: 0 0 auto; width: 218px; }
 
-.lw-segments[data-step="1"] .lw-seg.on { background: #57c46a; border-color: #57c46a; }
-.lw-segments[data-step="2"] .lw-seg.on { background: #a8c256; border-color: #a8c256; }
-.lw-segments[data-step="3"] .lw-seg.on { background: var(--amber); border-color: var(--amber); }
-.lw-segments[data-step="4"] .lw-seg.on { background: #ff7a29; border-color: #ff7a29; }
-.lw-segments[data-step="5"] .lw-seg.on { background: #ff4040; border-color: #ff4040; }
+.lw-gauge svg { display: block; width: 100%; height: auto; }
 
-.lw-segments.mini .lw-seg { width: 14px; height: 5px; border-radius: 2px; }
+.lw-gauge-text { min-width: 170px; }
 
 .lw-dial-label {
-  margin: 0.3rem 0 0;
-  font-size: 1.05rem;
+  margin: 0;
+  font-size: 1.45rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .lw-dial-drivers {
-  margin: 0.05rem 0 0;
-  font-size: 0.8rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
 .lw-standing {
-  margin: 0.3rem 0 0;
+  margin: 0.35rem 0 0;
   font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--muted-2);
-  max-width: 260px;
+  max-width: 300px;
 }
 
-.lw-today {
+/* The instrument panel: mini windows, visual first, numbers
+ * underneath. Wraps gracefully on narrow screens. */
+.lw-panel {
   display: grid;
-  grid-template-columns: auto auto;
-  gap: 0.1rem 0.9rem;
-  margin: 0;
-  flex: 1 1 260px;
-  font-size: 0.92rem;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.lw-win {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.5rem 0.55rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.lw-win-viz svg { display: block; width: 64px; max-width: 100%; height: auto; margin: 0 auto; }
+.lw-win.moonwin .lw-win-viz svg { width: 42px; }
+
+.lw-win-value {
+  margin: 0.3rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.lw-today dt { color: var(--muted); }
-.lw-today dd { margin: 0; font-weight: 600; }
+.lw-win-sub {
+  margin: 0.05rem 0 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lw-win-label {
+  margin: 0.35rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.lw-win.off { opacity: 0.55; }
+.lw-win.off .lw-win-value { color: var(--muted); }
 
 .lw-controls {
   display: flex;
@@ -879,21 +904,75 @@ body {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0.6rem;
-  margin-top: 0.8rem;
+  margin-top: 0.6rem;
 }
 
 .lw-day {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius);
+  padding: 0.7rem 0.8rem 0.65rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
-.lw-day p { margin: 0.12rem 0; }
+.lw-day p { margin: 0.14rem 0; }
+
+.lw-day-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.lw-glyph { flex: 0 0 auto; line-height: 0; }
+.lw-glyph svg { width: 36px; height: 36px; }
+
+.lw-day-headtext p { margin: 0; }
 .lw-day-dow { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-.lw-day-temps { font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lw-day-cond { font-size: 0.92rem; font-weight: 700; }
+
+.lw-windchip { display: inline-block; vertical-align: -3px; margin-left: 0.3rem; line-height: 0; }
+.lw-windchip svg { width: 17px; height: 17px; }
+
+.lw-day-temps { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lw-day-feels { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.lw-day-rain {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.3rem 0 0.1rem;
+}
+
+.lw-day-rainlabel { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.lw-rainbar {
+  display: block;
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.lw-rainbar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--blue);
+}
+
 .lw-day-detail { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.lw-day-dial { font-size: 0.8rem; font-weight: 600; }
+
+.lw-day-dial { font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+
+.lw-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
 
 .lw-method {
   margin: 0.6rem 0 0.4rem;
@@ -909,6 +988,8 @@ body {
 }
 
 @media (max-width: 860px) {
-  .lw-days { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .lw-days { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .lw-standing { max-width: none; }
+  .lw-gauge-block { flex-wrap: wrap; }
+  .lw-gauge { width: 190px; }
 }
