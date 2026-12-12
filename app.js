@@ -228,6 +228,111 @@
     input.addEventListener("input", applySearch);
   }
 
+  /* ---------------- Climate Trackers ----------------
+   *
+   * Renders data/trackers.json (the Global Vital Signs panel). A
+   * deliberately different register from the forecast cards: measured
+   * values, stated baselines, data-through dates and attribution
+   * lines — never probabilities. An entry whose status is
+   * "unavailable" renders its reason, never a placeholder value.
+   */
+
+  function fmtMonth(ym) {
+    var m = /^(\d{4})-(\d{2})$/.exec(ym || "");
+    if (!m) return String(ym);
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, 1));
+    return d.toLocaleDateString("en-GB", {
+      month: "long", year: "numeric", timeZone: "UTC"
+    });
+  }
+
+  function buildTrackerCard(entry) {
+    var card = el("article", "tracker-card");
+    card.appendChild(el("h3", null, entry.title));
+
+    if (entry.status !== "ok") {
+      card.appendChild(el("p", "tracker-unavailable", "Not yet published"));
+      if (entry.reason) {
+        card.appendChild(el("p", "tracker-reason", entry.reason));
+      }
+    } else {
+      card.appendChild(el("p", "tracker-value", entry.value_label));
+      if (entry.weekly) {
+        card.appendChild(el("p", "tracker-weekly",
+          "Latest week, ending " + fmtDate(entry.weekly.week_ending) +
+          ": " + entry.weekly.value_label));
+      }
+      if (entry.trend) {
+        var trend = el("p", "tracker-trend");
+        trend.appendChild(el("span", "tracker-trend-label",
+          entry.trend.label + ": "));
+        trend.appendChild(el("strong", null, entry.trend.value_label));
+        card.appendChild(trend);
+      }
+      if (entry.method) {
+        card.appendChild(el("p", "tracker-method", entry.method));
+      }
+    }
+
+    var foot = el("div", "tracker-foot");
+    if (entry.source) {
+      var src = el("p", "tracker-source");
+      src.appendChild(document.createTextNode("Source: "));
+      src.appendChild(el("strong", null, entry.source));
+      foot.appendChild(src);
+    }
+    if (entry.data_through) {
+      foot.appendChild(el("p", "tracker-through",
+        "Data through: " + fmtMonth(entry.data_through)));
+    }
+    if (entry.attribution) {
+      foot.appendChild(el("p", "tracker-attribution", entry.attribution));
+    }
+    card.appendChild(foot);
+    return card;
+  }
+
+  function renderTrackers(data) {
+    var status = document.getElementById("climate-status");
+    var area = document.getElementById("trackers");
+    if (!area) return;
+    area.innerHTML = "";
+    var order = ["co2", "temperature", "sea_ice", "sea_level"];
+    var shown = 0;
+    order.forEach(function (key) {
+      var entry = data.entries && data.entries[key];
+      if (entry) {
+        area.appendChild(buildTrackerCard(entry));
+        shown++;
+      }
+    });
+    if (status) {
+      status.textContent = shown
+        ? "The planet's headline measurements, from the public record. " +
+          "Updated monthly."
+        : "Tracker data could not be loaded.";
+      status.classList.toggle("error", !shown);
+    }
+  }
+
+  function loadTrackers() {
+    var status = document.getElementById("climate-status");
+    if (!document.getElementById("trackers")) return;
+    fetch("data/trackers.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderTrackers)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Tracker data could not be loaded. " +
+            "The measurements are published monthly from the public record.";
+          status.classList.add("error");
+        }
+      });
+  }
+
   /* ---------------- Load ---------------- */
 
   function load() {
@@ -291,6 +396,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     load();
+    loadTrackers();
     initSearch();
     initSignup();
   });

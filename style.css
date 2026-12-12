@@ -591,3 +591,69 @@ body {
   .site-search input[type="search"] { max-width: none; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 }
+
+/* ---------- Climate Trackers (measured, not predicted) ----------
+   A deliberately different register from the forecast cards: flat
+   surfaces, an amber rule instead of the blue glow, tabular figures,
+   and an audit footer (source / data through / attribution) on
+   every card. No probability styling anywhere in this section. */
+
+.climate-strapline {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--amber);
+}
+
+.trackers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.tracker-card {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  border-radius: 8px;
+  background: var(--bg-2);
+  padding: 1rem 1.05rem;
+}
+
+.tracker-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+
+.tracker-value {
+  margin: 0 0 0.35rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.tracker-weekly { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.94rem; }
+
+.tracker-trend { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.tracker-trend-label { color: var(--muted); }
+.tracker-trend strong { color: var(--amber); font-weight: 600; }
+
+.tracker-method { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.tracker-unavailable {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tracker-reason { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.tracker-foot {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+}
+
+.tracker-foot p { margin: 0 0 0.3rem; font-size: 0.82rem; color: var(--muted-2); }
+.tracker-foot p:last-child { margin-bottom: 0; }
+.tracker-source strong { color: var(--muted); font-weight: 600; }
