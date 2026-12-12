@@ -657,3 +657,59 @@ body {
 .tracker-foot p { margin: 0 0 0.3rem; font-size: 0.82rem; color: var(--muted-2); }
 .tracker-foot p:last-child { margin-bottom: 0; }
 .tracker-source strong { color: var(--muted); font-weight: 600; }
+
+/* ---------- Local Climate Trackers (per-site, measured) ----------
+   Same audit register as the Vital Signs cards above: the cards
+   reuse .tracker-card wholesale; only the per-signal layout inside
+   a site card is new. Still no probability styling. */
+
+.local-heading {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.12rem;
+}
+
+.local-trackers {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.local-hub { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+.local-signal {
+  margin: 0 0 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--line);
+}
+
+.local-signal-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.local-signal-value {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ---------- Alerts / install (PWA Stage 0) ---------- */
+.install-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+  background: rgba(58, 167, 255, 0.05);
+}
+.install-box button {
+  margin-top: 0.5rem;
+}
+.standing-line {
+  border-left: 3px solid var(--amber);
+  padding-left: 0.8rem;
+  color: var(--muted);
+}

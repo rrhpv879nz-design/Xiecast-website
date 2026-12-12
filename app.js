@@ -333,6 +333,118 @@
       });
   }
 
+  /* ---------------- Local Climate Trackers ----------------
+   *
+   * Renders data/local-trackers.json: per-site measured trackers for
+   * the ten pilot sites, in the same audit register as the Vital
+   * Signs (source / baseline / data through / attribution footer on
+   * every card). A site whose status is "unavailable" renders its
+   * reason and no figures at all — a gap is shown as a gap, never
+   * filled with an estimate. A signal whose own status is
+   * "unavailable" likewise renders its reason in place of a value.
+   */
+
+  var LOCAL_SIGNAL_ORDER = [
+    "temperature_12m", "rainfall_12m", "frost_season", "heat_season",
+    "snow_season"
+  ];
+
+  function buildLocalCard(site) {
+    var card = el("article", "tracker-card local-card");
+    card.appendChild(el("h3", null, site.name));
+    if (site.hub_served) {
+      card.appendChild(el("p", "local-hub", "Serves " + site.hub_served));
+    }
+
+    if (site.status !== "ok") {
+      card.appendChild(el("p", "tracker-unavailable", "Not yet published"));
+      if (site.reason) {
+        card.appendChild(el("p", "tracker-reason", site.reason));
+      }
+    } else {
+      LOCAL_SIGNAL_ORDER.forEach(function (key) {
+        var sig = site.signals && site.signals[key];
+        if (!sig) return;
+        var block = el("div", "local-signal");
+        block.appendChild(el("p", "local-signal-title", sig.title));
+        if (sig.status !== "ok") {
+          block.appendChild(el("p", "tracker-reason",
+            "Not available: " + (sig.reason || "insufficient record.")));
+        } else {
+          block.appendChild(el("p", "local-signal-value", sig.value_label));
+          if (sig.detail) {
+            block.appendChild(el("p", "tracker-method", sig.detail));
+          }
+          if (sig.caveat) {
+            block.appendChild(el("p", "tracker-method", sig.caveat));
+          }
+        }
+        card.appendChild(block);
+      });
+    }
+
+    var foot = el("div", "tracker-foot");
+    if (site.source) {
+      var src = el("p", "tracker-source");
+      src.appendChild(document.createTextNode("Source: "));
+      src.appendChild(el("strong", null, site.source));
+      foot.appendChild(src);
+    }
+    if (site.baseline) {
+      foot.appendChild(el("p", "tracker-through",
+        "Baseline: " + site.baseline));
+    }
+    if (site.data_through) {
+      foot.appendChild(el("p", "tracker-through",
+        "Data through: " + fmtDate(site.data_through)));
+    }
+    if (site.attribution) {
+      foot.appendChild(el("p", "tracker-attribution", site.attribution));
+    }
+    card.appendChild(foot);
+    return card;
+  }
+
+  function renderLocalTrackers(data) {
+    var status = document.getElementById("local-climate-status");
+    var area = document.getElementById("local-trackers");
+    if (!area) return;
+    area.innerHTML = "";
+    var sites = (data && data.sites) || [];
+    sites.forEach(function (site) {
+      area.appendChild(buildLocalCard(site));
+    });
+    if (status) {
+      var ok = sites.filter(function (s) { return s.status === "ok"; }).length;
+      status.textContent = sites.length
+        ? (ok
+            ? "How each pilot site's last twelve months compare with " +
+              "its own 1991\u20132020 climate. Updated monthly."
+            : "The local series are not published yet \u2014 each card " +
+              "below states why, in full.")
+        : "Local tracker data could not be loaded.";
+      status.classList.toggle("error", !sites.length);
+    }
+  }
+
+  function loadLocalTrackers() {
+    var status = document.getElementById("local-climate-status");
+    if (!document.getElementById("local-trackers")) return;
+    fetch("data/local-trackers.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderLocalTrackers)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Local tracker data could not be loaded. " +
+            "The measurements are published monthly from the public record.";
+          status.classList.add("error");
+        }
+      });
+  }
+
   /* ---------------- Load ---------------- */
 
   function load() {
@@ -397,7 +509,75 @@
   document.addEventListener("DOMContentLoaded", function () {
     load();
     loadTrackers();
+    loadLocalTrackers();
     initSearch();
     initSignup();
+  });
+})();
+
+/* ---------------- PWA shell (Stage 0) ----------------
+ *
+ * Registers the service worker (offline shell) and runs the install
+ * prompts for the Alerts section. Stage 0 collects NO push
+ * subscription and requests NO notification permission — that arrives
+ * with Stage 1 of the alerts design, on the canonical origin only.
+ */
+(function () {
+  "use strict";
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {
+        /* The site works without the shell; installing is an upgrade. */
+      });
+    });
+  }
+
+  var deferredInstallPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    var button = document.getElementById("install-button");
+    if (button) button.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    var box = document.getElementById("install-box");
+    var done = document.getElementById("install-done");
+    var button = document.getElementById("install-button");
+    if (button) button.hidden = true;
+    if (done) done.hidden = false;
+    if (box) box.setAttribute("data-installed", "true");
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var button = document.getElementById("install-button");
+    if (button) {
+      button.addEventListener("click", function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+          button.hidden = true;
+        });
+      });
+    }
+
+    var isStandalone =
+      (window.matchMedia &&
+        window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+    var isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent || "");
+
+    if (isStandalone) {
+      var done = document.getElementById("install-done");
+      if (done) done.hidden = false;
+    } else if (isIOS) {
+      /* iOS has no install prompt: teach Share -> Add to Home Screen. */
+      var help = document.getElementById("ios-install-help");
+      if (help) help.hidden = false;
+    }
   });
 })();
