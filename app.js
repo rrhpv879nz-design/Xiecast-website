@@ -56,6 +56,8 @@
 
   function buildCard(site, issued) {
     var card = el("article", "card");
+    card.setAttribute("data-search-text",
+      ((site.name || "") + " " + (site.hub_served || "")).toLowerCase());
     card.appendChild(el("h3", null, site.name));
     if (site.hub_served) {
       card.appendChild(el("p", "card-hub", "Serves " + site.hub_served));
@@ -112,6 +114,7 @@
     var status = document.getElementById("forecast-status");
     var cards = document.getElementById("cards");
     var issued = data.status === "issued";
+    forecastIssued = issued;
     cards.innerHTML = "";
 
     if (issued) {
@@ -132,6 +135,8 @@
     (data.sites || []).forEach(function (site) {
       cards.appendChild(buildCard(site, issued));
     });
+
+    applySearch();
   }
 
   /* ---------------- Scored weeks / proof ---------------- */
@@ -178,6 +183,49 @@
       }
       area.appendChild(row);
     });
+  }
+
+  /* ---------------- Site search ----------------
+   *
+   * Filters the already-rendered cards client-side as the visitor types.
+   * Matching is a case-insensitive substring test against each card's
+   * "data-search-text" (site name + hub served, set in buildCard), so
+   * "Birmingham" finds Wellesbourne. The data contract is unchanged.
+   */
+
+  var forecastIssued = false;
+
+  function applySearch() {
+    var input = document.getElementById("site-search-input");
+    var empty = document.getElementById("search-empty");
+    var cards = document.getElementById("cards");
+    if (!input || !cards) return;
+    var query = input.value.trim().toLowerCase();
+    var visible = 0;
+    Array.prototype.forEach.call(cards.children, function (card) {
+      var haystack = card.getAttribute("data-search-text") || "";
+      var show = query === "" || haystack.indexOf(query) !== -1;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    if (empty) {
+      if (query !== "" && visible === 0) {
+        empty.textContent = "No forecast point matches \u201c" +
+          input.value.trim() + "\u201d yet \u2014 we\u2019re starting " +
+          "with 10 UK sites and expanding." +
+          (forecastIssued ? "" :
+            " The first forecasts arrive on " + FIRST_ISSUE_TEXT + ".");
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+      }
+    }
+  }
+
+  function initSearch() {
+    var input = document.getElementById("site-search-input");
+    if (!input) return;
+    input.addEventListener("input", applySearch);
   }
 
   /* ---------------- Load ---------------- */
@@ -243,6 +291,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     load();
+    initSearch();
     initSignup();
   });
 })();
