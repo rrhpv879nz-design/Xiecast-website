@@ -713,3 +713,47 @@ body {
   padding-left: 0.8rem;
   color: var(--muted);
 }
+
+/* ---------- ENSO board (inside Climate Trackers) ----------
+   Same audit register as the Vital Signs: flat cards, tabular
+   numerals, no probability styling. The event strip is a measured
+   record, so chips are neutral records with a warm/cold tint. */
+.enso-strip {
+  margin: 0.5rem 0;
+  line-height: 2;
+}
+.enso-chip {
+  display: inline-block;
+  margin: 0 0.3rem 0.3rem 0;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.enso-chip.warm { border-color: rgba(255, 176, 32, 0.55); }
+.enso-chip.cold { border-color: rgba(58, 167, 255, 0.55); }
+.enso-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.enso-table th,
+.enso-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.enso-table th:first-child,
+.enso-table td:first-child { text-align: left; }
+.enso-table th {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}

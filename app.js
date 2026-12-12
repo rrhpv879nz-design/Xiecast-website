@@ -447,6 +447,228 @@
 
   /* ---------------- Load ---------------- */
 
+  /* ---------------- ENSO Board ----------------
+   *
+   * Renders data/enso.json: the measured state of El Niño / La Niña
+   * from CPC's published tables, in the same audit register as the
+   * Vital Signs. XieCast issues no ENSO forecast — the one forecast
+   * card carries CPC's outlook, quoted and dated, and the board's
+   * standing promise that it will be graded when the seasons close.
+   * A block whose status is not "ok" renders its reason, never a
+   * placeholder value.
+   */
+
+  function ensoFoot(entry) {
+    var foot = el("div", "tracker-foot");
+    if (entry.source) {
+      var src = el("p", "tracker-source");
+      src.appendChild(document.createTextNode("Source: "));
+      src.appendChild(el("strong", null, entry.source));
+      foot.appendChild(src);
+    }
+    if (entry.attribution) {
+      foot.appendChild(el("p", "tracker-attribution", entry.attribution));
+    }
+    return foot;
+  }
+
+  function ensoUnavailable(title, block) {
+    var card = el("article", "tracker-card");
+    card.appendChild(el("h3", null, title));
+    card.appendChild(el("p", "tracker-unavailable", "Not yet published"));
+    if (block && block.reason) {
+      card.appendChild(el("p", "tracker-reason", block.reason));
+    }
+    return card;
+  }
+
+  function ordinal(n) {
+    var s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function buildEnsoStateCard(st) {
+    if (!st || st.status !== "ok") return ensoUnavailable("State of the Pacific", st);
+    var card = el("article", "tracker-card");
+    card.appendChild(el("h3", null, "State of the Pacific"));
+    card.appendChild(el("p", "tracker-value", st.oni.value_label));
+    card.appendChild(el("p", "tracker-method",
+      "ONI (Niño-3.4, 3-month mean) for " + st.latest_season + " — " +
+      st.oni.phase + ", " + st.oni.band + "." +
+      (st.oni.is_series_record
+        ? " The highest ONI season in the table, which begins in 1950."
+        : "")));
+    card.appendChild(el("p", "tracker-method",
+      "RONI (the background-adjusted index CPC now headlines): " +
+      st.roni.value_label + " — " + st.roni.phase + ", " + st.roni.band +
+      ", the " + ordinal(st.roni.rank_all_seasons) + "-highest single " +
+      "season in the RONI table. The two indices disagreeing about " +
+      "“strongest ever” is itself the measurement: ONI counts the " +
+      "warming ocean, RONI subtracts it."));
+    if (st.current_event && st.current_event.is_event) {
+      card.appendChild(el("p", "tracker-method",
+        "The current " + st.current_event.phase + " event has run for " +
+        st.current_event.seasons + " consecutive seasons since " +
+        st.current_event.start_season + ", peaking so far at " +
+        st.current_event.peak_label + " (" + st.current_event.peak_season +
+        ") — and it is still running."));
+    }
+    card.appendChild(el("p", "tracker-method",
+      "CPC alert status (CPC's words): “" + st.alert_status + "” — " +
+      "ENSO Diagnostic Discussion, " + st.discussion_issued + "."));
+    card.appendChild(ensoFoot(st));
+    return card;
+  }
+
+  function buildEnsoRegionsCard(rg) {
+    if (!rg || rg.status !== "ok") return ensoUnavailable("The coastal index — Niño-1+2", rg);
+    var card = el("article", "tracker-card");
+    card.appendChild(el("h3", null, "The coastal index — Niño-1+2"));
+    var m = rg.monthly.latest, w = rg.weekly.latest;
+    card.appendChild(el("p", "tracker-value", m.nino12_label));
+    card.appendChild(el("p", "tracker-method",
+      "Monthly Niño-1+2 anomaly for " + fmtMonth(m.ym) + " (CPC's OISST " +
+      "table). The freshest weekly reading, for the week centred " +
+      fmtDate(w.week_centred) + ", is " + w.nino12_label + "."));
+    if (rg.monthly && rg.monthly.latest) {
+      card.appendChild(el("p", "tracker-method",
+        "Same month, the whole Pacific (monthly anomalies): Niño-3 " +
+        signed(m.nino3) + ", Niño-3.4 " + signed(m.nino34) +
+        ", Niño-4 " + signed(m.nino4) + " — the heat is piled against " +
+        "the South American coast, which is what makes this a coastal " +
+        "event as well as a basin one."));
+    }
+    card.appendChild(el("p", "tracker-method", rg.method));
+    card.appendChild(ensoFoot(rg));
+    return card;
+  }
+
+  function signed(v) {
+    return (v > 0 ? "+" : "") + Number(v).toFixed(2) + " °C";
+  }
+
+  function buildEnsoHistoryCard(h) {
+    if (!h || h.status !== "ok") return ensoUnavailable("The record since 1950", h);
+    var card = el("article", "tracker-card");
+    card.appendChild(el("h3", null, "The record since 1950"));
+    card.appendChild(el("p", "tracker-method",
+      "By CPC's own event definition (five consecutive seasons beyond " +
+      "±0.5 °C on the ONI), the record holds " + h.counts.warm +
+      " El Niño events and " + h.counts.cold + " La Niña events."));
+    if (h.strongest_completed_warm) {
+      card.appendChild(el("p", "tracker-method",
+        "Strongest completed El Niño: peak " +
+        h.strongest_completed_warm.peak_label + " (" +
+        h.strongest_completed_warm.peak_season + "). Strongest " +
+        "La Niña: " + h.strongest_cold.peak_label + " (" +
+        h.strongest_cold.peak_season + "). The event now running has " +
+        "already peaked above every completed El Niño on the ONI — " +
+        "on CPC's adjusted RONI its peak so far does not yet touch " +
+        "the standing record of " + h.roni_context.max.value_label +
+        " (" + h.roni_context.max.season + ")."));
+    }
+    var strip = el("p", "enso-strip");
+    h.warm_events.forEach(function (e) {
+      strip.appendChild(el("span", "enso-chip warm",
+        e.peak_season + " " + e.peak_label + (e.in_progress ? " •" : "")));
+    });
+    h.cold_events.forEach(function (e) {
+      strip.appendChild(el("span", "enso-chip cold",
+        e.peak_season + " " + e.peak_label + (e.in_progress ? " •" : "")));
+    });
+    card.appendChild(strip);
+    card.appendChild(el("p", "tracker-method",
+      "Every event's peak season, warm then cold (• = still running)."));
+    card.appendChild(el("p", "tracker-method", h.method));
+    card.appendChild(ensoFoot(h));
+    return card;
+  }
+
+  function buildEnsoForecastCard(f) {
+    if (!f || f.status !== "ok") return ensoUnavailable("CPC's forecast — quoted", f);
+    var card = el("article", "tracker-card");
+    card.appendChild(el("h3", null, "CPC's forecast — quoted, and graded later"));
+    card.appendChild(el("p", "tracker-method",
+      "CPC's synopsis, verbatim (" + f.discussion_issued + "): “" +
+      f.synopsis_verbatim + "”"));
+    if (f.historic_line_verbatim) {
+      card.appendChild(el("p", "tracker-method",
+        "Also CPC's, from the same discussion: “" +
+        f.historic_line_verbatim + "” Last month the same chance was " +
+        "put at roughly 60%. Both issuances are in our archive, hashed " +
+        "— that is what the archive is for."));
+    }
+    var table = el("table", "enso-table");
+    var thead = el("thead", null);
+    var hrow = el("tr", null);
+    ["Season", "La Niña", "Neutral", "El Niño"].forEach(function (h) {
+      hrow.appendChild(el("th", null, h));
+    });
+    thead.appendChild(hrow);
+    table.appendChild(thead);
+    var tbody = el("tbody", null);
+    f.probabilities.rows.forEach(function (r) {
+      var tr = el("tr", null);
+      tr.appendChild(el("td", null, r.season.split(" ")[0]));
+      tr.appendChild(el("td", null, r.la_nina + "%"));
+      tr.appendChild(el("td", null, r.neutral + "%"));
+      tr.appendChild(el("td", null, r.el_nino + "%"));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    card.appendChild(table);
+    var s0 = f.strengths.rows[0], s1 = f.strengths.rows[1];
+    if (s0 && s1) {
+      card.appendChild(el("p", "tracker-method",
+        "CPC's strength probabilities: for " + s0.season.split(" ")[0] +
+        ", a " + s0.bins_pct[8] + "% chance the season's RONI reaches " +
+        "the very-strong band (+2.0 °C or more); for " +
+        s1.season.split(" ")[0] + ", " + s1.bins_pct[8] + "%." +
+        (f.next_discussion
+          ? " Next discussion: " + f.next_discussion + "." : "")));
+    }
+    card.appendChild(el("p", "tracker-method", f.scorecard_note));
+    card.appendChild(ensoFoot(f));
+    return card;
+  }
+
+  function renderEnso(data) {
+    var status = document.getElementById("enso-status");
+    var area = document.getElementById("enso-board");
+    if (!area) return;
+    area.innerHTML = "";
+    area.appendChild(buildEnsoStateCard(data.state));
+    area.appendChild(buildEnsoRegionsCard(data.regions));
+    area.appendChild(buildEnsoHistoryCard(data.history));
+    area.appendChild(buildEnsoForecastCard(data.forecast_cpc));
+    if (status) {
+      var ok = data.state && data.state.status === "ok";
+      status.textContent = ok
+        ? "The Pacific's measured state, from NOAA's published record — " +
+          "and CPC's forecast, quoted with its date."
+        : "ENSO board data could not be loaded.";
+      status.classList.toggle("error", !ok);
+    }
+  }
+
+  function loadEnso() {
+    var status = document.getElementById("enso-status");
+    if (!document.getElementById("enso-board")) return;
+    fetch("data/enso.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderEnso)
+      .catch(function () {
+        if (status) {
+          status.textContent = "ENSO board data could not be loaded. " +
+            "The board is rebuilt monthly from NOAA's published record.";
+          status.classList.add("error");
+        }
+      });
+  }
+
   function load() {
     var status = document.getElementById("forecast-status");
     fetch("data/forecast.json", { cache: "no-cache" })
@@ -510,6 +732,7 @@
     load();
     loadTrackers();
     loadLocalTrackers();
+    loadEnso();
     initSearch();
     initSignup();
   });
