@@ -760,6 +760,15 @@ body {
 
 /* ---------- Weather where you are (top strip) ---------- */
 
+/* v2.1 legibility (owner review): the muted label/sub-text inside
+ * the weather strip and the GB Grid Board was too dim against the
+ * near-black background. Both sections locally lift the two muted
+ * tones one step — same palette, visibly brighter. */
+.local-strip, .grid-board {
+  --muted: #b9cce6;
+  --muted-2: #93a7c4;
+}
+
 .local-strip {
   max-width: 1240px;
   margin: 0 auto;
@@ -810,7 +819,16 @@ body {
 
 .lw-gauge svg { display: block; width: 100%; height: auto; }
 
-.lw-gauge-text { min-width: 170px; }
+.lw-gauge-text {
+  min-width: 170px;
+  /* v2.1: the step word, its drivers and the standing line sit on
+   * a subtle surface panel, not bare on the page background. */
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.95rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
 
 .lw-dial-label {
   margin: 0;
