@@ -938,6 +938,58 @@ body {
 .lw-controls button { cursor: pointer; }
 .lw-controls button:hover { border-color: var(--blue); }
 
+.lw-grid-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.lw-search { position: relative; }
+
+.lw-search input {
+  font: inherit;
+  font-size: 0.88rem;
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--blue-dim);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.lw-search input:focus { border-color: var(--blue); outline: none; }
+
+.lw-search-results {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0.3rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.lw-search-results li { margin: 0; }
+
+.lw-search-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lw-search-result:hover { background: var(--panel-2); }
+
 .lw-days {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

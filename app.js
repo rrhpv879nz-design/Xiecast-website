@@ -1116,18 +1116,117 @@
     }
   }
 
+  // Search folding: lowercase + accent strip — the mirror of the
+  // pipeline's fold_name (NFKD, drop combining marks), so a typed
+  // query and a search-index key fold the same way ("Zürich" ->
+  // "zurich", "São Paulo" -> "sao paulo"). DOM-free, like
+  // everything between the LW-PURE markers.
+  function lwFoldName(text) {
+    return String(text).normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
   /* LW-PURE-END */
 
-  var snapshot = null;
-  var byId = {};
+  /* ---- Sharded data flow (the great place expansion) ----
+   *
+   * The block no longer loads one monolithic snapshot. It loads:
+   *   data/weather/index.json  — the run manifest (run id, the
+   *     shard table, the default place);
+   *   data/weather/mini.json   — the compact mini-gazetteer of
+   *     every published place (10,000+), used for nearest-place
+   *     matching and search-result lines;
+   *   data/weather/<shard>.json — one country (or region) forecast
+   *     shard at a time, fetched only when a place in it is shown;
+   *   data/search/manifest.json — the search routing manifest
+   *     (which prefixes have their own shard; which packed tail
+   *     bucket holds which first characters);
+   *   data/search/<xx>.json    — a hot prefix shard (Latin
+   *     two-letter prefixes with real traffic shape);
+   *   data/search/tail-*.json  — packed per-script buckets
+   *     holding the native-script long tail.
+   * Place names and locations: GeoNames (CC BY). */
+
+  var MANIFEST_URL = "data/weather/index.json";
+  var MINI_URL = "data/weather/mini.json";
+  var WEATHER_DIR = "data/weather/";
+  var SEARCH_DIR = "data/search/";
+  var SEARCH_MANIFEST_URL = "data/search/manifest.json";
+
+  var manifest = null;
+  var miniRows = [];
+  var miniById = {};
+  var shardDocs = {};    // shard key -> Promise<doc>
+  var shardPlaces = {};  // shard key -> [place]
+  var byId = {};         // place id -> place (loaded shards only)
   var currentId = null;
+  var currentShard = null;
   var detectedId = null;
   var explicitId = null;
   var searchId = null;
 
+  function miniRow(r) {
+    return {
+      id: r[0], name: r[1], region: r[2], country: r[3],
+      country_code: r[4], lat: r[5], lon: r[6], pop: r[7],
+      shard: r[8]
+    };
+  }
+
+  // "Name, Region, Country" — the same line the search results
+  // use. A name that already carries its region ("Heathrow,
+  // London") does not get a second one appended.
+  function placeTitle(place) {
+    var title = place.name;
+    if (place.region && place.name.indexOf(",") === -1) {
+      title += ", " + place.region;
+    }
+    return title + ", " + place.country;
+  }
+
   function defaultId() {
-    if (byId.heathrow) return "heathrow";
-    return snapshot.places.length ? snapshot.places[0].id : null;
+    return manifest ? manifest.default_place.id : null;
+  }
+
+  function loadShard(key) {
+    if (!shardDocs[key]) {
+      var file = manifest.shards[key].file;
+      shardDocs[key] = fetch(WEATHER_DIR + file, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (doc) {
+          shardPlaces[key] = doc.places;
+          doc.places.forEach(function (p) { byId[p.id] = p; });
+          return doc;
+        });
+    }
+    return shardDocs[key];
+  }
+
+  function ensurePlace(id) {
+    if (byId[id]) return Promise.resolve(byId[id]);
+    var row = miniById[id];
+    if (!row) return Promise.reject(new Error("unknown place " + id));
+    return loadShard(row.shard).then(function () { return byId[id]; });
+  }
+
+  function fillSelect(shardKey) {
+    var select = document.getElementById("lw-place-select");
+    if (!select) return;
+    select.innerHTML = "";
+    (shardPlaces[shardKey] || []).forEach(function (p) {
+      var opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = placeTitle(p);
+      select.appendChild(opt);
+    });
+    currentShard = shardKey;
+    if (currentId && byId[currentId] &&
+        miniById[currentId] && miniById[currentId].shard === shardKey) {
+      select.value = currentId;
+    }
   }
 
   function render(place, sourceLabel) {
@@ -1136,10 +1235,14 @@
     var runEl = document.getElementById("lw-run");
     var today = place.days[0];
 
-    nameEl.textContent = place.name + ", " + place.country;
+    nameEl.textContent = placeTitle(place);
     subEl.textContent = sourceLabel;
     runEl.textContent = "From our latest forecast run \u2014 ECMWF, " +
-      fmtDateTime(snapshot.run_base_utc) + ".";
+      fmtDateTime(manifest.run_base_utc) + ".";
+    document.getElementById("lw-grid-note").textContent =
+      "Forecast for the grid point nearest to " + place.name +
+      " \u2014 the grid is spaced about 25 km (0.25\u00b0), so places " +
+      "close together can share a grid point and show the same values.";
 
     // The petrol gauge + its word and drivers.
     var gauge = document.getElementById("lw-gauge");
@@ -1266,13 +1369,142 @@
       days.appendChild(cell);
     });
 
+    // The place list follows the loaded shard: showing a place
+    // from another country re-lists the dropdown with its shard.
+    var row = miniById[place.id];
+    if (row && row.shard !== currentShard && shardPlaces[row.shard]) {
+      fillSelect(row.shard);
+    }
     var select = document.getElementById("lw-place-select");
     if (select && select.value !== place.id) select.value = place.id;
     currentId = place.id;
   }
 
   function show(id, sourceLabel) {
-    if (id && byId[id]) render(byId[id], sourceLabel);
+    if (!id) return;
+    ensurePlace(id).then(function (place) {
+      if (place) render(place, sourceLabel);
+    }).catch(function () { /* keep whatever is on screen */ });
+  }
+
+  /* ---- Search: the headline. The routing manifest (fetched
+   * once, on first use) says where a query's keys live: a hot
+   * prefix has its own shard file, exactly as before; any other
+   * query is routed by its first character to a packed tail
+   * bucket. Either way the fetched file's keys are filtered by
+   * the full typed query, so results are identical under both
+   * schemes — ranked by population, every line name + region +
+   * country, coordinates appended when two lines would
+   * otherwise be identical. ---- */
+
+  var searchRoutePromise = null;  // -> {hot:Set, byChar:Map} | null
+  var searchFiles = {};           // file name -> Promise<keys | null>
+
+  function loadSearchRoute() {
+    if (!searchRoutePromise) {
+      searchRoutePromise = fetch(SEARCH_MANIFEST_URL, { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (doc) {
+          if (!doc || !doc.hot || !doc.tail) return null;
+          var byChar = new Map();
+          Object.keys(doc.tail).forEach(function (file) {
+            // Array.from iterates code points, so a non-BMP
+            // first character routes as one character.
+            Array.from(doc.tail[file]).forEach(function (ch) {
+              byChar.set(ch, file);
+            });
+          });
+          return { hot: new Set(doc.hot), byChar: byChar };
+        })
+        .catch(function () { return null; });
+    }
+    return searchRoutePromise;
+  }
+
+  function fetchSearchFile(file) {
+    if (!searchFiles[file]) {
+      searchFiles[file] = fetch(
+        SEARCH_DIR + encodeURIComponent(file),
+        { cache: "no-cache" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (doc) { return doc ? doc.keys : null; })
+        .catch(function () { return null; });
+    }
+    return searchFiles[file];
+  }
+
+  function fetchSearchKeys(q) {
+    // First two code points — the same prefix the pipeline
+    // shards by (q.slice(0, 2) would split a non-BMP character).
+    var chars = Array.from(q);
+    var prefix = chars.slice(0, 2).join("");
+    return loadSearchRoute().then(function (route) {
+      if (!route) {
+        // No routing manifest (an older artefact set): the
+        // per-prefix shard is the only scheme there is.
+        return fetchSearchFile(prefix + ".json");
+      }
+      if (route.hot.has(prefix)) {
+        return fetchSearchFile(prefix + ".json");
+      }
+      var file = route.byChar.get(chars[0]);
+      return file ? fetchSearchFile(file) : null;
+    });
+  }
+
+  function lwSearch(query) {
+    var q = lwFoldName(query);
+    if (q.length < 2) return Promise.resolve([]);
+    return fetchSearchKeys(q).then(function (keys) {
+      if (!keys) return [];
+      var seen = {}, rows = [];
+      Object.keys(keys).forEach(function (key) {
+        if (key.indexOf(q) === 0) {
+          keys[key].forEach(function (id) {
+            if (!seen[id] && miniById[id]) {
+              seen[id] = true;
+              rows.push(miniById[id]);
+            }
+          });
+        }
+      });
+      rows.sort(function (a, b) {
+        return (b.pop - a.pop) || (a.name < b.name ? -1 : 1);
+      });
+      return rows.slice(0, 10);
+    });
+  }
+
+  function fmtCoord(lat, lon) {
+    return Math.abs(lat).toFixed(2) + "\u00b0" + (lat >= 0 ? "N" : "S") +
+      " " + Math.abs(lon).toFixed(2) + "\u00b0" + (lon >= 0 ? "E" : "W");
+  }
+
+  function renderSearchResults(rows) {
+    var list = document.getElementById("lw-search-results");
+    if (!list) return;
+    list.innerHTML = "";
+    if (!rows.length) { list.hidden = true; return; }
+    var lines = rows.map(function (row) { return placeTitle(row); });
+    var counts = {};
+    lines.forEach(function (line) { counts[line] = (counts[line] || 0) + 1; });
+    rows.forEach(function (row, i) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lw-search-result";
+      btn.textContent = counts[lines[i]] > 1
+        ? lines[i] + " \u00b7 " + fmtCoord(row.lat, row.lon)
+        : lines[i];
+      btn.addEventListener("click", function () {
+        list.hidden = true;
+        searchId = row.id;
+        show(row.id, "You searched for this place.");
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    list.hidden = false;
   }
 
   function detectFromConnection() {
@@ -1286,11 +1518,11 @@
             typeof geo.longitude !== "number") {
           throw new Error("no coordinates in response");
         }
-        var hit = nearestPlace(geo.latitude, geo.longitude, snapshot.places);
+        var hit = nearestPlace(geo.latitude, geo.longitude, miniRows);
         detectedId = hit.place.id;
         if (!explicitId && !searchId) {
           show(detectedId, "Approximate \u2014 from your connection. " +
-            "Nearest snapshot place, about " +
+            "Nearest place, about " +
             Math.round(hit.distanceKm) + " km away.");
         }
       })
@@ -1306,24 +1538,25 @@
   function initLocalWeather() {
     var nameEl = document.getElementById("lw-place-name");
     if (!nameEl) return;
-    fetch("data/local-weather.json", { cache: "no-cache" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        snapshot = data;
-        snapshot.places.forEach(function (p) { byId[p.id] = p; });
-        var select = document.getElementById("lw-place-select");
-        snapshot.places.forEach(function (p) {
-          var opt = document.createElement("option");
-          opt.value = p.id;
-          opt.textContent = p.name + ", " + p.country;
-          select.appendChild(opt);
+    function okJson(res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }
+    Promise.all([
+      fetch(MANIFEST_URL, { cache: "no-cache" }).then(okJson),
+      fetch(MINI_URL, { cache: "no-cache" }).then(okJson)
+    ])
+      .then(function (pair) {
+        manifest = pair[0];
+        miniRows = pair[1].places.map(miniRow);
+        miniRows.forEach(function (row) { miniById[row.id] = row; });
+        var def = manifest.default_place;
+        return loadShard(def.shard).then(function () {
+          fillSelect(def.shard);
+          render(byId[def.id], "Showing our home place while we estimate " +
+            "your approximate area\u2026");
+          detectFromConnection();
         });
-        show(defaultId(), "Showing our home place while we estimate " +
-          "your approximate area\u2026");
-        detectFromConnection();
       })
       .catch(function () {
         nameEl.textContent = "Weather where you are";
@@ -1334,15 +1567,15 @@
     var locate = document.getElementById("lw-locate");
     if (locate) {
       locate.addEventListener("click", function () {
-        if (!navigator.geolocation || !snapshot) return;
+        if (!navigator.geolocation || !manifest) return;
         locate.textContent = "Locating\u2026";
         navigator.geolocation.getCurrentPosition(function (pos) {
           locate.textContent = "Use my location";
           var hit = nearestPlace(
-            pos.coords.latitude, pos.coords.longitude, snapshot.places);
+            pos.coords.latitude, pos.coords.longitude, miniRows);
           explicitId = hit.place.id;
           show(explicitId, "From your device\u2019s location. Nearest " +
-            "snapshot place, about " + Math.round(hit.distanceKm) +
+            "place, about " + Math.round(hit.distanceKm) +
             " km away.");
         }, function () {
           locate.textContent = "Use my location";
@@ -1361,25 +1594,36 @@
       });
     }
 
+    var lwSearchInput = document.getElementById("lw-search-input");
+    if (lwSearchInput) {
+      lwSearchInput.addEventListener("input", function () {
+        if (!manifest) return;
+        if (lwFoldName(lwSearchInput.value).length < 2) {
+          renderSearchResults([]);
+          return;
+        }
+        lwSearch(lwSearchInput.value).then(renderSearchResults);
+      });
+    }
+
     /* The forecast section's town/city search overrides the
-     * estimate whenever what is typed matches a snapshot place. */
+     * estimate whenever what is typed matches a place in the
+     * gazetteer (same index as the block's own search box). */
     var search = document.getElementById("site-search-input");
     if (search) {
       search.addEventListener("input", function () {
-        if (!snapshot) return;
-        var q = search.value.trim().toLowerCase();
-        if (q.length >= 2) {
-          var match = null;
-          snapshot.places.forEach(function (p) {
-            var hay = (p.name + " " + (p.match || "") + " " +
-              p.country).toLowerCase();
-            if (!match && hay.indexOf(q) !== -1) match = p;
+        if (!manifest) return;
+        var q = search.value.trim();
+        if (lwFoldName(q).length >= 2) {
+          lwSearch(q).then(function (rows) {
+            if (!rows.length) return;
+            var match = rows[0];
+            if (match.id !== searchId) {
+              searchId = match.id;
+              if (!explicitId) show(searchId, "You searched for this place.");
+            }
           });
-          if (match) {
-            searchId = match.id;
-            if (!explicitId) show(searchId, "You searched for this place.");
-            return;
-          }
+          return;
         }
         if (searchId) {
           searchId = null;

@@ -32,6 +32,7 @@
       <p class="lw-place-name cellbox" id="lw-place-name">Finding your approximate area&hellip;</p>
       <p class="lw-place-sub cellbox" id="lw-place-sub">Loading the latest snapshot&hellip;</p>
       <p class="lw-run cellbox" id="lw-run"></p>
+      <p class="lw-grid-note cellbox" id="lw-grid-note"></p>
     </div>
     <div class="lw-gauge-block">
       <div class="lw-gauge" id="lw-gauge" role="img"
@@ -45,8 +46,14 @@
     </div>
     <div class="lw-controls">
       <button id="lw-locate" type="button">Use my location</button>
-      <label class="visually-hidden" for="lw-place-select">Choose a place from the snapshot</label>
+      <label class="visually-hidden" for="lw-place-select">Choose a place from the loaded list</label>
       <select id="lw-place-select"></select>
+      <div class="lw-search">
+        <label class="visually-hidden" for="lw-search-input">Search for a place anywhere in the world</label>
+        <input id="lw-search-input" type="search" autocomplete="off"
+               placeholder="Search any place in the world&hellip;">
+        <ul id="lw-search-results" class="lw-search-results" hidden></ul>
+      </div>
     </div>
   </div>
   <div class="lw-panel" id="lw-panel" aria-label="Today's instruments"></div>
@@ -100,11 +107,18 @@
     available&rdquo; rather than showing a substitute number &mdash;
     and while they are missing, the gauge is worked out from the
     values that are shown.</p>
+    <p>Weather where you are shows the forecast for the grid point
+    nearest to the place you choose. The forecast grid is spaced
+    about 25&nbsp;km (0.25&deg;), so places close together can share
+    a grid point and show the same values. Place names and
+    locations: <a href="https://www.geonames.org">GeoNames</a>
+    (CC BY).</p>
     <p>Your place is estimated from your connection (IP address) by
     BigDataCloud&rsquo;s free client-side service, whose terms allow
-    this use, and matched to the nearest place in our snapshot. Nothing
-    about you is stored by this page or sent to us. The town search
-    below, the place list and &ldquo;Use my location&rdquo; all override
+    this use, and matched to the nearest place in our list of more
+    than 10,000 places worldwide. Nothing
+    about you is stored by this page or sent to us. The place search
+    in this block, the place list and &ldquo;Use my location&rdquo; all override
     the estimate.</p>
   </details>
 </section>
@@ -503,6 +517,8 @@
   this page for safety-critical decisions.</p>
   <p><strong>Proof phase:</strong> all forecasts free. Member &amp; VIP levels launch
   per-market when the scores earn them.</p>
+  <p>Place names and locations: <a href="https://www.geonames.org">GeoNames</a>
+  (CC BY).</p>
   <p class="footer-brand">XieCast — Powered by XIE — Expert Intelligent Engine</p>
 </footer>
 
