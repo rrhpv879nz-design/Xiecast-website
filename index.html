@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XieCast — Heavy rain this week? Know the odds.</title>
+<meta name="description" content="XieCast publishes a free weekly probability that at least one day in the next 7 days brings 10 mm or more of rain, for 10 UK sites. Issued every Monday at 06:00 UTC, scored in public, misses included.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='30' fill='%2304060c'/%3E%3Ccircle cx='36' cy='36' r='12' fill='none' stroke='%233aa7ff' stroke-width='4'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23ffb224'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <svg class="brain-mark" viewBox="0 0 72 72" role="img" aria-label="XIE circuit brain logo">
+      <path class="brain-outline" d="M36 8c2.5-1.8 6-2 9-.8 4 2.4 6 5.8 6.4 9.8 3.8 1 6.6 4.2 7.1 8.2.4 3.2-.7 6-2.7 8 .9 2.3.8 4.9-.4 7.2-1.5 2.9-4.3 4.6-7.4 4.9-.6 3.4-2.9 6.2-6.2 7.3-3 .9-6.2.2-8.6-1.8-2.4 2-5.6 2.7-8.6 1.8-3.3-1.1-5.6-3.9-6.2-7.3-3.1-.3-5.9-2-7.4-4.9-1.2-2.3-1.3-4.9-.4-7.2-2-2-3.1-4.8-2.7-8 .5-4 3.3-7.2 7.1-8.2C21 13 23 9.6 27 7.2c3-1.2 6.5-1 9 .8z"/>
+      <path class="trace" d="M36 13v46"/>
+      <path class="trace" d="M36 22h-9l-4 4v6"/>
+      <path class="trace" d="M36 34h10l4-4v-5"/>
+      <path class="trace" d="M36 46h-11l-3-3v-4"/>
+      <path class="trace" d="M27 22v-4"/>
+      <path class="trace" d="M50 25h4"/>
+      <circle class="node" cx="23" cy="34" r="2.4"/>
+      <circle class="node" cx="50" cy="23" r="2.4"/>
+      <circle class="node" cx="54" cy="25" r="2.4"/>
+      <circle class="node" cx="22" cy="39" r="2.4"/>
+      <circle class="node amber" cx="36" cy="36" r="2.8"/>
+    </svg>
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE Intelligence</p>
+</header>
+
+<div class="layout">
+
+  <nav class="rail" aria-label="XieCast sections">
+    <span class="rail-item active" aria-current="page">
+      <span class="rail-name">Weather</span>
+      <span class="rail-tag tag-live">Live</span>
+    </span>
+    <span class="rail-item disabled" aria-disabled="true">
+      <span class="rail-name">Racing</span>
+      <span class="rail-tag">Coming later</span>
+    </span>
+    <span class="rail-item disabled" aria-disabled="true">
+      <span class="rail-name">Greyhounds</span>
+      <span class="rail-tag">Coming later</span>
+    </span>
+    <span class="rail-item disabled" aria-disabled="true">
+      <span class="rail-name">Markets</span>
+      <span class="rail-tag">Coming later</span>
+    </span>
+    <a class="rail-item rail-link" href="#crypto">
+      <span class="rail-name">Crypto</span>
+      <span class="rail-tag tag-testing">In testing</span>
+    </a>
+    <span class="rail-item disabled" aria-disabled="true">
+      <span class="rail-name">Research</span>
+      <span class="rail-tag">Coming later</span>
+    </span>
+    <span class="rail-item disabled" aria-disabled="true">
+      <span class="rail-name">My Brain</span>
+      <span class="rail-tag">Coming later</span>
+    </span>
+  </nav>
+
+  <main class="content">
+
+    <section class="hero">
+      <svg class="brain-hero" viewBox="0 0 72 72" aria-hidden="true">
+        <path class="brain-outline" d="M36 8c2.5-1.8 6-2 9-.8 4 2.4 6 5.8 6.4 9.8 3.8 1 6.6 4.2 7.1 8.2.4 3.2-.7 6-2.7 8 .9 2.3.8 4.9-.4 7.2-1.5 2.9-4.3 4.6-7.4 4.9-.6 3.4-2.9 6.2-6.2 7.3-3 .9-6.2.2-8.6-1.8-2.4 2-5.6 2.7-8.6 1.8-3.3-1.1-5.6-3.9-6.2-7.3-3.1-.3-5.9-2-7.4-4.9-1.2-2.3-1.3-4.9-.4-7.2-2-2-3.1-4.8-2.7-8 .5-4 3.3-7.2 7.1-8.2C21 13 23 9.6 27 7.2c3-1.2 6.5-1 9 .8z"/>
+        <path class="trace" d="M36 13v46"/>
+        <path class="trace" d="M36 22h-9l-4 4v6"/>
+        <path class="trace" d="M36 34h10l4-4v-5"/>
+        <path class="trace" d="M36 46h-11l-3-3v-4"/>
+        <circle class="node" cx="23" cy="34" r="2.4"/>
+        <circle class="node" cx="50" cy="23" r="2.4"/>
+        <circle class="node" cx="22" cy="39" r="2.4"/>
+        <circle class="node amber" cx="36" cy="36" r="2.8"/>
+      </svg>
+      <h1>Heavy rain this week?<br>Know the odds.</h1>
+      <p class="hero-sub">XieCast publishes the probability that at least one day in the next
+      7&nbsp;days brings &ge;10&nbsp;mm of rain, for 10 named UK sites. A new forecast is issued
+      every Monday at 06:00&nbsp;UTC — and it is free.</p>
+      <p class="hero-note">Built for the people who decide each week whether outdoor work goes
+      ahead: construction managers, outdoor-events planners and logistics schedulers.</p>
+    </section>
+
+    <section id="forecast" class="panel">
+      <h2>This week's forecast</h2>
+      <p id="forecast-status" class="status-line">Loading forecast&hellip;</p>
+      <div id="cards" class="cards"></div>
+      <p class="fineprint">The event is fixed and never changes mid-test: at least one day in the
+      Monday&ndash;Sunday week with &ge;10&nbsp;mm of rain at the named site. Alongside each
+      probability we show the climatology baseline — how often that event happened historically
+      in the same calendar week (ERA5, 1991&ndash;2020) — so you can see exactly what the
+      forecast adds.</p>
+    </section>
+
+    <section id="proof" class="panel proof">
+      <h2>The Proof</h2>
+      <p id="proof-status" class="status-line accent">Week 0 of 12 — proof in progress</p>
+      <p>XieCast is running a public test with its rules frozen <em>before</em> the first
+      forecast. Nothing is cherry-picked and no week is excluded after the fact.</p>
+      <ul class="rules">
+        <li><strong>Score:</strong> the Brier score of every forecast, checked against what
+        actually fell, verified from Met Office Land Observations.</li>
+        <li><strong>Skill:</strong> Brier Skill Score (BSS) against the ERA5 1991&ndash;2020
+        climatology baseline: BSS = 1 &minus; BS(XieCast) / BS(climatology).</li>
+        <li><strong>Pass mark:</strong> BSS &ge; 0.10 over at least 12 weekly cycles — 120
+        scored forecasts — <em>and</em> a calibration check: in the 40&ndash;60% forecast bin,
+        the observed frequency must land within &plusmn;15 percentage points of the forecast
+        mean.</li>
+        <li><strong>Published in full:</strong> every forecast and every outcome, misses
+        included. If BSS is below 0.10 at 12 weeks, the pilot has failed its own test, and we
+        will say so here.</li>
+      </ul>
+      <h3>Scored weeks</h3>
+      <div id="scores-area">
+        <p class="status-line">No scored weeks yet.</p>
+      </div>
+    </section>
+
+    <section id="method" class="panel">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Two independent models.</strong> Each Monday we take the latest forecasts
+        from two independent sources — the Met Office and ECMWF Open Data — and blend their
+        daily rainfall amounts for each site.</li>
+        <li><strong>Calibration.</strong> The blend is turned into a probability using
+        calibration fitted on historical records (ERA5 reanalysis and GHCN station history) —
+        never on the live forecast feed itself.</li>
+        <li><strong>Verification.</strong> After the week ends, what actually fell is checked
+        against Met Office Land Observations, and the result is scored and published here.</li>
+      </ol>
+      <p class="honest">Honest note: XieCast does <strong>not</strong> claim to beat the Met
+      Office or ECMWF on accuracy. Its value is a calibrated probability — a number you can
+      plan around — and a fully published track record that lets you judge for yourself
+      whether it deserves your trust.</p>
+    </section>
+
+    <section id="research" class="panel">
+      <h2>What we're researching next</h2>
+      <p>The same pattern — a clear probability, a frozen scoring rule, results published in
+      full — could serve other questions. These candidates are <strong>under research
+      only</strong>; none of them is a product, and none has a launch date:</p>
+      <ul class="candidates">
+        <li>Heat</li>
+        <li>Drought</li>
+        <li>Flood risk</li>
+        <li>Wildfire danger</li>
+        <li>Air quality</li>
+        <li>Storms</li>
+      </ul>
+      <p class="rule-line">Our rule: nothing launches until its data rights are verified and
+      it can be scored honestly in public.</p>
+    </section>
+
+    <section id="testing" class="panel">
+      <h2>In public testing</h2>
+      <p class="status-line accent">Public proof phase — every forecast published, every
+      score published, misses included.</p>
+      <p>Weather is not the only thing being proven. The same discipline — probabilities
+      locked before the event, then scored in public — is running in three more markets
+      right now:</p>
+      <div class="trio">
+        <article class="info-card">
+          <h3>Darts</h3>
+          <p class="card-line">PDC World Championship — 16 first-round matches locked
+          and scored this weekend.</p>
+          <p class="card-line">Strongest calls, at 95%:</p>
+          <ul class="plain-list">
+            <li>James Wade</li>
+            <li>Chris Dobey</li>
+            <li>Madars Razma</li>
+          </ul>
+          <p class="fineprint">First-version, uncalibrated calls — opening estimates
+          from a brand-new model, not settled measurements.</p>
+        </article>
+        <article class="info-card">
+          <h3>Football</h3>
+          <p class="card-line">Premier League &amp; Championship — 14 matches locked
+          today.</p>
+          <p class="fineprint">Our first version runs too confident, and says so.
+          Scoring will show by how much — and the next version gets built from what
+          the scores say.</p>
+        </article>
+        <article class="info-card">
+          <h3>Racing</h3>
+          <p class="card-line">Greyhounds &amp; horses — 229 races locked this weekend
+          across the UK &amp; Ireland.</p>
+          <p class="fineprint">First night's scored record: favourites won 17 of 46
+          (37%) against ~8 expected by chance. One night is a tiny sample — the record
+          grows in public, good weeks and bad.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="crypto" class="panel">
+      <h2>Crypto, called in the open</h2>
+      <p class="status-line accent">In testing — proof phase. No live calls are
+      published yet.</p>
+      <p>From Monday, XieCast adds weekly direction probabilities for
+      <strong>Bitcoin</strong> and <strong>Ethereum</strong> to the markets panel.
+      Each call is locked before the week begins and scored in public afterwards —
+      the same discipline as the weather proof: every call published, every score
+      published, misses included.</p>
+      <p class="rule-line">Our levels are fitted on Bitcoin's full exchange history
+      — back to 2013 — not on last month's chart.</p>
+      <h3>What VIP will get</h3>
+      <p>Crypto is where the VIP level is being built first. It is not charts with
+      lines drawn on them — it is levels and indicators worked out from the data
+      itself:</p>
+      <div class="trio">
+        <article class="info-card">
+          <h3>Levels computed from the data, not drawn</h3>
+          <p class="card-line">Volatility bands and volume-at-price levels are
+          calculated from real exchange history going back to 2013 — and each level
+          is shown with its measured hit-rate, so you can see how often price has
+          actually respected it.</p>
+        </article>
+        <article class="info-card">
+          <h3>Indicators with report cards</h3>
+          <p class="card-line">Every indicator is published with its backtested
+          accuracy score alongside it. If an indicator doesn't beat a coin flip,
+          it doesn't ship.</p>
+        </article>
+        <article class="info-card">
+          <h3>Forward probabilities with a track record</h3>
+          <p class="card-line">Every weekly call is locked and timestamped before
+          the week starts, then scored against what actually happened — wins and
+          misses alike, in public.</p>
+        </article>
+        <article class="info-card">
+          <h3>The full &ldquo;why this number&rdquo; breakdown</h3>
+          <p class="card-line">For every crypto call, VIP shows the whole working:
+          which levels and indicators drove the probability, and by how much —
+          not just the headline number.</p>
+        </article>
+      </div>
+      <p class="founding-line">VIP launches when the calls have a record worth
+      paying for. Proof phase members are <strong>Founding Members</strong> —
+      lowest price locked for life.</p>
+      <p class="honest">Probabilities, not promises. Crypto is volatile; never
+      risk money you can't afford to lose.</p>
+    </section>
+
+    <section id="tiers" class="panel">
+      <h2>Free while we prove it</h2>
+      <p>XieCast will have three levels. While a market is in its proof phase,
+      everything in it is free — a paid level only switches on for a market after its
+      published scores have earned it.</p>
+      <div class="trio">
+        <article class="info-card">
+          <h3>Free</h3>
+          <p class="tier-tagline">Free forever</p>
+          <ul class="plain-list">
+            <li>The headline probability for every event</li>
+            <li>Top picks</li>
+            <li>Our full published track record</li>
+            <li>The top reasons behind each number</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Member</h3>
+          <p class="tier-tagline">Launches when a market passes its test</p>
+          <ul class="plain-list">
+            <li>Full-field percentages — every runner, not just the favourite</li>
+            <li>Combination rankings — forecasts, tricasts and their equivalents
+            in other sports</li>
+            <li>The full &ldquo;why this number&rdquo; breakdown</li>
+            <li>Value-gap indicators — our number against the market's</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>VIP</h3>
+          <p class="tier-tagline">The deepest layer</p>
+          <ul class="plain-list">
+            <li>Pedigree index</li>
+            <li>Pace maps</li>
+            <li>Trap bias</li>
+            <li>Consistency index</li>
+            <li>Early release</li>
+            <li>Data downloads</li>
+          </ul>
+        </article>
+      </div>
+      <p class="founding-line">Everything is free during the proof phase. Join now and
+      you're a <strong>Founding Member</strong> — the lowest price, locked for life,
+      when paid levels launch.</p>
+    </section>
+
+    <section id="signup" class="panel signup">
+      <h2>Join XieCast</h2>
+      <p>One email each Monday morning with the week's probabilities for all 10 sites —
+      plus first news of each new market as it enters public testing. Free during the
+      proof phase, and joining now makes you a Founding Member.</p>
+      <form id="signup-form" novalidate>
+        <label class="visually-hidden" for="signup-email">Your email address (optional — it is added to the message for you)</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email"
+               placeholder="you@example.co.uk (optional)">
+        <button type="submit">Join by email</button>
+      </form>
+      <p id="signup-message" class="status-line" role="status"></p>
+      <p class="fineprint">Signups are handled by email while we build — we reply
+      personally. No spam, ever. The button opens your email app with a message
+      addressed to us; nothing is sent until you press send in your own app. Prefer
+      to write yourself? Email
+      <a href="mailto:xieproton@proton.me?subject=Join%20XieCast">xieproton@proton.me</a>
+      with the subject &ldquo;Join XieCast&rdquo;.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p><strong>Schedule:</strong> forecasts issued every Monday at 06:00 UTC for the
+  Monday&ndash;Sunday week ahead.</p>
+  <p><strong>Data sources:</strong> Powered by Met Office data (forecast input and
+  verification, Met Office Weather DataHub and Land Observations). Forecast data also from
+  ECMWF Open Data (&copy; ECMWF, used under CC BY 4.0). Calibration uses Copernicus Climate
+  Change Service information (contains modified Copernicus Climate Change Service
+  information, 2026) and NOAA GHCN-Daily station records as a cross-check.</p>
+  <p>XieCast is an experimental forecast published with its full track record. Probabilities
+  are estimates, not statements of fact — plan with the uncertainty in mind, and never use
+  this page for safety-critical decisions.</p>
+  <p><strong>Proof phase:</strong> all forecasts free. Member &amp; VIP levels launch
+  per-market when the scores earn them.</p>
+  <p class="footer-brand">XieCast — Powered by XIE Intelligence</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

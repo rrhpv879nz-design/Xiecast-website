@@ -1,0 +1,248 @@
+/* XieCast front-end.
+ *
+ * Renders the forecast cards and scored-week results from data/forecast.json.
+ * Two data states are supported:
+ *
+ *   Pre-launch: { "status": "awaiting_first_issue",
+ *                 "first_issue_utc": "2026-12-14T06:00:00Z",
+ *                 "sites": [{ "site_id", "name", "hub_served" }] }
+ *   Issued:     { "status": "issued", "issue_date", "week_start", "week_end",
+ *                 "sites": [{ "site_id", "name", "probability",
+ *                             "baseline_probability",
+ *                             "reasons": ["...", "..."] }],
+ *                 "scores": [ ... ]            // optional
+ *               }
+ *
+ * A site's "reasons" array is optional: up to three short plain-English
+ * strings explaining the number ("why this number"). When present they are
+ * rendered under the card; when absent, nothing extra is rendered.
+ *
+ * No numbers are ever invented here: in the pre-launch state the cards show
+ * the first-issue date and nothing else.
+ */
+(function () {
+  "use strict";
+
+  var FIRST_ISSUE_TEXT = "Monday 14 December, 06:00 UTC";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function pct(x) {
+    return Math.round(x * 100) + "%";
+  }
+
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+    });
+  }
+
+  function fmtDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    });
+  }
+
+  /* ---------------- Forecast cards ---------------- */
+
+  function buildCard(site, issued) {
+    var card = el("article", "card");
+    card.appendChild(el("h3", null, site.name));
+    if (site.hub_served) {
+      card.appendChild(el("p", "card-hub", "Serves " + site.hub_served));
+    }
+
+    if (issued && typeof site.probability === "number") {
+      card.appendChild(el("p", "card-prob", pct(site.probability)));
+      card.appendChild(el("p", "card-prob-label",
+        "chance of a \u226510 mm rain day this week"));
+
+      var bar = el("div", "bar");
+      var fill = el("div", "bar-fill");
+      fill.style.width = Math.max(0, Math.min(100, site.probability * 100)) + "%";
+      bar.appendChild(fill);
+      if (typeof site.baseline_probability === "number") {
+        var marker = el("div", "bar-base");
+        marker.style.left =
+          Math.max(0, Math.min(100, site.baseline_probability * 100)) + "%";
+        marker.title = "Climatology baseline";
+        bar.appendChild(marker);
+      }
+      card.appendChild(bar);
+
+      if (typeof site.baseline_probability === "number") {
+        var base = el("p", "card-base");
+        base.appendChild(document.createTextNode("Climatology baseline: "));
+        base.appendChild(el("strong", null, pct(site.baseline_probability)));
+        card.appendChild(base);
+      }
+
+      if (Array.isArray(site.reasons)) {
+        var reasons = site.reasons.filter(function (r) {
+          return typeof r === "string" && r.trim() !== "";
+        }).slice(0, 3);
+        if (reasons.length) {
+          var box = el("div", "card-reasons");
+          box.appendChild(el("p", "reasons-title", "Why this number"));
+          var list = el("ul", "reasons-list");
+          reasons.forEach(function (r) {
+            list.appendChild(el("li", null, r));
+          });
+          box.appendChild(list);
+          card.appendChild(box);
+        }
+      }
+    } else {
+      card.appendChild(el("p", "card-pending",
+        "First forecast: " + FIRST_ISSUE_TEXT));
+    }
+    return card;
+  }
+
+  function renderForecast(data) {
+    var status = document.getElementById("forecast-status");
+    var cards = document.getElementById("cards");
+    var issued = data.status === "issued";
+    cards.innerHTML = "";
+
+    if (issued) {
+      var line = "Issued " + fmtDate(data.issue_date);
+      if (data.week_start && data.week_end) {
+        line += " \u00b7 Week of " + fmtDay(data.week_start) +
+                " \u2013 " + fmtDate(data.week_end);
+      }
+      status.textContent = line;
+      status.classList.remove("error");
+    } else {
+      status.textContent = "The first forecast will be issued on " +
+        FIRST_ISSUE_TEXT + ". Until then, no probabilities are published \u2014 " +
+        "we would rather show you nothing than show you a made-up number.";
+      status.classList.remove("error");
+    }
+
+    (data.sites || []).forEach(function (site) {
+      cards.appendChild(buildCard(site, issued));
+    });
+  }
+
+  /* ---------------- Scored weeks / proof ---------------- */
+
+  function renderScores(data) {
+    var scores = Array.isArray(data.scores) ? data.scores : [];
+    var proofStatus = document.getElementById("proof-status");
+    var area = document.getElementById("scores-area");
+
+    var weeks = scores.length;
+    if (weeks >= 12) {
+      proofStatus.textContent = "12 weekly cycles scored \u2014 proof complete. " +
+        "See the results below.";
+    } else {
+      proofStatus.textContent = "Week " + weeks + " of 12 \u2014 proof in progress";
+    }
+
+    if (!scores.length) {
+      area.innerHTML = "";
+      area.appendChild(el("p", "status-line", "No scored weeks yet."));
+      return;
+    }
+
+    area.innerHTML = "";
+    scores.forEach(function (s) {
+      var row = el("div", "score-row");
+      var label = s.week_start ? "Week of " + fmtDay(s.week_start) : "Scored week";
+      row.appendChild(el("span", "score-week", label));
+      if (typeof s.brier_score === "number") {
+        var m1 = el("span", "score-metric");
+        m1.appendChild(document.createTextNode("Brier score "));
+        m1.appendChild(el("strong", null, s.brier_score.toFixed(3)));
+        row.appendChild(m1);
+      }
+      if (typeof s.bss === "number") {
+        var m2 = el("span", "score-metric");
+        m2.appendChild(document.createTextNode("BSS "));
+        m2.appendChild(el("strong", null, s.bss.toFixed(2)));
+        row.appendChild(m2);
+      }
+      if (typeof s.forecasts === "number") {
+        row.appendChild(el("span", "score-metric",
+          s.forecasts + " forecasts scored"));
+      }
+      area.appendChild(row);
+    });
+  }
+
+  /* ---------------- Load ---------------- */
+
+  function load() {
+    var status = document.getElementById("forecast-status");
+    fetch("data/forecast.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        renderForecast(data);
+        renderScores(data);
+      })
+      .catch(function () {
+        status.textContent = "Forecast data could not be loaded. " +
+          "The first forecast will be issued on " + FIRST_ISSUE_TEXT + ".";
+        status.classList.add("error");
+      });
+  }
+
+  /* ---------------- Signup (handled by email while we build) ----------------
+   *
+   * There is no backend and nothing is stored by this page. Submitting the
+   * form opens the visitor's own email app with a message pre-addressed to
+   * xieproton@proton.me, subject "Join XieCast", asking for their name and
+   * the sections that interest them. Nothing is sent until the visitor
+   * presses send in their own app.
+   */
+
+  var SIGNUP_ADDRESS = "xieproton@proton.me";
+
+  function initSignup() {
+    var form = document.getElementById("signup-form");
+    var message = document.getElementById("signup-message");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var input = document.getElementById("signup-email");
+      var email = input ? input.value.trim() : "";
+      var body = [
+        "Hi XieCast,",
+        "",
+        "Please add me to the XieCast list.",
+        "",
+        "Name: ",
+        "Sections I'm interested in (keep the ones you want): " +
+          "Weather / Racing / Football / Darts / Markets",
+        email ? "My email: " + email
+              : "My email: (I'm sending from this address)",
+        ""
+      ].join("\n");
+      var url = "mailto:" + SIGNUP_ADDRESS +
+        "?subject=" + encodeURIComponent("Join XieCast") +
+        "&body=" + encodeURIComponent(body);
+      message.textContent = "Opening your email app\u2026 If nothing opens, " +
+        "write to us at " + SIGNUP_ADDRESS + " with the subject " +
+        "\u201cJoin XieCast\u201d.";
+      window.location.href = url;
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    load();
+    initSignup();
+  });
+})();

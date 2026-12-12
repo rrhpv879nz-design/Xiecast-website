@@ -1,0 +1,565 @@
+/* XieCast — dark, self-contained stylesheet. No external fonts or assets. */
+
+:root {
+  --bg: #04060c;
+  --bg-2: #070b16;
+  --panel: #0a1120;
+  --panel-2: #0d1628;
+  --line: #1c2c4a;
+  --blue: #3aa7ff;
+  --blue-bright: #6fd2ff;
+  --blue-dim: #1d5f9e;
+  --amber: #ffb224;
+  --text: #e9f2fd;
+  --muted: #93a7c4;
+  --muted-2: #5f7392;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(58, 167, 255, 0.10), transparent 60%),
+    radial-gradient(800px 420px at -10% 30%, rgba(58, 167, 255, 0.05), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(4, 6, 12, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brain-mark { width: 40px; height: 40px; flex: none; }
+
+.wordmark {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: 0 0 18px rgba(58, 167, 255, 0.45);
+}
+
+.powered {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Brain / circuit motif (inline SVG) */
+.brain-outline {
+  fill: rgba(58, 167, 255, 0.07);
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+.trace {
+  fill: none;
+  stroke: var(--blue-bright);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+.node { fill: var(--blue-bright); }
+.node.amber { fill: var(--amber); }
+.brain-mark, .brain-hero {
+  filter: drop-shadow(0 0 7px rgba(58, 167, 255, 0.55));
+}
+
+/* ---------- Layout & rail ---------- */
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.rail {
+  position: sticky;
+  top: 65px;
+  flex: none;
+  width: 208px;
+  padding: 1.25rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.98rem;
+}
+
+.rail-item.active {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border-color: var(--blue-dim);
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(58, 167, 255, 0.18), inset 0 0 12px rgba(58, 167, 255, 0.06);
+}
+
+.rail-item.disabled {
+  color: var(--muted-2);
+  border-color: rgba(28, 44, 74, 0.5);
+  cursor: not-allowed;
+}
+
+.rail-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+  white-space: nowrap;
+}
+
+.tag-live {
+  color: #06131f;
+  background: var(--amber);
+  border-color: var(--amber);
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(255, 178, 36, 0.45);
+}
+
+.tag-testing {
+  color: var(--blue-bright);
+  border-color: var(--blue-dim);
+  background: rgba(58, 167, 255, 0.08);
+  box-shadow: 0 0 8px rgba(58, 167, 255, 0.25);
+}
+
+.rail-item.rail-link {
+  color: var(--muted);
+  text-decoration: none;
+  border-color: rgba(28, 44, 74, 0.5);
+  cursor: pointer;
+}
+
+.rail-item.rail-link:hover {
+  color: var(--text);
+  border-color: var(--blue-dim);
+  box-shadow: 0 0 12px rgba(58, 167, 255, 0.15);
+}
+
+/* ---------- Content ---------- */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero {
+  position: relative;
+  padding: 2.2rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(600px 260px at 90% 0%, rgba(58, 167, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, var(--panel-2), var(--bg-2));
+  overflow: hidden;
+}
+
+.brain-hero {
+  position: absolute;
+  right: -18px;
+  top: -14px;
+  width: 190px;
+  height: 190px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.9rem, 5.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 12em;
+  text-shadow: 0 0 26px rgba(58, 167, 255, 0.35);
+}
+
+.hero-sub {
+  margin: 0 0 0.7rem;
+  font-size: 1.08rem;
+  max-width: 38em;
+  position: relative;
+}
+
+.hero-note {
+  margin: 0;
+  color: var(--muted);
+  max-width: 38em;
+  position: relative;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  padding: 1.4rem 1.5rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.panel h2::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin-top: 0.45rem;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  box-shadow: 0 0 8px rgba(58, 167, 255, 0.6);
+}
+
+.panel h3 { margin: 1.1rem 0 0.4rem; font-size: 1.02rem; }
+
+.status-line { color: var(--muted); margin: 0.2rem 0 0.9rem; }
+.status-line.accent { color: var(--amber); font-weight: 600; }
+.status-line.error { color: #ff7a7a; }
+
+.fineprint, .honest { color: var(--muted); font-size: 0.94rem; }
+.honest strong { color: var(--text); }
+
+/* ---------- Forecast cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  padding: 1rem 1.05rem;
+  box-shadow: inset 0 0 18px rgba(58, 167, 255, 0.04);
+}
+
+.card h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.card-hub {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.card-pending {
+  margin: 0;
+  color: var(--amber);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.card-prob {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue-bright);
+  text-shadow: 0 0 16px rgba(111, 210, 255, 0.5);
+}
+
+.card-prob-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: #101c33;
+  border: 1px solid var(--line);
+  margin: 0.4rem 0 0.6rem;
+  overflow: visible;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue-dim), var(--blue-bright));
+  box-shadow: 0 0 10px rgba(58, 167, 255, 0.55);
+}
+
+.bar-base {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--amber);
+  box-shadow: 0 0 6px rgba(255, 178, 36, 0.7);
+}
+
+.card-base { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.card-base strong { color: var(--amber); font-weight: 600; }
+
+/* "Why this number" reasons under a forecast card */
+.card-reasons {
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(28, 44, 74, 0.6);
+}
+
+.reasons-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.reasons-list { margin: 0; padding: 0; list-style: none; }
+
+.reasons-list li {
+  position: relative;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+  padding-left: 0.85rem;
+}
+
+.reasons-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 5px rgba(58, 167, 255, 0.7);
+}
+
+/* ---------- Proof ---------- */
+
+.proof .rules, .steps { margin: 0.4rem 0 0.4rem 1.15rem; padding: 0; }
+.proof .rules li, .steps li { margin-bottom: 0.55rem; }
+.proof strong { color: var(--blue-bright); }
+.steps strong { color: var(--text); }
+
+.score-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  padding: 0.55rem 0.2rem;
+  border-bottom: 1px solid rgba(28, 44, 74, 0.6);
+  font-size: 0.95rem;
+}
+.score-row:last-child { border-bottom: none; }
+.score-week { font-weight: 600; }
+.score-metric { color: var(--muted); }
+.score-metric strong { color: var(--text); }
+
+/* ---------- Research ---------- */
+
+.candidates {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.8rem 0;
+}
+
+.candidates li {
+  border: 1px dashed var(--blue-dim);
+  color: var(--blue-bright);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.92rem;
+  background: rgba(58, 167, 255, 0.05);
+}
+
+.rule-line {
+  border-left: 3px solid var(--amber);
+  padding-left: 0.8rem;
+  color: var(--text);
+}
+
+/* ---------- Testing & tiers (three-card rows) ---------- */
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.info-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  padding: 1rem 1.05rem;
+  box-shadow: inset 0 0 18px rgba(58, 167, 255, 0.04);
+}
+
+.info-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+
+.card-line { margin: 0 0 0.5rem; }
+
+.plain-list {
+  margin: 0.3rem 0 0.6rem 1.05rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.plain-list li { margin-bottom: 0.35rem; }
+
+.tier-tagline {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.founding-line {
+  margin: 1.1rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 178, 36, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 178, 36, 0.06);
+  box-shadow: 0 0 14px rgba(255, 178, 36, 0.18);
+  font-size: 1.02rem;
+}
+
+.founding-line strong { color: var(--amber); }
+
+/* ---------- Signup ---------- */
+
+.signup a { color: var(--blue-bright); }
+
+.signup form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.signup input[type="email"] {
+  flex: 1 1 240px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.signup input[type="email"]:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.signup button {
+  padding: 0.7rem 1.3rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--amber);
+  color: #171106;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 178, 36, 0.35);
+}
+
+.signup button:active { transform: translateY(1px); }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.4rem 1.25rem 2rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.site-footer p { margin: 0 0 0.6rem; max-width: 62em; }
+.site-footer strong { color: var(--text); }
+.footer-brand { color: var(--muted-2); letter-spacing: 0.06em; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Small screens (iPhone first) ---------- */
+
+@media (max-width: 860px) {
+  .layout { flex-direction: column; }
+  .rail {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.8rem 1rem 0.2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail-item { flex: none; padding: 0.5rem 0.7rem; font-size: 0.92rem; }
+  .content { padding: 1rem 1rem 2rem; width: 100%; }
+  .powered { display: none; }
+  .hero { padding: 1.5rem 1.1rem; }
+  .brain-hero { width: 120px; height: 120px; opacity: 0.35; }
+  .panel { padding: 1.1rem 1.05rem; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
