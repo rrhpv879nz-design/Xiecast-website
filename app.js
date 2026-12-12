@@ -3826,3 +3826,473 @@
 
   document.addEventListener("DOMContentLoaded", loadDeepSky);
 })();
+
+/* ---------------- City Now (generic) ----------------
+ *
+ * Renders data/<city>.json for the cities built on the
+ * City Now kit (Amsterdam, Berlin, Toronto, Madrid, New York, Paris):
+ * the same design language as London Now — gauges first, numbers
+ * underneath, every piece of writing in its own .cellbox, each
+ * panel independently fail-closed with its reason printed and no
+ * figures. Nothing here is a XieCast forecast: statuses, messages
+ * and measurements are the publishers', relayed as published; the
+ * one derived figure per board (the network gauge's share of
+ * clear lines) is our count of the publisher's alerts, with its
+ * method printed under the gauge. Camera stills are referenced
+ * by the publisher's own URLs, never re-hosted, shown large and
+ * stacked for scrolling, each with its image time.
+ */
+(function () {
+  "use strict";
+
+  var CITIES = ["amsterdam", "berlin", "toronto", "madrid", "newyork", "paris", "sydney", "washington"];
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  /* CN-PURE-BEGIN — pure helpers: no DOM access, no state. The
+   * city pipelines' test suites extract this block and run it
+   * under node. Keep it DOM-free. */
+
+  var CN_ZONE_COLOURS = ["#ff4040", "#ff7a29", "#ffb224", "#a6c838", "#35c759"];
+  var CN_BAND_COLOURS = ["#35c759", "#a6c838", "#ffb224", "#ff7a29", "#ff4040"];
+
+  function cnZoneIndex(pct, edges) {
+    var i = 0;
+    while (i < edges.length && pct > edges[i]) i += 1;
+    return i;
+  }
+
+  function cnPolar(cx, cy, r, angleDeg) {
+    var a = angleDeg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+
+  function cnArcPath(cx, cy, r, a0, a1) {
+    var p0 = cnPolar(cx, cy, r, a0), p1 = cnPolar(cx, cy, r, a1);
+    var large = a0 - a1 > 180 ? 1 : 0;
+    return "M " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A " + r + " " + r + " 0 " + large + " 1 " +
+      p1[0].toFixed(2) + " " + p1[1].toFixed(2);
+  }
+
+  function cnGaugeSVG(pct, edges, words) {
+    var cx = 118, cy = 112, r = 80, i, a0, a1, lp;
+    var zone = cnZoneIndex(pct, edges);
+    var zones = "", labels = "";
+    for (i = 0; i < words.length; i += 1) {
+      var lo = i === 0 ? 0 : edges[i - 1];
+      var hi = i === words.length - 1 ? 100 : edges[i];
+      a0 = 180 - lo * 1.8; a1 = 180 - hi * 1.8;
+      zones += '<path class="cn-zone" data-zone="' + i + '" d="' +
+        cnArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        CN_ZONE_COLOURS[i] + '" stroke-width="17" opacity="' +
+        (i === zone ? "1" : "0.35") + '"/>';
+      lp = cnPolar(cx, cy, 99, 180 - (lo + hi) / 2 * 1.8);
+      labels += '<text class="cn-zone-word" x="' + lp[0].toFixed(1) +
+        '" y="' + (lp[1] - 2).toFixed(1) +
+        '" text-anchor="middle" font-size="9.5" fill="' +
+        (i === zone ? "#e9f2fd" : "#5f7392") + '">' + words[i] + "</text>";
+    }
+    var angle = 180 - Math.max(0, Math.min(100, pct)) * 1.8;
+    var tp = cnPolar(cx, cy, 58, angle), bp = cnPolar(cx, cy, -13, angle);
+    return '<svg viewBox="0 0 236 128" role="img" aria-label="' +
+      'Lines clear gauge: ' + pct + '%">' + zones + labels +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#0d1628" stroke="#e9f2fd" stroke-width="2.5"/>' +
+      "</svg>";
+  }
+
+  // A segmented scale for a publisher's air-quality classes; the
+  // station's own class is lit, the rest dimmed. The class words
+  // are the publisher's (in our rendering where the artefact says
+  // so); the segments come from the artefact's band count.
+  function cnBandScaleSVG(bandIndex, bandCount) {
+    if (bandIndex === null || bandIndex === undefined || !bandCount) {
+      return "";
+    }
+    var segs = "";
+    var w = 100 / bandCount;
+    for (var i = 0; i < bandCount; i += 1) {
+      var ci = bandCount === 1 ? 0 :
+        Math.round(i * (CN_BAND_COLOURS.length - 1) / (bandCount - 1));
+      segs += '<rect x="' + (i * w).toFixed(1) + '" y="0" width="' +
+        (w - 2).toFixed(1) + '" height="12" rx="2" fill="' +
+        CN_BAND_COLOURS[ci] + '" opacity="' +
+        (i === bandIndex ? "1" : "0.3") + '"/>';
+    }
+    return '<svg viewBox="0 0 100 14" class="cn-bandscale" role="img" ' +
+      'aria-label="Air quality class scale">' + segs + "</svg>";
+  }
+
+  function cnAgeWords(minutes) {
+    if (minutes === null || minutes === undefined) return null;
+    if (minutes < 1) return "under a minute old";
+    if (minutes === 1) return "1 minute old";
+    if (minutes < 60) return minutes + " minutes old";
+    var h = Math.floor(minutes / 60), m = minutes % 60;
+    return h + (h === 1 ? " hour" : " hours") +
+      (m ? " " + m + " minutes" : "") + " old";
+  }
+
+  /* CN-PURE-END */
+
+  function panelShell(title, panel) {
+    var box = el("div", "cn-panel");
+    box.appendChild(el("h3", "cellbox", title));
+    if (panel.status !== "ok") {
+      box.appendChild(el("p", "cn-unavailable cellbox",
+        "Not available right now"));
+      if (panel.reason) {
+        box.appendChild(el("p", "cn-reason cellbox", panel.reason));
+      }
+      return box;
+    }
+    if (panel.updated_utc) {
+      box.appendChild(el("p", "cn-source-line cellbox",
+        "Fetched " + fmtStamp(panel.updated_utc) +
+        " \u00b7 source: " + panel.source));
+    }
+    return box;
+  }
+
+  function attributionLine(panel) {
+    if (panel && panel.attribution) {
+      return el("p", "cn-attribution cellbox", panel.attribution);
+    }
+    return null;
+  }
+
+  function renderCameras(panel, data, body) {
+    var box = panelShell("Cameras \u2014 the nearest traffic cameras",
+      panel);
+    if (panel.status === "ok") {
+      var place = (data.featured_place || {}).name || "the city centre";
+      box.appendChild(el("p", "cn-count cellbox",
+        "Showing the " + panel.cameras.length + " nearest of " +
+        panel.cameras_total + " published cameras to " + place + "."));
+      var list = el("div", "cn-cams");
+      panel.cameras.forEach(function (cam) {
+        var card = el("figure", "cn-cam");
+        var img = document.createElement("img");
+        img.src = cam.image_url;
+        img.alt = cam.name + " \u2014 traffic camera still";
+        img.loading = "lazy";
+        card.appendChild(img);
+        var cap = el("figcaption", "cn-cam-cap");
+        cap.appendChild(el("span", "cellbox", cam.name));
+        var when = cam.image_last_modified_utc
+          ? "Image from " + fmtTime(cam.image_last_modified_utc)
+          : "Image time not reported";
+        var age = cnAgeWords(cam.image_age_minutes_at_build);
+        cap.appendChild(el("span", "cellbox",
+          cam.distance_km + " km from " + place + " \u00b7 " + when +
+          (age ? " (" + age + " when this board was built)" : "")));
+        card.appendChild(cap);
+        list.appendChild(card);
+      });
+      box.appendChild(list);
+      if (panel.note) {
+        box.appendChild(el("p", "cn-note cellbox", panel.note));
+      }
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderRoads(panel, body) {
+    var box = panelShell("Roads \u2014 current situations", panel);
+    if (panel.status === "ok") {
+      box.appendChild(el("p", "cn-count cellbox", panel.summary));
+      (panel.items || []).forEach(function (item) {
+        var card = el("div", "cn-item");
+        var head = el("p", "cn-row cellbox");
+        head.appendChild(el("strong", null, item.heading));
+        card.appendChild(head);
+        if (item.text) {
+          card.appendChild(el("p", "cn-note cellbox", item.text));
+        }
+        if (item.meta) {
+          card.appendChild(el("p", "cn-note cellbox", item.meta));
+        }
+        box.appendChild(card);
+      });
+      if (panel.items_total > (panel.items || []).length) {
+        box.appendChild(el("p", "cn-note cellbox",
+          "Plus " + (panel.items_total - panel.items.length) +
+          " more in the publisher's feed."));
+      }
+      if (panel.count_note) {
+        box.appendChild(el("p", "cn-note cellbox", panel.count_note));
+      }
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderNetwork(panel, brackets, body) {
+    var box = panelShell("The network \u2014 the publisher's service alerts",
+      panel);
+    if (panel.status === "ok") {
+      var g = panel.gauge;
+      var words = (brackets && brackets.zone_words) ||
+        ["Very few", "Few", "About half", "Most", "Nearly all"];
+      var edges = (brackets && brackets.edges) || [20, 40, 60, 80];
+      var top = el("div", "cn-top");
+      var gauge = el("div", "cn-gauge");
+      gauge.innerHTML = cnGaugeSVG(g.share_good_pct, edges, words);
+      top.appendChild(gauge);
+      var gtext = el("div", "cn-gauge-text");
+      gtext.appendChild(el("p", "cn-big cellbox",
+        words[cnZoneIndex(g.share_good_pct, edges)]));
+      gtext.appendChild(el("p", "cn-value cellbox",
+        g.share_good_pct + "% \u2014 " + g.lines_good + " of " +
+        g.lines_total + " lines at \u201c" + g.good_word + "\u201d"));
+      gtext.appendChild(el("p", "cn-note cellbox", g.method));
+      top.appendChild(gtext);
+      box.appendChild(top);
+      (panel.lines || []).forEach(function (line) {
+        var row = el("p", "cn-row cellbox");
+        row.appendChild(el("strong", null, line.name + ": "));
+        row.appendChild(el("span", null, line.statuses.join("; ")));
+        box.appendChild(row);
+        (line.reasons || []).forEach(function (reason) {
+          box.appendChild(el("p", "cn-note cellbox",
+            line.name + " \u2014 " + reason));
+        });
+      });
+      (panel.network_wide || []).forEach(function (note) {
+        var text = note.header || note.description;
+        if (text) {
+          box.appendChild(el("p", "cn-note cellbox",
+            "Network-wide: " + text));
+        }
+      });
+      if (panel.other_routes_alerts) {
+        box.appendChild(el("p", "cn-note cellbox",
+          panel.other_routes_alerts + " further active alerts name " +
+          "routes outside the lines listed here."));
+      }
+      var extra = panel.extra_counts || {};
+      Object.keys(extra).forEach(function (label) {
+        box.appendChild(el("p", "cn-note cellbox",
+          label + ": " + extra[label]));
+      });
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderAir(panel, body) {
+    var box = panelShell("The air \u2014 measured, not forecast", panel);
+    if (panel.status === "ok") {
+      (panel.stations || []).forEach(function (st) {
+        var card = el("div", "cn-station");
+        if (st.status !== "ok") {
+          card.appendChild(el("p", "cn-row cellbox",
+            (st.site_name || "Station") + ": not available"));
+          if (st.reason) {
+            card.appendChild(el("p", "cn-reason cellbox", st.reason));
+          }
+          box.appendChild(card);
+          return;
+        }
+        var head = el("p", "cn-row cellbox");
+        head.appendChild(el("strong", null, st.site_name + " "));
+        head.appendChild(el("span", null,
+          "(" + st.role + ") \u00b7 latest hour ending " +
+          fmtTime(st.latest_hour_utc) +
+          (st.provisional ? " \u00b7 provisional measurements" : "")));
+        card.appendChild(head);
+        if (st.band) {
+          var top = el("div", "cn-top");
+          var scale = el("div", "cn-bandscale-wrap");
+          scale.innerHTML = cnBandScaleSVG(st.band_index, st.band_count);
+          top.appendChild(scale);
+          var gtext = el("div", "cn-gauge-text");
+          gtext.appendChild(el("p", "cn-big cellbox", st.band));
+          if (st.index_text) {
+            gtext.appendChild(el("p", "cn-value cellbox", st.index_text));
+          }
+          top.appendChild(gtext);
+          card.appendChild(top);
+        } else if (st.index_note) {
+          card.appendChild(el("p", "cn-note cellbox", st.index_note));
+        }
+        (st.pollutants || []).forEach(function (p) {
+          var row = el("p", "cn-row cellbox");
+          row.appendChild(el("strong", null, p.name + ": "));
+          row.appendChild(el("span", null,
+            p.value + " " + p.unit + " \u00b7 " +
+            String(p.basis).toLowerCase() +
+            (p.index !== null && p.index !== undefined
+              ? " \u00b7 index " + p.index : "") +
+            (p.time_utc ? " \u00b7 hour ending " + fmtTime(p.time_utc)
+              : "")));
+          card.appendChild(row);
+        });
+        box.appendChild(card);
+      });
+      if (panel.method) {
+        box.appendChild(el("p", "cn-note cellbox", panel.method));
+      }
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderAccessibility(panel, body) {
+    var box = panelShell("Accessibility \u2014 lifts and escalators",
+      panel);
+    if (panel.status === "ok") {
+      box.appendChild(el("p", "cn-count cellbox",
+        panel.count + (panel.count === 1
+          ? " current outage published."
+          : " current outages published.")));
+      (panel.items || []).forEach(function (item) {
+        var row = el("p", "cn-row cellbox");
+        row.appendChild(el("strong", null,
+          item.station + (item.equipment ? " \u00b7 " + item.equipment : "")
+          + ": "));
+        row.appendChild(el("span", null, item.text));
+        box.appendChild(row);
+      });
+      if (panel.note) {
+        box.appendChild(el("p", "cn-note cellbox", panel.note));
+      }
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderBikes(panel, data, body) {
+    var box = panelShell("Bike share \u2014 the docks", panel);
+    if (panel.status === "ok") {
+      var place = (data.featured_place || {}).name || "the city centre";
+      box.appendChild(el("p", "cn-count cellbox",
+        panel.bikes_available + " bikes available now across " +
+        panel.stations + " docking stations" +
+        (panel.ebikes_available !== null &&
+         panel.ebikes_available !== undefined
+          ? ", including " + panel.ebikes_available + " e-bikes" : "") +
+        (panel.spaces_free !== null && panel.spaces_free !== undefined
+          ? "; " + panel.spaces_free + " docks free" : "") + "."));
+      (panel.nearest || []).forEach(function (b) {
+        var row = el("p", "cn-row cellbox");
+        row.appendChild(el("strong", null, b.name + ": "));
+        row.appendChild(el("span", null,
+          b.bikes + " bikes" +
+          (b.ebikes !== null && b.ebikes !== undefined
+            ? ", " + b.ebikes + " of them e-bikes" : "") +
+          (b.spaces !== null && b.spaces !== undefined
+            ? ", " + b.spaces + " docks free" : "") +
+          " \u00b7 " + b.distance_km + " km from " + place));
+        box.appendChild(row);
+      });
+      if (panel.count_note) {
+        box.appendChild(el("p", "cn-note cellbox", panel.count_note));
+      }
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderCrowding(panel, body) {
+    var box = panelShell("Crowding", panel);
+    if (panel.status === "ok" && panel.note) {
+      box.appendChild(el("p", "cn-note cellbox", panel.note));
+      var attr = attributionLine(panel);
+      if (attr) box.appendChild(attr);
+    }
+    body.appendChild(box);
+  }
+
+  function renderCity(slug, data) {
+    var status = document.getElementById(slug + "-status");
+    var body = document.getElementById(slug + "-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    (data.standing_lines || []).forEach(function (line) {
+      body.appendChild(el("p", "cn-standing cellbox", line));
+    });
+
+    var panels = data.panels || {};
+    var brackets = (data.gauge_brackets || {}).network_share_good_pct;
+    renderCameras(panels.cameras || {}, data, body);
+    renderRoads(panels.roads || {}, body);
+    renderNetwork(panels.network || {}, brackets, body);
+    renderAir(panels.air || {}, body);
+    renderAccessibility(panels.accessibility || {}, body);
+    renderBikes(panels.bikes || {}, data, body);
+    renderCrowding(panels.crowding || {}, body);
+
+    if (status) {
+      if (data.status === "ok") {
+        status.textContent = "Updated " + fmtStamp(data.generated_utc) + ".";
+        status.classList.remove("error");
+      } else if (data.status === "partial") {
+        status.textContent = "Updated " + fmtStamp(data.generated_utc) +
+          " \u2014 some panels could not be built; each one says why, " +
+          "and nothing stale is shown in their place.";
+        status.classList.remove("error");
+      } else {
+        status.textContent = "The " + data.city_name +
+          " board could not be built from the latest data. " +
+          "Nothing stale is shown in its place.";
+        status.classList.add("error");
+      }
+    }
+  }
+
+  function loadCity(slug) {
+    var status = document.getElementById(slug + "-status");
+    if (!document.getElementById(slug + "-body")) return;
+    fetch("data/" + slug + ".json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) { renderCity(slug, data); })
+      .catch(function () {
+        if (status) {
+          status.textContent = "City data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    CITIES.forEach(loadCity);
+  });
+})();
