@@ -818,7 +818,12 @@
  * place. The coordinates are never sent to us and nothing is
  * stored. The town/city search, the place list and "Use my
  * location" (the browser's own Geolocation API) all override the
- * estimate. UV and PM2.5 arrive as null until the CAMS legs are
+ * estimate. If the device position is refused or unavailable,
+ * "Use my location" falls back to a fresh connection estimate
+ * and says which it used; if neither works it says so plainly,
+ * and whenever the place on screen is only the default place
+ * the line labels it "(default)" rather than letting it pass
+ * as a found location. UV and PM2.5 arrive as null until the CAMS legs are
  * connected and render as "not yet available" — never as a
  * substitute number. This snapshot is not a scored product: it
  * carries no probabilities and no track record.
@@ -828,6 +833,13 @@
 
   var GEO_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client" +
     "?localityLanguage=en";
+
+  // Appended to the status line whenever the browser refused the
+  // device position (Geolocation error code 1): says plainly that
+  // location is blocked for this site and how to allow it.
+  var LW_LOCATION_BLOCKED_HINT =
+    "Your browser is blocking location for this site \u2014 you can " +
+    "allow it in your browser\u2019s site settings.";
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -1507,8 +1519,15 @@
     list.hidden = false;
   }
 
-  function detectFromConnection() {
-    fetch(GEO_URL, { cache: "no-store" })
+  // One connection estimate: BigDataCloud's client-side lookup,
+  // matched here to the nearest published place. Resolves with
+  // the nearest-place hit and rejects on any failure, so callers
+  // decide what a failure means. Used at load time
+  // (detectFromConnection) and again — fresh, never the cached
+  // load-time value — when "Use my location" cannot get a
+  // device position.
+  function estimateFromConnection() {
+    return fetch(GEO_URL, { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -1518,7 +1537,13 @@
             typeof geo.longitude !== "number") {
           throw new Error("no coordinates in response");
         }
-        var hit = nearestPlace(geo.latitude, geo.longitude, miniRows);
+        return nearestPlace(geo.latitude, geo.longitude, miniRows);
+      });
+  }
+
+  function detectFromConnection() {
+    estimateFromConnection()
+      .then(function (hit) {
         detectedId = hit.place.id;
         if (!explicitId && !searchId) {
           show(detectedId, "Approximate \u2014 from your connection. " +
@@ -1529,8 +1554,8 @@
       .catch(function () {
         if (!explicitId && !searchId && currentId === defaultId()) {
           show(defaultId(), "We could not estimate your area from your " +
-            "connection \u2014 search below, pick a place, or use your " +
-            "location.");
+            "connection, so this is our home place (default) \u2014 " +
+            "search below, pick a place, or use your location.");
         }
       });
   }
@@ -1553,8 +1578,8 @@
         var def = manifest.default_place;
         return loadShard(def.shard).then(function () {
           fillSelect(def.shard);
-          render(byId[def.id], "Showing our home place while we estimate " +
-            "your approximate area\u2026");
+          render(byId[def.id], "Showing our home place (default) while " +
+            "we estimate your approximate area\u2026");
           detectFromConnection();
         });
       })
@@ -1567,22 +1592,62 @@
     var locate = document.getElementById("lw-locate");
     if (locate) {
       locate.addEventListener("click", function () {
-        if (!navigator.geolocation || !manifest) return;
+        if (!manifest) return;
         locate.textContent = "Locating\u2026";
+        var subEl = document.getElementById("lw-place-sub");
+        function restore() { locate.textContent = "Use my location"; }
+        // Both routes failed: the place on screen stays, and the
+        // status line says so plainly — naming what is still on
+        // screen, with the (default) tag when that is only the
+        // default place, never presenting it as found.
+        function couldNotLocate(denied) {
+          restore();
+          var here = byId[currentId];
+          var text = "We could not find your location.";
+          if (here) {
+            text += " You are still seeing " + placeTitle(here) +
+              (currentId === defaultId() ? " (default)" : "") + ".";
+          }
+          text += " Pick a place from the list or search for one " +
+            "instead.";
+          if (denied) text += " " + LW_LOCATION_BLOCKED_HINT;
+          subEl.textContent = text;
+        }
+        // The device position failed (or there is no Geolocation
+        // API): fall back to a FRESH connection estimate — the
+        // lookup is re-run on the press, not reused from load.
+        function fromConnection(denied) {
+          estimateFromConnection()
+            .then(function (hit) {
+              restore();
+              detectedId = hit.place.id;
+              explicitId = hit.place.id;
+              show(hit.place.id,
+                "Showing " + placeTitle(hit.place) +
+                " \u2014 from your connection (device location " +
+                "unavailable)." +
+                (denied ? " " + LW_LOCATION_BLOCKED_HINT : ""));
+            })
+            .catch(function () { couldNotLocate(denied); });
+        }
+        if (!navigator.geolocation) {
+          fromConnection(false);
+          return;
+        }
         navigator.geolocation.getCurrentPosition(function (pos) {
-          locate.textContent = "Use my location";
+          restore();
           var hit = nearestPlace(
             pos.coords.latitude, pos.coords.longitude, miniRows);
           explicitId = hit.place.id;
-          show(explicitId, "From your device\u2019s location. Nearest " +
-            "place, about " + Math.round(hit.distanceKm) +
-            " km away.");
-        }, function () {
-          locate.textContent = "Use my location";
-          document.getElementById("lw-place-sub").textContent =
-            "Your device did not share its location \u2014 search below " +
-            "or pick a place instead.";
-        });
+          show(explicitId, "Showing " + placeTitle(hit.place) +
+            " \u2014 from your device location.");
+        }, function (err) {
+          // Error code 1 is PERMISSION_DENIED; 2 is position
+          // unavailable and 3 is timeout. Every failure falls
+          // back to the fresh connection estimate; only a denial
+          // earns the how-to-allow sentence.
+          fromConnection(!!err && err.code === 1);
+        }, { timeout: 10000 });
       });
     }
 
@@ -1630,7 +1695,7 @@
           if (!explicitId) {
             show(detectedId || defaultId(), detectedId
               ? "Approximate \u2014 from your connection."
-              : "Showing our home place.");
+              : "Showing our home place (default).");
           }
         }
       });
