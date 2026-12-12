@@ -2404,6 +2404,27 @@
     }
   }
 
+  // One solar picture card, on the Sun panel's pattern: the
+  // image, then instrument, title, explainer, publication time
+  // and the credit line, each in its own cell.
+  function ssImageCard(img, altText) {
+    var card = el("article", "ss-imgcard");
+    var pic = el("img", "ss-sunimg");
+    pic.src = img.canonical_url;
+    pic.alt = altText;
+    pic.loading = "lazy";
+    card.appendChild(pic);
+    card.appendChild(el("p", "ss-imginst cellbox", img.instrument));
+    card.appendChild(el("p", "ss-imgtitle cellbox", img.title));
+    card.appendChild(el("p", "ss-imgexp cellbox", img.explainer));
+    if (img.published_utc) {
+      card.appendChild(el("p", "ss-imgtime cellbox",
+        "Latest published frame — " + fmtStamp(img.published_utc) + "."));
+    }
+    card.appendChild(el("p", "ss-credit cellbox", img.credit));
+    return card;
+  }
+
   /* ---------- The Sun now ---------- */
 
   var SS_IMAGE_KEYS = ["aia_193", "aia_304", "hmi_magnetogram"];
@@ -2461,6 +2482,52 @@
       holeBox.appendChild(el("p", "ss-note cellbox", holes.note));
       body.appendChild(holeBox);
     }
+
+    var cme = panels.cme_watch;
+    var cmeBox = el("div", "ss-subpanel");
+    cmeBox.appendChild(el("p", "ss-subhead cellbox",
+      "CME watch — SOHO's coronagraphs"));
+    if (!cme || cme.status !== "ok") {
+      unavailableCells(cmeBox, cme && cme.reason);
+    } else {
+      var cmeGrid = el("div", "ss-imgcards");
+      (cme.images || []).forEach(function (img) {
+        cmeGrid.appendChild(ssImageCard(img,
+          img.title + " — " + img.instrument +
+          ", the latest frame published by the SOHO/LASCO coronagraphs"));
+      });
+      cmeBox.appendChild(cmeGrid);
+      if (cme.note) {
+        cmeBox.appendChild(el("p", "ss-note cellbox", cme.note));
+      }
+      if (cme.credit) {
+        cmeBox.appendChild(el("p", "ss-credit cellbox", cme.credit));
+      }
+    }
+    body.appendChild(cmeBox);
+
+    var suvi = panels.suvi;
+    var suviBox = el("div", "ss-subpanel");
+    suviBox.appendChild(el("p", "ss-subhead cellbox",
+      "A second eye — the GOES satellites' SUVI"));
+    if (!suvi || suvi.status !== "ok") {
+      unavailableCells(suviBox, suvi && suvi.reason);
+    } else {
+      var suviGrid = el("div", "ss-imgcards");
+      (suvi.images || []).forEach(function (img) {
+        suviGrid.appendChild(ssImageCard(img,
+          img.title + " — " + img.instrument +
+          ", the latest frame published by NOAA's GOES SUVI via SWPC"));
+      });
+      suviBox.appendChild(suviGrid);
+      if (suvi.note) {
+        suviBox.appendChild(el("p", "ss-note cellbox", suvi.note));
+      }
+      if (suvi.credit) {
+        suviBox.appendChild(el("p", "ss-credit cellbox", suvi.credit));
+      }
+    }
+    body.appendChild(suviBox);
 
     var strip = el("div", "ss-subpanel");
     strip.appendChild(el("p", "ss-subhead cellbox", "Sunspots & flares"));
@@ -3120,4 +3187,172 @@
   }
 
   document.addEventListener("DOMContentLoaded", loadAsteroids);
+})();
+
+/* ---------------- Eyes on the deep sky ----------------
+ *
+ * Renders data/deep-sky.json: the latest release pictures from
+ * the James Webb and Hubble space telescopes, each shown with
+ * the observatory's own title, its own lead caption paragraph
+ * verbatim, its release date and its own credit line verbatim —
+ * the credit is a condition of the observatories' CC BY 4.0
+ * licences, not a courtesy. The artefact's honest framing is
+ * printed with the pictures: Webb points away from the Sun and
+ * can never watch it; this panel is wonder and education, never
+ * a forecast, never scored. No gauges, no bands, no levels —
+ * pictures and words only. Each observatory's panel fails
+ * closed on its own; an unavailable artefact renders its reason
+ * and no pictures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  var DS_MONTHS = ["January", "February", "March", "April", "May",
+    "June", "July", "August", "September", "October", "November",
+    "December"];
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  // Release dates print as dates — "3 December 2026" — from the
+  // artefact's UTC timestamp.
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.getUTCDate() + " " + DS_MONTHS[d.getUTCMonth()] +
+      " " + d.getUTCFullYear();
+  }
+
+  var DS_SOURCES = [
+    { key: "jwst", name: "James Webb Space Telescope",
+      licenceKey: "licence_webb" },
+    { key: "hubble", name: "Hubble Space Telescope",
+      licenceKey: "licence_hubble" }
+  ];
+
+  function imageCard(img, sourceName) {
+    var card = el("article", "ds-imgcard");
+    var pic = el("img", "ds-img");
+    pic.src = img.image_url;
+    pic.alt = img.title + " — a release image from the " +
+      sourceName;
+    pic.loading = "lazy";
+    card.appendChild(pic);
+    card.appendChild(el("p", "ds-imgtitle cellbox", img.title));
+    card.appendChild(el("p", "ds-caption cellbox",
+      img.lead_description));
+    if (img.published_utc) {
+      card.appendChild(el("p", "ds-date cellbox",
+        "Released " + fmtDate(img.published_utc) + "."));
+    }
+    if (img.page_url) {
+      var more = el("p", "ds-more cellbox");
+      more.appendChild(document.createTextNode(
+        "The observatory's lead paragraph above; "));
+      var link = el("a", null,
+        "the full caption is on the release page");
+      link.href = img.page_url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      more.appendChild(link);
+      more.appendChild(document.createTextNode("."));
+      card.appendChild(more);
+    }
+    card.appendChild(el("p", "ds-credit cellbox", img.credit));
+    return card;
+  }
+
+  function sourcePanel(data, src) {
+    var wrap = el("div", "ds-source");
+    wrap.appendChild(el("h3", "cellbox", src.name));
+    var panel = data.panels && data.panels[src.key];
+    if (!panel || panel.status !== "ok") {
+      wrap.appendChild(el("p", "ds-unavailable cellbox",
+        "Not available right now"));
+      if (panel && panel.reason) {
+        wrap.appendChild(el("p", "ds-reason cellbox", panel.reason));
+      }
+      return wrap;
+    }
+    var grid = el("div", "ds-imgcards");
+    (panel.images || []).forEach(function (img) {
+      grid.appendChild(imageCard(img, src.name));
+    });
+    wrap.appendChild(grid);
+    var licence = data.attribution && data.attribution[src.licenceKey];
+    if (licence) {
+      wrap.appendChild(el("p", "ds-licence cellbox", licence));
+    }
+    return wrap;
+  }
+
+  function renderDeepSky(data) {
+    var status = document.getElementById("deepsky-status");
+    var body = document.getElementById("deepsky-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    if (!data || data.status !== "ok") {
+      body.appendChild(el("p", "ds-unavailable cellbox",
+        "Not available right now"));
+      if (data && data.reason) {
+        body.appendChild(el("p", "ds-reason cellbox", data.reason));
+      }
+      if (status) {
+        status.textContent = "The deep-sky panel could not be " +
+          "built from the latest observatory releases. Nothing " +
+          "stale is shown in its place.";
+        status.classList.add("error");
+      }
+      return;
+    }
+    if (data.framing) {
+      body.appendChild(el("p", "ds-framing cellbox", data.framing));
+    }
+    DS_SOURCES.forEach(function (src) {
+      body.appendChild(sourcePanel(data, src));
+    });
+    if (data.standing_line) {
+      body.appendChild(el("p", "ds-standing cellbox",
+        data.standing_line));
+    }
+    if (status) {
+      status.textContent = "Updated " +
+        fmtStamp(data.generated_utc) + ".";
+      status.classList.remove("error");
+    }
+  }
+
+  function loadDeepSky() {
+    var status = document.getElementById("deepsky-status");
+    if (!document.getElementById("deepsky-body")) return;
+    fetch("data/deep-sky.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderDeepSky)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Deep-sky data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadDeepSky);
 })();

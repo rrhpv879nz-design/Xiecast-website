@@ -780,7 +780,7 @@ body {
  * the weather strip and the GB Grid Board was too dim against the
  * near-black background. Both sections locally lift the two muted
  * tones one step — same palette, visibly brighter. */
-.local-strip, .grid-board, .rivers-board, .sunsky-board, .asteroids-board {
+.local-strip, .grid-board, .rivers-board, .sunsky-board, .asteroids-board, .deep-sky-board {
   --muted: #b9cce6;
   --muted-2: #93a7c4;
 }
@@ -1580,3 +1580,87 @@ body {
   font-size: 0.85rem;
   margin-top: 0.6rem;
 }
+
+/* ---------- Eyes on the deep sky ---------- */
+
+.deepsky-strapline {
+  color: var(--blue-bright);
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+/* The body stacks its parts with the same breathing room as the
+ * other boards; every piece of writing sits in its own .cellbox.
+ * Deliberately no gauges, bands or levels here: pictures and
+ * words only, as the panel's own framing requires. */
+.deep-sky-board #deepsky-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: stretch;
+}
+
+.deep-sky-board #deepsky-body p { margin: 0; }
+
+.deep-sky-board #deepsky-body h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 1.02rem;
+}
+
+.deep-sky-board #deepsky-body h3:first-child { margin-top: 0.4rem; }
+
+.ds-framing { font-size: 0.95rem; }
+.ds-standing { font-size: 0.9rem; color: var(--muted); }
+.ds-licence { font-size: 0.85rem; color: var(--muted-2); }
+
+.ds-source {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+/* The release picture cards, on the Sun cards' pattern: the
+ * image is the visual, every line of writing beneath it in its
+ * own cell — title, the observatory's own caption words, the
+ * release date, the link to the full caption, and the credit
+ * line the licence requires, clear and readable. */
+.ds-imgcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 0.8rem;
+  margin: 0.2rem 0 0.2rem;
+}
+
+.ds-imgcard {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.8rem 0.65rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: stretch;
+}
+
+.ds-imgcard p { margin: 0; }
+
+.ds-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.ds-imgtitle { font-size: 1.0rem; font-weight: 700; }
+.ds-caption { font-size: 0.88rem; color: var(--muted); }
+.ds-date { font-size: 0.85rem; font-weight: 600; }
+.ds-more { font-size: 0.88rem; }
+.ds-more a { color: var(--blue-bright); }
+.ds-credit { font-size: 0.85rem; color: var(--muted-2); }
+
+.ds-unavailable { font-weight: 600; }
+.ds-reason { color: var(--muted); }
