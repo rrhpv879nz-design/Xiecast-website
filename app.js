@@ -1390,6 +1390,22 @@
     var select = document.getElementById("lw-place-select");
     if (select && select.value !== place.id) select.value = place.id;
     currentId = place.id;
+
+    // Publish the place on show for other sections — the Sun &
+    // night-sky board joins its per-place aurora panel to this
+    // place (its coordinates and its astronomy). Additive only:
+    // nothing in the weather block reads this back.
+    var published = {
+      id: place.id, title: placeTitle(place), name: place.name,
+      lat: place.lat, lon: place.lon, tz: place.tz || null,
+      astro: place.astro || null,
+      isDefault: place.id === defaultId()
+    };
+    window.XieCastPlace = published;
+    try {
+      document.dispatchEvent(new CustomEvent("xiecast:place",
+        { detail: published }));
+    } catch (e) { /* older engines: the global still carries it */ }
   }
 
   function show(id, sourceLabel) {
@@ -2213,4 +2229,630 @@
   }
 
   document.addEventListener("DOMContentLoaded", loadRivers);
+})();
+
+/*
+ * The Sun & the Night Sky — renders data/space-weather.json (the
+ * Sun: SDO images, SWPC regions and flares) and data/aurora.json
+ * (the pulse, the Kp gauge, tonight's timed blocks, and a
+ * per-place aurora panel joined to the place on show in the
+ * weather block). House rules, as everywhere on this page:
+ * gauges first, numbers underneath, every piece of writing in
+ * its own .cellbox; the page never re-derives a published figure
+ * — Kp bands come from the artefact's own band for each block,
+ * flare chances are SWPC's per-region percentages carried
+ * verbatim and never combined, and the per-place latitude figure
+ * is the artefact's rule of thumb, labelled as one. Every panel
+ * fails closed on its own: an unavailable panel renders its
+ * reason and no figures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  var SS_MONTHS = ["January", "February", "March", "April", "May",
+    "June", "July", "August", "September", "October", "November",
+    "December"];
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  // Minutes after local midnight → "15:53" (the weather block's
+  // own clock format, for the place's astronomy).
+  function fmtClockMin(minutes) {
+    if (typeof minutes !== "number") return "\u2014";
+    var h = Math.floor(minutes / 60), m = Math.round(minutes % 60);
+    if (m === 60) { h += 1; m = 0; }
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+
+  function fmtKp(kp) {
+    return typeof kp === "number" ? String(Math.round(kp * 100) / 100) : "\u2014";
+  }
+
+  /* AU-PURE-BEGIN — pure helpers: no DOM access, no state.
+   * The Kp gauge geometry follows the weather gauge's shape;
+   * the geomagnetic latitude is the standard centred-dipole
+   * approximation from the IGRF dipole terms. */
+
+  // The gauge's five zones: the three sub-storm bands, then
+  // storms grouped G1–G2 and G3–G5. The artefact's own band and
+  // G-scale words are always printed beneath the gauge; the
+  // zones only place the needle.
+  var AU_ZONE_WORDS = ["Quiet", "Unsettled", "Active", "Storm", "Major storm"];
+  var AU_ZONE_COLOURS = ["#2f7fc4", "#3aa7ff", "#6fd2ff", "#ffb224", "#ff4040"];
+
+  function auZoneIndex(band, gScale) {
+    if (gScale && gScale !== "G0") {
+      var n = Number(String(gScale).slice(1));
+      return n >= 3 ? 4 : 3;
+    }
+    if (band === "Active") return 2;
+    if (band === "Unsettled") return 1;
+    return 0;
+  }
+
+  function auPolar(cx, cy, r, angleDeg) {
+    var a = angleDeg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+
+  function auArcPath(cx, cy, r, a0, a1) {
+    var p0 = auPolar(cx, cy, r, a0), p1 = auPolar(cx, cy, r, a1);
+    var large = a0 - a1 > 180 ? 1 : 0;
+    return "M " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A " + r + " " + r + " 0 " + large + " 1 " +
+      p1[0].toFixed(2) + " " + p1[1].toFixed(2);
+  }
+
+  function auGaugeSVG(band, gScale) {
+    var zone = auZoneIndex(band, gScale);
+    var cx = 118, cy = 112, r = 80, i, a0, a1, lp, tp, bp;
+    var zones = "", labels = "";
+    for (i = 0; i < 5; i += 1) {
+      a0 = 180 - i * 36; a1 = 180 - (i + 1) * 36;
+      zones += '<path class="au-zone" data-zone="' + i +
+        '" data-word="' + AU_ZONE_WORDS[i] + '" d="' +
+        auArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        AU_ZONE_COLOURS[i] + '" stroke-width="17" opacity="' +
+        (i === zone ? "1" : "0.35") + '"/>';
+      lp = auPolar(cx, cy, 99, 180 - (i + 0.5) * 36);
+      labels += '<text class="au-zone-word" x="' + lp[0].toFixed(1) +
+        '" y="' + (lp[1] - 2).toFixed(1) +
+        '" text-anchor="middle" font-size="9.5" fill="' +
+        (i === zone ? "#e9f2fd" : "#5f7392") + '">' +
+        AU_ZONE_WORDS[i] + "</text>";
+    }
+    var angle = 180 - (zone + 0.5) * 36;
+    tp = auPolar(cx, cy, 58, angle);
+    bp = auPolar(cx, cy, -13, angle);
+    return '<svg viewBox="0 0 236 128" role="img" aria-label="Geomagnetic activity gauge: ' +
+      band + '">' + zones + labels +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#0d1628" stroke="#e9f2fd" stroke-width="2.5"/>' +
+      "</svg>";
+  }
+
+  // Geomagnetic latitude by the centred-dipole approximation:
+  // the dipole axis from the IGRF-13 dipole terms for 2020.0
+  // (g10, g11, h11 in nT). The north geomagnetic pole sits where
+  // that axis meets the surface; a place's geomagnetic latitude
+  // is its angular distance from the geomagnetic equator. It is
+  // an approximation — the real field is lumpier — and the page
+  // says so; it reproduces the published rule of thumb that
+  // London sits at about 54° geomagnetic.
+  var AU_DIPOLE = { g10: -29404.8, g11: -1450.9, h11: 4652.5 };
+
+  function auGeomagneticLatitude(latDeg, lonDeg) {
+    var norm = Math.sqrt(AU_DIPOLE.g10 * AU_DIPOLE.g10 +
+      AU_DIPOLE.g11 * AU_DIPOLE.g11 + AU_DIPOLE.h11 * AU_DIPOLE.h11);
+    var px = -AU_DIPOLE.g11 / norm, py = -AU_DIPOLE.h11 / norm,
+      pz = -AU_DIPOLE.g10 / norm;
+    var phi = latDeg * Math.PI / 180, lam = lonDeg * Math.PI / 180;
+    var sinG = Math.cos(phi) * Math.cos(lam) * px +
+      Math.cos(phi) * Math.sin(lam) * py + Math.sin(phi) * pz;
+    return Math.asin(Math.max(-1, Math.min(1, sinG))) * 180 / Math.PI;
+  }
+
+  // The artefact's rule-of-thumb rows give the oval boundary's
+  // geomagnetic latitude for Kp 3…9. The Kp a place needs is the
+  // first row whose boundary has moved equatorward of the place;
+  // poleward of the Kp 3 boundary, Kp 3 covers it; equatorward
+  // of the Kp 9 boundary, nothing in the table reaches it.
+  function auKpNeeded(absGlat, rows) {
+    var sorted = rows.slice().sort(function (a, b) { return a.kp - b.kp; });
+    var i;
+    for (i = 0; i < sorted.length; i += 1) {
+      if (sorted[i].approx_boundary_geomagnetic_lat_deg <= absGlat) {
+        return { kp: sorted[i].kp, gScale: sorted[i].g_scale };
+      }
+    }
+    return null;
+  }
+  /* AU-PURE-END */
+
+  var auroraData = null, spaceData = null, placeDetail = null;
+
+  function unavailableCells(parent, reason) {
+    parent.appendChild(el("p", "ss-unavailable cellbox",
+      "Not available right now"));
+    if (reason) {
+      parent.appendChild(el("p", "ss-reason cellbox", reason));
+    }
+  }
+
+  /* ---------- The Sun now ---------- */
+
+  var SS_IMAGE_KEYS = ["aia_193", "aia_304", "hmi_magnetogram"];
+
+  function buildSunPanel(data) {
+    var wrap = el("div", "ss-panel");
+    wrap.appendChild(el("h3", "cellbox", "The Sun now"));
+    var body = el("div", "ss-sun");
+    wrap.appendChild(body);
+
+    if (!data || data.status !== "ok") {
+      unavailableCells(body, data && data.reason);
+      return wrap;
+    }
+    var panels = data.panels || {};
+
+    var sun = panels.sun_images;
+    if (!sun || sun.status !== "ok") {
+      unavailableCells(body, sun && sun.reason);
+    } else {
+      var grid = el("div", "ss-imgcards");
+      SS_IMAGE_KEYS.forEach(function (key) {
+        var img = null;
+        (sun.images || []).forEach(function (candidate) {
+          if (candidate.key === key) img = candidate;
+        });
+        if (!img) return;
+        var card = el("article", "ss-imgcard");
+        var pic = el("img", "ss-sunimg");
+        pic.src = img.canonical_url;
+        pic.alt = img.title + " — " + img.instrument +
+          ", the latest frame published by NASA's Solar Dynamics Observatory";
+        pic.loading = "lazy";
+        card.appendChild(pic);
+        card.appendChild(el("p", "ss-imginst cellbox", img.instrument));
+        card.appendChild(el("p", "ss-imgtitle cellbox", img.title));
+        card.appendChild(el("p", "ss-imgexp cellbox", img.explainer));
+        if (img.published_utc) {
+          card.appendChild(el("p", "ss-imgtime cellbox",
+            "Latest published frame — " + fmtStamp(img.published_utc) + "."));
+        }
+        card.appendChild(el("p", "ss-credit cellbox", img.credit));
+        grid.appendChild(card);
+      });
+      body.appendChild(grid);
+      if (sun.credit) {
+        body.appendChild(el("p", "ss-credit cellbox", sun.credit));
+      }
+    }
+
+    var holes = panels.coronal_holes;
+    if (holes && holes.status === "ok" && holes.note) {
+      var holeBox = el("div", "ss-subpanel");
+      holeBox.appendChild(el("p", "ss-subhead cellbox", "Coronal holes"));
+      holeBox.appendChild(el("p", "ss-note cellbox", holes.note));
+      body.appendChild(holeBox);
+    }
+
+    var strip = el("div", "ss-subpanel");
+    strip.appendChild(el("p", "ss-subhead cellbox", "Sunspots & flares"));
+    var regions = panels.regions;
+    if (!regions || regions.status !== "ok") {
+      unavailableCells(strip, regions && regions.reason);
+    } else {
+      strip.appendChild(el("p", "ss-value cellbox",
+        regions.region_count + " numbered regions · " +
+        regions.total_spots_counted + " spots counted"));
+      strip.appendChild(el("p", "ss-line cellbox",
+        "From SWPC's Solar Region Summary " + regions.srs_number +
+        ", issued " + fmtStamp(regions.issued_utc) + "."));
+      var watch = null;
+      (regions.regions || []).forEach(function (r) {
+        if (!r.flare_probability_percent) return;
+        if (!watch) { watch = r; return; }
+        var a = r.flare_probability_percent, b = watch.flare_probability_percent;
+        if (a.m > b.m || (a.m === b.m && a.c > b.c) ||
+            (a.m === b.m && a.c === b.c && a.x > b.x)) watch = r;
+      });
+      if (watch) {
+        var p = watch.flare_probability_percent;
+        strip.appendChild(el("p", "ss-line cellbox",
+          "Region to watch — AR " + watch.number + " (" + watch.location +
+          ", " + watch.magnetic_type + " magnetic type, " +
+          watch.area_millionths + " millionths of the visible disc): " +
+          "SWPC's chances of a flare from this region in the next " +
+          "24 hours — C-class " + p.c + "% · M-class " + p.m +
+          "% · X-class " + p.x + "%."));
+      }
+      if (regions.probabilities_note) {
+        strip.appendChild(el("p", "ss-note cellbox",
+          regions.probabilities_note));
+      }
+    }
+    var flares = panels.flares;
+    if (!flares || flares.status !== "ok") {
+      unavailableCells(strip, flares && flares.reason);
+    } else {
+      if (flares.xray_flux && flares.xray_flux.current) {
+        strip.appendChild(el("p", "ss-value cellbox",
+          "X-ray flux now: " + flares.xray_flux.current.class));
+        strip.appendChild(el("p", "ss-line cellbox",
+          "GOES X-ray, measured " + fmtStamp(flares.xray_flux.current.time_tag) +
+          ". Highest of the last 6 hours: " +
+          flares.xray_flux.max_6h.class + "."));
+      }
+      var ev = flares.latest && flares.latest.latest_event;
+      if (ev) {
+        strip.appendChild(el("p", "ss-line cellbox",
+          "Latest flare: peaked at " + ev.peak_class + " at " +
+          fmtTime(ev.peak_time) + " (began " + fmtTime(ev.begin_time) +
+          ", ended " + fmtTime(ev.end_time) + ")."));
+      }
+      var rb = flares.radio_blackout_probabilities;
+      if (rb && rb.r1_r2_percent) {
+        var days = Object.keys(rb.r1_r2_percent);
+        var parts = days.map(function (d) {
+          return d + " " + rb.r1_r2_percent[d] + "%";
+        });
+        var parts3 = days.map(function (d) {
+          return d + " " + (rb.r3_or_greater_percent || {})[d] + "%";
+        });
+        strip.appendChild(el("p", "ss-line cellbox",
+          "SWPC's issued radio-blackout chances — R1–R2: " +
+          parts.join(" · ") + "; R3 or stronger: " +
+          parts3.join(" · ") + "."));
+        if (rb.note) {
+          strip.appendChild(el("p", "ss-note cellbox", rb.note));
+        }
+      }
+    }
+    body.appendChild(strip);
+
+    if (data.attribution && data.attribution.swpc) {
+      body.appendChild(el("p", "ss-attribution cellbox",
+        data.attribution.swpc));
+    }
+    if (data.standing_line) {
+      body.appendChild(el("p", "ss-note cellbox", data.standing_line));
+    }
+    return wrap;
+  }
+
+  /* ---------- The pulse ---------- */
+
+  function buildPulsePanel(data) {
+    var wrap = el("div", "ss-panel");
+    wrap.appendChild(el("h3", "cellbox",
+      "The pulse — solar wind on its way in"));
+    var body = el("div", "ss-pulse");
+    wrap.appendChild(body);
+
+    if (!data || data.status !== "ok") {
+      unavailableCells(body, data && data.reason);
+      return wrap;
+    }
+    var sw = data.solar_wind;
+    if (!sw || sw.status !== "ok") {
+      unavailableCells(body, sw && sw.reason);
+      return wrap;
+    }
+    var cells = el("div", "ss-cells");
+    cells.appendChild(el("p", "ss-value cellbox",
+      sw.speed_km_s + " km/s — solar-wind speed"));
+    var mf = sw.magnetic_field || {};
+    if (typeof mf.bz_gsm_nt === "number") {
+      cells.appendChild(el("p", "ss-value cellbox",
+        "Bz " + mf.bz_gsm_nt + " nT — the north–south magnetic field (GSM)"));
+    }
+    if (typeof mf.bt_nt === "number") {
+      cells.appendChild(el("p", "ss-line cellbox",
+        "Total field Bt " + mf.bt_nt + " nT · density " +
+        sw.density_per_cc + " particles per cm³"));
+    }
+    body.appendChild(cells);
+    if (sw.label) {
+      body.appendChild(el("p", "ss-line cellbox",
+        sw.label + " Latest reading measured at the spacecraft at " +
+        fmtTime(mf.measured_at || sw.measured_at) + "."));
+    }
+    if (sw.travel_time &&
+        typeof sw.travel_time.estimate_minutes_at_current_speed === "number") {
+      body.appendChild(el("p", "ss-line cellbox",
+        "At the current speed, that trip takes roughly " +
+        sw.travel_time.estimate_minutes_at_current_speed + " minutes."));
+    }
+    if (sw.travel_time && sw.travel_time.note) {
+      body.appendChild(el("p", "ss-note cellbox", sw.travel_time.note));
+    }
+    if (mf.note) {
+      body.appendChild(el("p", "ss-note cellbox", mf.note));
+    }
+    return wrap;
+  }
+
+  /* ---------- Tonight ---------- */
+
+  function buildTonightPanel(data) {
+    var wrap = el("div", "ss-panel");
+    wrap.appendChild(el("h3", "cellbox",
+      "Tonight — geomagnetic activity & the aurora"));
+    var body = el("div", "ss-tonight");
+    wrap.appendChild(body);
+
+    if (!data || data.status !== "ok") {
+      unavailableCells(body, data && data.reason);
+      return wrap;
+    }
+    var latest = data.latest_kp || {};
+    var top = el("div", "ss-top");
+    var gauge = el("div", "ss-gauge");
+    gauge.innerHTML = auGaugeSVG(latest.band, latest.g_scale);
+    gauge.setAttribute("role", "img");
+    gauge.setAttribute("aria-label",
+      "Geomagnetic activity gauge: " + latest.band);
+    top.appendChild(gauge);
+    var gtext = el("div", "ss-gauge-text");
+    gtext.appendChild(el("p", "ss-band-label cellbox",
+      latest.band || "—"));
+    gtext.appendChild(el("p", "ss-value cellbox",
+      "Kp " + fmtKp(latest.kp) + " — SWPC's latest observed block, " +
+      (latest.label || "") + ", " + (latest.day_label || "") + "."));
+    gtext.appendChild(el("p", "ss-line cellbox",
+      latest.g_scale_name
+        ? latest.g_scale + " — " + latest.g_scale_name + " storm (NOAA's scale)."
+        : "Below storm level on NOAA's scale (G0)."));
+    var peak = data.observed_recent && data.observed_recent.peak_last_24h;
+    if (peak) {
+      gtext.appendChild(el("p", "ss-line cellbox",
+        "Peak of the last 24 hours: Kp " + fmtKp(peak.kp) + " (" +
+        peak.band + "), in the block from " + fmtTime(peak.start_utc) + "."));
+    }
+    top.appendChild(gtext);
+    body.appendChild(top);
+
+    var fc = data.forecast || {};
+    var statusByStart = {};
+    (fc.blocks || []).forEach(function (b) {
+      statusByStart[b.start_utc] = b.status;
+    });
+    body.appendChild(el("p", "ss-subhead cellbox",
+      "SWPC's forecast, in three-hour blocks — the times are the product"));
+    (fc.days || []).forEach(function (day) {
+      body.appendChild(el("p", "ss-dayhead cellbox", day.day_label +
+        " — day peak Kp " + fmtKp(day.max_kp) + " (" + day.max_band + ")"));
+      var grid = el("div", "ss-blocks");
+      (day.blocks || []).forEach(function (b) {
+        var isNow = statusByStart[b.start_utc] === "current";
+        var cell = el("p", "ss-block cellbox" + (isNow ? " ss-now" : ""));
+        cell.setAttribute("data-start", b.start_utc);
+        cell.setAttribute("data-status",
+          statusByStart[b.start_utc] || "");
+        var head = el("span", "ss-block-time", b.label);
+        cell.appendChild(head);
+        cell.appendChild(el("span", "ss-block-line",
+          "Kp " + fmtKp(b.kp) + " · " + b.band +
+          (b.g_scale_name ? " · " + b.g_scale + " " + b.g_scale_name : "") +
+          (isNow ? " · now" : "")));
+        grid.appendChild(cell);
+      });
+      body.appendChild(grid);
+    });
+    if (fc.issued_utc) {
+      body.appendChild(el("p", "ss-line cellbox",
+        (fc.product || "SWPC 3-Day Geomagnetic Forecast") +
+        ", issued " + fmtStamp(fc.issued_utc) + "."));
+    }
+
+    var ov = data.ovation;
+    if (ov && ov.status === "ok") {
+      var where = ov.max_at
+        ? " (at " + Math.abs(ov.max_at.lat_deg) + "°" +
+          (ov.max_at.lat_deg < 0 ? "S" : "N") + ", " +
+          Math.abs(ov.max_at.lon_deg) + "°" +
+          (ov.max_at.lon_deg < 0 ? "W" : "E") + ")"
+        : "";
+      body.appendChild(el("p", "ss-line cellbox",
+        "SWPC's OVATION aurora model, forecast for " +
+        fmtTime(ov.forecast_time) + ": the strongest chance anywhere " +
+        "is " + ov.max_probability_percent + "%" + where + "; " +
+        ov.points_ge_25_percent + " grid points at 25% or more, " +
+        ov.points_ge_50_percent + " at 50% or more."));
+      if (ov.note) {
+        body.appendChild(el("p", "ss-note cellbox", ov.note));
+      }
+    } else if (ov) {
+      unavailableCells(body, ov.reason);
+    }
+
+    var placeBox = el("div", "ss-place");
+    placeBox.id = "sunsky-place";
+    body.appendChild(el("p", "ss-subhead cellbox",
+      "For the place in the weather block"));
+    body.appendChild(placeBox);
+    renderPlaceInto(placeBox);
+
+    if (data.scorecard && data.scorecard.note) {
+      body.appendChild(el("p", "ss-note cellbox", data.scorecard.note));
+    }
+    if (data.attribution) {
+      body.appendChild(el("p", "ss-attribution cellbox", data.attribution));
+    }
+    return wrap;
+  }
+
+  /* ---------- The per-place join ---------- */
+
+  function renderPlaceInto(box) {
+    if (!box) box = document.getElementById("sunsky-place");
+    if (!box) return;
+    box.innerHTML = "";
+    var data = auroraData;
+    if (!placeDetail) {
+      box.appendChild(el("p", "ss-line cellbox",
+        "The place follows the weather block at the top of this " +
+        "page — this panel fills in when a place is on show there."));
+      return;
+    }
+    box.appendChild(el("p", "ss-place-name cellbox",
+      placeDetail.title + (placeDetail.isDefault
+        ? " — the weather block's default place (nothing chosen yet)"
+        : " — the place on show in the weather block")));
+
+    var sun = placeDetail.astro && placeDetail.astro.sun;
+    if (sun && typeof sun.sunset_min === "number") {
+      box.appendChild(el("p", "ss-line cellbox",
+        "Darkness tonight: sunset " + fmtClockMin(sun.sunset_min) +
+        ", properly dark from " + fmtClockMin(sun.civil_dusk_min) +
+        " (end of twilight), sunrise " + fmtClockMin(sun.sunrise_min) +
+        " — the place's own local time" +
+        (placeDetail.tz ? " (" + placeDetail.tz + ")" : "") + "."));
+    } else {
+      box.appendChild(el("p", "ss-line cellbox",
+        "The Sun does not rise or set in the ordinary way on this " +
+        "date at this place, so there is no night window to show."));
+    }
+
+    if (typeof placeDetail.lat !== "number" ||
+        typeof placeDetail.lon !== "number") {
+      box.appendChild(el("p", "ss-line cellbox",
+        "This place carries no coordinates, so its geomagnetic " +
+        "latitude cannot be worked out."));
+      return;
+    }
+    var glat = auGeomagneticLatitude(placeDetail.lat, placeDetail.lon);
+    var absG = Math.abs(glat);
+    box.appendChild(el("p", "ss-line cellbox",
+      "Geomagnetic latitude ≈ " + Math.round(absG) + "°" +
+      (glat < 0 ? "S" : "N") + " — worked out from the place's " +
+      "position by the centred-dipole approximation. Geomagnetic " +
+      "latitude is not map latitude, and it is the one the aurora " +
+      "cares about."));
+
+    if (!data || data.status !== "ok" || !data.latitude_guidance) return;
+    var needed = auKpNeeded(absG, data.latitude_guidance.rows || []);
+    if (needed) {
+      box.appendChild(el("p", "ss-line cellbox",
+        "Rule of thumb: the aurora reaches this latitude at about " +
+        "Kp " + needed.kp + (needed.gScale && needed.gScale !== "G0"
+          ? " (" + needed.gScale + ")" : "") + " or stronger."));
+    } else {
+      box.appendChild(el("p", "ss-line cellbox",
+        "Rule of thumb: even at Kp 9 the oval's boundary stays " +
+        "poleward of this place — only the most extreme storms " +
+        "reach this far."));
+    }
+    var upcoming = (data.forecast.blocks || []).filter(function (b) {
+      return b.status === "current" || b.status === "upcoming";
+    }).slice(0, 8);
+    if (upcoming.length) {
+      var peakKp = Math.max.apply(null, upcoming.map(function (b) {
+        return b.kp;
+      }));
+      var peakBlock = upcoming.filter(function (b) {
+        return b.kp === peakKp;
+      })[0];
+      box.appendChild(el("p", "ss-line cellbox",
+        "SWPC's forecast for the next 24 hours peaks at Kp " +
+        fmtKp(peakKp) + " (" + peakBlock.band + ")."));
+      if (needed) {
+        box.appendChild(el("p", "ss-line cellbox",
+          peakKp >= needed.kp
+            ? "That reaches this place's rule-of-thumb level — if " +
+              "it is dark and the sky is clear, there is a chance."
+            : "That is below this place's rule-of-thumb level — " +
+              "on the forecast, the aurora is unlikely to reach " +
+              "this far in the next 24 hours."));
+      }
+    }
+    if (data.latitude_guidance.caveat) {
+      box.appendChild(el("p", "ss-note cellbox",
+        data.latitude_guidance.caveat));
+    }
+    if (data.honesty_line) {
+      box.appendChild(el("p", "ss-note cellbox", data.honesty_line));
+    }
+  }
+
+  /* ---------- Load & render ---------- */
+
+  function renderSunSky() {
+    var body = document.getElementById("sunsky-body");
+    var status = document.getElementById("sunsky-status");
+    if (!body) return;
+    body.innerHTML = "";
+    body.appendChild(buildSunPanel(spaceData));
+    body.appendChild(buildPulsePanel(auroraData));
+    body.appendChild(buildTonightPanel(auroraData));
+    if (status) {
+      var bits = [];
+      if (spaceData && spaceData.generated_utc) {
+        bits.push("Sun updated " + fmtStamp(spaceData.generated_utc));
+      }
+      if (auroraData && auroraData.generated_utc) {
+        bits.push("night sky updated " + fmtStamp(auroraData.generated_utc));
+      }
+      status.textContent = bits.length
+        ? bits.join(" · ") + "."
+        : "The Sun and night-sky boards could not be loaded.";
+      if (!bits.length) status.classList.add("error");
+      else status.classList.remove("error");
+    }
+  }
+
+  function fetchJson(url) {
+    return fetch(url, { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .catch(function () { return null; });
+  }
+
+  function loadSunSky() {
+    if (!document.getElementById("sunsky-body")) return;
+    placeDetail = window.XieCastPlace || placeDetail;
+    Promise.all([
+      fetchJson("data/space-weather.json"),
+      fetchJson("data/aurora.json")
+    ]).then(function (pair) {
+      spaceData = pair[0];
+      auroraData = pair[1];
+      renderSunSky();
+    });
+  }
+
+  document.addEventListener("xiecast:place", function (event) {
+    placeDetail = event.detail || placeDetail;
+    renderPlaceInto(null);
+  });
+
+  document.addEventListener("DOMContentLoaded", loadSunSky);
 })();
