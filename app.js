@@ -1368,3 +1368,279 @@
 
   document.addEventListener("DOMContentLoaded", initLocalWeather);
 })();
+
+/* ---------------- GB Grid Board ----------------
+ *
+ * Renders data/grid.json: Great Britain's electricity carbon
+ * intensity from NESO's Carbon Intensity API (CC BY 4.0, attributed
+ * on the section). The gauge's band is NESO's OWN index for the half
+ * hour, shown verbatim — the page never re-derives the band from the
+ * number. The scorecard grades NESO's 48-hour forecasts, captured
+ * at issue by the build pipeline, against NESO's settled actuals.
+ * An "unavailable" artefact renders its reason and no figures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function fmtPeriod(fromIso, toIso) {
+    function hm(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return d.toLocaleTimeString("en-GB", {
+        hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+      });
+    }
+    return hm(fromIso) + "\u2013" + hm(toIso) + " UTC";
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  /* GB-PURE-BEGIN — pure string/geometry helpers: no DOM access,
+   * no state. The pipeline's test suite extracts this block and
+   * runs it under node (tests/test_grid_board.py in xie-grid-board).
+   * Keep it DOM-free. */
+
+  // NESO's five index bands, in order, with the gauge colours: a
+  // green-to-red ramp, the strongest colour reserved for Very High.
+  var GB_BANDS = ["very low", "low", "moderate", "high", "very high"];
+  var GB_BAND_WORDS = ["Very low", "Low", "Moderate", "High", "Very high"];
+  var GB_BAND_COLOURS = ["#35c759", "#a6c838", "#ffb224", "#ff7a29", "#ff4040"];
+
+  // The scorer's threshold table (see xie-grid-board/src/neso.py
+  // for provenance). Gauge geometry and scorer use only — the
+  // displayed band is always NESO's own returned index.
+  var GB_BAND_EDGES = [24, 89, 169, 229];
+
+  function gbBandForValue(value) {
+    var i = 0;
+    while (i < GB_BAND_EDGES.length && value > GB_BAND_EDGES[i]) i += 1;
+    return GB_BANDS[i];
+  }
+
+  function gbBandIndex(indexWord) {
+    return GB_BANDS.indexOf(indexWord);
+  }
+
+  function gbPolar(cx, cy, r, angleDeg) {
+    var a = angleDeg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+
+  function gbArcPath(cx, cy, r, a0, a1) {
+    var p0 = gbPolar(cx, cy, r, a0), p1 = gbPolar(cx, cy, r, a1);
+    var large = a0 - a1 > 180 ? 1 : 0;
+    return "M " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A " + r + " " + r + " 0 " + large + " 1 " +
+      p1[0].toFixed(2) + " " + p1[1].toFixed(2);
+  }
+
+  // Needle angle for a band: the centre of its zone (degrees).
+  function gbGaugeAngle(bandIdx) {
+    return 180 - (bandIdx + 0.5) * 36;
+  }
+
+  // The intensity gauge: one smooth semicircular arc of five
+  // contiguous coloured zones with their words along the arc, and a
+  // needle into the zone of NESO's own index for the half hour.
+  function gbGaugeSVG(indexWord) {
+    var band = gbBandIndex(indexWord);
+    if (band < 0) return "";
+    var cx = 118, cy = 112, r = 80, i, a0, a1, lp, tp, bp;
+    var zones = "", labels = "";
+    for (i = 0; i < 5; i += 1) {
+      a0 = 180 - i * 36; a1 = 180 - (i + 1) * 36;
+      zones += '<path class="gb-zone" data-band="' + GB_BANDS[i] + '" d="' +
+        gbArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        GB_BAND_COLOURS[i] + '" stroke-width="17" opacity="' +
+        (i === band ? "1" : "0.35") + '"/>';
+      lp = gbPolar(cx, cy, 99, gbGaugeAngle(i));
+      labels += '<text class="gb-zone-word" x="' + lp[0].toFixed(1) +
+        '" y="' + (lp[1] - 2).toFixed(1) +
+        '" text-anchor="middle" font-size="9.5" fill="' +
+        (i === band ? "#e9f2fd" : "#5f7392") + '">' +
+        GB_BAND_WORDS[i] + "</text>";
+    }
+    tp = gbPolar(cx, cy, 58, gbGaugeAngle(band));
+    bp = gbPolar(cx, cy, -13, gbGaugeAngle(band));
+    return '<svg viewBox="0 0 236 128" role="img" aria-label="Carbon intensity gauge: ' +
+      GB_BAND_WORDS[band] + '">' + zones + labels +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#0d1628" stroke="#e9f2fd" stroke-width="2.5"/>' +
+      "</svg>";
+  }
+
+  var GB_FUEL_COLOURS = {
+    wind: "#3aa7ff", solar: "#ffb224", hydro: "#6fd2ff",
+    nuclear: "#b48cff", biomass: "#7bc47f", gas: "#ff9040",
+    coal: "#9aa3ad", imports: "#5f7392", other: "#44597c"
+  };
+
+  function gbFuelColour(fuel) {
+    return GB_FUEL_COLOURS[fuel] || "#44597c";
+  }
+
+  // The generation mix as one stacked horizontal bar; the numbers
+  // are printed beneath it in the legend rows the renderer adds.
+  function gbMixBarSVG(fuels) {
+    var x = 0, segs = "";
+    fuels.forEach(function (f) {
+      var w = Math.max(0, Math.min(100 - x, f.perc));
+      if (w > 0.05) {
+        segs += '<rect x="' + x.toFixed(2) + '" y="0" width="' +
+          w.toFixed(2) + '" height="14" fill="' + gbFuelColour(f.fuel) + '"/>';
+      }
+      x += f.perc;
+    });
+    return '<svg viewBox="0 0 100 14" preserveAspectRatio="none" ' +
+      'class="gb-mixbar" role="img" aria-label="Generation mix bar">' +
+      segs + "</svg>";
+  }
+
+  /* GB-PURE-END */
+
+  function buildScorecard(sc) {
+    var box = el("div", "gb-scorecard");
+    box.appendChild(el("h3", null, "The scorecard \u2014 NESO\u2019s forecasts, graded"));
+    if (sc.status === "scored" && sc.summary) {
+      var s = sc.summary;
+      var rows = [
+        ["Half hours graded", String(s.n_half_hours)],
+        ["Typical error (mean absolute)", s.mean_abs_error_gco2 + " gCO\u2082/kWh"],
+        ["Bias (forecast \u2212 actual)", s.mean_error_gco2 + " gCO\u2082/kWh"],
+        ["Root mean square error", s.rmse_gco2 + " gCO\u2082/kWh"],
+        ["Same band as the actual", s.band_agreement_pct + "%"]
+      ];
+      var table = el("div", "gb-metrics");
+      rows.forEach(function (row) {
+        var r = el("p", "gb-metric");
+        r.appendChild(el("span", "gb-metric-label", row[0] + ": "));
+        r.appendChild(el("strong", null, row[1]));
+        table.appendChild(r);
+      });
+      box.appendChild(table);
+      box.appendChild(el("p", "gb-score-note",
+        "Graded window: " + fmtPeriod(s.first_from, s.last_to) + ". " + sc.note));
+    } else {
+      box.appendChild(el("p", "gb-score-note", sc.note));
+      if (sc.latest_capture_utc) {
+        box.appendChild(el("p", "gb-score-note",
+          "First capture: " + fmtStamp(sc.latest_capture_utc) +
+          " \u00b7 forecasts frozen for " +
+          fmtPeriod(sc.captured_window.first_from, sc.captured_window.last_to) +
+          (sc.chain_verified ? " \u00b7 capture chain verified" : "") + "."));
+      }
+    }
+    return box;
+  }
+
+  function renderGrid(data) {
+    var status = document.getElementById("grid-status");
+    var body = document.getElementById("grid-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    if (data.status !== "ok") {
+      body.appendChild(el("p", "gb-unavailable", "Not available right now"));
+      if (data.reason) {
+        body.appendChild(el("p", "gb-reason", data.reason));
+      }
+      if (status) {
+        status.textContent = "The grid board could not be built from " +
+          "the latest NESO data. Nothing stale is shown in its place.";
+        status.classList.add("error");
+      }
+    } else {
+      var c = data.current;
+      var top = el("div", "gb-top");
+      var gauge = el("div", "gb-gauge");
+      gauge.innerHTML = gbGaugeSVG(c.index);
+      top.appendChild(gauge);
+      var gtext = el("div", "gb-gauge-text");
+      var bandWord = GB_BAND_WORDS[gbBandIndex(c.index)] || c.index;
+      gtext.appendChild(el("p", "gb-band-label", bandWord));
+      gtext.appendChild(el("p", "gb-value", c.value_label));
+      gtext.appendChild(el("p", "gb-kind",
+        (c.value_kind === "actual"
+          ? "NESO\u2019s settled actual for "
+          : "NESO\u2019s forecast for ") +
+        fmtPeriod(c.from, c.to) +
+        (c.value_kind === "actual" ? "."
+          : "; the actual settles later.")));
+      if (data.latest_actual) {
+        gtext.appendChild(el("p", "gb-kind",
+          "Most recent settled actual: " + data.latest_actual.actual +
+          " gCO\u2082/kWh (" +
+          fmtPeriod(data.latest_actual.from, data.latest_actual.to) + ")."));
+      }
+      top.appendChild(gtext);
+      body.appendChild(top);
+
+      var mixBox = el("div", "gb-mix");
+      mixBox.appendChild(el("h3", null,
+        "Generation mix \u2014 " + fmtPeriod(data.mix.from, data.mix.to)));
+      var bar = el("div", "gb-mixbar-wrap");
+      bar.innerHTML = gbMixBarSVG(data.mix.fuels);
+      mixBox.appendChild(bar);
+      var legend = el("div", "gb-legend");
+      data.mix.fuels.forEach(function (f) {
+        var row = el("p", "gb-legend-row");
+        var sw = el("span", "gb-swatch");
+        sw.style.background = gbFuelColour(f.fuel);
+        row.appendChild(sw);
+        row.appendChild(el("span", "gb-fuel-name",
+          f.fuel.charAt(0).toUpperCase() + f.fuel.slice(1)));
+        row.appendChild(el("strong", "gb-fuel-perc", f.perc + "%"));
+        legend.appendChild(row);
+      });
+      mixBox.appendChild(legend);
+      body.appendChild(mixBox);
+
+      body.appendChild(buildScorecard(data.scorecard));
+
+      if (status) {
+        status.textContent = "Updated " + fmtStamp(data.generated_utc) + ".";
+        status.classList.remove("error");
+      }
+    }
+
+    if (data.attribution) {
+      body.appendChild(el("p", "gb-attribution", data.attribution));
+    }
+  }
+
+  function loadGrid() {
+    var status = document.getElementById("grid-status");
+    if (!document.getElementById("grid-body")) return;
+    fetch("data/grid.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderGrid)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Grid data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadGrid);
+})();

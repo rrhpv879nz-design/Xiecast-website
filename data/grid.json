@@ -1,0 +1,84 @@
+{
+  "board": "XieCast GB Grid Board",
+  "register": "Measured, and scored in the open.",
+  "generated_utc": "2026-12-12T10:36:44Z",
+  "status": "ok",
+  "source": "NESO Carbon Intensity API (Great Britain, national)",
+  "attribution": "Data: National Energy System Operator (NESO) Carbon Intensity API, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). XieCast is not affiliated with or endorsed by NESO.",
+  "method": "Carbon intensity of Great Britain's electricity, in grams of CO2 per kilowatt hour, from NESO's Carbon Intensity API. The band is NESO's own index for the half hour, shown verbatim. The current half hour is NESO's forecast until NESO settles its actual; the most recent settled actual is shown beside it. Separately, XieCast captures NESO's 48-hour forecast at the moment it is issued and grades it against NESO's own settled actuals — the scorecard below is that grading, and it only ever grades forecasts we captured before the fact.",
+  "current": {
+    "from": "2026-12-12T10:00Z",
+    "to": "2026-12-12T10:30Z",
+    "forecast": 202,
+    "actual": null,
+    "value": 202,
+    "value_kind": "forecast",
+    "value_label": "202 gCO₂/kWh",
+    "index": "high",
+    "gauge_band": "high",
+    "band_check": "agrees"
+  },
+  "latest_actual": {
+    "from": "2026-12-12T07:30Z",
+    "to": "2026-12-12T08:00Z",
+    "actual": 209
+  },
+  "mix": {
+    "from": "2026-12-12T10:00Z",
+    "to": "2026-12-12T10:30Z",
+    "fuels": [
+      {
+        "fuel": "gas",
+        "perc": 46.9
+      },
+      {
+        "fuel": "wind",
+        "perc": 26.0
+      },
+      {
+        "fuel": "nuclear",
+        "perc": 11.5
+      },
+      {
+        "fuel": "biomass",
+        "perc": 9.3
+      },
+      {
+        "fuel": "imports",
+        "perc": 6.3
+      },
+      {
+        "fuel": "coal",
+        "perc": 0.0
+      },
+      {
+        "fuel": "hydro",
+        "perc": 0.0
+      },
+      {
+        "fuel": "other",
+        "perc": 0.0
+      },
+      {
+        "fuel": "solar",
+        "perc": 0.0
+      }
+    ]
+  },
+  "scorecard": {
+    "status": "scoring_pending",
+    "note": "Scoring begins with our first captured forecasts. We capture NESO's 48-hour forecast at issue, frozen and hash-chained, and grade it against NESO's own settled actuals once they exist — no settled comparisons yet.",
+    "summary": null,
+    "captures": 1,
+    "chain_entries": 1,
+    "chain_verified": true,
+    "latest_capture_utc": "2026-12-12T10:36:39Z",
+    "captured_window": {
+      "first_from": "2026-12-12T10:30Z",
+      "last_to": "2026-12-14T09:30Z"
+    }
+  },
+  "build_notes": {
+    "capture": "capture seq 1 at 2026-12-12T10:36:39Z"
+  }
+}
