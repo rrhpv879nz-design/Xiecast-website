@@ -1,0 +1,853 @@
+{
+  "status": "ok",
+  "generated_utc": "2026-12-12T17:34:41Z",
+  "fetched_utc": "2026-12-12T17:34:41Z",
+  "source": "DexScreener public API (keyless) + a direct Ethereum chain read via public RPC",
+  "credit": "DEX flow data via DexScreener",
+  "credit_link": "https://dexscreener.com",
+  "honesty_line": "Flow, not a book. This panel shows decentralised-exchange flow \u2014 buys, sells, volume and pool liquidity read from public chain data. An automated-market-maker pool has no order book: there are no bids and offers waiting in a queue, only a pool holding the two tokens and a pricing curve that moves with every trade. Nothing here is a centralised exchange's order book, and nothing here is live to the second \u2014 every snapshot carries its fetch time.",
+  "cadence": {
+    "target_seconds": 45,
+    "line": "Built to refresh about every 30\u201360 seconds. The fetch time above is the moment this snapshot was taken; between refreshes the chain has moved on, and the panel never pretends otherwise."
+  },
+  "rights_note": "DexScreener's API Terms (\u00a74) grant commercial use of the API services. Two conditions bind this panel: no product whose primary purpose competes directly with DexScreener (\u00a71) \u2014 XieCast is a scored-probability board, not a DEX screener \u2014 and the API itself is never made available to third parties (\u00a72): selected values are displayed inside XieCast's own product, the raw API is never proxied or re-served, and the pipeline's raw response cache is private build evidence, never published. Access is revocable at will (\u00a75), so the builder fails closed if the API stops answering. The chain leg reads public chain data via public RPC endpoints, within their fair use: nine small calls per build, no polling inside a build.",
+  "licence_checklist": [
+    {
+      "condition": "Commercial use permitted (DexScreener API Terms \u00a74)",
+      "state": "met",
+      "how": "Terms read first-hand 2026-12-13 (RESEARCH-FREE-ROUTES.md \u00a73.1): 'The API Services may be used for both non-commercial and commercial purposes.'"
+    },
+    {
+      "condition": "No product whose primary purpose competes directly with DexScreener (\u00a71)",
+      "state": "met",
+      "how": "XieCast is a scored-probability publishing board; the DEX flow panel is one panel inside it. XieCast offers no DEX screener product."
+    },
+    {
+      "condition": "The API itself never made available to third parties \u2014 no proxying or re-serving (\u00a72)",
+      "state": "met",
+      "how": "The published artefact carries selected values (prices, counts, volumes, liquidity) inside XieCast's own pages. Raw API responses are held only in the pipeline's private build cache (data/raw/) as build evidence and are never published or served."
+    },
+    {
+      "condition": "Access revocable at will (\u00a75) \u2014 no continuity promise",
+      "state": "accepted",
+      "how": "The builder fails closed: if the API stops answering, the panel publishes its reason and no figures, and keeps any previous artefact byte-for-byte with its own fetch stamp."
+    },
+    {
+      "condition": "Attribution",
+      "state": "met",
+      "how": "Not required by the terms; credited anyway, per house style: 'DEX flow data via DexScreener', linked, on the panel and in the artefact."
+    },
+    {
+      "condition": "Chain leg: public RPC fair use",
+      "state": "met",
+      "how": "Nine small eth_call/block calls per build, rotated across three public endpoints, no polling loop inside a build; the panel's refresh cadence (~30\u201360 s) is the build cadence, not an RPC hammer."
+    }
+  ],
+  "selection_note": "One DexScreener call per spotlight token (the multi-address form caps its response at 30 pairs in total, measured at first build); the calls returned 270 pairs, 270 parsed, of which 164 survive the scope rule (a pair counts only if it involves a spotlight token on that token's own chain \u2014 fork-chain copies of the same contract address are excluded). BTC and ETH lead with their highest-24h-volume Ethereum pair each; the table ranks the twelve highest-24h-volume pairs across the whole fetched set. Buy share is XieCast arithmetic (buys as a share of counted buys+sells), labelled as ours wherever it prints.",
+  "fetch_notes": [],
+  "spotlight": [
+    {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pair_address": "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e",
+      "url": "https://dexscreener.com/ethereum/0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e",
+      "base": {
+        "symbol": "WBTC",
+        "name": "Wrapped BTC",
+        "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      },
+      "quote": {
+        "symbol": "ETH",
+        "name": "Ether",
+        "address": "0x0000000000000000000000000000000000000000"
+      },
+      "price_usd": 47913.47,
+      "price_native": 32.7087,
+      "txns": {
+        "m5": {
+          "buys": 5,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 5,
+          "sells": 22
+        },
+        "h6": {
+          "buys": 82,
+          "sells": 102
+        },
+        "h24": {
+          "buys": 251,
+          "sells": 356
+        }
+      },
+      "volume_usd": {
+        "m5": 16615.95,
+        "h1": 134884.2,
+        "h6": 1447021.56,
+        "h24": 4979755.02
+      },
+      "liquidity_usd": 27686957.96,
+      "fdv": 5628927765.0,
+      "market_cap": 5628927765.0,
+      "price_change_pct": {
+        "m5": 0.07,
+        "h1": -0.63,
+        "h6": 0.37,
+        "h24": 2.3
+      },
+      "pair_created_at": 1738616291000,
+      "buy_share_h24_pct": 41.4,
+      "buy_share_h1_pct": 18.5,
+      "label": "BTC",
+      "token": "Wrapped Bitcoin (WBTC)",
+      "status": "ok"
+    },
+    {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pair_address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+      "url": "https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+      "base": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      },
+      "quote": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "price_usd": 1464.42,
+      "price_native": 1464.423,
+      "txns": {
+        "m5": {
+          "buys": 12,
+          "sells": 3
+        },
+        "h1": {
+          "buys": 107,
+          "sells": 65
+        },
+        "h6": {
+          "buys": 537,
+          "sells": 597
+        },
+        "h24": {
+          "buys": 2107,
+          "sells": 2391
+        }
+      },
+      "volume_usd": {
+        "m5": 29503.99,
+        "h1": 1325546.91,
+        "h6": 5527986.94,
+        "h24": 20006590.43
+      },
+      "liquidity_usd": 55242026.66,
+      "fdv": 3198123058.0,
+      "market_cap": 3198123058.0,
+      "price_change_pct": {
+        "m5": 0.06,
+        "h1": -0.35,
+        "h6": 0.05,
+        "h24": 1.69
+      },
+      "pair_created_at": 1620250931000,
+      "buy_share_h24_pct": 46.8,
+      "buy_share_h1_pct": 62.2,
+      "label": "ETH",
+      "token": "Wrapped Ether (WETH)",
+      "status": "ok"
+    }
+  ],
+  "top_pairs": [
+    {
+      "chain": "base",
+      "dex": "aero",
+      "pair_address": "0xeC3c3755b9DED4a2960ef50C9b48C1694CE274C2",
+      "url": "https://dexscreener.com/base/0xec3c3755b9ded4a2960ef50c9b48c1694ce274c2",
+      "base": {
+        "symbol": "cbBTC",
+        "name": "Coinbase Wrapped BTC",
+        "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      },
+      "quote": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0x4200000000000000000000000000000000000006"
+      },
+      "price_usd": 47895.36,
+      "price_native": 32.7315,
+      "txns": {
+        "m5": {
+          "buys": 56,
+          "sells": 34
+        },
+        "h1": {
+          "buys": 726,
+          "sells": 754
+        },
+        "h6": {
+          "buys": 3834,
+          "sells": 3812
+        },
+        "h24": {
+          "buys": 16190,
+          "sells": 16499
+        }
+      },
+      "volume_usd": {
+        "m5": 343811.31,
+        "h1": 6058748.71,
+        "h6": 30159999.99,
+        "h24": 122524454.8
+      },
+      "liquidity_usd": 6335521.77,
+      "fdv": 2322865139.0,
+      "market_cap": 2322865139.0,
+      "price_change_pct": {
+        "m5": 0.05,
+        "h1": -0.7,
+        "h6": 0.43,
+        "h24": 2.37
+      },
+      "pair_created_at": null,
+      "buy_share_h24_pct": 49.5,
+      "buy_share_h1_pct": 49.1,
+      "rank": 1
+    },
+    {
+      "chain": "ethereum",
+      "dex": "0x32CE36F6eA8d97f9fC19Aab83b9c6D2F52D74470",
+      "pair_address": "0x974af8c3D9e37673993265A244cA5EA86547A680",
+      "url": "https://dexscreener.com/ethereum/0x974af8c3d9e37673993265a244ca5ea86547a680",
+      "base": {
+        "symbol": "DAI",
+        "name": "Dai Stablecoin",
+        "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      },
+      "quote": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "price_usd": 1.0057,
+      "price_native": 1.005761,
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 1,
+          "sells": 1
+        }
+      },
+      "volume_usd": {
+        "m5": null,
+        "h1": null,
+        "h6": null,
+        "h24": 66490731.8
+      },
+      "liquidity_usd": 66490700.78,
+      "fdv": 4236755868.0,
+      "market_cap": 4236755868.0,
+      "price_change_pct": {
+        "m5": null,
+        "h1": null,
+        "h6": null,
+        "h24": -15.49
+      },
+      "pair_created_at": 1606535699000,
+      "buy_share_h24_pct": 50.0,
+      "buy_share_h1_pct": null,
+      "rank": 2
+    },
+    {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pair_address": "0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634",
+      "url": "https://dexscreener.com/ethereum/0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634",
+      "base": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "quote": {
+        "symbol": "USDT",
+        "name": "Tether USD",
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "price_usd": 1.00038,
+      "price_native": 1.0003847,
+      "txns": {
+        "m5": {
+          "buys": 1,
+          "sells": 5
+        },
+        "h1": {
+          "buys": 40,
+          "sells": 35
+        },
+        "h6": {
+          "buys": 255,
+          "sells": 198
+        },
+        "h24": {
+          "buys": 1179,
+          "sells": 1152
+        }
+      },
+      "volume_usd": {
+        "m5": 6372.57,
+        "h1": 2444605.64,
+        "h6": 4256119.59,
+        "h24": 56306687.15
+      },
+      "liquidity_usd": 3209346.79,
+      "fdv": 46508104805.0,
+      "market_cap": 69574539739.0,
+      "price_change_pct": {
+        "m5": null,
+        "h1": null,
+        "h6": null,
+        "h24": -0.03
+      },
+      "pair_created_at": 1789051187000,
+      "buy_share_h24_pct": 50.6,
+      "buy_share_h1_pct": 53.3,
+      "rank": 3
+    },
+    {
+      "chain": "base",
+      "dex": "aero",
+      "pair_address": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+      "url": "https://dexscreener.com/base/0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+      "base": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0x4200000000000000000000000000000000000006"
+      },
+      "quote": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      "price_usd": 1464.33,
+      "price_native": 1464.3337,
+      "txns": {
+        "m5": {
+          "buys": 27,
+          "sells": 9
+        },
+        "h1": {
+          "buys": 245,
+          "sells": 305
+        },
+        "h6": {
+          "buys": 1808,
+          "sells": 1781
+        },
+        "h24": {
+          "buys": 6929,
+          "sells": 6529
+        }
+      },
+      "volume_usd": {
+        "m5": 98804.8,
+        "h1": 1954498.73,
+        "h6": 11525072.41,
+        "h24": 41726427.95
+      },
+      "liquidity_usd": 8097479.97,
+      "fdv": 419538051.0,
+      "market_cap": 419538051.0,
+      "price_change_pct": {
+        "m5": 0.05,
+        "h1": -0.36,
+        "h6": 0.04,
+        "h24": 1.7
+      },
+      "pair_created_at": null,
+      "buy_share_h24_pct": 51.5,
+      "buy_share_h1_pct": 44.5,
+      "rank": 4
+    },
+    {
+      "chain": "ethereum",
+      "dex": "0x956920F97690Bdd76a6a10C7ba931DEC14f61169",
+      "pair_address": "0xdCF7612fcA2093a607e797238f47f804eCa25728",
+      "url": "https://dexscreener.com/ethereum/0xdcf7612fca2093a607e797238f47f804eca25728",
+      "base": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "quote": {
+        "symbol": "USDT",
+        "name": "Tether USD",
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "price_usd": 1.00038,
+      "price_native": 1.0003825,
+      "txns": {
+        "m5": {
+          "buys": 3,
+          "sells": 2
+        },
+        "h1": {
+          "buys": 49,
+          "sells": 41
+        },
+        "h6": {
+          "buys": 447,
+          "sells": 339
+        },
+        "h24": {
+          "buys": 1488,
+          "sells": 1276
+        }
+      },
+      "volume_usd": {
+        "m5": 4016.24,
+        "h1": 1493867.61,
+        "h6": 8606516.91,
+        "h24": 39260690.0
+      },
+      "liquidity_usd": 444472.77,
+      "fdv": 46664477853.0,
+      "market_cap": 69574385008.0,
+      "price_change_pct": {
+        "m5": null,
+        "h1": null,
+        "h6": null,
+        "h24": -0.03
+      },
+      "pair_created_at": 1792748507000,
+      "buy_share_h24_pct": 53.8,
+      "buy_share_h1_pct": 54.4,
+      "rank": 5
+    },
+    {
+      "chain": "base",
+      "dex": "aero",
+      "pair_address": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+      "url": "https://dexscreener.com/base/0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+      "base": {
+        "symbol": "cbBTC",
+        "name": "Coinbase Wrapped BTC",
+        "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      },
+      "quote": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      "price_usd": 47931.9,
+      "price_native": 47931.9063,
+      "txns": {
+        "m5": {
+          "buys": 35,
+          "sells": 27
+        },
+        "h1": {
+          "buys": 394,
+          "sells": 403
+        },
+        "h6": {
+          "buys": 2348,
+          "sells": 2268
+        },
+        "h24": {
+          "buys": 9359,
+          "sells": 8935
+        }
+      },
+      "volume_usd": {
+        "m5": 115911.51,
+        "h1": 1615938.46,
+        "h6": 8007768.81,
+        "h24": 31186886.71
+      },
+      "liquidity_usd": 4640814.62,
+      "fdv": 2324637294.0,
+      "market_cap": 2324637294.0,
+      "price_change_pct": {
+        "m5": 0.15,
+        "h1": -0.49,
+        "h6": 0.44,
+        "h24": 2.47
+      },
+      "pair_created_at": null,
+      "buy_share_h24_pct": 51.2,
+      "buy_share_h1_pct": 49.4,
+      "rank": 6
+    },
+    {
+      "chain": "solana",
+      "dex": "orca",
+      "pair_address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "url": "https://dexscreener.com/solana/czfq3xzzdmsdgduyrnltrhgc47cxcztlg4crryfu44ze",
+      "base": {
+        "symbol": "SOL",
+        "name": "Wrapped SOL",
+        "address": "So11111111111111111111111111111111111111112"
+      },
+      "quote": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      "price_usd": 57.72,
+      "price_native": 57.7246,
+      "txns": {
+        "m5": {
+          "buys": 80,
+          "sells": 71
+        },
+        "h1": {
+          "buys": 951,
+          "sells": 766
+        },
+        "h6": {
+          "buys": 5002,
+          "sells": 5413
+        },
+        "h24": {
+          "buys": 23528,
+          "sells": 23701
+        }
+      },
+      "volume_usd": {
+        "m5": 90377.8,
+        "h1": 747524.35,
+        "h6": 4614467.66,
+        "h24": 29780033.69
+      },
+      "liquidity_usd": 14236375.23,
+      "fdv": null,
+      "market_cap": null,
+      "price_change_pct": {
+        "m5": -0.04,
+        "h1": -0.38,
+        "h6": -0.42,
+        "h24": 1.94
+      },
+      "pair_created_at": 1688106058000,
+      "buy_share_h24_pct": 49.8,
+      "buy_share_h1_pct": 55.4,
+      "rank": 7
+    },
+    {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pair_address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+      "url": "https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+      "base": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      },
+      "quote": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "price_usd": 1464.42,
+      "price_native": 1464.423,
+      "txns": {
+        "m5": {
+          "buys": 12,
+          "sells": 3
+        },
+        "h1": {
+          "buys": 107,
+          "sells": 65
+        },
+        "h6": {
+          "buys": 537,
+          "sells": 597
+        },
+        "h24": {
+          "buys": 2107,
+          "sells": 2391
+        }
+      },
+      "volume_usd": {
+        "m5": 29503.99,
+        "h1": 1325546.91,
+        "h6": 5527986.94,
+        "h24": 20006590.43
+      },
+      "liquidity_usd": 55242026.66,
+      "fdv": 3198123058.0,
+      "market_cap": 3198123058.0,
+      "price_change_pct": {
+        "m5": 0.06,
+        "h1": -0.35,
+        "h6": 0.05,
+        "h24": 1.69
+      },
+      "pair_created_at": 1620250931000,
+      "buy_share_h24_pct": 46.8,
+      "buy_share_h1_pct": 62.2,
+      "rank": 8
+    },
+    {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pair_address": "0x11b815efB8f581194ae79006d24E0d814B7697F6",
+      "url": "https://dexscreener.com/ethereum/0x11b815efb8f581194ae79006d24e0d814b7697f6",
+      "base": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      },
+      "quote": {
+        "symbol": "USDT",
+        "name": "Tether USD",
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "price_usd": 1465.042,
+      "price_native": 1465.04288,
+      "txns": {
+        "m5": {
+          "buys": 10,
+          "sells": 1
+        },
+        "h1": {
+          "buys": 94,
+          "sells": 66
+        },
+        "h6": {
+          "buys": 620,
+          "sells": 464
+        },
+        "h24": {
+          "buys": 2360,
+          "sells": 2040
+        }
+      },
+      "volume_usd": {
+        "m5": 32695.65,
+        "h1": 420943.92,
+        "h6": 4028880.27,
+        "h24": 19961416.63
+      },
+      "liquidity_usd": 12818003.42,
+      "fdv": 3199476690.0,
+      "market_cap": 3199476690.0,
+      "price_change_pct": {
+        "m5": 0.06,
+        "h1": -0.34,
+        "h6": 0.05,
+        "h24": 1.65
+      },
+      "pair_created_at": 1620251172000,
+      "buy_share_h24_pct": 53.6,
+      "buy_share_h1_pct": 58.8,
+      "rank": 9
+    },
+    {
+      "chain": "ethereum",
+      "dex": "uniswap",
+      "pair_address": "0x0fb0e40cec3bb23e13abc585958a93c796fbea56955e19a23727a716a0423239",
+      "url": "https://dexscreener.com/ethereum/0x0fb0e40cec3bb23e13abc585958a93c796fbea56955e19a23727a716a0423239",
+      "base": {
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "quote": {
+        "symbol": "USDT",
+        "name": "Tether USD",
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "price_usd": 1.00038,
+      "price_native": 1.0003807,
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 2
+        },
+        "h1": {
+          "buys": 46,
+          "sells": 30
+        },
+        "h6": {
+          "buys": 362,
+          "sells": 235
+        },
+        "h24": {
+          "buys": 1346,
+          "sells": 1164
+        }
+      },
+      "volume_usd": {
+        "m5": 241.95,
+        "h1": 134667.01,
+        "h6": 661465.83,
+        "h24": 19635408.79
+      },
+      "liquidity_usd": 2564725.97,
+      "fdv": 46507919226.0,
+      "market_cap": 69574262120.0,
+      "price_change_pct": {
+        "m5": null,
+        "h1": null,
+        "h6": null,
+        "h24": -0.03
+      },
+      "pair_created_at": 1747108055000,
+      "buy_share_h24_pct": 53.6,
+      "buy_share_h1_pct": 60.5,
+      "rank": 10
+    },
+    {
+      "chain": "base",
+      "dex": "uniswap",
+      "pair_address": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+      "url": "https://dexscreener.com/base/0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+      "base": {
+        "symbol": "cbBTC",
+        "name": "Coinbase Wrapped BTC",
+        "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      },
+      "quote": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0x4200000000000000000000000000000000000006"
+      },
+      "price_usd": 47876.24,
+      "price_native": 32.7184,
+      "txns": {
+        "m5": {
+          "buys": 32,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 66,
+          "sells": 72
+        },
+        "h6": {
+          "buys": 535,
+          "sells": 336
+        },
+        "h24": {
+          "buys": 3610,
+          "sells": 2383
+        }
+      },
+      "volume_usd": {
+        "m5": 114207.82,
+        "h1": 860406.67,
+        "h6": 4327108.47,
+        "h24": 17477787.68
+      },
+      "liquidity_usd": 21760394.45,
+      "fdv": 2321937706.0,
+      "market_cap": 2321937706.0,
+      "price_change_pct": {
+        "m5": 0.01,
+        "h1": -0.71,
+        "h6": 0.36,
+        "h24": 2.34
+      },
+      "pair_created_at": 1726241063000,
+      "buy_share_h24_pct": 60.2,
+      "buy_share_h1_pct": 47.8,
+      "rank": 11
+    },
+    {
+      "chain": "ethereum",
+      "dex": "aero",
+      "pair_address": "0xBa9abfDFB7c28E232d853d85c619e4248971AA31",
+      "url": "https://dexscreener.com/ethereum/0xba9abfdfb7c28e232d853d85c619e4248971aa31",
+      "base": {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      },
+      "quote": {
+        "symbol": "USDT",
+        "name": "Tether USD",
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "price_usd": 1465.017,
+      "price_native": 1465.01779,
+      "txns": {
+        "m5": {
+          "buys": 8,
+          "sells": 7
+        },
+        "h1": {
+          "buys": 93,
+          "sells": 98
+        },
+        "h6": {
+          "buys": 561,
+          "sells": 539
+        },
+        "h24": {
+          "buys": 2090,
+          "sells": 1962
+        }
+      },
+      "volume_usd": {
+        "m5": 65186.45,
+        "h1": 686396.97,
+        "h6": 4355162.72,
+        "h24": 17237336.74
+      },
+      "liquidity_usd": 1055359.49,
+      "fdv": 3199421905.0,
+      "market_cap": 3199421905.0,
+      "price_change_pct": {
+        "m5": 0.04,
+        "h1": -0.33,
+        "h6": 0.03,
+        "h24": 1.64
+      },
+      "pair_created_at": null,
+      "buy_share_h24_pct": 51.6,
+      "buy_share_h1_pct": 48.7,
+      "rank": 12
+    }
+  ],
+  "chain_leg": {
+    "status": "ok",
+    "chain": "ethereum",
+    "pool_label": "Uniswap v3 pool (Ethereum)",
+    "pool_address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "block_number": 26615684,
+    "block_time_utc": "2026-12-12T17:34:47Z",
+    "token0": {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "decimals": 6
+    },
+    "token1": {
+      "symbol": "WETH",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "decimals": 18
+    },
+    "sqrt_price_x96": "2070350955203573012751313541350475",
+    "tick": 203428,
+    "liquidity_raw": "1411600452426856026",
+    "fee_pct": 0.05,
+    "price_token0_in_token1": 0.0006828554416361232,
+    "price_token1_in_token0": 1464.4387948406734,
+    "price_note": "XieCast arithmetic on the chain's own slot0: (sqrtPriceX96 / 2^96)^2, adjusted for the two tokens' decimals. It is the pool's spot price at the block shown \u2014 the price a trade at that moment would have started from, before slippage.",
+    "source_line": "Read directly from the Ethereum chain via public RPC endpoints \u2014 no aggregator, no intermediary's figures. Pool state is public chain data."
+  },
+  "build_seconds": 39.31
+}

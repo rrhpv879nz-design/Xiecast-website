@@ -3845,7 +3845,7 @@
 (function () {
   "use strict";
 
-  var CITIES = ["amsterdam", "berlin", "toronto", "madrid", "newyork", "paris", "sydney", "washington"];
+  var CITIES = ["amsterdam", "berlin", "toronto", "madrid", "newyork", "paris", "sydney", "washington", "boston", "singapore", "hongkong", "sanfrancisco", "vienna", "barcelona"];
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -4295,4 +4295,1048 @@
   document.addEventListener("DOMContentLoaded", function () {
     CITIES.forEach(loadCity);
   });
+})();
+
+/* ---------------- The Crypto Board ----------------
+ *
+ * Renders the crypto artefact — data/crypto/manifest.json plus
+ * its universe coin shards (data/crypto/coins-N.json), split for
+ * the push route's size limits and reassembled by the loader:
+ * the full CoinGecko universe as a
+ * credited snapshot — BTC/ETH spotlight, the global market
+ * figures, every token the markets endpoint returns (searchable,
+ * paginated, each row carrying its own 7-day sparkline and
+ * opening a per-token chart view), the Layer 0 cross-market
+ * legs (Treasury par yield curve rates; ECB fixings with their
+ * source line and caveat; gold absent with its reason — no
+ * dollar index of any kind), and the indicator layer in the
+ * only states the frozen spec allows at launch: everything
+ * DISPLAY-ONLY or BUILDING, no values and no probabilities
+ * before the forward journal can back them, claims showing
+ * their settled counts against their frozen floors. The
+ * verbatim credit "Data provided by CoinGecko" prints with
+ * its link, and the artefact's snapshot honesty line prints
+ * verbatim. An "unavailable" artefact renders its reason and
+ * no figures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  var CB = { data: null, query: "", page: 1, perPage: 50, selected: null };
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtPrice(v) {
+    if (v === null || v === undefined) return "\u2014";
+    if (v >= 1) {
+      return "$" + Number(v).toLocaleString("en-GB", {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+    }
+    if (v === 0) return "$0";
+    return "$" + String(Number(Number(v).toPrecision(4)));
+  }
+
+  function fmtPct(v) {
+    if (v === null || v === undefined) return "\u2014";
+    return (v >= 0 ? "+" : "") + Number(v).toFixed(2) + "%";
+  }
+
+  function pctClass(v) {
+    if (v === null || v === undefined) return "cb-flat";
+    return v > 0 ? "cb-up" : (v < 0 ? "cb-down" : "cb-flat");
+  }
+
+  function fmtCap(v) {
+    if (v === null || v === undefined) return "\u2014";
+    var a = Math.abs(v);
+    if (a >= 1e12) return "$" + (v / 1e12).toFixed(2) + "T";
+    if (a >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+    if (a >= 1e3) return "$" + (v / 1e3).toFixed(1) + "K";
+    return "$" + String(Math.round(v));
+  }
+
+  function fmtInt(v) {
+    if (v === null || v === undefined) return "\u2014";
+    return Number(v).toLocaleString("en-GB");
+  }
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // An SVG sparkline from the artefact's own series. Fewer
+  // than two points is not a chart and renders as a plain
+  // absence — a line is never invented.
+  function sparkSvg(points, width, height, className) {
+    var wrap = el("span", className || "cb-spark");
+    if (!points || points.length < 2) {
+      wrap.textContent = "No chart published";
+      return wrap;
+    }
+    var min = Math.min.apply(null, points);
+    var max = Math.max.apply(null, points);
+    var span = max - min;
+    var pad = span === 0 ? Math.abs(max) * 0.01 || 1 : span * 0.08;
+    min -= pad; max += pad; span = max - min;
+    var step = width / (points.length - 1);
+    var pts = points.map(function (v, i) {
+      var x = (i * step).toFixed(1);
+      var y = (height - ((v - min) / span) * height).toFixed(1);
+      return x + "," + y;
+    }).join(" ");
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    svg.setAttribute("class", "cb-spark-svg");
+    svg.setAttribute("preserveAspectRatio", "none");
+    var line = document.createElementNS(SVGNS, "polyline");
+    line.setAttribute("points", pts);
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke-width", "1.6");
+    line.setAttribute("vector-effect", "non-scaling-stroke");
+    var up = points[points.length - 1] >= points[0];
+    line.setAttribute("class", up ? "cb-line-up" : "cb-line-down");
+    svg.appendChild(line);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  function statBox(label, value, sub) {
+    var box = el("div", "cb-stat");
+    box.appendChild(el("p", "cb-stat-label cellbox", label));
+    box.appendChild(el("p", "cb-stat-value cellbox", value));
+    if (sub) box.appendChild(el("p", "cb-stat-sub cellbox", sub));
+    return box;
+  }
+
+  /* Plain-language explainers, written once per concept and
+   * attached wherever the concept is rendered (the same key is
+   * reused across the spotlight, the table and the token view —
+   * never rewritten per token). Beginner view shows them;
+   * Professional view hides them by CSS class on the section.
+   * Same artefact, same numbers either way. */
+  var EXPLAIN = {
+    price: ["Price",
+      "The token's latest price in US dollars as CoinGecko published it at the snapshot time — not a live quote. Crypto trades around the clock, so any printed price is already history; that is why every figure here carries its fetch time."],
+    change: ["24h and 7d change",
+      "How much the price moved over the last 24 hours and the last 7 days, as a percentage of where it started. A percentage says nothing about what happens next — the biggest movers are often the riskiest tokens on the board."],
+    market_cap: ["Market cap",
+      "Price multiplied by the supply in circulation: a rough size measure, not money invested, and not an amount anyone could actually sell for. A thin token can show a large market cap that no real order could exit at."],
+    volume: ["24h volume",
+      "The dollar value of trading in the token over the last 24 hours across the exchanges CoinGecko tracks. Low volume means a small order can move the price a long way."],
+    total_market: ["Total market cap",
+      "Every tracked token's market cap added together, as CoinGecko publishes it. It counts tokens at their last traded prices, including many that barely trade at all."],
+    dominance: ["Dominance",
+      "One coin's share of the whole market's total market cap. Bitcoin dominance rising means money is concentrating in Bitcoin relative to everything else — a mood measure for the market, not a signal by itself."],
+    rank: ["Rank",
+      "Position by market cap in CoinGecko's list at the snapshot. Rank orders size only; it is not a quality score and not a recommendation."],
+    sparkline: ["The 7-day chart",
+      "CoinGecko's sparkline: the token's price sampled hourly over the last 7 days, drawn here at 6-hour steps. It is a picture of the recent path, not a forecast — and for thin tokens a single trade can spike it."],
+    yields: ["Treasury yields — 'par yield curve rates'",
+      "A yield is the annual return a US government bond pays for its price. The Treasury publishes a daily par yield curve: the rates at which new bonds would be issued at face value. The 2-year rate mostly tracks expected central-bank policy; the 10-year adds growth and inflation expectations. Crypto trades against these rates — when safe yields are high, risky assets must compete harder for money."],
+    spread: ["The spread (10y minus 2y)",
+      "The gap between the 10-year and 2-year yields, in basis points (100 bp = 1%). A negative spread — an 'inverted curve' — has often preceded recessions; a widening one can mean growth expectations, or inflation worries. It is context, not a crypto signal."],
+    direction30: ["30-day direction",
+      "Whether each yield is higher, lower or flat (within \u00b15 basis points) compared with about 30 days earlier, on the Treasury's own published rows. Deliberately coarse — daily noise is not a trend."],
+    fixings: ["ECB reference rates ('fixings')",
+      "Once each working day, around 16:00 CET, the European Central Bank publishes reference exchange rates for the euro, gathered from the market at that moment. They are reference points, not prices anyone can trade at, and they do not move between publications. XieCast shows the euro's rates unmodified, exactly as the ECB published them."],
+    cross: ["A calculated cross",
+      "GBP/USD is not an ECB fixing. It is worked out from two fixings that are — the euro's rates against sterling and against the dollar — and it is labelled as XieCast's calculation wherever it appears, never as an ECB figure."],
+    gold_absent: ["Why gold is not shown",
+      "Gold belongs in this picture, but XieCast only displays data whose licence it has verified for this exact use. The candidate source's rights check for this dataset has not been completed, so the leg stays empty — with the reason printed — rather than show a number we are not cleared to republish."],
+    mood: ["The Mood gauge",
+      "A planned dial summarising several measures of Bitcoin's behaviour into one reading. It publishes no value until its recipe has at least 300 of our own journalled daily observations behind it — a gauge built on a fortnight of data would be decoration, not measurement."],
+    indicators: ["Indicators — display-only at launch",
+      "Each indicator is a fixed recipe over Bitcoin's own price history: trend position, momentum, realised volatility. At launch they are shown as descriptions only. No values print until the scored journal holds enough settled history to say whether a recipe has actually been worth anything."],
+    claims: ["Scored claims, settled counts and floors",
+      "A claim is a promise XieCast makes in advance, in writing, with its method frozen. 'Settled' counts the dated predictions that have reached their settlement date and been graded against the record. Nothing is claimed — no accuracy figure, no probability — until a claim passes its frozen floor of settled evidence: 180 settled daily issues for the volatility claims, 100 settled independent events for direction claims. 'Backtest-gated' means past data may be used to reject a claim, never to launch it."],
+    journal: ["The hash-chained journal",
+      "Every price capture XieCast seals is written into a journal in which each entry contains a fingerprint (a hash) of the entry before it. Change any old entry and the chain stops verifying — so the record our future scores rest on cannot be quietly rewritten."],
+    lockprep: ["Locked calls and flat bands",
+      "A locked call is a dated, written prediction sealed before its outcome window opens. 'Flat' is a real call, not a dodge: it wins only if the settlement close lands inside the band declared in advance (\u00b12.5% for Bitcoin, \u00b13.5% for Ethereum). The method, the bands and the dates were all frozen before the first lock."],
+    snapshot: ["Snapshot, not a live feed",
+      "This board is built from one fetch at the time shown. Prices move every second; a snapshot is honest about being a photograph, and this board never presents one as current more than 24 hours after it was taken."]
+  };
+
+  var EXPLAIN_IND = {
+    T1: "Where the price sits versus its own 200-day average. Above is usually called an uptrend, below a downtrend. One line, no magic: it lags, and it whipsaws in sideways markets.",
+    T2: "The gap between the 50-day and 200-day averages, as a percentage. It widens in strong trends and narrows as they tire.",
+    M1: "The price change over the last 7 days — the simplest momentum reading there is.",
+    M2: "The same, over 30 days: slower, and less twitchy.",
+    V1: "How much the price actually moved, day to day, over the last 30 days (the annualised standard deviation of daily moves). High realised volatility means recent days were wild. It describes the recent past only.",
+    V2: "The same measure over 90 days — the slower weather, not the daily storm.",
+    V3: "The widest high-to-low swing inside a single day over the last 14 days. Big daily ranges mean traders are being caught out in both directions."
+  };
+
+  function explain(key) {
+    var pair = EXPLAIN[key];
+    if (!pair) return null;
+    var box = document.createElement("details");
+    box.className = "cb-explainer";
+    var sum = el("summary", null, "Plain words: " + pair[0]);
+    box.appendChild(sum);
+    box.appendChild(el("p", null, pair[1]));
+    return box;
+  }
+
+  function explainGroup(keys) {
+    var wrap = el("div", "cb-explainers");
+    keys.forEach(function (k) {
+      var e = explain(k);
+      if (e) wrap.appendChild(e);
+    });
+    return wrap;
+  }
+
+  function spotlightCard(c) {
+    var card = el("article", "cb-spot");
+    card.appendChild(el("p", "cb-spot-name cellbox",
+      c.name + " (" + c.symbol + ") \u00b7 rank " + c.rank));
+    card.appendChild(el("p", "cb-spot-price cellbox", fmtPrice(c.price_usd)));
+    var ch = el("p", "cb-spot-changes cellbox");
+    var s24 = el("span", pctClass(c.change_24h_pct),
+      "24h " + fmtPct(c.change_24h_pct));
+    var s7 = el("span", pctClass(c.change_7d_pct),
+      "7d " + fmtPct(c.change_7d_pct));
+    ch.appendChild(s24);
+    ch.appendChild(document.createTextNode("  \u00b7  "));
+    ch.appendChild(s7);
+    card.appendChild(ch);
+    card.appendChild(el("p", "cb-spot-sub cellbox",
+      "Market cap " + fmtCap(c.market_cap_usd) +
+      " \u00b7 24h volume " + fmtCap(c.volume_24h_usd)));
+    if (c.last_updated) {
+      card.appendChild(el("p", "cb-spot-sub cellbox",
+        "Source's own last update: " + fmtStamp(c.last_updated)));
+    }
+    return card;
+  }
+
+  function globalStrip(g) {
+    var wrap = el("div", "cb-global");
+    wrap.appendChild(el("h3", "cellbox", "The whole market"));
+    if (!g || g.status !== "ok") {
+      wrap.appendChild(el("p", "cb-unavailable cellbox",
+        "Not available right now"));
+      if (g && g.reason) {
+        wrap.appendChild(el("p", "cb-reason cellbox", g.reason));
+      }
+      return wrap;
+    }
+    var grid = el("div", "cb-stats");
+    grid.appendChild(statBox("Total market cap",
+      fmtCap(g.total_market_cap_usd),
+      "24h change " + fmtPct(g.market_cap_change_24h_pct)));
+    grid.appendChild(statBox("24h volume", fmtCap(g.total_volume_24h_usd)));
+    grid.appendChild(statBox("Bitcoin dominance",
+      Number(g.btc_dominance_pct).toFixed(1) + "%"));
+    grid.appendChild(statBox("Ethereum dominance",
+      g.eth_dominance_pct === null || g.eth_dominance_pct === undefined
+        ? "\u2014" : Number(g.eth_dominance_pct).toFixed(1) + "%"));
+    grid.appendChild(statBox("Active cryptocurrencies",
+      fmtInt(g.active_cryptocurrencies)));
+    wrap.appendChild(grid);
+    wrap.appendChild(explainGroup(["total_market", "dominance"]));
+    return wrap;
+  }
+
+  function legBox(title) {
+    var box = el("article", "cb-leg");
+    box.appendChild(el("p", "cb-leg-title cellbox", title));
+    return box;
+  }
+
+  function layer0Panel(l0) {
+    var wrap = el("div", "cb-layer0");
+    wrap.appendChild(el("h3", "cellbox",
+      "The cross-market picture \u2014 Layer 0"));
+    if (l0.note) wrap.appendChild(el("p", "cb-note cellbox", l0.note));
+    var grid = el("div", "cb-legs");
+
+    var btc = legBox("Bitcoin");
+    if (l0.btc && l0.btc.status === "ok") {
+      btc.appendChild(el("p", "cb-leg-big cellbox",
+        fmtPrice(l0.btc.price_usd)));
+      btc.appendChild(el("p", "cb-leg-line cellbox",
+        "24h " + fmtPct(l0.btc.change_24h_pct) +
+        " \u00b7 7d " + fmtPct(l0.btc.change_7d_pct)));
+    } else {
+      btc.appendChild(el("p", "cb-unavailable cellbox",
+        "Not available right now"));
+    }
+    if (l0.btc && l0.btc.regime_line) {
+      btc.appendChild(el("p", "cb-leg-note cellbox",
+        "200-day regime line: record building. " +
+        l0.btc.regime_line.note));
+    }
+    grid.appendChild(btc);
+
+    var y = legBox("US Treasury yields");
+    if (l0.yields && l0.yields.status === "ok") {
+      var yy = l0.yields;
+      y.appendChild(el("p", "cb-leg-big cellbox",
+        "10-year " + Number(yy.y10_pct).toFixed(2) + "%"));
+      y.appendChild(el("p", "cb-leg-line cellbox",
+        "2-year " + Number(yy.y2_pct).toFixed(2) + "%" +
+        " \u00b7 spread (10y \u2212 2y) " +
+        (yy.spread_bp >= 0 ? "+" : "") + yy.spread_bp + " bp"));
+      if (yy.direction_30d) {
+        y.appendChild(el("p", "cb-leg-line cellbox",
+          "30-day direction: 2y " + yy.direction_30d.y2 +
+          ", 10y " + yy.direction_30d.y10 +
+          ", spread " + yy.direction_30d.spread +
+          " (vs " + yy.direction_30d.vs_date + ")"));
+      }
+      y.appendChild(el("p", "cb-leg-note cellbox",
+        "Daily Treasury " + yy.label + ", as of " + yy.as_of + "."));
+      y.appendChild(el("p", "cb-leg-note cellbox", yy.source_line));
+      ["yields", "spread", "direction30"].forEach(function (k) {
+        var e = explain(k);
+        if (e) y.appendChild(e);
+      });
+    } else {
+      y.appendChild(el("p", "cb-unavailable cellbox",
+        "Not available right now"));
+      if (l0.yields && l0.yields.reason) {
+        y.appendChild(el("p", "cb-reason cellbox", l0.yields.reason));
+      }
+    }
+    grid.appendChild(y);
+
+    var d = legBox("The dollar, through the ECB fixings");
+    if (l0.dollar && l0.dollar.status === "ok") {
+      var dd = l0.dollar;
+      d.appendChild(el("p", "cb-leg-big cellbox",
+        "EUR/USD " + Number(dd.fixings_per_eur.USD).toFixed(4)));
+      d.appendChild(el("p", "cb-leg-line cellbox",
+        "EUR/GBP " + Number(dd.fixings_per_eur.GBP).toFixed(5) +
+        " \u00b7 per euro, as published, " + dd.as_of));
+      (dd.crosses || []).forEach(function (x) {
+        d.appendChild(el("p", "cb-leg-line cellbox",
+          x.pair + " " + Number(x.value).toFixed(4) +
+          " \u2014 " + x.label));
+      });
+      d.appendChild(el("p", "cb-leg-note cellbox", dd.source_line));
+      d.appendChild(el("p", "cb-leg-note cellbox", dd.caveat));
+      d.appendChild(el("p", "cb-leg-note cellbox", dd.note));
+      ["fixings", "cross"].forEach(function (k) {
+        var e = explain(k);
+        if (e) d.appendChild(e);
+      });
+    } else {
+      d.appendChild(el("p", "cb-unavailable cellbox",
+        "Not available right now"));
+      if (l0.dollar && l0.dollar.reason) {
+        d.appendChild(el("p", "cb-reason cellbox", l0.dollar.reason));
+      }
+    }
+    grid.appendChild(d);
+
+    var g = legBox("Gold");
+    if (l0.gold) {
+      g.appendChild(el("p", "cb-unavailable cellbox",
+        "Not shown \u2014 no cleared source yet"));
+      if (l0.gold.reason) {
+        g.appendChild(el("p", "cb-reason cellbox", l0.gold.reason));
+      }
+      var ge = explain("gold_absent");
+      if (ge) g.appendChild(ge);
+    }
+    grid.appendChild(g);
+
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  function indicatorPanel(ind) {
+    var wrap = el("div", "cb-indicators");
+    wrap.appendChild(el("h3", "cellbox", "Indicators, with their records"));
+    if (ind.standing_line) {
+      wrap.appendChild(el("p", "cb-note cellbox", ind.standing_line));
+    }
+    var indExpl = explain("indicators");
+    if (indExpl) wrap.appendChild(indExpl);
+    if (ind.mood) {
+      var mood = el("article", "cb-mood");
+      mood.appendChild(el("p", "cb-mood-name cellbox", ind.mood.name));
+      mood.appendChild(el("p", "cb-mood-state cellbox",
+        "Record building \u2014 no value published yet"));
+      mood.appendChild(el("p", "cb-chip cellbox", ind.mood.class));
+      if (ind.mood.reason) {
+        mood.appendChild(el("p", "cb-mood-reason cellbox", ind.mood.reason));
+      }
+      var moodExpl = explain("mood");
+      if (moodExpl) mood.appendChild(moodExpl);
+      wrap.appendChild(mood);
+    }
+    var list = el("div", "cb-ind-list");
+    (ind.indicators || []).forEach(function (it) {
+      var row = el("article", "cb-ind");
+      row.appendChild(el("p", "cb-ind-name cellbox",
+        it.id + " \u00b7 " + it.name));
+      row.appendChild(el("p", "cb-chip cellbox", it.class));
+      row.appendChild(el("p", "cb-ind-note cellbox", it.note));
+      row.appendChild(el("p", "cb-ind-note cellbox", it.record));
+      if (EXPLAIN_IND[it.id]) {
+        var det = document.createElement("details");
+        det.className = "cb-explainer";
+        det.appendChild(el("summary", null, "Plain words: " + it.name));
+        det.appendChild(el("p", null, EXPLAIN_IND[it.id]));
+        row.appendChild(det);
+      }
+      list.appendChild(row);
+    });
+    wrap.appendChild(list);
+
+    wrap.appendChild(el("h3", "cellbox", "The scored claims \u2014 the record so far"));
+    var claimsExpl = explain("claims");
+    if (claimsExpl) wrap.appendChild(claimsExpl);
+    var claims = el("div", "cb-claims");
+    (ind.claims || []).forEach(function (c) {
+      var row = el("article", "cb-claim");
+      row.appendChild(el("p", "cb-claim-head cellbox",
+        c.id + " \u00b7 " + c.state));
+      var rec = "Settled so far: " + c.settled + ".";
+      if (c.floor) {
+        rec += " First figures publish at " + c.floor +
+          " settled " + (c.floor === 180 ? "daily issues" : "independent events") + ".";
+      }
+      row.appendChild(el("p", "cb-claim-line cellbox", rec));
+      row.appendChild(el("p", "cb-claim-line cellbox", c.line));
+      claims.appendChild(row);
+    });
+    wrap.appendChild(claims);
+    if (ind.boundary_line) {
+      wrap.appendChild(el("p", "cb-note cellbox", ind.boundary_line));
+    }
+    return wrap;
+  }
+
+  function filteredCoins() {
+    var coins = (CB.data.universe && CB.data.universe.coins) || [];
+    if (!CB.query) return coins;
+    var q = CB.query.toLowerCase();
+    return coins.filter(function (c) {
+      return (c.name && c.name.toLowerCase().indexOf(q) !== -1) ||
+        (c.symbol && c.symbol.toLowerCase().indexOf(q) !== -1) ||
+        (c.id && c.id.toLowerCase().indexOf(q) !== -1);
+    });
+  }
+
+  function coinRow(c) {
+    var row = el("article", "cb-row");
+    row.setAttribute("role", "button");
+    row.setAttribute("tabindex", "0");
+    row.appendChild(el("p", "cb-rank cellbox",
+      c.rank === null || c.rank === undefined ? "\u2014" : String(c.rank)));
+    row.appendChild(el("p", "cb-name cellbox",
+      c.name + " (" + c.symbol + ")"));
+    row.appendChild(el("p", "cb-price cellbox", fmtPrice(c.price_usd)));
+    var p24 = el("p", "cb-pct cellbox");
+    p24.appendChild(el("span", pctClass(c.change_24h_pct),
+      fmtPct(c.change_24h_pct)));
+    row.appendChild(p24);
+    var p7 = el("p", "cb-pct cellbox");
+    p7.appendChild(el("span", pctClass(c.change_7d_pct),
+      fmtPct(c.change_7d_pct)));
+    row.appendChild(p7);
+    row.appendChild(el("p", "cb-cap cellbox", fmtCap(c.market_cap_usd)));
+    var chart = el("p", "cb-chartcell cellbox");
+    chart.appendChild(sparkSvg(c.sparkline_7d, 96, 28, "cb-spark"));
+    row.appendChild(chart);
+    function open() { CB.selected = c; renderUniverse(); }
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault(); open();
+      }
+    });
+    return row;
+  }
+
+  function renderRows() {
+    var rowsBox = document.getElementById("cb-rows");
+    var info = document.getElementById("cb-pageinfo");
+    var match = document.getElementById("cb-match");
+    if (!rowsBox) return;
+    rowsBox.innerHTML = "";
+    var coins = filteredCoins();
+    var pages = Math.max(1, Math.ceil(coins.length / CB.perPage));
+    if (CB.page > pages) CB.page = pages;
+    var start = (CB.page - 1) * CB.perPage;
+    var slice = coins.slice(start, start + CB.perPage);
+    slice.forEach(function (c) { rowsBox.appendChild(coinRow(c)); });
+    if (match) {
+      match.textContent = CB.query
+        ? fmtInt(coins.length) + " tokens match \u201c" + CB.query + "\u201d"
+        : fmtInt(coins.length) + " tokens listed";
+    }
+    if (info) {
+      info.textContent = coins.length === 0
+        ? "No tokens to show"
+        : "Page " + CB.page + " of " + fmtInt(pages) +
+          " \u00b7 showing " + (start + 1) + "\u2013" +
+          (start + slice.length) + " of " + fmtInt(coins.length);
+    }
+    var prev = document.getElementById("cb-prev");
+    var next = document.getElementById("cb-next");
+    if (prev) prev.disabled = CB.page <= 1;
+    if (next) next.disabled = CB.page >= pages;
+  }
+
+  function renderDetail() {
+    var box = document.getElementById("cb-detail");
+    if (!box) return;
+    box.innerHTML = "";
+    var c = CB.selected;
+    var back = el("button", "cb-back", "\u2190 Back to the full list");
+    back.type = "button";
+    back.addEventListener("click", function () {
+      CB.selected = null; renderUniverse();
+    });
+    box.appendChild(back);
+    box.appendChild(el("h3", "cellbox",
+      c.name + " (" + c.symbol + ")" +
+      (c.rank ? " \u00b7 rank " + c.rank : "")));
+    box.appendChild(el("p", "cb-detail-price cellbox", fmtPrice(c.price_usd)));
+    var grid = el("div", "cb-stats");
+    grid.appendChild(statBox("24h change", fmtPct(c.change_24h_pct)));
+    grid.appendChild(statBox("7d change", fmtPct(c.change_7d_pct)));
+    grid.appendChild(statBox("Market cap", fmtCap(c.market_cap_usd)));
+    grid.appendChild(statBox("24h volume", fmtCap(c.volume_24h_usd)));
+    box.appendChild(grid);
+    box.appendChild(el("p", "cb-detail-chartlabel cellbox",
+      "Its 7-day chart \u2014 CoinGecko's sparkline as published " +
+      "at the snapshot, at 6-hour resolution"));
+    var chartBox = el("div", "cb-detail-chart cellbox");
+    chartBox.appendChild(sparkSvg(c.sparkline_7d, 640, 180, "cb-spark-big"));
+    box.appendChild(chartBox);
+    if (c.sparkline_7d && c.sparkline_7d.length > 1) {
+      var lo = Math.min.apply(null, c.sparkline_7d);
+      var hi = Math.max.apply(null, c.sparkline_7d);
+      box.appendChild(el("p", "cb-detail-range cellbox",
+        "7-day range in the chart: low " + fmtPrice(lo) +
+        " \u00b7 high " + fmtPrice(hi)));
+    }
+    box.appendChild(el("p", "cb-detail-note cellbox",
+      "Daily history for every token accrues in XieCast's own " +
+      "hash-chained journal from 2026-12-12 forward; longer " +
+      "charts publish only from data we lawfully hold. The " +
+      "source's own last update for this token: " +
+      (c.last_updated ? fmtStamp(c.last_updated) : "not published") + "."));
+    box.appendChild(explainGroup(["sparkline", "journal"]));
+  }
+
+  function renderUniverse() {
+    var listEls = ["cb-list", "cb-detail"];
+    var detail = document.getElementById("cb-detail");
+    var list = document.getElementById("cb-list");
+    if (!detail || !list) return;
+    if (CB.selected) {
+      list.style.display = "none";
+      detail.style.display = "";
+      renderDetail();
+    } else {
+      detail.style.display = "none";
+      list.style.display = "";
+      renderRows();
+    }
+    return listEls;
+  }
+
+  function universePanel(u) {
+    var wrap = el("div", "cb-universe");
+    wrap.appendChild(el("h3", "cellbox",
+      "Every token \u2014 the full list"));
+    if (u.note) wrap.appendChild(el("p", "cb-note cellbox", u.note));
+    if (u.status === "partial") {
+      wrap.appendChild(el("p", "cb-unavailable cellbox",
+        "This snapshot's list is incomplete: " + (u.reason || "")));
+    }
+    wrap.appendChild(explainGroup(
+      ["rank", "price", "change", "market_cap", "sparkline"]));
+    var list = el("div", null);
+    list.id = "cb-list";
+    var controls = el("div", "cb-controls");
+    var input = document.createElement("input");
+    input.type = "search";
+    input.id = "cb-search";
+    input.placeholder = "Search by name or symbol\u2026";
+    input.setAttribute("aria-label", "Search tokens by name or symbol");
+    input.addEventListener("input", function () {
+      CB.query = input.value.trim();
+      CB.page = 1;
+      renderRows();
+    });
+    controls.appendChild(input);
+    var match = el("span", "cb-match cellbox", "");
+    match.id = "cb-match";
+    controls.appendChild(match);
+    list.appendChild(controls);
+    var head = el("div", "cb-row cb-head");
+    ["Rank", "Token", "Price", "24h", "7d", "Market cap", "7-day chart"]
+      .forEach(function (t) {
+        head.appendChild(el("p", "cb-headcell cellbox", t));
+      });
+    list.appendChild(head);
+    var rows = el("div", null);
+    rows.id = "cb-rows";
+    list.appendChild(rows);
+    var pager = el("div", "cb-pager");
+    var prev = el("button", "cb-pagebtn", "\u2190 Newer");
+    prev.type = "button"; prev.id = "cb-prev";
+    prev.addEventListener("click", function () {
+      if (CB.page > 1) { CB.page -= 1; renderRows(); }
+    });
+    var info = el("span", "cb-pageinfo cellbox", "");
+    info.id = "cb-pageinfo";
+    var next = el("button", "cb-pagebtn", "Older \u2192");
+    next.type = "button"; next.id = "cb-next";
+    next.addEventListener("click", function () {
+      CB.page += 1; renderRows();
+    });
+    pager.appendChild(prev);
+    pager.appendChild(info);
+    pager.appendChild(next);
+    list.appendChild(pager);
+    wrap.appendChild(list);
+    var detail = el("div", null);
+    detail.id = "cb-detail";
+    detail.style.display = "none";
+    wrap.appendChild(detail);
+    wrap.appendChild(el("p", "cb-note cellbox",
+      "Tap any token for its own chart page."));
+    return wrap;
+  }
+
+  function lockPrepPanel(lp, ca) {
+    var wrap = el("div", "cb-lockprep");
+    wrap.appendChild(el("h3", "cellbox",
+      "The first locked call \u2014 method frozen in advance"));
+    wrap.appendChild(el("p", "cb-note cellbox", lp.method));
+    wrap.appendChild(el("p", "cb-note cellbox",
+      "Flat bands: BTC \u00b1" + lp.flat_bands_pct.bitcoin +
+      "% \u00b7 ETH \u00b1" + lp.flat_bands_pct.ethereum + "%. " +
+      lp.close_convention + "."));
+    var fl = lp.first_lock || {};
+    wrap.appendChild(el("p", "cb-note cellbox",
+      "First lock: baseline close " + fl.baseline_close_date +
+      ", locked " + fl.lock_date + ", settled against the " +
+      fl.settlement_close_date + " close."));
+    if (ca) {
+      wrap.appendChild(el("p", "cb-note cellbox",
+        "Price captures sealed in the hash-chained journal so " +
+        "far: " + ca.captures + " (chain verified: " +
+        (ca.chain_verified ? "yes" : "NO") + ")."));
+    }
+    wrap.appendChild(explainGroup(["lockprep", "journal"]));
+    return wrap;
+  }
+
+  function renderCryptoBoard(data) {
+    var status = document.getElementById("crypto-board-status");
+    var body = document.getElementById("crypto-board-body");
+    if (!body) return;
+    body.innerHTML = "";
+    CB.data = data;
+    CB.selected = null; CB.page = 1; CB.query = "";
+
+    if (data.status !== "ok") {
+      body.appendChild(el("p", "cb-unavailable cellbox",
+        "Not available right now"));
+      if (data.reason) {
+        body.appendChild(el("p", "cb-reason cellbox", data.reason));
+      }
+      if (status) {
+        status.textContent = "The crypto board could not be built " +
+          "from the latest CoinGecko snapshot. Nothing stale is " +
+          "shown in its place.";
+        status.classList.add("error");
+      }
+    } else {
+      var spots = el("div", "cb-spots");
+      (data.spotlight || []).forEach(function (c) {
+        spots.appendChild(spotlightCard(c));
+      });
+      body.appendChild(spots);
+      body.appendChild(explainGroup(
+        ["price", "change", "market_cap", "volume"]));
+      body.appendChild(globalStrip(data.global));
+      if (data.layer0) body.appendChild(layer0Panel(data.layer0));
+      if (data.indicator_layer) {
+        body.appendChild(indicatorPanel(data.indicator_layer));
+      }
+      if (data.universe) body.appendChild(universePanel(data.universe));
+      if (data.lock_prep) {
+        body.appendChild(lockPrepPanel(data.lock_prep, data.capture_archive));
+      }
+      if (data.honesty_line) {
+        body.appendChild(el("p", "cb-honesty cellbox", data.honesty_line));
+      }
+      var snapExpl = explain("snapshot");
+      if (snapExpl) body.appendChild(snapExpl);
+      if (status) {
+        status.textContent = "Snapshot taken " +
+          fmtStamp(data.fetched_utc) + ".";
+        status.classList.remove("error");
+      }
+    }
+
+    if (data.credit) {
+      var credit = el("p", "cb-credit cellbox");
+      var link = el("a", null, data.credit);
+      link.href = data.credit_link || "https://www.coingecko.com";
+      link.target = "_blank";
+      link.rel = "noopener";
+      credit.appendChild(link);
+      body.appendChild(credit);
+    }
+    if (data.universe && data.status === "ok") renderUniverse();
+  }
+
+  /* Beginner / Professional toggle: flips one class on the
+   * section. Explainers hide in Professional view (CSS); every
+   * number, row and chart is the same DOM — nothing re-renders,
+   * so the two views cannot disagree. Default is Beginner. */
+  function wireViewToggle() {
+    var section = document.getElementById("crypto-board");
+    var beg = document.getElementById("cb-view-beginner");
+    var pro = document.getElementById("cb-view-pro");
+    if (!section || !beg || !pro) return;
+    function setView(mode) {
+      var isPro = mode === "pro";
+      section.classList.toggle("cb-pro", isPro);
+      beg.classList.toggle("is-on", !isPro);
+      pro.classList.toggle("is-on", isPro);
+      beg.setAttribute("aria-pressed", String(!isPro));
+      pro.setAttribute("aria-pressed", String(isPro));
+      CB.view = mode;
+    }
+    beg.addEventListener("click", function () { setView("beginner"); });
+    pro.addEventListener("click", function () { setView("pro"); });
+    setView("beginner");
+  }
+
+  /* The artefact ships sharded (the monolith is too large for
+   * the push route): the manifest carries everything except the
+   * universe coin list, which arrives in data/crypto/coins-N.json
+   * shards listed at universe.coin_shards. Fetch them in
+   * parallel, reassemble universe.coins in order, then render
+   * exactly as the monolith would have rendered. Any failure —
+   * manifest or shard — fails the whole load closed. */
+  function fetchJson(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
+  }
+
+  function loadCryptoBoard() {
+    var status = document.getElementById("crypto-board-status");
+    if (!document.getElementById("crypto-board-body")) return;
+    wireViewToggle();
+    fetchJson("data/crypto/manifest.json")
+      .then(function (data) {
+        var shards = (data.universe && data.universe.coin_shards) || [];
+        if (!shards.length) return data;
+        return Promise.all(shards.map(fetchJson))
+          .then(function (parts) {
+            var coins = [];
+            parts.forEach(function (part) {
+              var list = Array.isArray(part) ? part : part.coins;
+              if (list) coins = coins.concat(list);
+            });
+            data.universe.coins = coins;
+            return data;
+          });
+      })
+      .then(renderCryptoBoard)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Crypto data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadCryptoBoard);
+})();
+
+/* ---------------- DEX Flow panel ----------------
+ *
+ * Renders data/dex-flow.json inside the Crypto Board section:
+ * decentralised-exchange flow (buys, sells, volume, pool
+ * liquidity) from DexScreener — displayed inside XieCast's
+ * own product under its API terms' commercial-use grant,
+ * never proxied — plus one Uniswap v3 pool read directly
+ * from the Ethereum chain. The artefact's honesty line
+ * prints verbatim: this is flow, not a book — an AMM pool
+ * has no order book. The verbatim credit "DEX flow data via
+ * DexScreener" prints with its link. Buy share is XieCast
+ * arithmetic and is labelled as ours wherever it prints.
+ * An "unavailable" artefact renders its reason and no
+ * figures; a "partial" one renders the DexScreener leg and
+ * the chain leg's reason. Explainers follow the board's
+ * Beginner/Professional pattern: they carry the cb-explainer
+ * class, so the section's Professional view hides them.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtPrice(v) {
+    if (v === null || v === undefined) return "\u2014";
+    if (v >= 1) {
+      return "$" + Number(v).toLocaleString("en-GB", {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+    }
+    if (v === 0) return "$0";
+    return "$" + String(Number(Number(v).toPrecision(4)));
+  }
+
+  function fmtUsd(v) {
+    if (v === null || v === undefined) return "\u2014";
+    var a = Math.abs(v);
+    if (a >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+    if (a >= 1e3) return "$" + (v / 1e3).toFixed(1) + "K";
+    return "$" + Number(v).toFixed(2);
+  }
+
+  function fmtInt(v) {
+    if (v === null || v === undefined) return "\u2014";
+    return Number(v).toLocaleString("en-GB");
+  }
+
+  function fmtPct(v) {
+    if (v === null || v === undefined) return "\u2014";
+    return (v >= 0 ? "+" : "") + Number(v).toFixed(2) + "%";
+  }
+
+  function pctClass(v) {
+    if (v === null || v === undefined) return "cb-flat";
+    return v > 0 ? "cb-up" : (v < 0 ? "cb-down" : "cb-flat");
+  }
+
+  var EXPLAIN = {
+    dex_flow: ["What DEX flow is",
+      "A decentralised exchange (DEX) trades straight from a pool of tokens held by a smart contract — no company runs a matching engine and no order book exists. 'Flow' is what the pool did: how many trades bought, how many sold, how much value moved, and how much liquidity sits in the pool. It is the decentralised market's equivalent of watching the tape."],
+    no_book: ["Why there is no order book here",
+      "On a centralised exchange, buyers and sellers queue orders in a book. In an automated-market-maker (AMM) pool there is no queue: a trade swaps against the pool itself, and the price is set by a formula over the pool's two balances. So this panel shows flow — what actually traded — and never invents a book of waiting orders that does not exist."],
+    cant_hide: ["Why this can't be hidden",
+      "Every DEX trade settles on a public blockchain. Anyone — including us — can read the pool's state and its trades directly from the chain; there is no exchange server to ask and no feed to license. That openness is the point of decentralisation: the data cannot be hidden away, only read well or badly."],
+    buys_sells: ["What buys and sells mean",
+      "Each counted trade is classed by direction: a buy takes the pair's base token out of the pool (paying the quote token in); a sell does the reverse. Counts are trades, not traders, and not money — one large trade counts once, same as a tiny one. Read counts beside volume, never instead of it."],
+    buy_share: ["Buy share — our arithmetic",
+      "Buys as a percentage of all counted trades (buys + sells) in the window. XieCast works this out from DexScreener's published counts; it is our arithmetic, not a DexScreener figure. 50% is balance; well above or below means one side is doing most of the trading. It describes the window only — it is not a forecast."],
+    liquidity: ["Pool liquidity",
+      "The dollar value of the tokens sitting in the pool, as the source values them. Deeper liquidity means a trade of a given size moves the price less. A pool can show a big price and almost no liquidity — in which case that price is nearly impossible to actually trade at."],
+    chain_read: ["Read from the chain itself",
+      "The pool card below is not an aggregator's figure. XieCast asked the Ethereum chain, at the block shown, for this pool's own stored state — its two tokens, its current price point and its liquidity — and worked the price out from the chain's numbers. Anyone with a node (or a public endpoint) can check it against the same block."]
+  };
+
+  function explain(key) {
+    var pair = EXPLAIN[key];
+    if (!pair) return null;
+    var box = document.createElement("details");
+    box.className = "cb-explainer";
+    var sum = el("summary", null, "Plain words: " + pair[0]);
+    box.appendChild(sum);
+    box.appendChild(el("p", null, pair[1]));
+    return box;
+  }
+
+  function explainGroup(keys) {
+    var wrap = el("div", "cb-explainers");
+    keys.forEach(function (k) {
+      var e = explain(k);
+      if (e) wrap.appendChild(e);
+    });
+    return wrap;
+  }
+
+  function pairName(p) {
+    return p.base.symbol + " / " + p.quote.symbol;
+  }
+
+  function flowLine(p, window) {
+    var t = p.txns[window];
+    var share = window === "h24" ? p.buy_share_h24_pct : p.buy_share_h1_pct;
+    var text = "buys " + fmtInt(t.buys) + " · sells " + fmtInt(t.sells);
+    if (share !== null && share !== undefined) {
+      text += " · buy share " + share.toFixed(1) + "% (our arithmetic)";
+    }
+    return text;
+  }
+
+  function spotlightCard(s) {
+    var card = el("article", "cb-spot df-spot");
+    if (s.status !== "ok") {
+      card.appendChild(el("p", "cb-spot-name cellbox", s.label + " — " + s.token));
+      card.appendChild(el("p", "cb-unavailable cellbox", "Not available"));
+      if (s.reason) card.appendChild(el("p", "cb-reason cellbox", s.reason));
+      return card;
+    }
+    card.appendChild(el("p", "cb-spot-name cellbox",
+      s.label + " · " + pairName(s) + " · " + s.dex + " (" + s.chain + ")"));
+    card.appendChild(el("p", "cb-spot-price cellbox", fmtPrice(s.price_usd)));
+    var ch = el("p", "cb-spot-changes cellbox");
+    var s24 = el("span", pctClass(s.price_change_pct.h24),
+      "24h " + fmtPct(s.price_change_pct.h24));
+    ch.appendChild(s24);
+    card.appendChild(ch);
+    card.appendChild(el("p", "cb-spot-sub cellbox",
+      "24h volume " + fmtUsd(s.volume_usd.h24) +
+      " · liquidity " + fmtUsd(s.liquidity_usd)));
+    card.appendChild(el("p", "cb-spot-sub cellbox", "24h trades: " + flowLine(s, "h24")));
+    card.appendChild(el("p", "cb-spot-sub cellbox", "1h trades: " + flowLine(s, "h1")));
+    return card;
+  }
+
+  function topPairRow(p) {
+    var row = el("article", "df-row");
+    row.appendChild(el("p", "df-rank cellbox", "#" + p.rank));
+    var main = el("div", "df-main");
+    main.appendChild(el("p", "df-pair cellbox",
+      pairName(p) + " · " + p.dex + " (" + p.chain + ")"));
+    main.appendChild(el("p", "df-sub cellbox",
+      "24h " + flowLine(p, "h24") +
+      " · 1h volume " + fmtUsd(p.volume_usd.h1)));
+    row.appendChild(main);
+    var nums = el("div", "df-nums");
+    nums.appendChild(el("p", "df-price cellbox", fmtPrice(p.price_usd)));
+    nums.appendChild(el("p", "df-sub cellbox",
+      "vol " + fmtUsd(p.volume_usd.h24) + " · liq " + fmtUsd(p.liquidity_usd)));
+    row.appendChild(nums);
+    return row;
+  }
+
+  function chainCard(c) {
+    var card = el("article", "cb-leg df-chain");
+    if (c.status !== "ok") {
+      card.appendChild(el("p", "cb-leg-title cellbox",
+        "One pool, read from the chain itself"));
+      card.appendChild(el("p", "cb-unavailable cellbox", "Not available"));
+      if (c.reason) card.appendChild(el("p", "cb-reason cellbox", c.reason));
+      return card;
+    }
+    var title = "Uniswap v3 · " + c.token1.symbol + "/" + c.token0.symbol +
+      " · " + c.fee_pct + "% fee tier — read from the chain itself";
+    card.appendChild(el("p", "cb-leg-title cellbox", title));
+    card.appendChild(el("p", "cb-leg-big cellbox",
+      "1 " + c.token1.symbol + " = " +
+      Number(c.price_token1_in_token0).toLocaleString("en-GB", {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      }) + " " + c.token0.symbol));
+    card.appendChild(el("p", "cb-leg-line cellbox",
+      "Ethereum block " + fmtInt(c.block_number) + " · " + fmtStamp(c.block_time_utc)));
+    card.appendChild(el("p", "cb-leg-line cellbox",
+      "In-range liquidity (the pool's own v3 figure): " + c.liquidity_raw +
+      " · tick " + c.tick));
+    card.appendChild(el("p", "cb-leg-note cellbox", c.price_note));
+    card.appendChild(el("p", "cb-leg-note cellbox", c.source_line));
+    return card;
+  }
+
+  function renderDexFlow(data) {
+    var status = document.getElementById("dex-flow-status");
+    var body = document.getElementById("dex-flow-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    if (data.status === "unavailable") {
+      if (status) status.textContent = "DEX flow is unavailable.";
+      body.appendChild(el("p", "cb-unavailable cellbox", "DEX flow not available"));
+      if (data.reason) body.appendChild(el("p", "cb-reason cellbox", data.reason));
+      if (data.honesty_line) body.appendChild(el("p", "cb-note cellbox", data.honesty_line));
+      return;
+    }
+
+    if (status) {
+      status.textContent = "Snapshot fetched " + fmtStamp(data.fetched_utc) +
+        " · " + data.cadence.line;
+    }
+    body.appendChild(el("p", "cb-note cellbox", data.honesty_line));
+
+    var spots = el("div", "cb-legs df-spots");
+    (data.spotlight || []).forEach(function (s) { spots.appendChild(spotlightCard(s)); });
+    body.appendChild(spots);
+
+    body.appendChild(explainGroup(["dex_flow", "no_book", "cant_hide"]));
+
+    var head = el("h4", "df-head", "Top traded pairs in the fetched set — by 24h volume");
+    body.appendChild(head);
+    var rows = el("div", "df-rows");
+    (data.top_pairs || []).forEach(function (p) { rows.appendChild(topPairRow(p)); });
+    body.appendChild(rows);
+    if (data.selection_note) body.appendChild(el("p", "cb-note cellbox", data.selection_note));
+    body.appendChild(explainGroup(["buys_sells", "buy_share", "liquidity"]));
+
+    var chainHead = el("h4", "df-head", "One pool, straight from the chain");
+    body.appendChild(chainHead);
+    var legs = el("div", "cb-legs");
+    legs.appendChild(chainCard(data.chain_leg || {}));
+    body.appendChild(legs);
+    body.appendChild(explainGroup(["chain_read"]));
+
+    var credit = el("p", "cb-note cellbox");
+    var a = document.createElement("a");
+    a.href = data.credit_link;
+    a.textContent = data.credit;
+    credit.appendChild(a);
+    credit.appendChild(document.createTextNode(
+      " · Snapshot, not a live feed — the fetch time is printed above, " +
+      "and no figure here is presented as current beyond it."));
+    body.appendChild(credit);
+  }
+
+  function loadDexFlow() {
+    var status = document.getElementById("dex-flow-status");
+    if (!document.getElementById("dex-flow-body")) return;
+    fetch("data/dex-flow.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderDexFlow)
+      .catch(function () {
+        if (status) {
+          status.textContent = "DEX flow data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadDexFlow);
 })();
