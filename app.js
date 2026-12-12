@@ -1980,3 +1980,237 @@
 
   document.addEventListener("DOMContentLoaded", loadGrid);
 })();
+
+/* ---------------- Rivers & Groundwater ----------------
+ *
+ * Renders data/rivers.json: England's river flows and groundwater
+ * levels from the Environment Agency Hydrology API (OGL v3.0,
+ * attribution printed verbatim on the section). Each station's
+ * latest reading is shown with the band the pipeline derived from
+ * that station's OWN history at the same time of year — the page
+ * never re-derives a band. The visual is the band itself: a
+ * five-band scale (notably low → notably high) with the current
+ * band lit, the value and the percentile in plain words beneath.
+ * Groundwater readings are dips published in arrears, so the dip
+ * date is printed as part of the reading, never hidden. An
+ * "unavailable" artefact — or an unavailable station — renders
+ * its reason and no figures.
+ */
+(function () {
+  "use strict";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  var RV_MONTHS = ["January", "February", "March", "April", "May",
+    "June", "July", "August", "September", "October", "November",
+    "December"];
+
+  // "2026-12-10" → "10 December 2026" (parsed by hand so no
+  // timezone can shift the day).
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if (!m) return String(iso);
+    return Number(m[3]) + " " + RV_MONTHS[Number(m[2]) - 1] + " " + m[1];
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  // The five percentile bands, in order, dry → wet: warm colours
+  // for the dry end, the site's blues for the wet end, the deepest
+  // blue reserved for Notably high.
+  var RV_BANDS = ["notably low", "low", "normal", "high", "notably high"];
+  var RV_BAND_WORDS = ["Notably low", "Low", "Normal", "High", "Notably high"];
+  var RV_BAND_COLOURS = ["#ff7a29", "#ffb224", "#3aa7ff", "#6fd2ff", "#2f7fc4"];
+
+  function rvPolar(cx, cy, r, angleDeg) {
+    var a = angleDeg * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+
+  function rvArcPath(cx, cy, r, a0, a1) {
+    var p0 = rvPolar(cx, cy, r, a0), p1 = rvPolar(cx, cy, r, a1);
+    var large = a0 - a1 > 180 ? 1 : 0;
+    return "M " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A " + r + " " + r + " 0 " + large + " 1 " +
+      p1[0].toFixed(2) + " " + p1[1].toFixed(2);
+  }
+
+  // The band scale in miniature — the same shape as the weather
+  // strip's day-card scale: all five bands shown in order, the
+  // station's own band lit at full strength, the rest dimmed,
+  // with a small needle into the lit band.
+  function rvBandScaleSVG(bandWord) {
+    var band = RV_BANDS.indexOf(bandWord);
+    if (band < 0) return "";
+    var cx = 40, cy = 38, r = 27, i, a0, a1, zones = "";
+    for (i = 0; i < 5; i += 1) {
+      a0 = 180 - i * 36; a1 = 180 - (i + 1) * 36;
+      zones += '<path class="rv-bandzone" data-band="' + RV_BANDS[i] +
+        '" d="' + rvArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        RV_BAND_COLOURS[i] + '" stroke-width="10" opacity="' +
+        (i === band ? "1" : "0.3") + '"/>';
+    }
+    var angle = 180 - (band + 0.5) * 36;
+    var tp = rvPolar(cx, cy, 17, angle);
+    var bp = rvPolar(cx, cy, -5, angle);
+    return '<svg viewBox="0 0 80 46" role="img" aria-label="Level scale: ' +
+      RV_BAND_WORDS[band] + '">' + zones +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#0d1628" stroke="#e9f2fd" stroke-width="1.8"/>' +
+      "</svg>";
+  }
+
+  // The percentile in plain words: the latest reading against the
+  // station's own past readings at this time of year.
+  function rvPercentileWords(p) {
+    var r = Math.round(p);
+    if (r < 50) {
+      return "Lower than about " + (100 - r) +
+        "% of past years at this time of year.";
+    }
+    if (r > 50) {
+      return "Higher than about " + r +
+        "% of past years at this time of year.";
+    }
+    return "About in the middle of past years at this time of year.";
+  }
+
+  function stationCard(st, isGw) {
+    var card = el("article", "rv-card");
+    card.appendChild(el("p", "rv-name cellbox", st.station_label || st.name));
+    card.appendChild(el("p", "rv-river cellbox",
+      isGw ? st.aquifer : st.river));
+
+    if (st.status !== "ok") {
+      card.appendChild(el("p", "rv-unavailable cellbox",
+        "Not available right now"));
+      if (st.reason) {
+        card.appendChild(el("p", "rv-reason cellbox", st.reason));
+      }
+      return card;
+    }
+
+    if (st.band) {
+      var bandLine = el("p", "rv-bandline cellbox");
+      var scale = el("span", "rv-miniscale");
+      scale.innerHTML = rvBandScaleSVG(st.band);
+      bandLine.appendChild(scale);
+      bandLine.appendChild(el("span", "rv-bandword",
+        RV_BAND_WORDS[RV_BANDS.indexOf(st.band)]));
+      card.appendChild(bandLine);
+    }
+
+    var unitLabel = st.unit === "m3/s" ? "m\u00b3/s" : st.unit;
+    card.appendChild(el("p", "rv-value cellbox",
+      st.latest.value + " " + unitLabel));
+    if (isGw) {
+      // The dip date is part of the reading: its own prominent
+      // cell, directly under the value, never hidden.
+      card.appendChild(el("p", "rv-date cellbox",
+        "Measured " + fmtDate(st.latest.date) +
+        " \u2014 dipped readings are published in arrears; " +
+        "this is the latest dip, shown with its own date."));
+    } else {
+      card.appendChild(el("p", "rv-date cellbox",
+        "Daily mean flow, " + fmtDate(st.latest.date) + "."));
+    }
+
+    if (st.band) {
+      card.appendChild(el("p", "rv-words cellbox",
+        rvPercentileWords(st.percentile)));
+    } else if (st.band_note) {
+      card.appendChild(el("p", "rv-words cellbox", st.band_note));
+    }
+
+    if (isGw && st.record && st.record.first) {
+      card.appendChild(el("p", "rv-record cellbox",
+        "Measured since " + st.record.first.slice(0, 4) + "."));
+    }
+
+    if (st.method) {
+      card.appendChild(el("p", "rv-method cellbox", st.method));
+    }
+    return card;
+  }
+
+  function renderRivers(data) {
+    var status = document.getElementById("rivers-status");
+    var body = document.getElementById("rivers-body");
+    if (!body) return;
+    body.innerHTML = "";
+
+    if (data.status !== "ok") {
+      body.appendChild(el("p", "rv-unavailable cellbox",
+        "Not available right now"));
+      if (data.reason) {
+        body.appendChild(el("p", "rv-reason cellbox", data.reason));
+      }
+      if (status) {
+        status.textContent = "The rivers board could not be built " +
+          "from the latest Environment Agency data. Nothing stale " +
+          "is shown in its place.";
+        status.classList.add("error");
+      }
+    } else {
+      body.appendChild(el("h3", "cellbox", "Rivers"));
+      var riverCards = el("div", "rv-cards");
+      (data.rivers || []).forEach(function (st) {
+        riverCards.appendChild(stationCard(st, false));
+      });
+      body.appendChild(riverCards);
+
+      body.appendChild(el("h3", "cellbox", "Groundwater"));
+      var gwCards = el("div", "rv-cards");
+      (data.groundwater || []).forEach(function (st) {
+        gwCards.appendChild(stationCard(st, true));
+      });
+      body.appendChild(gwCards);
+
+      if (data.method) {
+        body.appendChild(el("p", "rv-method-note cellbox", data.method));
+      }
+      if (status) {
+        status.textContent = "Updated " + fmtStamp(data.generated_utc) + ".";
+        status.classList.remove("error");
+      }
+    }
+
+    if (data.attribution) {
+      body.appendChild(el("p", "rv-attribution cellbox", data.attribution));
+    }
+  }
+
+  function loadRivers() {
+    var status = document.getElementById("rivers-status");
+    if (!document.getElementById("rivers-body")) return;
+    fetch("data/rivers.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderRivers)
+      .catch(function () {
+        if (status) {
+          status.textContent = "Rivers data could not be loaded.";
+          status.classList.add("error");
+        }
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", loadRivers);
+})();
