@@ -1698,8 +1698,10 @@ body {
   margin-top: 0.6rem; color: var(--muted); font-size: 0.88rem;
 }
 .ln-cams {
-  display: grid; gap: 0.8rem; margin: 0.5rem 0;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  /* Owner direction 2026-12-12: camera stills as big as possible —
+   * full panel width, one at a time, stacked so the visitor scrolls
+   * through them (phone-first). */
+  display: flex; flex-direction: column; gap: 1.1rem; margin: 0.5rem 0;
 }
 .ln-cam { margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 .ln-cam img {
