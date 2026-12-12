@@ -804,3 +804,283 @@
     }
   });
 })();
+
+/* ---------------- Weather where you are ----------------
+ *
+ * Renders data/local-weather.json: a build-side DISPLAY snapshot
+ * (ECMWF Open Data, CC BY 4.0) of the next five days at a list of
+ * named places. The page makes no weather API calls and holds no
+ * keys. The visitor's approximate position comes from
+ * BigDataCloud's free client-side service — called with no
+ * coordinates, so it estimates from the connection's IP address;
+ * its published terms expressly allow commercial client-side use —
+ * and is matched HERE, in the browser, to the nearest snapshot
+ * place. The coordinates are never sent to us and nothing is
+ * stored. The town/city search, the place list and "Use my
+ * location" (the browser's own Geolocation API) all override the
+ * estimate. UV and PM2.5 arrive as null until the CAMS legs are
+ * connected and render as "not yet available" — never as a
+ * substitute number. This snapshot is not a scored product: it
+ * carries no probabilities and no track record.
+ */
+(function () {
+  "use strict";
+
+  var GEO_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client" +
+    "?localityLanguage=en";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+    var dphi = (lat2 - lat1) * Math.PI / 180;
+    var dlmb = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dphi / 2) * Math.sin(dphi / 2) +
+      Math.cos(p1) * Math.cos(p2) * Math.sin(dlmb / 2) * Math.sin(dlmb / 2);
+    return 2 * 6371.0088 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function nearestPlace(lat, lon, places) {
+    var best = null, bestD = Infinity;
+    places.forEach(function (p) {
+      var d = haversineKm(lat, lon, p.lat, p.lon);
+      if (d < bestD) { bestD = d; best = p; }
+    });
+    return { place: best, distanceKm: bestD };
+  }
+
+  function mph(ms) { return Math.round(ms * 2.23694); }
+
+  function fmtDateTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", timeZone: "UTC"
+    }) + ", " + d.toLocaleTimeString("en-GB", {
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fmtDow(isoDate) {
+    var d = new Date(isoDate + "T00:00:00Z");
+    if (isNaN(d.getTime())) return isoDate;
+    return d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+  }
+
+  function fmtDayShort(isoDate) {
+    var d = new Date(isoDate + "T00:00:00Z");
+    if (isNaN(d.getTime())) return isoDate;
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric", month: "short", timeZone: "UTC"
+    });
+  }
+
+  var snapshot = null;
+  var byId = {};
+  var currentId = null;
+  var detectedId = null;
+  var explicitId = null;
+  var searchId = null;
+
+  function defaultId() {
+    if (byId.heathrow) return "heathrow";
+    return snapshot.places.length ? snapshot.places[0].id : null;
+  }
+
+  function render(place, sourceLabel) {
+    var nameEl = document.getElementById("lw-place-name");
+    var subEl = document.getElementById("lw-place-sub");
+    var runEl = document.getElementById("lw-run");
+    var today = place.days[0];
+
+    nameEl.textContent = place.name + ", " + place.country;
+    subEl.textContent = sourceLabel;
+    runEl.textContent = "From our latest forecast run \u2014 ECMWF, " +
+      fmtDateTime(snapshot.run_base_utc) + ".";
+
+    var segs = document.getElementById("lw-segments");
+    segs.setAttribute("data-step", String(today.dial.step));
+    Array.prototype.forEach.call(segs.children, function (seg, i) {
+      seg.className = "lw-seg" + (i < today.dial.step ? " on" : "");
+    });
+    document.getElementById("lw-dial-label").textContent = today.dial.reading;
+    document.getElementById("lw-dial-drivers").textContent =
+      "What moved it: " + today.dial.drivers.join(", ") + ".";
+
+    var dl = document.getElementById("lw-today");
+    dl.innerHTML = "";
+    function row(term, value) {
+      dl.appendChild(el("dt", null, term));
+      dl.appendChild(el("dd", null, value));
+    }
+    row("High", today.tmax_c.toFixed(1) + " \u00b0C");
+    row("Low", today.tmin_c.toFixed(1) + " \u00b0C");
+    if (typeof today.feels_like_c === "number") {
+      row("Feels like", today.feels_like_c.toFixed(1) +
+        " \u00b0C at today\u2019s warmest point");
+    }
+    row("Rain today", today.rain_mm.toFixed(1) + " mm");
+    row("Gusts", mph(today.gust_ms) + " mph (" +
+      today.gust_ms.toFixed(1) + " m/s)");
+    row("UV", typeof today.uv === "number" ? String(today.uv)
+      : "Not yet available");
+    row("Air (PM2.5)", typeof today.pm25_ugm3 === "number"
+      ? today.pm25_ugm3.toFixed(0) + " \u00b5g/m\u00b3 \u2014 " + today.pm25_band
+      : "Not yet available");
+
+    var days = document.getElementById("lw-days");
+    days.innerHTML = "";
+    place.days.forEach(function (day) {
+      var cell = el("div", "lw-day");
+      cell.appendChild(el("p", "lw-day-dow",
+        fmtDow(day.date) + " " + fmtDayShort(day.date)));
+      cell.appendChild(el("p", "lw-day-temps",
+        day.tmax_c.toFixed(0) + "\u00b0 / " + day.tmin_c.toFixed(0) + "\u00b0"));
+      cell.appendChild(el("p", "lw-day-detail",
+        "Rain " + day.rain_mm.toFixed(1) + " mm \u00b7 gusts " +
+        mph(day.gust_ms) + " mph"));
+      var mini = el("div", "lw-segments mini");
+      mini.setAttribute("data-step", String(day.dial.step));
+      for (var i = 0; i < 5; i++) {
+        mini.appendChild(el("span",
+          "lw-seg" + (i < day.dial.step ? " on" : "")));
+      }
+      cell.appendChild(mini);
+      cell.appendChild(el("p", "lw-day-dial", day.dial.label));
+      days.appendChild(cell);
+    });
+
+    var select = document.getElementById("lw-place-select");
+    if (select && select.value !== place.id) select.value = place.id;
+    currentId = place.id;
+  }
+
+  function show(id, sourceLabel) {
+    if (id && byId[id]) render(byId[id], sourceLabel);
+  }
+
+  function detectFromConnection() {
+    fetch(GEO_URL, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (geo) {
+        if (typeof geo.latitude !== "number" ||
+            typeof geo.longitude !== "number") {
+          throw new Error("no coordinates in response");
+        }
+        var hit = nearestPlace(geo.latitude, geo.longitude, snapshot.places);
+        detectedId = hit.place.id;
+        if (!explicitId && !searchId) {
+          show(detectedId, "Approximate \u2014 from your connection. " +
+            "Nearest snapshot place, about " +
+            Math.round(hit.distanceKm) + " km away.");
+        }
+      })
+      .catch(function () {
+        if (!explicitId && !searchId && currentId === defaultId()) {
+          show(defaultId(), "We could not estimate your area from your " +
+            "connection \u2014 search below, pick a place, or use your " +
+            "location.");
+        }
+      });
+  }
+
+  function initLocalWeather() {
+    var nameEl = document.getElementById("lw-place-name");
+    if (!nameEl) return;
+    fetch("data/local-weather.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        snapshot = data;
+        snapshot.places.forEach(function (p) { byId[p.id] = p; });
+        var select = document.getElementById("lw-place-select");
+        snapshot.places.forEach(function (p) {
+          var opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.name + ", " + p.country;
+          select.appendChild(opt);
+        });
+        show(defaultId(), "Showing our home place while we estimate " +
+          "your approximate area\u2026");
+        detectFromConnection();
+      })
+      .catch(function () {
+        nameEl.textContent = "Weather where you are";
+        document.getElementById("lw-place-sub").textContent =
+          "The local snapshot could not be loaded.";
+      });
+
+    var locate = document.getElementById("lw-locate");
+    if (locate) {
+      locate.addEventListener("click", function () {
+        if (!navigator.geolocation || !snapshot) return;
+        locate.textContent = "Locating\u2026";
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          locate.textContent = "Use my location";
+          var hit = nearestPlace(
+            pos.coords.latitude, pos.coords.longitude, snapshot.places);
+          explicitId = hit.place.id;
+          show(explicitId, "From your device\u2019s location. Nearest " +
+            "snapshot place, about " + Math.round(hit.distanceKm) +
+            " km away.");
+        }, function () {
+          locate.textContent = "Use my location";
+          document.getElementById("lw-place-sub").textContent =
+            "Your device did not share its location \u2014 search below " +
+            "or pick a place instead.";
+        });
+      });
+    }
+
+    var selectEl = document.getElementById("lw-place-select");
+    if (selectEl) {
+      selectEl.addEventListener("change", function () {
+        explicitId = selectEl.value;
+        show(explicitId, "You picked this place.");
+      });
+    }
+
+    /* The forecast section's town/city search overrides the
+     * estimate whenever what is typed matches a snapshot place. */
+    var search = document.getElementById("site-search-input");
+    if (search) {
+      search.addEventListener("input", function () {
+        if (!snapshot) return;
+        var q = search.value.trim().toLowerCase();
+        if (q.length >= 2) {
+          var match = null;
+          snapshot.places.forEach(function (p) {
+            var hay = (p.name + " " + (p.match || "") + " " +
+              p.country).toLowerCase();
+            if (!match && hay.indexOf(q) !== -1) match = p;
+          });
+          if (match) {
+            searchId = match.id;
+            if (!explicitId) show(searchId, "You searched for this place.");
+            return;
+          }
+        }
+        if (searchId) {
+          searchId = null;
+          if (!explicitId) {
+            show(detectedId || defaultId(), detectedId
+              ? "Approximate \u2014 from your connection."
+              : "Showing our home place.");
+          }
+        }
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", initLocalWeather);
+})();

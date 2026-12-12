@@ -28,7 +28,11 @@ var SHELL_FILES = [
   "index.html",
   "style.css",
   "app.js",
-  "manifest.webmanifest"
+  "manifest.webmanifest",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-maskable-512.png",
+  "apple-touch-icon.png"
 ];
 
 var DATA_FILES = [
