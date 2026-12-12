@@ -960,6 +960,32 @@
       "</svg>";
   }
 
+  // The main gauge in miniature, for the day cards: the same five
+  // zones in the same colours and order, all shown, the day's own
+  // zone lit at full strength and the rest dimmed, with a small
+  // needle into the lit zone. Self-explanatory to anyone who has
+  // seen the big gauge — it replaces the old lone coloured dot,
+  // which meant nothing on its own.
+  function lwMiniScaleSVG(step) {
+    var cx = 40, cy = 38, r = 27, i, a0, a1, zones = "";
+    for (i = 1; i <= 5; i += 1) {
+      a0 = 180 - (i - 1) * 36; a1 = 180 - i * 36;
+      zones += '<path class="lw-minizone" data-step="' + i + '" d="' +
+        lwArcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' +
+        LW_STEP_COLOURS[i - 1] + '" stroke-width="10" opacity="' +
+        (i === step ? "1" : "0.3") + '"/>';
+    }
+    var tp = lwPolar(cx, cy, 17, lwGaugeAngle(step));
+    var bp = lwPolar(cx, cy, -5, lwGaugeAngle(step));
+    return '<svg viewBox="0 0 80 46" role="img" aria-label="Severity scale: ' +
+      LW_STEP_WORDS[step - 1] + '">' + zones +
+      '<line x1="' + bp[0].toFixed(1) + '" y1="' + bp[1].toFixed(1) +
+      '" x2="' + tp[0].toFixed(1) + '" y2="' + tp[1].toFixed(1) +
+      '" stroke="#e9f2fd" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#0d1628" stroke="#e9f2fd" stroke-width="1.8"/>' +
+      "</svg>";
+  }
+
   // Small semicircular gauge for the instrument windows: a track
   // arc and a filled fraction of it.
   function lwMiniArc(frac, colour) {
@@ -1133,9 +1159,10 @@
       viz.innerHTML = vizSVG;
       w.appendChild(viz);
       lines.forEach(function (line, i) {
-        w.appendChild(el("p", i === 0 ? "lw-win-value" : "lw-win-sub", line));
+        w.appendChild(el("p",
+          (i === 0 ? "lw-win-value" : "lw-win-sub") + " cellbox", line));
       });
-      w.appendChild(el("p", "lw-win-label", label));
+      w.appendChild(el("p", "lw-win-label cellbox", label));
       panel.appendChild(w);
     }
     var gustColour = LW_STEP_COLOURS[lwBandIndex(today.gust_ms, [11, 17, 25, 33])];
@@ -1199,10 +1226,10 @@
       glyph.innerHTML = lwGlyph(day.condition.key);
       head.appendChild(glyph);
       var headText = el("div", "lw-day-headtext");
-      headText.appendChild(el("p", "lw-day-dow",
+      headText.appendChild(el("p", "lw-day-dow cellbox",
         fmtDow(day.date) + " " + fmtDayShort(day.date)));
       var condLine = day.condition.label;
-      var cond = el("p", "lw-day-cond", condLine);
+      var cond = el("p", "lw-day-cond cellbox", condLine);
       if (day.condition.windy) {
         var windChip = el("span", "lw-windchip");
         windChip.innerHTML = lwGlyph("wind");
@@ -1212,13 +1239,13 @@
       headText.appendChild(cond);
       head.appendChild(headText);
       cell.appendChild(head);
-      cell.appendChild(el("p", "lw-day-temps",
+      cell.appendChild(el("p", "lw-day-temps cellbox",
         day.tmax_c.toFixed(0) + "\u00b0 / " + day.tmin_c.toFixed(0) + "\u00b0"));
       if (typeof day.feels_like_c === "number") {
-        cell.appendChild(el("p", "lw-day-feels",
+        cell.appendChild(el("p", "lw-day-feels cellbox",
           "Feels like " + day.feels_like_c.toFixed(0) + "\u00b0"));
       }
-      var rainRow = el("div", "lw-day-rain");
+      var rainRow = el("div", "lw-day-rain cellbox");
       rainRow.appendChild(el("span", "lw-day-rainlabel",
         "Rain " + day.rain_mm.toFixed(1) + " mm"));
       var bar = el("span", "lw-rainbar");
@@ -1228,12 +1255,12 @@
       bar.appendChild(fill);
       rainRow.appendChild(bar);
       cell.appendChild(rainRow);
-      cell.appendChild(el("p", "lw-day-detail",
+      cell.appendChild(el("p", "lw-day-detail cellbox",
         "Gusts " + mph(day.gust_ms) + " mph \u00b7 " + day.gust_word));
-      var dialLine = el("p", "lw-day-dial");
-      var dot = el("span", "lw-dot");
-      dot.style.background = LW_STEP_COLOURS[day.dial.step - 1];
-      dialLine.appendChild(dot);
+      var dialLine = el("p", "lw-day-dial cellbox");
+      var scale = el("span", "lw-miniscale");
+      scale.innerHTML = lwMiniScaleSVG(day.dial.step);
+      dialLine.appendChild(scale);
       dialLine.appendChild(document.createTextNode(day.dial.label));
       cell.appendChild(dialLine);
       days.appendChild(cell);
@@ -1517,7 +1544,7 @@
 
   function buildScorecard(sc) {
     var box = el("div", "gb-scorecard");
-    box.appendChild(el("h3", null, "The scorecard \u2014 NESO\u2019s forecasts, graded"));
+    box.appendChild(el("h3", "cellbox", "The scorecard \u2014 NESO\u2019s forecasts, graded"));
     if (sc.status === "scored" && sc.summary) {
       var s = sc.summary;
       var rows = [
@@ -1529,18 +1556,18 @@
       ];
       var table = el("div", "gb-metrics");
       rows.forEach(function (row) {
-        var r = el("p", "gb-metric");
+        var r = el("p", "gb-metric cellbox");
         r.appendChild(el("span", "gb-metric-label", row[0] + ": "));
         r.appendChild(el("strong", null, row[1]));
         table.appendChild(r);
       });
       box.appendChild(table);
-      box.appendChild(el("p", "gb-score-note",
+      box.appendChild(el("p", "gb-score-note cellbox",
         "Graded window: " + fmtPeriod(s.first_from, s.last_to) + ". " + sc.note));
     } else {
-      box.appendChild(el("p", "gb-score-note", sc.note));
+      box.appendChild(el("p", "gb-score-note cellbox", sc.note));
       if (sc.latest_capture_utc) {
-        box.appendChild(el("p", "gb-score-note",
+        box.appendChild(el("p", "gb-score-note cellbox",
           "First capture: " + fmtStamp(sc.latest_capture_utc) +
           " \u00b7 forecasts frozen for " +
           fmtPeriod(sc.captured_window.first_from, sc.captured_window.last_to) +
@@ -1557,9 +1584,9 @@
     body.innerHTML = "";
 
     if (data.status !== "ok") {
-      body.appendChild(el("p", "gb-unavailable", "Not available right now"));
+      body.appendChild(el("p", "gb-unavailable cellbox", "Not available right now"));
       if (data.reason) {
-        body.appendChild(el("p", "gb-reason", data.reason));
+        body.appendChild(el("p", "gb-reason cellbox", data.reason));
       }
       if (status) {
         status.textContent = "The grid board could not be built from " +
@@ -1574,9 +1601,9 @@
       top.appendChild(gauge);
       var gtext = el("div", "gb-gauge-text");
       var bandWord = GB_BAND_WORDS[gbBandIndex(c.index)] || c.index;
-      gtext.appendChild(el("p", "gb-band-label", bandWord));
-      gtext.appendChild(el("p", "gb-value", c.value_label));
-      gtext.appendChild(el("p", "gb-kind",
+      gtext.appendChild(el("p", "gb-band-label cellbox", bandWord));
+      gtext.appendChild(el("p", "gb-value cellbox", c.value_label));
+      gtext.appendChild(el("p", "gb-kind cellbox",
         (c.value_kind === "actual"
           ? "NESO\u2019s settled actual for "
           : "NESO\u2019s forecast for ") +
@@ -1584,7 +1611,7 @@
         (c.value_kind === "actual" ? "."
           : "; the actual settles later.")));
       if (data.latest_actual) {
-        gtext.appendChild(el("p", "gb-kind",
+        gtext.appendChild(el("p", "gb-kind cellbox",
           "Most recent settled actual: " + data.latest_actual.actual +
           " gCO\u2082/kWh (" +
           fmtPeriod(data.latest_actual.from, data.latest_actual.to) + ")."));
@@ -1593,14 +1620,14 @@
       body.appendChild(top);
 
       var mixBox = el("div", "gb-mix");
-      mixBox.appendChild(el("h3", null,
+      mixBox.appendChild(el("h3", "cellbox",
         "Generation mix \u2014 " + fmtPeriod(data.mix.from, data.mix.to)));
       var bar = el("div", "gb-mixbar-wrap");
       bar.innerHTML = gbMixBarSVG(data.mix.fuels);
       mixBox.appendChild(bar);
       var legend = el("div", "gb-legend");
       data.mix.fuels.forEach(function (f) {
-        var row = el("p", "gb-legend-row");
+        var row = el("p", "gb-legend-row cellbox");
         var sw = el("span", "gb-swatch");
         sw.style.background = gbFuelColour(f.fuel);
         row.appendChild(sw);
@@ -1621,7 +1648,7 @@
     }
 
     if (data.attribution) {
-      body.appendChild(el("p", "gb-attribution", data.attribution));
+      body.appendChild(el("p", "gb-attribution cellbox", data.attribution));
     }
   }
 
