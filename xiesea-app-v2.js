@@ -235,7 +235,12 @@
     var url = "https://" + current.alchemy + ".g.alchemy.com/nft/v3/" + CFG.alchemyKey +
       "/getNFTsForOwner?owner=" + address + "&withMetadata=true&pageSize=60";
     return fetch(url, { cache: "no-store" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+        });
+      })
       .then(function (d) {
         var owned = d.ownedNfts || [];
         if (!owned.length) {
@@ -253,9 +258,16 @@
           };
         }));
       })
-      .catch(function () {
-        $("xs-results").innerHTML = "";
-        $("xs-results").appendChild(el("p", "cellbox xs-error", "The indexer did not answer. Try the explorer link instead."));
+      .catch(function (e) {
+        var out = $("xs-results");
+        var off = /not enabled/i.test((e && e.message) || "");
+        out.innerHTML = "";
+        out.appendChild(el("p", "cellbox xs-error", off
+          ? "Wallet lookups on " + current.name + " are not switched on yet. The explorer has this wallet:"
+          : "The indexer did not answer. The explorer has this wallet:"));
+        var link = el("a", "cellbox", current.explorer + "/address/" + address);
+        link.href = current.explorer + "/address/" + address;
+        out.appendChild(link);
       });
   }
 
