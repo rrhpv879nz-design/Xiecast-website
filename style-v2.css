@@ -2592,3 +2592,61 @@ a.xs-v { color: var(--blue-bright); }
 .space-stat-lab { font-size: 0.78rem; color: var(--muted); }
 
 .space-note { font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+/* ---------- Space page: the station, now ---------- */
+
+.iss-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(220px, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+  margin-top: 0.7rem;
+}
+
+.iss-globe {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 178, 36, 0.28);
+  border-radius: 12px;
+  background: rgba(10, 8, 4, 0.6);
+}
+
+.iss-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.iss-fig {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(255, 178, 36, 0.28);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(52, 39, 17, 0.5), rgba(18, 14, 9, 0.55));
+}
+
+.iss-fig:first-child { grid-column: 1 / -1; }
+.iss-big { font-size: 1.35rem; font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; }
+.iss-lab { font-size: 0.75rem; color: var(--muted); }
+
+.iss-chip {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  border: 1px solid rgba(159, 195, 232, 0.35);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.iss-chip.sunlit {
+  border-color: rgba(255, 178, 36, 0.55);
+  color: var(--amber);
+}
+
+@media (max-width: 620px) {
+  .iss-row { grid-template-columns: 1fr; }
+}

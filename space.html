@@ -32,7 +32,48 @@
     timestamp and credit.</p>
   </section>
 
-    <section id="sunsky" class="panel sunsky-board">
+    <section id="iss" class="panel">
+    <h2>The station, now</h2>
+    <p class="space-strapline cellbox">The International Space Station, where
+    it is this second &mdash; about 400&nbsp;km up, going round the Earth once
+    every 92 minutes, fast enough to see a sunrise every hour and a half.</p>
+    <div class="iss-row">
+      <svg class="iss-globe" viewBox="0 0 360 180" role="img"
+           aria-label="The station's position on a plain grid of latitude and longitude">
+        <rect x="0" y="0" width="360" height="180" fill="rgba(10,8,4,.6)"/>
+        <g stroke="rgba(255,178,36,.16)" stroke-width="1">
+          <path d="M0 30h360M0 60h360M0 90h360M0 120h360M0 150h360"/>
+          <path d="M60 0v180M120 0v180M180 0v180M240 0v180M300 0v180"/>
+        </g>
+        <path d="M0 90h360" stroke="rgba(255,178,36,.38)" stroke-width="1.2"/>
+        <circle id="iss-dot" cx="180" cy="90" r="4" fill="#ffb224"/>
+        <circle id="iss-halo" cx="180" cy="90" r="9" fill="none" stroke="rgba(255,178,36,.45)" stroke-width="1.2"/>
+      </svg>
+      <div class="iss-figures">
+        <div class="iss-fig">
+          <span id="iss-place" class="iss-big">&mdash;</span>
+          <span class="iss-lab">position</span>
+        </div>
+        <div class="iss-fig">
+          <span id="iss-alt" class="iss-big">&mdash;</span>
+          <span class="iss-lab">km above Earth</span>
+        </div>
+        <div class="iss-fig">
+          <span id="iss-speed" class="iss-big">&mdash;</span>
+          <span class="iss-lab">km/h</span>
+        </div>
+        <span id="iss-light" class="iss-chip">&mdash;</span>
+      </div>
+    </div>
+    <p id="iss-status" class="status-line cellbox">Reading the station&rsquo;s position&hellip;</p>
+    <p class="fineprint">The position is wheretheiss.at&rsquo;s public tracking
+    service, read every five seconds; the grid is a plain set of latitude and
+    longitude lines, not a map of the continents. XieCast runs no camera of its
+    own. NASA&rsquo;s live view from the station is on
+    <a href="https://www.nasa.gov/live/" target="_blank" rel="noopener">nasa.gov/live</a>.</p>
+  </section>
+
+  <section id="sunsky" class="panel sunsky-board">
       <h2>The Sun &amp; the Night Sky</h2>
       <p class="sunsky-strapline cellbox">The Sun as the observatories
       watch it, the solar wind on its way in, and tonight&rsquo;s
@@ -126,6 +167,7 @@
 
 <script src="app-v3.js"></script>
 <script src="space-extra.js" defer></script>
+<script src="iss-live.js" defer></script>
 <script src="weather-chip.js" defer></script>
 </body>
 </html>

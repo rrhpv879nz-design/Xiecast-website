@@ -108,6 +108,24 @@ def debris():
     }
 
 
+def station():
+    d = json.loads(get("https://api.wheretheiss.at/v1/satellites/25544", timeout=20))
+    return {
+        "status": "ok",
+        "generated_utc": now(),
+        "source": "wheretheiss.at satellite API (25544)",
+        "credit": ("Position: wheretheiss.at, from publicly published orbital "
+                   "elements for the International Space Station."),
+        "latitude": round(float(d["latitude"]), 4),
+        "longitude": round(float(d["longitude"]), 4),
+        "altitude_km": round(float(d["altitude"]), 1),
+        "velocity_kmh": round(float(d["velocity"])),
+        "visibility": d.get("visibility"),
+        "observed_utc": datetime.fromtimestamp(int(d["timestamp"]), timezone.utc)
+                                .strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def write(path, payload):
     with open(path, "w") as f:
         json.dump(payload, f, indent=2)
@@ -119,3 +137,4 @@ if __name__ == "__main__":
     write("data/comets.json", comets())
     write("data/fireballs.json", fireballs())
     write("data/debris.json", debris())
+    write("data/iss.json", station())
