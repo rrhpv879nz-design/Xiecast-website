@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XieCast — Dashboard</title>
+<meta name="description" content="One page for every XieCast lane: the weather where you are, live crypto prices, XieScan and XieSea, and the founders list.">
+<style>
+  :root { --ink:#e8eef8; --dim:#8fa3bf; --panel:#111a2b; --line:#1e2b42;
+    --accent:#f5a623; --up:#2fbf71; --down:#e5484d; --bg:#070d17; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:16px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { margin:0; font-size:19px; letter-spacing:.04em; }
+  header .back { color:var(--dim); text-decoration:none; font-size:13px;
+    border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
+  header .back:hover { color:var(--accent); border-color:var(--accent); }
+  header span.kicker { color:var(--dim); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  main { max-width:1180px; margin:0 auto; padding:28px 24px 70px; }
+  .lead { color:var(--dim); max-width:70ch; margin:0 0 26px; }
+  h3.section { margin:34px 0 12px; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--dim); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:16px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:var(--panel);
+    border:1px solid var(--line); border-radius:16px; padding:20px 20px 18px;
+    transition:border-color .15s, transform .15s; }
+  a.card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card h2 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0 0 14px; color:var(--dim); font-size:13.5px; min-height:3.4em; }
+  .tag { display:inline-block; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--dim); }
+  .tag.live { color:var(--up); border-color:rgba(47,191,113,.45); }
+  .tag.build { color:var(--accent); border-color:rgba(245,166,35,.45); }
+  ul.plain { list-style:none; margin:0; padding:0; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  ul.plain li { background:var(--panel); border:1px solid var(--line); border-radius:11px;
+    padding:11px 14px; font-size:13.5px; }
+  ul.plain li b { display:block; font-size:13px; }
+  ul.plain li span { color:var(--dim); font-size:12px; }
+  .tiers { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .tier { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .tier b { display:block; font-size:15px; margin-bottom:4px; }
+  .tier .price { font-size:24px; margin:6px 0 8px; }
+  .tier ul { margin:0; padding-left:16px; color:var(--dim); font-size:13px; }
+  .tier.feature { border-color:rgba(245,166,35,.55); }
+  footer { margin-top:40px; color:var(--dim); font-size:12px; }
+
+  .here { display:grid; grid-template-columns:minmax(180px,220px) 1fr; gap:20px; align-items:center; }
+  @media (max-width:640px) { .here { grid-template-columns:1fr; } }
+  .here-temp { font-size:46px; line-height:1; letter-spacing:-.02em; }
+  .here-place { color:var(--dim); font-size:13px; margin-top:6px; }
+  .here-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .fact { background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:11px; padding:10px 12px; }
+  .fact b { display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); font-weight:600; }
+  .fact span { font-size:15px; }
+  .here-note { color:var(--dim); font-size:12px; margin:14px 0 0; }
+  .here-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .here-actions input { flex:1 1 200px; min-width:0; background:#0b1421; color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; }
+  button.btn { background:var(--accent); color:#1b1205; border:0; border-radius:10px;
+    padding:10px 16px; font:inherit; font-weight:600; cursor:pointer; }
+  button.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:500; }
+  button.btn:disabled { opacity:.55; cursor:default; }
+  .here-status { color:var(--dim); font-size:13px; margin-top:10px; min-height:1.4em; }
+
+  .strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px;
+    max-height:260px; overflow:auto; padding-right:4px; }
+  .coin { background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:10px;
+    padding:8px 10px; font-size:12px; }
+  .coin .sym { color:var(--dim); letter-spacing:.06em; text-transform:uppercase; font-size:10.5px; }
+  .coin .px { font-size:13.5px; font-variant-numeric:tabular-nums; }
+  .coin .chg { font-size:11px; font-variant-numeric:tabular-nums; }
+  .coin .chg.up { color:var(--up); } .coin .chg.down { color:var(--down); }
+  .strip-foot { color:var(--dim); font-size:12px; margin-top:12px; }
+  .strip-foot a { color:var(--accent); }
+
+  .founders { border-color:rgba(245,166,35,.45); }
+  .founders h2 { margin:0 0 6px; font-size:18px; }
+  .founders p { color:var(--dim); font-size:13.5px; margin:0 0 16px; max-width:64ch; }
+  .f-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .f-form label { display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--dim); margin-bottom:6px; }
+  .f-form input, .f-form select, .f-form textarea { width:100%; background:#0b1421; color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; }
+  .f-form .wide { grid-column:1 / -1; }
+  .f-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:4px; }
+  .f-status { color:var(--dim); font-size:13px; }
+  .f-status a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>XieCast</h1>
+    <span class="kicker">Powered by XIE</span>
+  </div>
+  <a class="back" href="./">← Back to the board</a>
+</header>
+<main>
+  <p class="lead">One page for every lane. Each lane keeps its own data, its own licence and its own
+  page — nothing is mixed, and everything says where it came from and when it was read.</p>
+
+  <h3 class="section" id="here">Weather where you are</h3>
+  <div class="panel">
+    <div class="here">
+      <div>
+        <div class="here-temp" id="here-temp">—</div>
+        <div class="here-place" id="here-place">Finding your position…</div>
+      </div>
+      <div class="here-facts">
+        <div class="fact"><b>Feels like</b><span id="f-feels">—</span></div>
+        <div class="fact"><b>Wind</b><span id="f-wind">—</span></div>
+        <div class="fact"><b>Humidity</b><span id="f-hum">—</span></div>
+        <div class="fact"><b>Today</b><span id="f-range">—</span></div>
+      </div>
+    </div>
+    <div class="here-actions">
+      <input id="here-town" type="text" placeholder="Or type a town or postcode" aria-label="Town or postcode" autocomplete="off">
+      <button class="btn" id="here-find" type="button">Read that place</button>
+      <button class="btn ghost" id="here-locate" type="button">Use my location</button>
+    </div>
+    <div class="here-status" id="here-status"></div>
+    <p class="here-note">Your position never leaves the browser: the forecast comes straight from
+    Open-Meteo and the place name from BigDataCloud. Nothing is stored and nothing is logged by us.</p>
+  </div>
+
+  <h3 class="section" id="prices">Live prices — top 24 by market cap</h3>
+  <div class="panel">
+    <div class="strip" id="coin-strip"></div>
+    <p class="strip-foot" id="strip-foot">Reading CoinGecko…</p>
+  </div>
+
+  <h3 class="section" id="lanes">Every lane</h3>
+  <div class="grid">
+    <a class="card" href="./">
+      <h2>Weather</h2>
+      <p>Five-day forecast, sea state, UV and air quality for any place on Earth.</p>
+      <span class="tag live">Live</span>
+    </a>
+    <a class="card" href="deck.html">
+      <h2>Crypto</h2>
+      <p>The full board of 1,000 coins, live prices across exchanges, trade tape, DEX pools and chain value.</p>
+      <span class="tag live">Live</span>
+    </a>
+    <a class="card" href="xiescan.html">
+      <h2>XieScan</h2>
+      <p>Read any wallet or contract on Ethereum and Base straight from the chain.</p>
+      <span class="tag live">Live</span>
+    </a>
+    <a class="card" href="xiesea.html">
+      <h2>XieSea</h2>
+      <p>NFT collections and wallets across six chains, read from the chains themselves.</p>
+      <span class="tag live">Live</span>
+    </a>
+    <a class="card" href="sports.html">
+      <h2>Sports Signal</h2>
+      <p>Every sport. Horse racing, greyhounds, football, American football, basketball, tennis and the rest — each with its own rules and data.</p>
+      <span class="tag build">In build</span>
+    </a>
+    <a class="card" href="#banking">
+      <h2>Banking</h2>
+      <p>Rates, inflation, exchange rates and credit from official central-bank sources.</p>
+      <span class="tag build">In build</span>
+    </a>
+  </div>
+
+  <h3 class="section" id="free">The free lane — what runs today at no cost</h3>
+  <ul class="plain">
+    <li><b>OKX · Coinbase · Kraken</b><span>Live exchange ticks, free, no key</span></li>
+    <li><b>CoinGecko</b><span>Top 1,000 coins by market cap, refreshed every 15 minutes</span></li>
+    <li><b>DefiLlama</b><span>Chain value locked and DEX volumes</span></li>
+    <li><b>GeckoTerminal</b><span>DEX pools, prices and liquidity</span></li>
+    <li><b>Open-Meteo · CAMS · ECMWF</b><span>Weather, sea state, UV and air</span></li>
+    <li><b>Queensland greyhounds (ODC-BY)</b><span>27,491 runner-runs — inside Sports Signal, commercial use allowed with credit</span></li>
+    <li><b>Bank of England · ECB · FRED</b><span>Official rates, inflation and FX for the Banking lane</span></li>
+    <li><b>Alchemy</b><span>Free tier: wallet holdings across six chains in XieSea</span></li>
+  </ul>
+
+  <h3 class="section" id="banking">The paid lanes — funded by VIP, not by guesswork</h3>
+  <div class="tiers">
+    <div class="tier">
+      <b>Free</b>
+      <div class="price">£0</div>
+      <ul><li>Weather and air</li><li>Delayed markets</li><li>Top-100 table</li></ul>
+    </div>
+    <div class="tier">
+      <b>Level 1</b>
+      <div class="price">£29<span style="font-size:13px;color:var(--dim)">/mo</span></div>
+      <ul><li>Live tick tape</li><li>All 300 pairs</li><li>Trade tape</li></ul>
+    </div>
+    <div class="tier feature">
+      <b>Level 2</b>
+      <div class="price">£40<span style="font-size:13px;color:var(--dim)">/mo</span></div>
+      <ul><li>Every chain and DEX pool</li><li>Indicators: RSI, MACD, VWAP</li><li>Cross-exchange spreads</li></ul>
+    </div>
+    <div class="tier">
+      <b>Level 3</b>
+      <div class="price">£91<span style="font-size:13px;color:var(--dim)">/mo</span></div>
+      <ul><li>Sports Signal — every sport</li><li>Banking lane</li><li>Alerts</li></ul>
+    </div>
+  </div>
+
+  <h3 class="section" id="founders">Founders</h3>
+  <div class="panel founders">
+    <h2>Join the founders list</h2>
+    <p>Early names get the first year at the founding price and a say in what gets built next.
+    There is no database here: the form opens your own mail app with the details filled in, and you
+    send it yourself. Nothing is stored on this site.</p>
+    <form class="f-form" id="f-form" novalidate>
+      <div>
+        <label for="f-name">Your name</label>
+        <input id="f-name" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="f-email">Email</label>
+        <input id="f-email" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="f-lane">Which lane matters most</label>
+        <select id="f-lane">
+          <option>Weather</option>
+          <option>Crypto</option>
+          <option>XieScan</option>
+          <option>XieSea</option>
+          <option>Sports Signal</option>
+          <option>Banking</option>
+          <option>All of it</option>
+        </select>
+      </div>
+      <div class="wide">
+        <label for="f-note">Anything else (optional)</label>
+        <textarea id="f-note" rows="3"></textarea>
+      </div>
+      <div class="f-actions wide">
+        <button class="btn" type="submit">Open the email</button>
+        <span class="f-status" id="f-status"></span>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    Rule of the house: nothing paid goes in until the free version has proved the demand.
+    Racing feeds are bought from VIP revenue, never from hope.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var SIGNUP = "xieproton@proton.me";
+
+  /* ---------- weather where you are ---------- */
+  var WMO = {
+    0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Fog", 48: "Freezing fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+    56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
+    66: "Freezing rain", 67: "Freezing rain", 71: "Light snow", 73: "Snow", 75: "Heavy snow",
+    77: "Snow grains", 80: "Light showers", 81: "Showers", 82: "Heavy showers",
+    85: "Snow showers", 86: "Heavy snow showers", 95: "Thunderstorm",
+    96: "Thunderstorm with hail", 99: "Thunderstorm with hail"
+  };
+
+  function status(msg) { $("here-status").textContent = msg || ""; }
+  function condition(code) { return WMO[code] || "Unknown sky"; }
+
+  function render(place, w) {
+    var cur = w.current || {};
+    $("here-temp").textContent = Math.round(cur.temperature_2m) + "°";
+    $("here-place").textContent = place + " · " + condition(cur.weather_code);
+    $("f-feels").textContent = Math.round(cur.apparent_temperature) + "°";
+    $("f-wind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
+    $("f-hum").textContent = Math.round(cur.relative_humidity_2m) + "%";
+    var daily = w.daily || {};
+    if (daily.temperature_2m_max && daily.temperature_2m_min) {
+      $("f-range").textContent = Math.round(daily.temperature_2m_max[0]) + "° / " +
+        Math.round(daily.temperature_2m_min[0]) + "°";
+    }
+    var read = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    status("Read at " + read + " your time.");
+  }
+
+  function forecast(lat, lon, place) {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(4) +
+      "&longitude=" + lon.toFixed(4) +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+      "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("forecast HTTP " + r.status);
+      return r.json();
+    }).then(function (w) { render(place, w); });
+  }
+
+  function placeName(lat, lon) {
+    var url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat +
+      "&longitude=" + lon + "&localityLanguage=en";
+    return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      return [d.city || d.locality || d.principalSubdivision, d.countryName]
+        .filter(Boolean).join(", ") || (lat.toFixed(2) + ", " + lon.toFixed(2));
+    }).catch(function () { return lat.toFixed(2) + ", " + lon.toFixed(2); });
+  }
+
+  function locate() {
+    if (!navigator.geolocation) {
+      status("This browser has no location service. Type a town instead.");
+      return;
+    }
+    status("Asking your browser for a position…");
+    $("here-locate").disabled = true;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      $("here-locate").disabled = false;
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      status("Position found. Reading the forecast…");
+      placeName(lat, lon).then(function (name) { return forecast(lat, lon, name); })
+        .catch(function (e) { status("Could not read the forecast: " + e.message); });
+    }, function (err) {
+      $("here-locate").disabled = false;
+      status(err && err.code === 1
+        ? "Location permission was refused. Type a town instead — that works just as well."
+        : "Could not get a position. Type a town instead.");
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+  }
+
+  function findTown() {
+    var q = $("here-town").value.trim();
+    if (!q) { status("Type a town or postcode first."); return; }
+    status("Looking up \u201c" + q + "\u201d\u2026");
+    fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=" +
+      encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var hit = (d.results || [])[0];
+        if (!hit) { status("No place called \u201c" + q + "\u201d. Try the nearest big town."); return; }
+        var label = [hit.name, hit.admin1, hit.country].filter(Boolean).join(", ");
+        return forecast(hit.latitude, hit.longitude, label);
+      })
+      .catch(function (e) { status("Could not look that up: " + e.message); });
+  }
+
+  function autoLocate() {
+    if (!navigator.permissions || !navigator.geolocation) {
+      $("here-place").textContent = "Type a town, or press \u201cUse my location\u201d.";
+      return;
+    }
+    navigator.permissions.query({ name: "geolocation" }).then(function (p) {
+      if (p.state === "granted") locate();
+      else $("here-place").textContent = "Type a town, or press \u201cUse my location\u201d.";
+    }).catch(function () {
+      $("here-place").textContent = "Type a town, or press \u201cUse my location\u201d.";
+    });
+  }
+
+  /* ---------- live prices ---------- */
+  function money(v) {
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-GB");
+    if (v >= 1) return "$" + v.toFixed(2);
+    return "$" + v.toPrecision(3);
+  }
+
+  function paint(coins) {
+    var box = $("coin-strip");
+    box.innerHTML = "";
+    coins.forEach(function (c) {
+      var chg = typeof c.price_change_percentage_24h === "number"
+        ? c.price_change_percentage_24h : null;
+      var cell = document.createElement("div");
+      cell.className = "coin";
+      var sym = document.createElement("div");
+      sym.className = "sym";
+      sym.textContent = c.symbol;
+      var px = document.createElement("div");
+      px.className = "px";
+      px.textContent = money(c.current_price);
+      var ch = document.createElement("div");
+      ch.className = "chg " + (chg === null ? "" : chg >= 0 ? "up" : "down");
+      ch.textContent = chg === null ? "\u2014"
+        : (chg >= 0 ? "+" : "\u2212") + Math.abs(chg).toFixed(2) + "%";
+      cell.appendChild(sym); cell.appendChild(px); cell.appendChild(ch);
+      box.appendChild(cell);
+    });
+    var at = new Date().toLocaleTimeString("en-GB",
+      { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC" });
+    var foot = $("strip-foot");
+    foot.textContent = "Prices read at " + at + " UTC \u00b7 " + coins.length +
+      " coins \u00b7 Source: CoinGecko \u00b7 ";
+    var a = document.createElement("a");
+    a.href = "deck.html";
+    a.textContent = "open the full board \u2192";
+    foot.appendChild(a);
+  }
+
+  function readPrices() {
+    fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc" +
+      "&per_page=24&page=1&sparkline=false&price_change_percentage=24h")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(paint)
+      .catch(function (e) {
+        $("strip-foot").textContent = "CoinGecko did not answer (" + e.message +
+          "). The full board may still be readable.";
+      });
+  }
+
+  /* ---------- founders ---------- */
+  $("f-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("f-name").value.trim();
+    var email = $("f-email").value.trim();
+    var lane = $("f-lane").value;
+    var note = $("f-note").value.trim();
+    if (!name || !email) {
+      $("f-status").textContent = "A name and an email, please.";
+      return;
+    }
+    var body = "Name: " + name + "\nEmail: " + email + "\nLane: " + lane +
+      (note ? "\nNotes: " + note : "") + "\n\nSent from the XieCast dashboard.";
+    var href = "mailto:" + SIGNUP + "?subject=" + encodeURIComponent("Founders list \u2014 " + name) +
+      "&body=" + encodeURIComponent(body);
+    var s = $("f-status");
+    s.textContent = "If your mail app did not open, ";
+    var a = document.createElement("a");
+    a.href = href;
+    a.textContent = "open the prepared email";
+    s.appendChild(a);
+    s.appendChild(document.createTextNode("."));
+    window.location.href = href;
+  });
+
+  /* ---------- start ---------- */
+  $("here-locate").addEventListener("click", locate);
+  $("here-find").addEventListener("click", findTown);
+  $("here-town").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); findTown(); }
+  });
+  autoLocate();
+  readPrices();
+  setInterval(readPrices, 30000);
+})();
+</script>
+</body>
+</html>
