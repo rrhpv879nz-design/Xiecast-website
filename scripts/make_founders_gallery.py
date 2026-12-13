@@ -64,7 +64,7 @@ page = f'''<!DOCTYPE html>
   }}
   .build-stamp {{
     margin: 0 0 .8rem;
-    font-size: .72rem;
+    font-size: .78rem;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--amber);
@@ -118,7 +118,7 @@ page = f'''<!DOCTYPE html>
     <p class="cellbox">Each crest is drawn once, from its place number, and never
     repeated: place <strong>N&ordm; 042</strong> always draws the same picture. Hold one
     and you hold the record that you were early.</p>
-    <p class="build-stamp">Set drawn {DRAWN} &middot; build {BUILD}</p>
+    <p class="build-stamp">The real photographs &middot; set drawn {DRAWN} &middot; build {BUILD}</p>
     <p class="cellbox">Nothing here is minted yet. The pictures come first, so the whole
     set can be looked over before a single token exists. The plan is Base, where a mint
     costs pennies rather than pounds, so a free crest stays free.</p>
@@ -146,5 +146,6 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
+pathlib.Path("founders-crests.html").write_text(page)
 pathlib.Path("founders-nft.html").write_text(page)
-print("gallery rebuilt from manifest")
+print("gallery rebuilt from manifest (founders-crests.html + founders-nft.html)")
