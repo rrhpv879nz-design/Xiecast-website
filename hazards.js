@@ -251,7 +251,7 @@
     setStatus("hz-quake-status",
       feats.length + " events worldwide in the last 24 hours · " + big.length +
       " at magnitude 4.5 or above · read " + fmtClock(new Date().toISOString()) +
-      " · source USGS");
+      " · next check in 60 s · source USGS");
     drawMap();
   }
 
@@ -301,7 +301,7 @@
     });
 
     setStatus("hz-event-status", events.length + " open events · read " +
-      fmtClock(new Date().toISOString()) + " · source NASA EONET");
+      fmtClock(new Date().toISOString()) + " · next check in 5 min · source NASA EONET");
     drawMap();
   }
 
@@ -311,14 +311,22 @@
       .then(ok).catch(fail);
   }
 
+  function pollQuakes() {
+    load(QUAKE_URL, renderQuakes, function (e) {
+      setStatus("hz-quake-status", "The USGS feed did not answer just now (" + e.message +
+        "). The list is empty because the read failed, not because the ground stopped.");
+    });
+    setTimeout(pollQuakes, 60000);
+  }
+
+  function pollEvents() {
+    load(EONET_URL, renderEvents, function (e) {
+      setStatus("hz-event-status", "The NASA feed did not answer just now (" + e.message + ").");
+    });
+    setTimeout(pollEvents, 300000);
+  }
+
   pollFloods();
-
-  load(QUAKE_URL, renderQuakes, function (e) {
-    setStatus("hz-quake-status", "The USGS feed did not answer just now (" + e.message +
-      "). The list is empty because the read failed.");
-  });
-
-  load(EONET_URL, renderEvents, function (e) {
-    setStatus("hz-event-status", "The NASA feed did not answer just now (" + e.message + ").");
-  });
+  pollQuakes();
+  pollEvents();
 })();

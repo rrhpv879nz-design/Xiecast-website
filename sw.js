@@ -34,7 +34,7 @@
  * any origin or path the site is served from.
  */
 
-var CACHE_NAME = "xiecast-shell-v11";
+var CACHE_NAME = "xiecast-shell-v12";
 
 var SHELL_FILES = [
   "./",

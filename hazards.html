@@ -25,10 +25,11 @@
 <main class="xs-main">
   <section class="panel xs-panel">
     <h1>Hazards — what is happening now</h1>
-    <p class="cellbox">Two feeds, both read live in your browser every time this page
-    opens: every earthquake the United States Geological Survey recorded in the last
-    24 hours, and every open natural event NASA is tracking — wildfires, storms,
-    floods, volcanoes, sea ice. Nothing is stored and nothing is invented.</p>
+    <p class="cellbox">Three feeds, all read live in your browser: every earthquake
+    the United States Geological Survey recorded in the last 24 hours, every open
+    natural event NASA is tracking — wildfires, storms, floods, volcanoes, sea ice —
+    and every flood warning in force in England from the Environment Agency. Nothing
+    is stored and nothing is invented.</p>
     <p class="cellbox">Flood warnings for England are read straight from the
     Environment Agency and checked again every minute the page is open. Earthquakes
     come from USGS, natural events from NASA.</p>
@@ -124,6 +125,26 @@
     do too. Weather-webcam networks usually require a key and forbid re-serving their
     images. So the registry has to be built camera by camera, with the terms recorded
     next to each one — that is the work, and it is the honest way to do it.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>How fresh is each part</h2>
+    <div class="hz-table-wrap">
+      <table class="hz-table">
+        <thead>
+          <tr><th>What</th><th>Who publishes it</th><th>They update</th><th>We check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Flood warnings, England</td><td>Environment Agency</td><td>about every 15 minutes</td><td>every 60 s</td></tr>
+          <tr><td>Earthquakes, worldwide</td><td>USGS</td><td>within about a minute</td><td>every 60 s</td></tr>
+          <tr><td>Fires, storms, volcanoes, floods</td><td>NASA EONET</td><td>a few times a day</td><td>every 5 min</td></tr>
+          <tr><td>Camera frames</td><td>TfL, Caltrans, DriveBC</td><td>1–5 minutes</td><td>every 30 s on the watch server</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hz-meta cellbox">The last column is the honest one to look at. Asking
+    more often than the source updates cannot make the news newer — it only makes the
+    page noisier. These are the numbers the page actually runs at today.</p>
   </section>
 
   <section class="panel xs-panel">
