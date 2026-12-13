@@ -4,24 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XieCast — Dashboard</title>
+<link rel="stylesheet" href="style-v2.css">
 <meta name="description" content="One page for every XieCast lane: the weather where you are, live crypto prices, XieScan and XieSea, and the founders list.">
 <style>
-  :root { --ink:#e8eef8; --dim:#8fa3bf; --panel:#111a2b; --line:#1e2b42;
-    --accent:#f5a623; --up:#2fbf71; --down:#e5484d; --bg:#070d17; }
+  :root { --ink:#e9f2fd; --dim:#a99b83; --panel:#12100b; --line:rgba(255,178,36,.24);
+    --accent:#ffb224; --up:#2fbf71; --down:#e5484d; --bg:#07060a; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
     font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  header { display:flex; align-items:center; justify-content:space-between;
-    gap:16px; padding:16px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  header h1 { margin:0; font-size:19px; letter-spacing:.04em; }
   header .back { color:var(--dim); text-decoration:none; font-size:13px;
-    border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
+    border:1px solid var(--line); border-radius:999px; padding:6px 14px; margin-left:1rem; }
   header .back:hover { color:var(--accent); border-color:var(--accent); }
-  header span.kicker { color:var(--dim); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
   main { max-width:1180px; margin:0 auto; padding:28px 24px 70px; }
   .lead { color:var(--dim); max-width:70ch; margin:0 0 26px; }
-  h3.section { margin:34px 0 12px; font-size:12px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--dim); }
+  h3.section { margin:38px 0 12px; padding-top:22px; border-top:1px solid var(--line);
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#c9a25e; }
+  h3.section:first-of-type { border-top:0; padding-top:0; margin-top:12px; }
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:16px; }
   a.card { display:block; text-decoration:none; color:inherit; background:var(--panel);
@@ -66,10 +64,11 @@
   button.btn:disabled { opacity:.55; cursor:default; }
   .here-status { color:var(--dim); font-size:13px; margin-top:10px; min-height:1.4em; }
 
-  .strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px;
-    max-height:260px; overflow:auto; padding-right:4px; }
-  .coin { background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:10px;
-    padding:8px 10px; font-size:12px; }
+  .strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(124px,1fr)); gap:8px; }
+  .coin { display:block; text-decoration:none; color:inherit;
+    background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:10px;
+    padding:9px 11px; font-size:12px; transition:border-color .15s, transform .15s; }
+  .coin:hover, .coin:focus-visible { border-color:var(--accent); transform:translateY(-1px); }
   .coin .sym { color:var(--dim); letter-spacing:.06em; text-transform:uppercase; font-size:10.5px; }
   .coin .px { font-size:13.5px; font-variant-numeric:tabular-nums; }
   .coin .chg { font-size:11px; font-variant-numeric:tabular-nums; }
@@ -92,11 +91,12 @@
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>XieCast</h1>
-    <span class="kicker">Powered by XIE</span>
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
   </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
   <a class="back" href="./">← Back to the board</a>
 </header>
 <main>
@@ -366,8 +366,10 @@
     coins.forEach(function (c) {
       var chg = typeof c.price_change_percentage_24h === "number"
         ? c.price_change_percentage_24h : null;
-      var cell = document.createElement("div");
+      var cell = document.createElement("a");
       cell.className = "coin";
+      cell.href = "index.html#crypto-board";
+      cell.title = c.name + " — open the full board";
       var sym = document.createElement("div");
       sym.className = "sym";
       sym.textContent = c.symbol;
@@ -440,6 +442,21 @@
 
   /* ---------- start ---------- */
   $("here-locate").addEventListener("click", locate);
+
+  /* The panel should not open on dashes: read an approximate place from
+   * the connection first, then let the button refine it with the device. */
+  (function autoHere() {
+    fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en")
+      .then(function (r) { return r.json(); })
+      .then(function (g) {
+        if (!g || typeof g.latitude !== "number") return;
+        var name = [g.city || g.locality || g.principalSubdivision, g.countryName]
+          .filter(Boolean).join(", ");
+        status("Approximate — from your connection.");
+        forecast(g.latitude, g.longitude, name);
+      })
+      .catch(function () {});
+  })();
   $("here-find").addEventListener("click", findTown);
   $("here-town").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); findTown(); }
