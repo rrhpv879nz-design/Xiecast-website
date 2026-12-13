@@ -748,6 +748,10 @@
         "",
         "Please add me to the XieCast list.",
         "",
+        "Founders token: please lock Level 1 at \u00a329 a month for life " +
+          "(the list is capped at " +
+          (window.XieCastFounders ? window.XieCastFounders.cap : 100) + " names).",
+        "",
         "Name: ",
         "Sections I'm interested in (keep the ones you want): " +
           "Weather / Racing / Football / Darts / Markets",

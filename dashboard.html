@@ -189,9 +189,9 @@
     <h2>Join the founders list</h2>
     <p><strong>The founders token:</strong> your price is fixed for life. Level 1 at
     &pound;29 a month, every month, whatever the ladder becomes &mdash; locked to your
-    name, not a discount that expires at renewal. The list closes at the first 100
-    names; after that the ladder is &pound;39, &pound;79 and &pound;149 with nothing
-    locked.</p>
+    name, not a discount that expires at renewal. The list closes at the first
+    <span data-founders-cap>100</span> names; after that the ladder is &pound;39,
+    &pound;79 and &pound;149 with nothing locked.</p>
     <p>There is no database here: the form opens your own mail app with the details
     filled in, and you send it yourself. Nothing is stored on this site.</p>
     <form class="f-form" id="f-form" novalidate>
@@ -411,8 +411,12 @@
       $("f-status").textContent = "A name and an email, please.";
       return;
     }
+    var founders = window.XieCastFounders || { cap: 100, price: 29 };
     var body = "Name: " + name + "\nEmail: " + email + "\nLane: " + lane +
-      (note ? "\nNotes: " + note : "") + "\n\nSent from the XieCast dashboard.";
+      (note ? "\nNotes: " + note : "") +
+      "\n\nFounders token: please lock Level 1 at \u00a3" + founders.price +
+      " a month for life (the list is capped at " + founders.cap + " names)." +
+      "\n\nSent from the XieCast dashboard.";
     var href = "mailto:" + SIGNUP + "?subject=" + encodeURIComponent("Founders list \u2014 " + name) +
       "&body=" + encodeURIComponent(body);
     var s = $("f-status");
@@ -438,6 +442,7 @@
   setInterval(readPrices, 30000);
 })();
 </script>
+<script src="founders.js"></script>
 <script src="weather-chip.js" defer></script>
 </body>
 </html>
