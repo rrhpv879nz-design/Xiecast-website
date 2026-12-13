@@ -750,7 +750,8 @@
         "",
         "Founders token: please lock Level 1 at \u00a329 a month for life " +
           "(the list is capped at " +
-          (window.XieCastFounders ? window.XieCastFounders.cap : 100) + " names).",
+          (window.XieCastFounders ? window.XieCastFounders.cap : 100) + " names), " +
+          "and send me the free founders NFT.",
         "",
         "Name: ",
         "Sections I'm interested in (keep the ones you want): " +
