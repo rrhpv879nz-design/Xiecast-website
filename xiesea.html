@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XieSea — multi-chain NFT reader | XieCast</title>
+<meta name="description" content="XieSea reads NFT collections and wallets across Ethereum, Base, Optimism, Arbitrum, Polygon and BNB Chain, straight from the public chains — no key, no middleman.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="XieSea">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>XieSea — one door to every chain's NFTs</h1>
+    <p class="cellbox xs-explainer">OpenSea makes you pick a chain and live with
+    its layout. XieSea reads the chains themselves: paste a collection contract
+    or a wallet, choose the network, and the page asks the chain directly.</p>
+    <p class="cellbox">No API key, no account, no middleman holding the answer.
+    What you see is what the chain returned, and every result links to the
+    explorer so you can check it yourself.</p>
+
+    <div class="xs-chains" id="xs-chains" role="group" aria-label="Network"></div>
+
+    <form id="xs-form" class="xs-form">
+      <input type="text" id="xs-input" placeholder="Paste a contract address or a wallet (0x…)"
+        aria-label="Contract or wallet address" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button type="submit" class="xs-go">Read it</button>
+    </form>
+
+    <div id="xs-results" aria-live="polite"></div>
+
+    <h2>What this is</h2>
+    <p class="cellbox xs-explainer">A collection contract is a small program that
+    lives on a chain. Its own functions will tell you its name, its supply and
+    where each token's picture sits — if you ask the chain rather than a company.
+    XieSea asks the chain.</p>
+    <p class="cellbox xs-explainer" id="xs-limits">Wallet holdings are read on
+    Ethereum today; other networks show a link to their explorer while the
+    indexer work continues.</p>
+  </section>
+</main>
+
+<script src="xiesea-app.js"></script>
+</body>
+</html>

@@ -44,6 +44,7 @@
 <section id="local-weather" class="local-strip" aria-label="Weather where you are">
   <div class="lw-row">
     <div class="lw-place">
+      <div class="lw-hero" id="lw-hero" aria-hidden="true"></div>
       <h2 class="lw-title cellbox">Weather where you are</h2>
       <p class="lw-place-name cellbox" id="lw-place-name">Finding your approximate area&hellip;</p>
       <p class="lw-place-sub cellbox" id="lw-place-sub">Loading the latest snapshot&hellip;</p>
@@ -56,6 +57,7 @@
       <div class="lw-gauge-text">
         <p class="lw-dial-label cellbox" id="lw-dial-label">&mdash;</p>
         <p class="lw-dial-drivers cellbox" id="lw-dial-drivers"></p>
+        <p class="lw-dial-meaning cellbox" id="lw-dial-meaning"></p>
         <p class="lw-standing cellbox">A summary of the forecast, not a warning. For
         official warnings, check your national weather service.</p>
       </div>
@@ -74,6 +76,7 @@
   </div>
   <div class="lw-panel" id="lw-panel" aria-label="Today's instruments"></div>
   <div class="lw-days" id="lw-days"></div>
+
   <details class="lw-method">
     <summary>How this gauge works</summary>
     <p>The gauge summarises today&rsquo;s forecast values on a smooth
@@ -123,6 +126,11 @@
     available&rdquo; rather than showing a substitute number &mdash;
     and while they are missing, the gauge is worked out from the
     values that are shown.</p>
+    <p>Sea state is sampled from Open-Meteo Marine, which carries
+    NOAA&rsquo;s GFS Wave and ECMWF&rsquo;s WAM forecasts; places away
+    from the sea read &ldquo;inland or no sea&rdquo; rather than zero.
+    Tide predictions are shown only where an official national feed
+    exists, and the tile says plainly when there is none.</p>
     <p>Weather where you are shows the forecast for the grid point
     nearest to the place you choose. The forecast grid is spaced
     about 25&nbsp;km (0.25&deg;), so places close together can share
@@ -149,6 +157,10 @@
     <a class="rail-item rail-link" href="xiescan.html">
       <span class="rail-name">XieScan</span>
       <span class="rail-tag tag-live">Live</span>
+    </a>
+    <a class="rail-item rail-link" href="xiesea.html">
+      <span class="rail-name">XieSea</span>
+      <span class="rail-tag tag-testing">In testing</span>
     </a>
     <span class="rail-item disabled" aria-disabled="true">
       <span class="rail-name">Racing</span>

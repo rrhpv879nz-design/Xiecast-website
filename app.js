@@ -1468,6 +1468,52 @@
     }
   }
 
+  function dialMeaning(day) {
+    var drivers = (day.dial.drivers || []).join(" ");
+    if (drivers.indexOf("heat") >= 0) {
+      return "Heat this strong makes outdoor work harder.";
+    }
+    if (drivers.indexOf("wind") >= 0) {
+      return "Strong wind could disrupt outdoor work.";
+    }
+    if (drivers.indexOf("rain") >= 0) {
+      return "Heavy rain could disrupt outdoor work.";
+    }
+    if (drivers.indexOf("cold") >= 0) {
+      return "Cold this sharp makes outdoor work harder.";
+    }
+    return LW_DIAL_MEANING[day.dial.reading] || "";
+  }
+
+  var LW_DIAL_MEANING = {
+    "Quiet": "Nothing unusual in the forecast.",
+    "Noticeable": "Wind or rain worth planning around.",
+    "Rough": "Strong wind or heavy rain could disrupt outdoor work.",
+    "Severe": "Conditions likely to stop outdoor work.",
+    "Extreme": "Dangerous conditions forecast."
+  };
+
+  function uvBand(value) {
+    if (value >= 8) return "Very high";
+    if (value >= 6) return "High";
+    if (value >= 3) return "Moderate";
+    return "Low";
+  }
+
+  function uvColour(value) {
+    if (value >= 8) return "#c2553f";
+    if (value >= 6) return "#d08a2c";
+    if (value >= 3) return "#c8b23a";
+    return "#3f9d6b";
+  }
+
+  function pmColour(value) {
+    if (value >= 35) return "#c2553f";
+    if (value >= 20) return "#d08a2c";
+    if (value >= 10) return "#c8b23a";
+    return "#3f9d6b";
+  }
+
   function render(place, sourceLabel) {
     var nameEl = document.getElementById("lw-place-name");
     var subEl = document.getElementById("lw-place-sub");
@@ -1484,12 +1530,34 @@
       " \u2014 the grid is spaced about 25 km (0.25\u00b0), so places " +
       "close together can share a grid point and show the same values.";
 
+    var hero = document.getElementById("lw-hero");
+    if (hero) {
+      hero.innerHTML =
+        '<div class="lw-hero-glyph">' + lwGlyph(today.condition.key) + '</div>' +
+        '<div class="lw-hero-text">' +
+          '<p class="lw-hero-temp">' + Math.round(today.tmax_c) +
+            '\u00b0</p>' +
+          '<p class="lw-hero-min">Low ' + Math.round(today.tmin_c) +
+            '\u00b0 \u00b7 ' + today.condition.label + '</p>' +
+        '</div>';
+    }
+
     // The petrol gauge + its word and drivers.
     var gauge = document.getElementById("lw-gauge");
     gauge.innerHTML = lwGaugeSVG(today.dial.step);
     gauge.setAttribute("aria-label",
       "Today's severity gauge: " + today.dial.label);
-    document.getElementById("lw-dial-label").textContent = today.dial.reading;
+    var labelEl = document.getElementById("lw-dial-label");
+    var driverText = today.dial.drivers.join(" ");
+    var iconKey = driverText.indexOf("wind") >= 0 ? "wind"
+      : (driverText.indexOf("rain") >= 0 ? "rain"
+      : (driverText.indexOf("heat") >= 0 ? "sunny" : "cloudy"));
+    labelEl.innerHTML = '<span class="lw-dial-icon">' +
+      lwGlyph(iconKey) + '</span>' + today.dial.reading;
+    var meaning = document.getElementById("lw-dial-meaning");
+    if (meaning) {
+      meaning.textContent = dialMeaning(today);
+    }
     document.getElementById("lw-dial-drivers").textContent =
       "What moved it: " + today.dial.drivers.join(", ") + ".";
 
@@ -1545,15 +1613,37 @@
         lwMoonSVG(moon.illumination_pct / 100, moon.waxing, moon.southern),
         [moon.illumination_pct + "% lit", moon.name], "moonwin");
     }
-    win("UV", lwMiniArc(0, "#5f7392"),
-      typeof today.uv === "number" ? [String(today.uv), "index today"]
-        : ["\u2014", "Not yet available"],
+    win("UV", lwMiniArc(typeof today.uv === "number" ? today.uv / 11 : 0,
+        typeof today.uv === "number" ? uvColour(today.uv) : "#5f7392"),
+      typeof today.uv === "number"
+        ? [String(today.uv), uvBand(today.uv) + " today"]
+        : ["\u2014", "Awaiting CAMS"],
       typeof today.uv !== "number" ? "off" : "");
-    win("Air (PM2.5)", lwMiniBar(0, "#5f7392"),
-      typeof today.pm25_ugm3 === "number"
-        ? [today.pm25_ugm3.toFixed(0) + " \u00b5g/m\u00b3", today.pm25_band]
-        : ["\u2014", "Not yet available"],
-      typeof today.pm25_ugm3 !== "number" ? "off" : "");
+    var pm25 = typeof today.pm25_ugm3 === "number" ? today.pm25_ugm3 : null;
+    var pm10 = typeof today.pm10_ugm3 === "number" ? today.pm10_ugm3 : null;
+    win("Air", lwMiniBar(pm25 === null ? 0 : Math.min(1, pm25 / 50),
+        pm25 === null ? "#5f7392" : pmColour(pm25)),
+      pm25 === null ? ["\u2014", "Awaiting CAMS"]
+        : [pm25.toFixed(0) + (pm10 !== null ? " / " + pm10.toFixed(0) : "") +
+           " \u00b5g/m\u00b3",
+           pm10 !== null ? "PM2.5 \u00b7 PM10" : (today.pm25_band || "PM2.5")],
+      pm25 === null ? "off" : "");
+    var sea = today.sea;
+    win("Sea", lwMiniArc(sea ? Math.min(1, sea.wave_m / 4) : 0,
+        sea ? "#3aa7ff" : "#5f7392"),
+      sea
+        ? [sea.wave_m.toFixed(1) + " m",
+           (sea.period_s ? sea.period_s.toFixed(1) + " s \u00b7 " : "") +
+           (sea.dir_word || "waves")]
+        : ["\u2014", today.sea_checked ? "Inland or no sea"
+             : "Not in snapshot"],
+      sea ? "" : "off");
+    var tide = today.tide;
+    win("Tide", lwMiniBar(0, "#3aa7ff"),
+      tide && tide.state
+        ? [tide.state + (tide.time ? " " + tide.time : ""), "official feed"]
+        : ["\u2014", "No official feed"],
+      tide && tide.state ? "" : "off");
 
     // The five days as cards.
     var wettest = 0;
@@ -5398,6 +5488,107 @@
     return wrap;
   }
 
+  var liveTimer = null;
+
+  /* Live lane: the snapshot underneath is hours old by design, so the
+   * top 250 coins are read straight from CoinGecko — the list once per
+   * render, then just the prices every 30 seconds. Each cell carries the
+   * moment it was read; a failed tick leaves the last good numbers in
+   * place and says so. */
+  function appendLiveStrip(body) {
+    var wrap = el("div", "cb-live");
+    wrap.id = "cb-live";
+    var head = el("div", "cb-live-head");
+    head.appendChild(el("span", "cb-live-badge", "LIVE"));
+    head.appendChild(el("span", "cb-live-note", "Top 250 coins, read directly from CoinGecko every 30 seconds. These are current; the snapshot below is not."));
+    var strip = el("div", "cb-live-strip");
+    var foot = el("p", "cb-live-foot", "Reading live prices…");
+    wrap.appendChild(head);
+    wrap.appendChild(strip);
+    wrap.appendChild(foot);
+    body.appendChild(wrap);
+
+    var rows = [];
+    var cells = {};
+
+    function money(v) {
+      if (v == null || isNaN(v)) return "—";
+      if (v >= 1000) return "$" + Math.round(v).toLocaleString();
+      if (v >= 1) return "$" + v.toFixed(2);
+      if (v >= 0.01) return "$" + v.toFixed(4);
+      return "$" + v.toFixed(8);
+    }
+
+    function build(list) {
+      strip.innerHTML = "";
+      cells = {};
+      list.forEach(function (c) {
+        var cell = el("div", "cb-live-card");
+        var sym = el("div", "cb-live-sym", (c.symbol || "").toUpperCase());
+        var price = el("div", "cb-live-price", money(c.current_price));
+        var chg = el("div", "cb-live-chg", "—");
+        cell.appendChild(sym);
+        cell.appendChild(price);
+        cell.appendChild(chg);
+        cell.title = c.name || "";
+        strip.appendChild(cell);
+        cells[c.id] = { price: price, chg: chg };
+      });
+    }
+
+    function paintChange(node, pct) {
+      if (pct == null || isNaN(pct)) { node.textContent = "—"; return; }
+      node.textContent = (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%";
+      node.classList.toggle("up", pct >= 0);
+      node.classList.toggle("down", pct < 0);
+    }
+
+    function stamp() {
+      foot.textContent = "Prices read at " + new Date().toISOString().slice(11, 19) + " UTC · " + rows.length + " coins · Source: CoinGecko";
+    }
+
+    function tick() {
+      var ids = rows.map(function (r) { return r.id; }).join(",");
+      fetch("https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd&include_24hr_change=true", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          rows.forEach(function (r) {
+            var q = d[r.id];
+            var cell = cells[r.id];
+            if (!q || !cell) return;
+            cell.price.textContent = money(q.usd);
+            paintChange(cell.chg, q.usd_24h_change);
+          });
+          stamp();
+        })
+        .catch(function () {
+          foot.textContent = "Live prices are unavailable right now — the numbers above are the last ones read, not current. The snapshot below is unaffected.";
+        });
+    }
+
+    function load() {
+      fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false&price_change_percentage=24h", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          if (!Array.isArray(list) || !list.length) throw new Error("empty");
+          rows = list;
+          build(list);
+          list.forEach(function (c) {
+            paintChange(cells[c.id].chg, c.price_change_percentage_24h);
+          });
+          stamp();
+          if (liveTimer) clearInterval(liveTimer);
+          liveTimer = setInterval(tick, 30000);
+        })
+        .catch(function () {
+          foot.textContent = "Live prices are unavailable right now. The snapshot below is unaffected.";
+        });
+    }
+
+    if (liveTimer) clearInterval(liveTimer);
+    load();
+  }
+
   function renderCryptoBoard(data) {
     var status = document.getElementById("crypto-board-status");
     var body = document.getElementById("crypto-board-body");
@@ -5419,6 +5610,7 @@
         status.classList.add("error");
       }
     } else {
+      appendLiveStrip(body);
       var spots = el("div", "cb-spots");
       (data.spotlight || []).forEach(function (c) {
         spots.appendChild(spotlightCard(c));

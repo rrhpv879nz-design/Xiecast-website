@@ -2198,3 +2198,88 @@ body.xs-pro .xs-explainer { display: none; }
   }
   .xs-launcher { bottom: 0.8rem; right: 0.8rem; }
 }
+
+/* ---- Weather hero and gauge meaning ---- */
+.lw-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.15rem 0 0.55rem;
+}
+.lw-hero-glyph svg {
+  width: 74px;
+  height: 74px;
+  display: block;
+  filter: drop-shadow(0 8px 20px rgba(58, 167, 255, 0.30));
+}
+.lw-hero-temp {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 0.95;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.lw-hero-min {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  opacity: 0.78;
+}
+.lw-dial-icon svg {
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
+  margin-right: 0.45rem;
+}
+.lw-dial-meaning {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+.lw-gauge { width: 168px; }
+@media (max-width: 560px) {
+  .lw-hero-glyph svg { width: 62px; height: 62px; }
+  .lw-hero-temp { font-size: 2.2rem; }
+  .lw-gauge { width: 150px; }
+}
+
+/* Live price strip on the crypto board */
+.cb-live { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; background: rgba(255,255,255,.02); }
+.cb-live-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.cb-live-badge { background: #16a34a; color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: .1em; padding: 2px 6px; border-radius: 4px; }
+.cb-live-note { color: var(--muted); font-size: .82rem; }
+.cb-live-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.cb-live-card { background: rgba(255,255,255,.04); border-radius: 8px; padding: 8px 10px; }
+.cb-live-top { display: flex; align-items: baseline; gap: 5px; overflow: hidden; }
+.cb-live-sym { font-weight: 700; font-size: .85rem; }
+.cb-live-name { color: var(--muted); font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cb-live-price { font-variant-numeric: tabular-nums; font-size: 1.02rem; margin-top: 2px; }
+.cb-live-chg { font-size: .78rem; font-variant-numeric: tabular-nums; }
+.cb-live-chg.up { color: #22c55e; }
+.cb-live-chg.down { color: #ef4444; }
+.cb-live-foot { grid-column: 1 / -1; color: var(--muted); font-size: .76rem; margin: 4px 0 0; }
+
+/* XieSea — multi-chain NFT reader */
+.xs-chains { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.xs-chip { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: inherit; padding: 6px 12px; border-radius: 999px; font-size: .84rem; cursor: pointer; }
+.xs-chip.is-on { background: #2563eb; border-color: #2563eb; color: #fff; }
+.xs-card { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 14px; margin: 12px 0; background: rgba(255,255,255,.02); }
+.xs-card h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.xs-row { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0; font-size: .9rem; }
+.xs-k { color: var(--muted); }
+.xs-v { font-variant-numeric: tabular-nums; word-break: break-all; text-align: right; }
+a.xs-v { color: var(--blue-bright); }
+.xs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+.xs-nft { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 8px; margin: 10px 0; background: rgba(255,255,255,.03); }
+.xs-grid .xs-nft { margin: 0; }
+.xs-nft-img { width: 100%; height: auto; border-radius: 6px; display: block; background: rgba(255,255,255,.05); }
+.xs-nft p { margin: 6px 0 0; font-size: .84rem; }
+.xs-muted { color: var(--muted); font-size: .78rem; }
+.xs-error { color: #f87171; }
+
+/* Live lane, 250 cells: compact and scrollable so the board stays short */
+.cb-live-strip { max-height: 300px; overflow-y: auto; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 6px; padding-right: 4px; }
+.cb-live-card { padding: 6px 8px; }
+.cb-live-sym { font-size: .76rem; }
+.cb-live-price { font-size: .84rem; }
+.cb-live-chg { font-size: .7rem; }
