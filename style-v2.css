@@ -2780,3 +2780,16 @@ a.xs-v { color: var(--blue-bright); }
 .hz-table th, .hz-table td { text-align: left; padding: .38rem .5rem; border-bottom: 1px solid rgba(255,255,255,.08); }
 .hz-table th { font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 .hz-table td:nth-child(4) { color: #ffb224; white-space: nowrap; }
+
+/* Join page */
+.join-price { font-size: 2.2rem; font-weight: 600; color: #ffb224; margin: .2rem 0 .5rem; font-variant-numeric: tabular-nums; }
+.join-price-note { font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.join-action { margin-top: .8rem; }
+.join-button {
+  display: inline-block; margin-top: .5rem; padding: .7rem 1.6rem;
+  border-radius: 8px; border: 1px solid rgba(255,178,36,.55);
+  background: rgba(255,178,36,.10); color: #ffb224;
+  font-size: .9rem; letter-spacing: .04em; text-decoration: none;
+}
+.join-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.join-button:not([aria-disabled="true"]):hover { background: rgba(255,178,36,.18); }
