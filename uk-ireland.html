@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK &amp; Ireland — dogs and horses | XieCast</title>
+<meta name="description" content="British and Irish greyhound results with sire and dam, the GBGB race-level record, and 906,000 British horse runs. Every number sourced and credited.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>UK &amp; Ireland — dogs and horses</h1>
+    <p class="cellbox">Three sources, all open or public, each named on the page. Irish results
+    are read from the board's own result pages; British dogs come from the GBGB race-level
+    deposit; British horses come from the CC0 Sharman &amp; Wilson archive. Where a source
+    stops, the page says so rather than filling the gap.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Ireland — greyhounds, live results</h2>
+    <p class="hz-meta" id="ui-ie-figures">Loading…</p>
+    <div id="ui-ie-races"></div>
+    <p class="cellbox">Source: Greyhound Racing Ireland public results pages. Each runner
+    carries its sire and dam, so the pedigree is the published one, not a guess.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>What the market said, and what happened</h2>
+    <p class="cellbox">Every priced runner is turned into a probability from its starting price,
+    normalised inside its race to strip the bookmaker's margin. Then the band is checked
+    against the actual winners. If the two columns match, the market is doing its job and a
+    model has to beat that line — not beat nothing.</p>
+    <div class="hz-table-wrap" id="ui-calibration"></div>
+    <p class="hz-meta">Small sample. Three days of Irish racing is enough to show the method,
+    not enough to claim an edge.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Britain — greyhounds</h2>
+    <p class="hz-meta" id="ui-uk-figures">Loading…</p>
+    <h3>Busiest tracks</h3>
+    <div class="hz-table-wrap" id="ui-uk-tracks"></div>
+    <h3>Best win rates in the window</h3>
+    <div class="hz-table-wrap" id="ui-uk-dogs"></div>
+    <p class="cellbox">Source: GBGB race-level deposit, Cobb &amp; Coghlan (2026), CC-BY-4.0.
+    This deposit is a published snapshot, not a live feed, so the window ends where the
+    deposit ends. The live feed is fetched daily when the board's API answers.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Britain — horses</h2>
+    <p class="hz-meta" id="ui-horse-figures">Loading…</p>
+    <div class="xs-grid">
+      <div><h3>By going</h3><div class="hz-table-wrap" id="ui-horse-going"></div></div>
+      <div><h3>By age</h3><div class="hz-table-wrap" id="ui-horse-age"></div></div>
+      <div><h3>By distance</h3><div class="hz-table-wrap" id="ui-horse-distance"></div></div>
+    </div>
+    <p class="cellbox">Source: Sharman &amp; Wilson (2022), Zenodo 7245845, CC0. Speeds are the
+    recorded race speeds, not finishing positions — the archive carries speed and pedigree,
+    so that is what is reported.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>What is still missing</h2>
+    <p class="cellbox">Irish horses are not here yet: the Irish racing body publishes results
+    behind a members' area, and the public pages do not carry the runner-level detail this
+    board needs. British horses are here as a historical archive, not today's cards. Both
+    gaps are stated rather than papered over.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="cellbox">XieCast — <a href="index.html">Home</a> ·
+  <a href="greyhounds.html">Greyhounds</a> · <a href="hazards.html">Hazards</a> ·
+  <a href="join.html">Founders</a> · <a href="legal.html">Terms</a></p>
+</footer>
+
+<script src="uk-ireland.js"></script>
+</body>
+</html>
