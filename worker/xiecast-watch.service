@@ -1,0 +1,22 @@
+[Unit]
+Description=XieCast watch (hazards relay and camera readings)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/xiecast/worker
+Environment=FEED_INTERVAL=15
+Environment=CAMERA_INTERVAL=30
+Environment=CAMERA_BATCH=40
+Environment=CAMERA_MAX=240
+Environment=PORT=8080
+ExecStart=/opt/xiecast/venv/bin/python /opt/xiecast/worker/watch.py
+Restart=always
+RestartSec=5
+User=xiecast
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -90,6 +90,30 @@ def caltrans_cameras() -> list[dict]:
     return out
 
 
+def drivebc_cameras() -> list[dict]:
+    """British Columbia Ministry of Transportation — DriveBC highway cameras."""
+    data = json.loads(get("https://www.drivebc.ca/api/webcams/"))
+    out = []
+    for cam in data:
+        img = (cam.get("links") or {}).get("imageDisplay")
+        if not img:
+            continue
+        coords = (cam.get("location") or {}).get("coordinates") or [None, None]
+        out.append({
+            "id": f"drivebc-{cam['id']}",
+            "name": (cam.get("caption_override") or cam.get("caption") or cam.get("name") or "")[:140],
+            "image_url": "https://www.drivebc.ca" + img.split("?")[0],
+            "route": cam.get("highway_display") or cam.get("highway"),
+            "direction": cam.get("orientation"),
+            "latitude": coords[1],
+            "longitude": coords[0],
+            "region": cam.get("region_name"),
+            "elevation_m": cam.get("elevation"),
+            "last_modified": None,
+        })
+    return out
+
+
 def main() -> int:
     stamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     networks = []
@@ -127,6 +151,24 @@ def main() -> int:
         "cameras": ct,
     })
     print(f"Caltrans: {len(ct)} cameras")
+
+    try:
+        dbc = drivebc_cameras()
+    except Exception as exc:
+        print("DriveBC failed:", exc, file=sys.stderr)
+        dbc = []
+    networks.append({
+        "key": "drivebc",
+        "name": "DriveBC — British Columbia highway cameras",
+        "place": "British Columbia, Canada",
+        "country": "CA",
+        "terms": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+        "note": "Published under the BC Open Government Licence. Mountain passes, "
+                "coast and interior; many sit above the snow line.",
+        "count": len(dbc),
+        "cameras": dbc,
+    })
+    print(f"DriveBC: {len(dbc)} cameras")
 
     total = sum(n["count"] for n in networks)
     OUT.parent.mkdir(parents=True, exist_ok=True)
