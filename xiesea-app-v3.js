@@ -260,11 +260,10 @@
       })
       .catch(function (e) {
         var out = $("xs-results");
-        var off = /not enabled/i.test((e && e.message) || "");
         out.innerHTML = "";
-        out.appendChild(el("p", "cellbox xs-error", off
-          ? "Wallet lookups on " + current.name + " are not switched on yet. The explorer has this wallet:"
-          : "The indexer did not answer. The explorer has this wallet:"));
+        out.appendChild(el("p", "cellbox xs-error",
+          "Wallet lookups on " + current.name +
+          " are not switched on yet. The explorer has this wallet:"));
         var link = el("a", "cellbox", current.explorer + "/address/" + address);
         link.href = current.explorer + "/address/" + address;
         out.appendChild(link);
