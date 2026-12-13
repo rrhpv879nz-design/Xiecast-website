@@ -23,20 +23,31 @@
     '<line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>' +
     '<line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/></g>';
   var MOON = '<path d="M15.6 3.4a8.6 8.6 0 1 0 5 15.4 9.4 9.4 0 0 1-5-15.4z" fill="#cfe3fa"/>';
+  var STARS = '<g fill="#e6eefb"><circle cx="4.6" cy="4.6" r="1.15"/><circle cx="8.6" cy="3" r=".8"/>' +
+    '<circle cx="3.2" cy="9.2" r=".75"/><circle cx="19.4" cy="4" r=".9"/><circle cx="21.2" cy="8.4" r=".7"/></g>';
   var CLOUD = '<path d="M7.4 19h9.2a3.7 3.7 0 0 0 .4-7.4 5.6 5.6 0 0 0-10.7-1.2A3.9 3.9 0 0 0 7.4 19z" fill="#b9c8dd"/>';
   var CLOUD_DARK = '<path d="M7.4 18h9.2a3.7 3.7 0 0 0 .4-7.4 5.6 5.6 0 0 0-10.7-1.2A3.9 3.9 0 0 0 7.4 18z" fill="#93a7c4"/>';
+  var FLAKE = '<g stroke="#e9f2fd" stroke-width="1.1" stroke-linecap="round">' +
+    '<line x1="7" y1="19.4" x2="7" y2="23"/><line x1="5.5" y1="20.3" x2="8.5" y2="22.1"/>' +
+    '<line x1="8.5" y1="20.3" x2="5.5" y2="22.1"/>' +
+    '<line x1="16.6" y1="19.4" x2="16.6" y2="23"/><line x1="15.1" y1="20.3" x2="18.1" y2="22.1"/>' +
+    '<line x1="18.1" y1="20.3" x2="15.1" y2="22.1"/></g>';
 
   function icon(code, day) {
     var open = '<svg class="wc-ico" viewBox="0 0 24 24" aria-hidden="true">';
     var close = "</svg>";
-    if (code === 0 || code === 1) return open + (day ? SUN : MOON) + close;
-    if (code === 2) {
-      var small = day
-        ? '<circle cx="15.5" cy="8" r="3.4" fill="#ffc14d"/>'
-        : '<path d="M16.6 3.6a5.4 5.4 0 1 0 3.2 9.6 5.9 5.9 0 0 1-3.2-9.6z" fill="#cfe3fa"/>';
-      return open + small + CLOUD + close;
+    var night = !day;
+
+    if (code === 0 || code === 1) {
+      return open + (night ? STARS + MOON : SUN) + close;
     }
-    if (code === 3) return open + CLOUD + close;
+    if (code === 2) {
+      var small = night
+        ? '<path d="M17.4 2.6a5.2 5.2 0 1 0 3 9.2 5.7 5.7 0 0 1-3-9.2z" fill="#cfe3fa"/>'
+        : '<circle cx="16" cy="7.6" r="3.3" fill="#ffc14d"/>';
+      return open + (night ? STARS : "") + small + CLOUD + close;
+    }
+    if (code === 3) return open + (night ? STARS : "") + CLOUD + close;
     if (code === 45 || code === 48) {
       return open + CLOUD_DARK +
         '<g stroke="#b9c8dd" stroke-width="1.6" stroke-linecap="round">' +
@@ -54,9 +65,7 @@
         '<line x1="16" y1="19.6" x2="14.8" y2="23"/></g>' + close;
     }
     if (code === 71 || code === 73 || code === 75 || code === 77 || code === 85 || code === 86) {
-      return open + CLOUD +
-        '<g fill="#e9f2fd"><circle cx="8" cy="21" r="1.4"/><circle cx="12" cy="22.6" r="1.4"/>' +
-        '<circle cx="16" cy="21" r="1.4"/></g>' + close;
+      return open + CLOUD + FLAKE + close;
     }
     if (code >= 95) {
       return open + CLOUD_DARK +
