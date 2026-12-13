@@ -2624,6 +2624,7 @@
           cam.distance_km + " km from Westminster \u00b7 " + when +
           (age ? " (" + age + " when this board was built)" : "")));
         card.appendChild(cap);
+        observationLines(card, cam);
         grid.appendChild(card);
       });
       box.appendChild(grid);
@@ -4499,6 +4500,28 @@
     return null;
   }
 
+  function observationLines(card, cam) {
+    var obs = cam.observation;
+    if (!obs) return;
+    var line = el("p", "cn-note cellbox", "");
+    if (obs.state !== "ok") {
+      line.textContent = "Camera reading: " + obs.text;
+      card.appendChild(line);
+      return;
+    }
+    var m = obs.measured || {};
+    line.textContent = "What the frame measures: " + obs.band + ". " + obs.text;
+    card.appendChild(line);
+    var nums = el("p", "cn-note cellbox", "");
+    nums.textContent = "Brightness " + m.brightness + "/255, contrast " +
+      m.contrast + ", edge detail " + m.edge_detail + ", colour " + m.colour +
+      (obs.baseline
+        ? " (this camera's own daytime median: brightness " +
+          obs.baseline.brightness + ", edge " + obs.baseline.edge_detail + ")"
+        : "") + ". Read at " + fmtTime(obs.checked_utc) + ".";
+    card.appendChild(nums);
+  }
+
   function renderCameras(panel, data, body) {
     var box = panelShell("Cameras \u2014 the nearest traffic cameras",
       panel);
@@ -4525,9 +4548,18 @@
           cam.distance_km + " km from " + place + " \u00b7 " + when +
           (age ? " (" + age + " when this board was built)" : "")));
         card.appendChild(cap);
+        observationLines(card, cam);
         list.appendChild(card);
       });
       box.appendChild(list);
+      box.appendChild(el("p", "cn-note cellbox",
+        "What a still can and cannot tell you: a camera frame shows darkness, " +
+        "brightness, colour and how much edge detail survives. That is enough " +
+        "to say a camera is darker or flatter than its own normal, which is " +
+        "what rain, spray, fog and low cloud do to a picture. It is not enough " +
+        "to say for certain that it is raining, and it cannot measure " +
+        "temperature, wind or how much has fallen. Those stay with the official " +
+        "station readings."));
       if (panel.note) {
         box.appendChild(el("p", "cn-note cellbox", panel.note));
       }
