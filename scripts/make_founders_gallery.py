@@ -63,9 +63,10 @@ page = f'''<!DOCTYPE html>
   <section class="panel">
     <h1>The founders crests</h1>
     <p class="cellbox">One hundred crests, one per place on the founders list. Every
-    one is the site in miniature: the XIE brain at the centre, and behind it a scene
-    from the lanes &mdash; the Webb mirror array, a starfield, rain, sea swell, or a
-    price chart.</p>
+    one is the site in miniature: the XIE brain at the centre, drawn as a circuit board
+    with its traces and solder pads, and behind it a scene &mdash; a deep field of
+    galaxies, the Webb mirror array, a nebula seen close up, columns of cold gas, a sky
+    full of falling stars, rain, sea swell, or a price chart.</p>
     <p class="cellbox">Below the brain sits the mark of the lane that place stands for:
     rain, sun, storm, horseshoe, track, ball, dart, candles, coin, wallet, wave, star,
     comet, satellite, scales, tree, camera, lens. Ten colourways, and a slight tilt or
