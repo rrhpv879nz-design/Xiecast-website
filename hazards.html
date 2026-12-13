@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazards — what is happening now, and who says so | XieCast</title>
+<meta name="description" content="Every earthquake of the last 24 hours and every open natural event NASA is tracking, relayed live from USGS and NASA EONET, with the official warning services listed alongside and a plain account of what a camera can and cannot prove.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>Hazards — what is happening now</h1>
+    <p class="cellbox">Two feeds, both read live in your browser every time this page
+    opens: every earthquake the United States Geological Survey recorded in the last
+    24 hours, and every open natural event NASA is tracking — wildfires, storms,
+    floods, volcanoes, sea ice. Nothing is stored and nothing is invented.</p>
+    <p class="cellbox">This page relays. It does not predict, and it does not issue
+    warnings. A warning that saves a life has to come from the agency that owns the
+    sensors, the models and the legal duty — the met office, the geological survey,
+    the civil protection service. What we can honestly do is put their information in
+    front of you faster and in one place, and be clear about which is which.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Earthquakes — last 24 hours</h2>
+    <p id="hz-quake-status" class="hz-status cellbox">Reading the USGS feed…</p>
+    <div id="hz-quakes" class="hz-list"></div>
+    <p class="hz-meta cellbox">Magnitude, place, time and depth are USGS values,
+    unchanged. The colour band is ours: 6.0 and above severe, 5.0–5.9 strong,
+    below that moderate. It describes the size of the quake, not the damage —
+    damage depends on depth, ground and buildings, and USGS PAGER is the feed
+    that estimates it.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Natural events — last seven days</h2>
+    <p id="hz-event-status" class="hz-status cellbox">Reading the NASA feed…</p>
+    <div id="hz-events" class="hz-list"></div>
+    <p class="hz-meta cellbox">Titles and categories are NASA EONET values. An open
+    event means it is still being tracked, not that it is growing.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Where the real warnings live</h2>
+    <p class="cellbox">If you are in danger now, these are the services that carry
+    the authority, and each one is free to read:</p>
+    <ul class="hz-links">
+      <li><a href="https://www.gdacs.org/" rel="noopener">GDACS</a> — the global
+      alert system run by the European Commission and the UN. Earthquakes, cyclones,
+      floods, volcanoes, droughts, with an orange or red level that means act now.</li>
+      <li><a href="https://www.nhc.noaa.gov/" rel="noopener">National Hurricane Center</a>
+      — every Atlantic and eastern Pacific storm, with cone and watches.</li>
+      <li><a href="https://emergency.copernicus.eu/" rel="noopener">Copernicus Emergency
+      Management</a> — satellite mapping activated by a country when a flood, fire or
+      quake has happened.</li>
+      <li><a href="https://firms.modaps.eosdis.nasa.gov/" rel="noopener">NASA FIRMS</a>
+      — satellite fire detections, updated several times a day, the closest thing to
+      seeing a forest fire start.</li>
+      <li><a href="https://earthquake.usgs.gov/earthquakes/map/" rel="noopener">USGS
+      earthquakes</a> — the map behind the list above, with PAGER impact estimates.</li>
+      <li><a href="https://reliefweb.int/" rel="noopener">ReliefWeb</a> — the UN
+      humanitarian picture once an event has become a disaster.</li>
+      <li><a href="https://www.metoffice.gov.uk/" rel="noopener">Met Office</a> and
+      your national meteorological service — the only body that issues weather
+      warnings for your country.</li>
+    </ul>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Cameras — what they can and cannot prove</h2>
+    <p class="cellbox">A camera is the cheapest sensor there is, and there are tens of
+    thousands of public ones. The London traffic cameras already on this site are read
+    every time the board is built: brightness, contrast, colour, and how much edge
+    detail survives. Compared with that camera's own normal, that says whether the
+    view is flatter than usual — which is what rain, spray, fog and low cloud do to a
+    picture.</p>
+    <p class="cellbox">What a still cannot do: it cannot tell you how much rain fell,
+    what the wind is doing, whether the road is freezing, or whether a slope is about
+    to move. It sees one frame of one direction. A camera pointed at a hillside in
+    Brazil may never see the landslide, because the landslide happens out of frame or
+    at night. Anyone claiming a photo proves a disaster is guessing.</p>
+    <p class="cellbox">Each camera network also has its own licence. Transport for
+    London publishes its jam cameras openly. Many city and state transport departments
+    do too. Weather-webcam networks usually require a key and forbid re-serving their
+    images. So the registry has to be built camera by camera, with the terms recorded
+    next to each one — that is the work, and it is the honest way to do it.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>How this becomes a warning system, in order</h2>
+    <ol class="hz-steps">
+      <li><strong>Relay what exists.</strong> Done above, live, with the source named
+      on every line.</li>
+      <li><strong>Build a licence-cleared camera registry</strong>, place by place,
+      starting with the networks that publish openly. Every entry carries its terms.</li>
+      <li><strong>Measure every frame against that camera's own history</strong>, so a
+      change is visible even when nobody is watching. Already working for London.</li>
+      <li><strong>Only then train a classifier</strong>, on frames we have labelled
+      ourselves: dry, wet, snow, fog, night, smoke. It can then say "this camera looks
+      wetter than its normal" with a measured confidence, not a guess.</li>
+      <li><strong>Alerts stay with the agencies.</strong> Our job is to carry their
+      warning to the person faster, in their language, on a page that loads on a weak
+      signal — and to never once cry wolf on our own authority.</li>
+    </ol>
+    <p class="hz-meta cellbox">Step 5 is the one that matters most. A warning system
+    that issues its own alerts without the sensors and the responsibility behind them
+    does not save lives; it teaches people to ignore warnings.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="cellbox">Earthquake and event data: USGS and NASA EONET, read live and
+  shown unchanged. This page is a relay, not a warning service.</p>
+</footer>
+
+<script src="hazards.js" defer></script>
+</body>
+</html>
