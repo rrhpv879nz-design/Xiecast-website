@@ -47,7 +47,7 @@ def find(query):
 
 def imageinfo(title):
     d = api({"action": "query", "format": "json", "titles": title,
-             "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600})
+             "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 2400})
     pages = d.get("query", {}).get("pages", {})
     for page in pages.values():
         info = page.get("imageinfo", [{}])[0]

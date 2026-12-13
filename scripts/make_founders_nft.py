@@ -67,7 +67,7 @@ BRAIN_PADS = [(-24, -8), (-21, 4), (-19, 18), (24, -8), (21, 4), (19, 18),
 CROPS = {}
 
 
-def crop_sky(slug, zoom, fx, fy, size=360, quality=74):
+def crop_sky(slug, zoom, fx, fy, size=720, quality=82):
     """Zoom into a different corner of the photograph and inline it as a data URI."""
     key = (slug, round(zoom, 3), round(fx, 3), round(fy, 3))
     if key in CROPS:
@@ -136,7 +136,7 @@ def crest(n, credits):
 
   <rect width="400" height="400" fill="#05040a"/>
   <g clip-path="url(#disc{n})">
-    <image href="{photo}" x="0" y="0" width="400" height="400"
+    <image href="{photo}" x="32" y="32" width="336" height="336"
            preserveAspectRatio="xMidYMid slice"/>
     <rect width="400" height="400" fill="url(#vig{n})"/>
     <rect width="400" height="400" fill="#05040a" opacity=".12"/>
