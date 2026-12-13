@@ -5567,8 +5567,18 @@
     }
 
     function load() {
-      fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false&price_change_percentage=24h", { cache: "no-store" })
-        .then(function (r) { return r.json(); })
+      fetch("data/crypto/exclude.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { ids: [] }; })
+        .catch(function () { return { ids: [] }; })
+        .then(function (j) {
+          var skip = {};
+          (j.ids || []).forEach(function (id) { skip[id] = 1; });
+          return fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false&price_change_percentage=24h", { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (list) {
+              return Array.isArray(list) ? list.filter(function (c) { return !skip[c.id]; }) : list;
+            });
+        })
         .then(function (list) {
           if (!Array.isArray(list) || !list.length) throw new Error("empty");
           rows = list;
