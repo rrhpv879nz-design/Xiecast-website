@@ -728,12 +728,12 @@
    *
    * There is no backend and nothing is stored by this page. Submitting the
    * form opens the visitor's own email app with a message pre-addressed to
-   * xieproton@proton.me, subject "Join XieCast", asking for their name and
+   * hello@xiecast.com, subject "Join XieCast", asking for their name and
    * the sections that interest them. Nothing is sent until the visitor
    * presses send in their own app.
    */
 
-  var SIGNUP_ADDRESS = "xieproton@proton.me";
+  var SIGNUP_ADDRESS = "hello@xiecast.com";
 
   function initSignup() {
     var form = document.getElementById("signup-form");
