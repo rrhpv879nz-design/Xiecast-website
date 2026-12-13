@@ -6,9 +6,22 @@
  *   - Data files (data/*.json): network-first, cache as fallback — an
  *     installed app shows the newest numbers we have ever fetched, and
  *     never invents fresher ones.
- *   - Shell assets: cache-first, refreshed from the network in the
- *     background of the next successful fetch.
- *   - Navigations that fail entirely fall back to the cached page.
+ *   - Navigations: network-first — a returning visitor always gets
+ *     the current page when the network answers, so a new section
+ *     can never be pinned out of sight by an old cached copy; the
+ *     cached page is only the offline fallback.
+ *   - Other shell assets (script, styles, icons): stale-while-
+ *     revalidate — the cached copy answers immediately AND the
+ *     network copy is fetched in the background to refresh the
+ *     cache, so the next load runs the newest published shell.
+ *     (An earlier version of this worker was cache-first with no
+ *     revalidation at all: pushes that did not change this file
+ *     never reached returning visitors, who kept the shell from
+ *     the day their worker last updated — no crypto board, no
+ *     city boards. The two strategies above are the fix, and the
+ *     cache-name bump to v7 is what carries it to installed
+ *     copies: the browser only installs this worker because its
+ *     bytes changed.)
  *
  * What this deliberately does NOT do (Stage 0, per the alerts design):
  *   - No push subscription is created, collected or stored anywhere.
@@ -21,7 +34,7 @@
  * any origin or path the site is served from.
  */
 
-var CACHE_NAME = "xiecast-shell-v6";
+var CACHE_NAME = "xiecast-shell-v8";
 
 var SHELL_FILES = [
   "./",
@@ -94,23 +107,48 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Cache-first for the shell and everything else same-origin. */
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(function (cached) {
-      if (cached) return cached;
-      return fetch(request).then(function (response) {
+  if (request.mode === "navigate") {
+    /* Network-first for the page itself: the current page wins
+     * whenever the network answers, and the fresh copy replaces
+     * the cached one. The cache answers only when the network
+     * cannot — an offline visitor still gets the last page we
+     * served them, never a blank screen. */
+    event.respondWith(
+      fetch(request).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(request, copy);
+            cache.put("index.html", copy);
           });
         }
         return response;
       }).catch(function () {
-        if (request.mode === "navigate") {
-          return caches.match("index.html");
-        }
-        return Response.error();
+        return caches.match("index.html");
+      })
+    );
+    return;
+  }
+
+  /* Stale-while-revalidate for the rest of the shell: the cached
+   * copy answers immediately, and the network copy is fetched on
+   * every request to refresh the cache for the next load. A shell
+   * change therefore reaches a returning visitor one load after
+   * it is published at the latest, without this file changing. */
+  var network = fetch(request).then(function (response) {
+    if (response && response.ok) {
+      var copy = response.clone();
+      return caches.open(CACHE_NAME).then(function (cache) {
+        return cache.put(request, copy);
+      }).then(function () { return response; });
+    }
+    return response;
+  }).catch(function () { return null; });
+  event.waitUntil(network);
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+      if (cached) return cached;
+      return network.then(function (response) {
+        return response || Response.error();
       });
     })
   );

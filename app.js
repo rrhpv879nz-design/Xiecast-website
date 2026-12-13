@@ -323,7 +323,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderTrackers)
+      .then(function (data) {
+        renderTrackers(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "trackers", lane: "slow",
+            url: "data/trackers.json", render: renderTrackers,
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "Tracker data could not be loaded. " +
@@ -435,7 +444,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderLocalTrackers)
+      .then(function (data) {
+        renderLocalTrackers(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "local-trackers", lane: "slow",
+            url: "data/local-trackers.json",
+            render: renderLocalTrackers, data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "Local tracker data could not be loaded. " +
@@ -659,7 +677,15 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderEnso)
+      .then(function (data) {
+        renderEnso(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "enso", lane: "slow",
+            url: "data/enso.json", render: renderEnso, data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "ENSO board data could not be loaded. " +
@@ -679,6 +705,17 @@
       .then(function (data) {
         renderForecast(data);
         renderScores(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "forecast", lane: "slow",
+            url: "data/forecast.json",
+            render: function (fresh) {
+              renderForecast(fresh);
+              renderScores(fresh);
+            },
+            data: data
+          });
+        }
       })
       .catch(function () {
         status.textContent = "Forecast data could not be loaded. " +
@@ -805,6 +842,176 @@
   });
 })();
 
+/* ---------------- Live refresh — the page keeps itself current ----------------
+ *
+ * Two ways a page goes stale, two answers. A visitor who
+ * RETURNS is the service worker's side of the bargain (sw.js:
+ * network-first navigations, stale-while-revalidate shell, so
+ * a published change always arrives). A page left OPEN is this
+ * coordinator's: it polls the boards' data artefacts and
+ * re-renders a board in place when — and only when — its
+ * artefact has actually changed. No reload, and no flicker
+ * over numbers that did not move.
+ *
+ * Each board registers after its first successful render,
+ * handing over a probe and a refresh. The probe returns a
+ * change token taken from the artefact itself (its
+ * generated_utc / fetched_utc stamp, or a hash of the text
+ * when it carries neither); a changed token runs the refresh,
+ * which re-renders from fresh data — every board prints its
+ * artefact's own fetch time, so what is on screen always
+ * carries its timestamp. A failed probe or refresh changes
+ * nothing: the last good numbers stay, with their timestamp,
+ * and no panel is ever blanked by a refresh. Polling runs on
+ * two lanes — fast (30 s: the crypto board's manifest, the
+ * DEX flow file, the weather run index) and slow (120 s: the
+ * other boards) — pauses while the tab is hidden, and catches
+ * up the moment it is seen again.
+ *
+ * Most boards use registerArtefact (one JSON file, one render
+ * function; the refresh renders the very copy the probe
+ * fetched). The weather block, the crypto board and the Sun &
+ * night-sky board register their own probe/refresh pairs
+ * through register(), because their artefacts are sharded or
+ * paired: their probes watch a small index or manifest, and
+ * their refreshes reload the pieces.
+ */
+(function () {
+  "use strict";
+
+  var FAST_MS = 30000;
+  var SLOW_MS = 120000;
+  var regs = [];
+  var started = false;
+
+  function hashText(text) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = (h * 0x01000193) >>> 0;
+    }
+    return h.toString(16);
+  }
+
+  function stampToken(data) {
+    if (data && data.generated_utc) return "G:" + data.generated_utc;
+    if (data && data.fetched_utc) return "F:" + data.fetched_utc;
+    return null;
+  }
+
+  function tokenFor(text, data) {
+    return stampToken(data) || ("T:" + text.length + ":" + hashText(text));
+  }
+
+  function fetchText(url) {
+    return fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    });
+  }
+
+  function fetchJson(url) {
+    return fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
+  }
+
+  function runReg(reg) {
+    if (reg.busy) return;
+    reg.busy = true;
+    reg.probe()
+      .then(function (token) {
+        if (token === null || token === undefined) return null;
+        if (reg.token === null || reg.token === undefined) {
+          /* First successful probe: take the baseline from
+           * what is live now, so an unchanged board is never
+           * re-rendered just for having registered. */
+          reg.token = token;
+          return null;
+        }
+        if (token === reg.token) return null;
+        return reg.refresh().then(function () { reg.token = token; });
+      })
+      .catch(function () {
+        /* A failed probe or refresh keeps the last good
+         * numbers on screen; the next tick tries again. */
+      })
+      .then(function () { reg.busy = false; },
+        function () { reg.busy = false; });
+  }
+
+  function tick(lane) {
+    if (typeof document !== "undefined" && document.hidden) return;
+    regs.forEach(function (reg) {
+      if (reg.lane === lane) runReg(reg);
+    });
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    setInterval(function () { tick("fast"); }, FAST_MS);
+    setInterval(function () { tick("slow"); }, SLOW_MS);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) { tick("fast"); tick("slow"); }
+    });
+  }
+
+  function register(reg) {
+    for (var i = 0; i < regs.length; i++) {
+      if (regs[i].id === reg.id) { regs.splice(i, 1); break; }
+    }
+    regs.push({
+      id: reg.id, lane: reg.lane || "slow",
+      token: (reg.token === undefined ? null : reg.token),
+      probe: reg.probe, refresh: reg.refresh, busy: false
+    });
+    start();
+  }
+
+  /* The common case: one JSON artefact, one render function.
+   * `data` is the artefact the board has just rendered, when
+   * it has one, so the first probe can recognise "unchanged"
+   * exactly; without a stamp on it, the first probe simply
+   * sets the baseline. */
+  function registerArtefact(opts) {
+    var pending = null;
+    register({
+      id: opts.id,
+      lane: opts.lane,
+      token: stampToken(opts.data),
+      probe: function () {
+        return fetchText(opts.url).then(function (text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (e) { data = null; }
+          pending = data;
+          return tokenFor(text, data);
+        });
+      },
+      refresh: function () {
+        var data = pending;
+        pending = null;
+        if (data !== null && data !== undefined) opts.render(data);
+        return Promise.resolve();
+      }
+    });
+  }
+
+  window.XieCastLive = {
+    register: register,
+    registerArtefact: registerArtefact,
+    fetchJson: fetchJson,
+    stampToken: stampToken,
+    tickNow: function () { tick("fast"); tick("slow"); },
+    registrations: function () {
+      return regs.map(function (r) { return r.id; });
+    },
+    FAST_MS: FAST_MS,
+    SLOW_MS: SLOW_MS
+  };
+})();
+
 /* ---------------- Weather where you are ----------------
  *
  * Renders data/local-weather.json: a build-side DISPLAY snapshot
@@ -816,16 +1023,26 @@
  * its published terms expressly allow commercial client-side use —
  * and is matched HERE, in the browser, to the nearest snapshot
  * place. The coordinates are never sent to us and nothing is
- * stored. The town/city search, the place list and "Use my
- * location" (the browser's own Geolocation API) all override the
- * estimate. If the device position is refused or unavailable,
+ * stored. At load the estimate runs first; then, if the
+ * visitor has ALREADY granted this site permission for the
+ * device position (checked through the Permissions API — the
+ * page never prompts at load, and where that API does not
+ * exist the device leg does not run at load), the device
+ * position refines the estimate, because it is the more
+ * precise of the two. The town/city search, the place list and
+ * "Use my location" (the browser's own Geolocation API) are
+ * explicit choices and override both automatic routes. If the
+ * device position is refused or unavailable,
  * "Use my location" falls back to a fresh connection estimate
  * and says which it used; if neither works it says so plainly,
  * and whenever the place on screen is only the default place
  * the line labels it "(default)" rather than letting it pass
- * as a found location. UV and PM2.5 arrive as null until the CAMS legs are
- * connected and render as "not yet available" — never as a
- * substitute number. This snapshot is not a scored product: it
+ * as a found location. UV and PM2.5 come from the Copernicus
+ * Atmosphere Monitoring Service (CAMS) legs of the snapshot:
+ * while those legs are not live they arrive as null and render
+ * as "not yet available" — never as a substitute number; when
+ * they are live the values are CAMS forecasts from the run the
+ * snapshot's own method note names. This snapshot is not a scored product: it
  * carries no probabilities and no track record.
  */
 (function () {
@@ -1173,6 +1390,7 @@
   var byId = {};         // place id -> place (loaded shards only)
   var currentId = null;
   var currentShard = null;
+  var currentLabel = null;
   var detectedId = null;
   var explicitId = null;
   var searchId = null;
@@ -1211,6 +1429,15 @@
         .then(function (doc) {
           shardPlaces[key] = doc.places;
           doc.places.forEach(function (p) { byId[p.id] = p; });
+          // The UV/air method note travels with the snapshot
+          // itself: while the CAMS legs are live it names the
+          // CAMS run and carries the Copernicus attribution;
+          // while they are not, it says so. The static text in
+          // the page is the fallback if a shard predates it.
+          var uvNote = document.getElementById("lw-uv-note");
+          if (uvNote && doc.uv_pm25 && doc.uv_pm25.note) {
+            uvNote.textContent = doc.uv_pm25.note;
+          }
           return doc;
         });
     }
@@ -1249,6 +1476,7 @@
 
     nameEl.textContent = placeTitle(place);
     subEl.textContent = sourceLabel;
+    currentLabel = sourceLabel;
     runEl.textContent = "From our latest forecast run \u2014 ECMWF, " +
       fmtDateTime(manifest.run_base_utc) + ".";
     document.getElementById("lw-grid-note").textContent =
@@ -1409,8 +1637,8 @@
   }
 
   function show(id, sourceLabel) {
-    if (!id) return;
-    ensurePlace(id).then(function (place) {
+    if (!id) return Promise.resolve();
+    return ensurePlace(id).then(function (place) {
       if (place) render(place, sourceLabel);
     }).catch(function () { /* keep whatever is on screen */ });
   }
@@ -1538,12 +1766,25 @@
   // One connection estimate: BigDataCloud's client-side lookup,
   // matched here to the nearest published place. Resolves with
   // the nearest-place hit and rejects on any failure, so callers
-  // decide what a failure means. Used at load time
-  // (detectFromConnection) and again — fresh, never the cached
-  // load-time value — when "Use my location" cannot get a
-  // device position.
+  // decide what a failure means. The lookup is given eight
+  // seconds: a connection that never answers must end as a
+  // failure the page can talk about, not as a wait that never
+  // ends. Used at load time (detectFromConnection) and again —
+  // fresh, never the cached load-time value — when "Use my
+  // location" cannot get a device position.
   function estimateFromConnection() {
-    return fetch(GEO_URL, { cache: "no-store" })
+    var request;
+    if (typeof AbortController !== "undefined") {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 8000);
+      request = fetch(GEO_URL,
+        { cache: "no-store", signal: controller.signal })
+        .then(function (res) { clearTimeout(timer); return res; },
+          function (err) { clearTimeout(timer); throw err; });
+    } else {
+      request = fetch(GEO_URL, { cache: "no-store" });
+    }
+    return request
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -1558,22 +1799,106 @@
   }
 
   function detectFromConnection() {
-    estimateFromConnection()
+    return estimateFromConnection()
       .then(function (hit) {
         detectedId = hit.place.id;
         if (!explicitId && !searchId) {
-          show(detectedId, "Approximate \u2014 from your connection. " +
+          return show(detectedId,
+            "Approximate \u2014 from your connection. " +
             "Nearest place, about " +
             Math.round(hit.distanceKm) + " km away.");
         }
+        return null;
       })
       .catch(function () {
         if (!explicitId && !searchId && currentId === defaultId()) {
-          show(defaultId(), "We could not estimate your area from your " +
-            "connection, so this is our home place (default) \u2014 " +
-            "search below, pick a place, or use your location.");
+          return show(defaultId(), "We could not estimate your area " +
+            "from your connection, so this is our home place " +
+            "(default) \u2014 search below, pick a place, or use " +
+            "your location.");
+        }
+        return null;
+      });
+  }
+
+  // Load-time refinement from the device position — the second
+  // automatic route, and the one that saves a visitor whose
+  // connection estimate fails or never answers on their
+  // network. It runs ONLY when the visitor has already granted
+  // this site permission for the device position: the
+  // Permissions API is asked first, and unless it answers
+  // "granted" the device is never asked at load (no prompt
+  // ever appears at load; where the Permissions API does not
+  // exist, this leg does not run and the "Use my location"
+  // button remains the way to grant it). A granted device
+  // position is more precise than the connection estimate, so
+  // it refines it — but an explicit choice (the list, a
+  // search, or the button) always wins over both automatic
+  // routes, whenever it was made.
+  function refineFromDeviceIfGranted() {
+    if (!navigator.geolocation || !navigator.permissions ||
+        !navigator.permissions.query) return;
+    var query;
+    try {
+      query = navigator.permissions.query({ name: "geolocation" });
+    } catch (e) { return; }
+    Promise.resolve(query)
+      .then(function (status) {
+        if (!status || status.state !== "granted") return;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var hit = nearestPlace(
+            pos.coords.latitude, pos.coords.longitude, miniRows);
+          detectedId = hit.place.id;
+          if (!explicitId && !searchId) {
+            show(hit.place.id, "Showing " + placeTitle(hit.place) +
+              " \u2014 from your device location.");
+          }
+        }, function () {
+          /* The granted position did not arrive (a timeout, or
+           * the device could not fix): keep whatever the
+           * connection estimate or the default put on screen. */
+        }, { timeout: 10000, maximumAge: 600000 });
+      })
+      .catch(function () {
+        /* The Permissions API declined to answer: no device
+         * leg at load. */
+      });
+  }
+
+  // Live refresh for this block (registered with the page's
+  // coordinator at load): the probe watches the run manifest —
+  // a new forecast run is the only thing that changes this
+  // block's data. The refresh reloads the manifest and the
+  // mini-gazetteer, drops every cached shard, and re-renders
+  // the place currently on screen under its existing status
+  // line: the visitor's place never moves because the data
+  // did, and a failed refresh leaves the current strip
+  // untouched.
+  function refreshWeatherData() {
+    function okJson(res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }
+    return Promise.all([
+      fetch(MANIFEST_URL, { cache: "no-store" }).then(okJson),
+      fetch(MINI_URL, { cache: "no-store" }).then(okJson)
+    ]).then(function (pair) {
+      manifest = pair[0];
+      miniRows = pair[1].places.map(miniRow);
+      miniById = {};
+      miniRows.forEach(function (row) { miniById[row.id] = row; });
+      shardDocs = {};
+      shardPlaces = {};
+      byId = {};
+      var id = currentId || defaultId();
+      if (!id) return null;
+      return ensurePlace(id).then(function (place) {
+        if (place) {
+          render(place, currentLabel ||
+            ("Showing " + placeTitle(place) + "."));
         }
       });
+    });
   }
 
   function initLocalWeather() {
@@ -1596,7 +1921,20 @@
           fillSelect(def.shard);
           render(byId[def.id], "Showing our home place (default) while " +
             "we estimate your approximate area\u2026");
-          detectFromConnection();
+          detectFromConnection().then(refineFromDeviceIfGranted);
+          if (window.XieCastLive) {
+            window.XieCastLive.register({
+              id: "weather", lane: "fast",
+              token: "R:" + (manifest && manifest.run_base_utc),
+              probe: function () {
+                return window.XieCastLive.fetchJson(MANIFEST_URL)
+                  .then(function (fresh) {
+                    return "R:" + (fresh && fresh.run_base_utc);
+                  });
+              },
+              refresh: refreshWeatherData
+            });
+          }
         });
       })
       .catch(function () {
@@ -1985,7 +2323,15 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderGrid)
+      .then(function (data) {
+        renderGrid(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "grid", lane: "slow",
+            url: "data/grid.json", render: renderGrid, data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "Grid data could not be loaded.";
@@ -2455,7 +2801,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderLondon)
+      .then(function (data) {
+        renderLondon(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "london", lane: "slow",
+            url: "data/london.json", render: renderLondon,
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "London data could not be loaded.";
@@ -2689,7 +3044,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderRivers)
+      .then(function (data) {
+        renderRivers(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "rivers", lane: "slow",
+            url: "data/rivers.json", render: renderRivers,
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "Rivers data could not be loaded.";
@@ -3383,6 +3747,41 @@
       spaceData = pair[0];
       auroraData = pair[1];
       renderSunSky();
+      if (window.XieCastLive) {
+        var pendingPair = null;
+        var pairToken = function (sp, au) {
+          if (!sp || !au) return null;
+          return "G:" + (sp.generated_utc || "") + "|" +
+            (au.generated_utc || "");
+        };
+        window.XieCastLive.register({
+          id: "sunsky", lane: "slow",
+          token: pairToken(spaceData, auroraData),
+          probe: function () {
+            return Promise.all([
+              fetchJson("data/space-weather.json"),
+              fetchJson("data/aurora.json")
+            ]).then(function (fresh) {
+              var token = pairToken(fresh[0], fresh[1]);
+              if (token === null) {
+                /* A leg that fails keeps the last good pair:
+                 * the probe fails, nothing re-renders. */
+                throw new Error("a Sun/sky leg did not load");
+              }
+              pendingPair = fresh;
+              return token;
+            });
+          },
+          refresh: function () {
+            if (!pendingPair) return Promise.resolve();
+            spaceData = pendingPair[0];
+            auroraData = pendingPair[1];
+            pendingPair = null;
+            renderSunSky();
+            return Promise.resolve();
+          }
+        });
+      }
     });
   }
 
@@ -3647,7 +4046,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderAsteroids)
+      .then(function (data) {
+        renderAsteroids(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "asteroids", lane: "slow",
+            url: "data/asteroids.json", render: renderAsteroids,
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "Asteroid data could not be loaded.";
@@ -3815,7 +4223,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderDeepSky)
+      .then(function (data) {
+        renderDeepSky(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "deep-sky", lane: "slow",
+            url: "data/deep-sky.json", render: renderDeepSky,
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "Deep-sky data could not be loaded.";
@@ -4283,7 +4700,17 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(function (data) { renderCity(slug, data); })
+      .then(function (data) {
+        renderCity(slug, data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "city-" + slug, lane: "slow",
+            url: "data/" + slug + ".json",
+            render: function (fresh) { renderCity(slug, fresh); },
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "City data could not be loaded.";
@@ -4329,7 +4756,8 @@
     return node;
   }
 
-  var CB = { data: null, query: "", page: 1, perPage: 50, selected: null };
+  var CB = { data: null, query: "", page: 1, perPage: 50, selected: null,
+             universeState: "loading" };
 
   function fmtStamp(iso) {
     var d = new Date(iso);
@@ -4867,6 +5295,29 @@
       wrap.appendChild(el("p", "cb-unavailable cellbox",
         "This snapshot's list is incomplete: " + (u.reason || "")));
     }
+    if (CB.universeState === "loading") {
+      /* The manifest renders first (see loadCryptoBoard); the
+       * multi-megabyte token list fills this panel in when it
+       * lands, so the board above is already readable. */
+      wrap.appendChild(el("p", "cb-unavailable cellbox",
+        "Loading the full token list\u2026"));
+      return wrap;
+    }
+    if (CB.universeState === "failed") {
+      wrap.appendChild(el("p", "cb-unavailable cellbox",
+        "The full token list could not be loaded \u2014 the " +
+        "connection dropped part of it. Everything above is " +
+        "unaffected."));
+      var retry = el("button", "cb-pagebtn",
+        "Try the token list again");
+      retry.type = "button";
+      retry.id = "cb-universe-retry";
+      retry.addEventListener("click", function () {
+        loadUniverseShards();
+      });
+      wrap.appendChild(retry);
+      return wrap;
+    }
     wrap.appendChild(explainGroup(
       ["rank", "price", "change", "market_cap", "sparkline"]));
     var list = el("div", null);
@@ -5045,31 +5496,110 @@
     });
   }
 
+  /* The board loads in two stages so it is readable on a
+   * phone within moments: the manifest alone (spotlight,
+   * global figures, Layer 0, indicators — about 21 KB)
+   * renders immediately; the full token list (several MB of
+   * shards) loads behind it and fills its own panel in when
+   * it lands. The old all-or-nothing load meant one dropped
+   * shard on a phone connection left the whole board sitting
+   * on "Loading…" — including figures already downloaded.
+   * A failed shard load now fails that panel only, loudly,
+   * with a retry button; a stalled manifest load is called
+   * out by a watchdog after 20 seconds instead of spinning
+   * forever. */
+  function renderManifest(data) {
+    var shards = (data.universe && data.universe.coin_shards) || [];
+    CB.universeState = (data.status === "ok" && shards.length)
+      ? "loading" : "ready";
+    renderCryptoBoard(data);
+    if (CB.universeState === "loading") loadUniverseShards();
+  }
+
+  function loadUniverseShards() {
+    var data = CB.data;
+    if (!data || !data.universe) return;
+    var shards = data.universe.coin_shards || [];
+    if (!shards.length) { CB.universeState = "ready"; return; }
+    if (CB.universeState !== "loading") {
+      CB.universeState = "loading";
+      renderCryptoBoard(data);
+    }
+    Promise.all(shards.map(fetchJson))
+      .then(function (parts) {
+        var coins = [];
+        parts.forEach(function (part) {
+          var list = Array.isArray(part) ? part : part.coins;
+          if (list) coins = coins.concat(list);
+        });
+        data.universe.coins = coins;
+        CB.universeState = "ready";
+        renderCryptoBoard(data);
+      })
+      .catch(function () {
+        CB.universeState = "failed";
+        renderCryptoBoard(data);
+      });
+  }
+
+  function showBoardRetry() {
+    var body = document.getElementById("crypto-board-body");
+    if (!body || document.getElementById("cb-board-retry")) return;
+    var btn = el("button", "cb-pagebtn",
+      "Try loading the board again");
+    btn.type = "button";
+    btn.id = "cb-board-retry";
+    btn.addEventListener("click", function () { loadCryptoBoard(); });
+    body.appendChild(btn);
+  }
+
   function loadCryptoBoard() {
     var status = document.getElementById("crypto-board-status");
     if (!document.getElementById("crypto-board-body")) return;
     wireViewToggle();
+    var settled = false;
+    var watchdog = setTimeout(function () {
+      if (settled) return;
+      if (status) {
+        status.textContent = "The crypto board is taking a " +
+          "long time to load \u2014 the connection may have " +
+          "stalled.";
+        status.classList.add("error");
+      }
+      showBoardRetry();
+    }, 20000);
     fetchJson("data/crypto/manifest.json")
       .then(function (data) {
-        var shards = (data.universe && data.universe.coin_shards) || [];
-        if (!shards.length) return data;
-        return Promise.all(shards.map(fetchJson))
-          .then(function (parts) {
-            var coins = [];
-            parts.forEach(function (part) {
-              var list = Array.isArray(part) ? part : part.coins;
-              if (list) coins = coins.concat(list);
-            });
-            data.universe.coins = coins;
-            return data;
+        settled = true;
+        clearTimeout(watchdog);
+        renderManifest(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.register({
+            id: "crypto-board", lane: "fast",
+            token: window.XieCastLive.stampToken(data),
+            probe: function () {
+              /* The manifest is the small file: watch it, and
+               * reload the board only when it changes. */
+              return fetchJson("data/crypto/manifest.json")
+                .then(function (fresh) {
+                  return window.XieCastLive.stampToken(fresh);
+                });
+            },
+            refresh: function () {
+              return fetchJson("data/crypto/manifest.json")
+                .then(function (fresh) { renderManifest(fresh); });
+            }
           });
+        }
       })
-      .then(renderCryptoBoard)
       .catch(function () {
+        settled = true;
+        clearTimeout(watchdog);
         if (status) {
           status.textContent = "Crypto data could not be loaded.";
           status.classList.add("error");
         }
+        showBoardRetry();
       });
   }
 
@@ -5329,7 +5859,16 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(renderDexFlow)
+      .then(function (data) {
+        renderDexFlow(data);
+        if (window.XieCastLive) {
+          window.XieCastLive.registerArtefact({
+            id: "dex-flow", lane: "fast",
+            url: "data/dex-flow.json", render: renderDexFlow,
+            data: data
+          });
+        }
+      })
       .catch(function () {
         if (status) {
           status.textContent = "DEX flow data could not be loaded.";
