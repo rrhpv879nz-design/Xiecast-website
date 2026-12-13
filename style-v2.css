@@ -1,11 +1,11 @@
 /* XieCast — dark, self-contained stylesheet. No external fonts or assets. */
 
 :root {
-  --bg: #04060c;
-  --bg-2: #070b16;
-  --panel: #0a1120;
-  --panel-2: #0d1628;
-  --line: #1c2c4a;
+  --bg: #07060a;
+  --bg-2: #0b0910;
+  --panel: #12100b;
+  --panel-2: #17130d;
+  --line: rgba(255, 178, 36, 0.24);
   --blue: #3aa7ff;
   --blue-bright: #6fd2ff;
   --blue-dim: #1d5f9e;
@@ -59,10 +59,13 @@ body {
 
 .wordmark {
   font-size: 1.45rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--text);
-  text-shadow: 0 0 18px rgba(58, 167, 255, 0.45);
+  color: #1c1305;
+  background: linear-gradient(180deg, #fff8e6 0%, #f3d99f 100%);
+  padding: 0.14rem 0.62rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 0 #b8892c, 0 7px 16px rgba(0, 0, 0, 0.45);
 }
 
 .powered {
@@ -2330,13 +2333,11 @@ a.xs-v { color: var(--blue-bright); }
 
 .panel h1,
 .xs-panel h1 {
-  text-shadow:
-    0 -1px 0 rgba(220, 240, 255, 0.18),
-    0 1px 0 rgba(3, 18, 36, 0.95),
-    0 2px 0 rgba(3, 18, 36, 0.8),
-    0 3px 0 rgba(2, 14, 28, 0.6),
-    0 5px 8px rgba(0, 0, 0, 0.6),
-    0 0 30px rgba(58, 167, 255, 0.34);
+  background: linear-gradient(180deg, #fff6e0 0%, #f6cd7c 52%, #c8942f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(40, 24, 4, 0.9)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
 }
 
 /* ---------- Archive panel (stud books) ---------- */
@@ -2424,3 +2425,7 @@ a.xs-v { color: var(--blue-bright); }
 }
 
 .ped-search input:focus { outline-color: #ffb224; }
+
+/* ---------- Header weather icon ---------- */
+
+.wc-ico { width: 1.4rem; height: 1.4rem; flex: none; display: block; }
