@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """Build founders-nft.html from nft/manifest.json, so the captions always
 match the crests that were actually drawn."""
+import hashlib
 import json
 import pathlib
+from datetime import datetime, timezone
 
-manifest = json.loads(pathlib.Path("nft/manifest.json").read_text())
+manifest_text = pathlib.Path("nft/manifest.json").read_text()
+manifest = json.loads(manifest_text)
+digest = hashlib.sha1(manifest_text.encode())
+for f in sorted(pathlib.Path("nft").glob("*.svg")):
+    digest.update(f.read_bytes())
+BUILD = digest.hexdigest()[:8]
+DRAWN = datetime.now(timezone.utc).strftime("%d %B %Y, %H:%M UTC")
 
 cards = "\n".join(
     f'''      <figure class="crest">
-        <img src="{p["file"]}" alt="{p["name"]}" loading="lazy" width="400" height="400">
+        <img src="{p["file"]}?v={BUILD}" alt="{p["name"]}" loading="lazy" width="400" height="400">
         <figcaption>N&ordm; {p["token"]:03d} &middot; {p["subject"]} &middot; {p["scene"]}</figcaption>
       </figure>'''
     for p in manifest["pieces"]
@@ -38,6 +46,14 @@ page = f'''<!DOCTYPE html>
     width: 100%; height: auto; display: block;
     border-radius: 10px;
     border: 1px solid rgba(255,178,36,.25);
+  }}
+  .build-stamp {{
+    margin: 0 0 .8rem;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    opacity: .8;
   }}
   .crest figcaption {{
     margin-top: .3rem;
@@ -74,6 +90,7 @@ page = f'''<!DOCTYPE html>
     <p class="cellbox">Each crest is drawn once, from its place number, and never
     repeated: place <strong>N&ordm; 042</strong> always draws the same picture. Hold one
     and you hold the record that you were early.</p>
+    <p class="build-stamp">Set drawn {DRAWN} &middot; build {BUILD}</p>
     <p class="cellbox">Nothing here is minted yet. The pictures come first, so the whole
     set can be looked over before a single token exists. The plan is Base, where a mint
     costs pennies rather than pounds, so a free crest stays free.</p>

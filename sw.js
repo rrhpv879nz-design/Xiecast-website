@@ -34,7 +34,7 @@
  * any origin or path the site is served from.
  */
 
-var CACHE_NAME = "xiecast-shell-v9";
+var CACHE_NAME = "xiecast-shell-v10";
 
 var SHELL_FILES = [
   "./",
@@ -89,6 +89,11 @@ self.addEventListener("fetch", function (event) {
 
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  /* The founders crests are drawings that get redrawn; the browser's own
+   * cache, with a version on the URL, is the right place for them. Serving
+   * them from the shell cache is how a redraw went unseen. */
+  if (url.pathname.indexOf("/nft/") !== -1) return;
 
   if (isDataRequest(url)) {
     /* Network-first for data: fresh numbers win; the cache is only a
