@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XieScan — the multi-chain scanner | XieCast</title>
+<meta name="description" content="XieScan is XieCast's multi-chain scanner: paste any wallet address or transaction hash and get one-tap routes to check it on every network's own explorer. Links out only — XieScan fetches nothing.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="XieScan">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>XieScan — the multi-chain scanner</h1>
+    <p class="cellbox xs-explainer">Every network makes you come to
+    their own scanner to check an address — XieScan is one place that
+    searches them all. Paste any wallet address or transaction hash,
+    and XieScan shows you where to check it on every network it could
+    belong to.</p>
+    <p class="cellbox">XieScan fetches nothing and searches nothing
+    itself. It recognises the shape of what you paste and links you
+    to the explorers' own pages — you check the networks yourself,
+    first-hand.</p>
+
+    <div class="cb-viewtoggle" role="group" aria-label="View">
+      <span class="cb-viewlabel cellbox">View:</span>
+      <button type="button" id="xs-view-beginner" class="cb-viewbtn" aria-pressed="true">Beginner — everything explained</button>
+      <button type="button" id="xs-view-pro" class="cb-viewbtn" aria-pressed="false">Professional — just the routes</button>
+    </div>
+
+    <form id="xs-page-form" class="xs-form" action="xiescan.html" method="get">
+      <input type="text" id="xs-page-input" name="q"
+        placeholder="Paste any address or transaction hash…"
+        aria-label="Address or transaction hash"
+        autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button type="submit" class="xs-go">Scan it</button>
+    </form>
+
+    <div id="xs-page-results" aria-live="polite"></div>
+
+    <h2>Verify it yourself</h2>
+    <p class="cellbox xs-explainer">An explorer is the public
+    record-keeper's window for one network: every address, every
+    transaction, written where anyone can read it. When any page —
+    including this site — shows you a number that came from a
+    network, the explorer is where you check whether it is true.
+    That is why every chain-derived figure on XieCast carries a
+    "check it on the explorer" link, and why XieScan exists: don't
+    take our word for anything you can read first-hand.</p>
+    <p class="cellbox">Networks covered: Ethereum, Base, Arbitrum,
+    BNB Chain, Polygon and Avalanche (the EVM family, plus the
+    Blockscan all-chain route), Solana, Bitcoin, Tron and Sui.
+    An address shape XieScan does not recognise gets an honest
+    answer, never a guessed link.</p>
+    <p class="cellbox"><a href="index.html">← Back to XieCast</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="cellbox">XieScan is part of XieCast. Links out only:
+  no fetching, no API keys, no proxying.</p>
+</footer>
+
+<script src="xiescan.js"></script>
+</body>
+</html>

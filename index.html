@@ -25,6 +25,22 @@
   <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
 </header>
 
+<section id="xiescan-front" class="xs-front" aria-label="XieScan — the multi-chain scanner">
+  <h2 class="xs-front-title">XieScan <span class="xs-front-sub">— the multi-chain scanner</span></h2>
+  <p class="cellbox">Every network makes you come to their own scanner to
+  check an address — XieScan is one place that searches them all.</p>
+  <form class="xs-form" action="xiescan.html" method="get">
+    <input type="text" name="q"
+      placeholder="Paste any address or transaction hash…"
+      aria-label="Address or transaction hash"
+      autocomplete="off" autocapitalize="none" spellcheck="false">
+    <button type="submit" class="xs-go">Scan it</button>
+  </form>
+  <p class="cellbox">Links out only: XieScan opens the explorers' own
+  pages — it fetches nothing and holds no keys.
+  <a href="xiescan.html">Open XieScan</a></p>
+</section>
+
 <section id="local-weather" class="local-strip" aria-label="Weather where you are">
   <div class="lw-row">
     <div class="lw-place">
@@ -130,6 +146,10 @@
       <span class="rail-name">Weather</span>
       <span class="rail-tag tag-live">Live</span>
     </span>
+    <a class="rail-item rail-link" href="xiescan.html">
+      <span class="rail-name">XieScan</span>
+      <span class="rail-tag tag-live">Live</span>
+    </a>
     <span class="rail-item disabled" aria-disabled="true">
       <span class="rail-name">Racing</span>
       <span class="rail-tag">Coming later</span>
@@ -1030,6 +1050,29 @@
   <p class="footer-brand">XieCast — Powered by XIE — Expert Intelligent Engine</p>
 </footer>
 
+<button type="button" id="xs-pop-launcher" class="xs-launcher"
+  aria-expanded="false" aria-controls="xs-pop-panel">XieScan</button>
+<div id="xs-pop-panel" class="xs-pop" hidden role="dialog"
+  aria-label="XieScan — the multi-chain scanner">
+  <div class="xs-pop-head">
+    <span class="xs-pop-title">XieScan — the multi-chain scanner</span>
+    <button type="button" id="xs-pop-close" class="xs-pop-close"
+      aria-label="Close XieScan">×</button>
+  </div>
+  <p class="cellbox">Paste any address or transaction hash — XieScan
+  shows you where to check it on every network. Links out only.</p>
+  <form id="xs-pop-form" class="xs-form" action="xiescan.html" method="get">
+    <input type="text" id="xs-pop-input" name="q"
+      placeholder="Paste any address or transaction hash…"
+      aria-label="Address or transaction hash"
+      autocomplete="off" autocapitalize="none" spellcheck="false">
+    <button type="submit" class="xs-go">Scan it</button>
+  </form>
+  <div id="xs-pop-results" aria-live="polite"></div>
+  <p class="cellbox"><a href="xiescan.html">Open the full XieScan page</a></p>
+</div>
+
 <script src="app.js"></script>
+<script src="xiescan.js"></script>
 </body>
 </html>
