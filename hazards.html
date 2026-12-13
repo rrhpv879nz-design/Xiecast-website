@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hazards — what is happening now, and who says so | XieCast</title>
 <meta name="description" content="Every earthquake of the last 24 hours and every open natural event NASA is tracking, relayed live from USGS and NASA EONET, with the official warning services listed alongside and a plain account of what a camera can and cannot prove.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
@@ -36,6 +37,18 @@
     sensors, the models and the legal duty — the met office, the geological survey,
     the civil protection service. What we can honestly do is put their information in
     front of you faster and in one place, and be clear about which is which.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Every location, on one map</h2>
+    <p id="hz-map-count" class="hz-status cellbox">Plotting…</p>
+    <div id="hz-map" class="hz-map"></div>
+    <p class="hz-meta cellbox">Red circles are earthquakes, sized by magnitude. Blue
+    are flood warnings and alerts, placed at the centre of the flood area the
+    Environment Agency publishes. Amber are NASA's open natural events. Every row
+    below also carries its own latitude and longitude, taken from the source, with a
+    link to the open map so you can see the ground yourself. The map draws nothing
+    we were not given: if a source publishes no coordinates, the row says so.</p>
   </section>
 
   <section class="panel xs-panel">
@@ -156,6 +169,7 @@
   shown unchanged. This page is a relay, not a warning service.</p>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="hazards.js" defer></script>
 </body>
 </html>

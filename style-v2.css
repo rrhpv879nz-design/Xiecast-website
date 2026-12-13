@@ -2760,3 +2760,16 @@ a.xs-v { color: var(--blue-bright); }
 .cw-cap { display: flex; flex-direction: column; gap: .12rem; padding: .35rem .45rem .5rem; }
 .cw-cap .hz-meta { font-size: .62rem; line-height: 1.35; }
 .cw-band { font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: #ffb224; }
+
+/* Hazards map */
+.hz-map {
+  height: 380px;
+  border: 1px solid rgba(255,178,36,.22);
+  border-radius: 10px;
+  margin: .4rem 0 .6rem;
+  background: #0a0a0c;
+  z-index: 0;
+}
+.hz-map .leaflet-container { background: #0a0a0c; }
+.hz-map .leaflet-popup-content { font-size: .78rem; line-height: 1.45; }
+@media (max-width: 560px) { .hz-map { height: 300px; } }
