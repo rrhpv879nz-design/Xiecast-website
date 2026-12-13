@@ -2536,3 +2536,59 @@ a.xs-v { color: var(--blue-bright); }
 .lane-link:hover, .lane-link:focus-visible {
   background: rgba(255, 178, 36, 0.12);
 }
+
+/* ---------- Space page: comets, fireballs, junk ---------- */
+
+.space-strapline {
+  color: var(--amber);
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.space-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.space-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.5rem;
+}
+
+.space-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 178, 36, 0.1);
+}
+
+.space-table tr:last-child td { border-bottom: 0; }
+.space-table .space-key { color: var(--amber); font-weight: 600; }
+
+.space-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.space-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(255, 178, 36, 0.28);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(52, 39, 17, 0.5), rgba(18, 14, 9, 0.55));
+}
+
+.space-stat-num { font-size: 1.5rem; font-weight: 700; color: var(--amber); }
+.space-stat-lab { font-size: 0.78rem; color: var(--muted); }
+
+.space-note { font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0; }

@@ -24,10 +24,12 @@
 <main class="xs-main">
   <section class="panel xs-panel">
     <h1>Space — the Sun, the rocks, the deep sky</h1>
-    <p class="cellbox">Three boards that look up: the Sun as the
-    observatories watch it, the asteroids due to pass near Earth, and
-    the release pictures from Webb and Hubble. Each one republishes
-    another agency&rsquo;s figures with its own timestamp and credit.</p>
+    <p class="cellbox">Everything we can see coming: the Sun as the
+    observatories watch it, the asteroids and comets due to pass near
+    Earth, the fireballs that already hit the atmosphere, the junk we
+    have left in orbit, and the release pictures from Webb and Hubble.
+    Each board republishes another agency&rsquo;s figures with its own
+    timestamp and credit.</p>
   </section>
 
     <section id="sunsky" class="panel sunsky-board">
@@ -62,7 +64,49 @@
       official planetary-defence information is NASA&rsquo;s.</p>
     </section>
 
-    <section id="deepsky" class="panel deep-sky-board">
+    <section id="comets" class="panel">
+  <h2>Comets on the way</h2>
+  <p class="space-strapline cellbox">Every comet that comes within one
+  astronomical unit of Earth in the next year &mdash; NASA/JPL&rsquo;s own
+  close-approach table, with each distance in lunar distances (LD) as well
+  as in AU.</p>
+  <p id="comets-status" class="status-line cellbox">Reading NASA/JPL&rsquo;s comet table&hellip;</p>
+  <div id="comets-body"></div>
+  <p class="fineprint">A comet is ice and dust, not rock, and its orbit is
+  far looser than an asteroid&rsquo;s: one on this list may be seen again in
+  decades, or never. XieCast republishes NASA/JPL&rsquo;s figures with credit
+  and makes no impact assessment of its own.</p>
+</section>
+
+<section id="fireballs" class="panel">
+  <h2>Fireballs &mdash; the ones that lit up</h2>
+  <p class="space-strapline cellbox">Bright meteors detected by US
+  government sensors, newest first: the objects that actually hit the
+  atmosphere rather than pass by. Energy is in kilotons of TNT, the same
+  unit used for nuclear weapons, so the scale is easy to hold in the
+  head.</p>
+  <p id="fireballs-status" class="status-line cellbox">Reading NASA/JPL&rsquo;s fireball record&hellip;</p>
+  <div id="fireballs-body"></div>
+  <p class="fineprint">The record is NASA/JPL&rsquo;s, built from US
+  government sensor data. It is not a census: a fireball over an
+  unobserved stretch of ocean goes unrecorded, so the count is a floor,
+  never a total.</p>
+</section>
+
+<section id="junk" class="panel">
+  <h2>Space junk &mdash; what we have left up there</h2>
+  <p class="space-strapline cellbox">Every tracked object in orbit, and how
+  much of it is debris: dead satellites, spent rocket bodies and the
+  fragments of break-ups.</p>
+  <p id="junk-status" class="status-line cellbox">Reading the catalogue&hellip;</p>
+  <div id="junk-body"></div>
+  <p class="fineprint">Counts are CelesTrak&rsquo;s SATCAT Boxscore, built
+  from the US Space Force catalogue &mdash; objects large enough to track.
+  The fragments too small to track are not in this figure, and there are
+  millions of them.</p>
+</section>
+
+<section id="deepsky" class="panel deep-sky-board">
       <h2>Eyes on the deep sky</h2>
       <p class="deepsky-strapline cellbox">The latest release
       pictures from the James Webb and Hubble space telescopes,
@@ -81,6 +125,7 @@
 </main>
 
 <script src="app-v3.js"></script>
+<script src="space-extra.js" defer></script>
 <script src="weather-chip.js" defer></script>
 </body>
 </html>

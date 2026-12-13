@@ -1,0 +1,27 @@
+name: Refresh space data
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Capture comets, fireballs and orbital debris
+        run: python scripts/capture_space_extra.py
+      - name: Commit only when something moved
+        run: |
+          git config user.name "openhands"
+          git config user.email "openhands@all-hands.dev"
+          git add data/comets.json data/fireballs.json data/debris.json
+          git diff --staged --quiet || git commit -m "Refresh comets, fireballs and orbital debris"
+          git push
