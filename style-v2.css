@@ -2793,3 +2793,19 @@ a.xs-v { color: var(--blue-bright); }
 }
 .join-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .join-button:not([aria-disabled="true"]):hover { background: rgba(255,178,36,.18); }
+
+/* Greyhound board */
+.gh-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .9rem; }
+.gh-chip { font: inherit; font-size: .72rem; padding: .3rem .65rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14); background: transparent; color: var(--muted); cursor: pointer; }
+.gh-chip.is-on { border-color: rgba(255,178,36,.6); color: #ffb224; background: rgba(255,178,36,.10); }
+.gh-race { margin-bottom: 1rem; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: .6rem .7rem; }
+.gh-race header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .35rem; }
+.gh-race h3 { font-size: .86rem; margin: 0; letter-spacing: .02em; }
+.gh-meta { font-size: .68rem; color: var(--muted); }
+.gh-table { width: 100%; border-collapse: collapse; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.gh-table th { text-align: left; font-size: .6rem; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500; padding: .25rem .4rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.gh-table td { padding: .28rem .4rem; border-bottom: 1px solid rgba(255,255,255,.05); }
+.gh-table tr.is-winner td { color: #ffb224; }
+.gh-table td.gh-fast { color: #4ade80; }

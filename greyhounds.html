@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greyhounds — measured race results | XieCast</title>
+<meta name="description" content="Greyhound results with the numbers measured at the track: 50 metre split, position at the split, rail distance and top speed. Queensland sectionals and Victorian weights, from open data.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>Greyhounds — what the track measured</h1>
+    <p class="cellbox">Every row below is a measurement, not an opinion: the time to
+    the 50 metre split, where the dog sat at that split, how much ground it lost
+    against the rail, and the top speed reached. Nothing here is a tip.</p>
+    <p class="hz-meta" id="gh-coverage">Loading the snapshot…</p>
+    <p class="hz-meta" id="gh-credit"></p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Race day</h2>
+    <p class="hz-meta" id="gh-day"></p>
+    <div class="gh-chips" id="gh-tracks"></div>
+    <div id="gh-races"></div>
+    <p class="hz-meta" id="gh-status"></p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Greyhounds to watch — by what they have actually done</h2>
+    <p class="cellbox">Ranked by win rate over their runs in this window, then by
+    average split. This is a record of results, not a forecast.</p>
+    <div class="hz-table-wrap" id="gh-dogs"></div>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>What this covers, honestly</h2>
+    <p class="cellbox"><strong>Queensland, five tracks, and Victorian weights.</strong>
+    That is where the open data reaches today. It is not all of Australia, and it is
+    not the United Kingdom or Ireland — those need their own licensed sources, and
+    until one is connected this page will not pretend to cover them.</p>
+    <p class="cellbox">A snapshot is rebuilt from the source each day, so the window
+    moves forward on its own. If a race is missing, the source did not publish it;
+    nothing is filled in by guesswork.</p>
+    <p class="cellbox">Open data: <a href="https://github.com/bamboostack/au-racing-open-data" target="_blank" rel="noopener">Australian Racing Open Data</a>,
+    licence ODC-BY 1.0, credit as shown above.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="cellbox">XieCast — <a href="index.html">Home</a> ·
+  <a href="hazards.html">Hazards</a> · <a href="cameras.html">Cameras</a> ·
+  <a href="join.html">Founders</a> · <a href="legal.html">Terms</a></p>
+</footer>
+
+<script src="greyhounds.js"></script>
+</body>
+</html>
