@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera watch — 4,500 public cameras, and what they can prove | XieCast</title>
+<meta name="description" content="A registry of the public traffic cameras whose stills are published openly, with the licence recorded, and a measurement of each frame against that camera's own normal. What a camera can and cannot tell you about the weather, stated plainly.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>Camera watch</h1>
+    <p id="cw-total" class="hz-status cellbox">Reading the registry…</p>
+    <p class="cellbox">These are cameras that somebody else paid for and chose to
+    publish. We list them, record the terms they are published under, and read the
+    pictures. We do not take their images and pretend we made them, and we do not
+    put a camera anywhere its licence forbids.</p>
+    <div id="cw-networks" class="cw-nets"></div>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>What the frames measure</h2>
+    <p id="cw-sample-status" class="hz-status cellbox">Reading the last sample…</p>
+    <p class="cellbox">Each run takes a rotating sample of the registry, fetches the
+    current picture, and measures it: brightness, contrast, colour, and how much edge
+    detail survives. That is compared with the same camera's own history, so the
+    reading says whether the view is flatter or sharper than that camera normally
+    looks. Rain, spray, fog and low cloud flatten a picture. Dry air sharpens it.</p>
+    <div id="cw-sample" class="cw-grid"></div>
+    <p class="hz-meta cellbox">Brightness is out of 255. Edge detail is the mean
+    strength of edges after the picture is reduced to 176 by 144 — low means the view
+    has gone soft, which is what weather does to a lens.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>How fast this can honestly go</h2>
+    <p class="cellbox"><strong>Every few minutes, today.</strong> The reading above is
+    made by a job that walks the registry and writes the result. Run it every five
+    minutes and the board is never more than five minutes behind the sky.</p>
+    <p class="cellbox"><strong>Why not every fifteen seconds, from the browser.</strong>
+    The page cannot read these pictures itself. A camera that does not send the
+    cross-origin header cannot have its pixels examined by a web page — the browser
+    refuses, and rightly so. So a live in-page reading of somebody else's camera is not
+    possible, whatever anyone promises.</p>
+    <p class="cellbox"><strong>What fifteen seconds would actually take.</strong> One
+    small always-on machine, fetching the frames, measuring them, and serving the
+    result. That is a few pounds a month, not a research project. The honest constraint
+    is not the computing — it is that fifteen seconds of freshness only matters if the
+    alert that follows has the authority to be believed.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>What it would take to say "it is raining" and be right</h2>
+    <ol class="hz-steps">
+      <li><strong>Collect frames with the clock and the place.</strong> The registry
+      does this; the history file already keeps each camera's own numbers.</li>
+      <li><strong>Label a few thousand by eye.</strong> Dry, wet, snow, fog, night,
+      smoke. This is the step that cannot be skipped or faked, and it is the step that
+      takes weeks, not minutes.</li>
+      <li><strong>Check the model against official station readings.</strong> If the
+      camera says wet and the rain gauge at the same place says dry, the camera is
+      wrong, and the model has to be told so.</li>
+      <li><strong>Only then show a weather word</strong>, with the confidence and the
+      camera named, and only where the model has been checked.</li>
+      <li><strong>Alerts stay with the agencies.</strong> A camera can add detail a
+      forecast cannot — this bridge is wet, that valley is fogged in — but the warning
+      that moves people has to come from the body that owns the sensors and the duty.</li>
+    </ol>
+    <p class="hz-meta cellbox">Anyone who says a photograph proves a flood is guessing.
+    What a photograph does well is show a change, and change is what a watcher needs.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="cellbox">Camera stills belong to the networks that publish them and are
+  shown from their own servers. Registry built from public listings; terms recorded
+  per network.</p>
+</footer>
+
+<script src="cameras.js" defer></script>
+</body>
+</html>
