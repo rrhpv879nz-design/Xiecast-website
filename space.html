@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space — the Sun, the rocks, the deep sky | XieCast</title>
+<meta name="description" content="The Sun as the observatories see it, the solar wind on its way in, tonight's geomagnetic picture, every asteroid passing near Earth in the next 30 days, and the latest Webb and Hubble release pictures.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>Space — the Sun, the rocks, the deep sky</h1>
+    <p class="cellbox">Three boards that look up: the Sun as the
+    observatories watch it, the asteroids due to pass near Earth, and
+    the release pictures from Webb and Hubble. Each one republishes
+    another agency&rsquo;s figures with its own timestamp and credit.</p>
+  </section>
+
+    <section id="sunsky" class="panel sunsky-board">
+      <h2>The Sun &amp; the Night Sky</h2>
+      <p class="sunsky-strapline cellbox">The Sun as the observatories
+      watch it, the solar wind on its way in, and tonight&rsquo;s
+      geomagnetic picture.</p>
+      <p id="sunsky-status" class="status-line cellbox">Loading the Sun
+      and night-sky boards&hellip;</p>
+      <div id="sunsky-body"></div>
+      <p class="fineprint">The solar images are the latest frames SDO
+      has published &mdash; minutes old, never a live feed. Geomagnetic
+      figures, forecasts and the aurora model are NOAA SWPC&rsquo;s,
+      shown with their own timestamps; the bands are derived from
+      SWPC&rsquo;s Kp by a published table. Official space-weather
+      watches and warnings are SWPC&rsquo;s &mdash; XieCast does not
+      issue them.</p>
+    </section>
+
+    <section id="asteroids" class="panel asteroids-board">
+      <h2>Asteroids passing by</h2>
+      <p class="asteroids-strapline cellbox">Every known asteroid
+      passing near Earth in the next 30 days, soonest first
+      &mdash; NASA/JPL&rsquo;s published predictions, with each
+      distance given in lunar distances (LD): how many
+      Moon-distances away the object passes.</p>
+      <p id="asteroids-status" class="status-line cellbox">Loading the asteroid board&hellip;</p>
+      <div id="asteroids-body"></div>
+      <p class="fineprint">This board republishes NASA/JPL&rsquo;s
+      figures with credit. It is not a warning service, and
+      XieCast makes no impact assessment of its own &mdash;
+      official planetary-defence information is NASA&rsquo;s.</p>
+    </section>
+
+    <section id="deepsky" class="panel deep-sky-board">
+      <h2>Eyes on the deep sky</h2>
+      <p class="deepsky-strapline cellbox">The latest release
+      pictures from the James Webb and Hubble space telescopes,
+      each with the observatory&rsquo;s own title, its own words
+      and its own credit line.</p>
+      <p id="deepsky-status" class="status-line cellbox">Loading the deep-sky panel&hellip;</p>
+      <div id="deepsky-body"></div>
+      <p class="fineprint">Webb points away from the Sun, out
+      into deep space &mdash; its sunshield means it can never
+      look at the Sun, so nothing here watches the weather, in
+      space or anywhere else. This section is wonder and
+      education: it is not a forecast, it makes no predictions,
+      and nothing in it is ever scored.</p>
+    </section>
+
+</main>
+
+<script src="app-v3.js"></script>
+<script src="weather-chip.js" defer></script>
+</body>
+</html>
