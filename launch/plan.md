@@ -15,6 +15,13 @@ is the founders mint. They are separate jobs and only one of them is blocked.
 - The always-on worker is written, packaged and documented. It needs a server.
 - Terms, privacy and refunds page drafted.
 
+## Sports side
+
+The free-launch decision for XIESports — which sports can honestly appear, and
+what each tier means — is recorded in `launch/xiesports-free-launch.md`. Short
+version: free at first, paid tiers after the 23rd, and no sport appears on the
+site until we hold lawful data for it.
+
 ## What is blocked, and on whom
 
 | Item | Blocked on | Why it blocks |
