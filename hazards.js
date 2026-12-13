@@ -4,6 +4,13 @@
 
   var EQ_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
   var EONET_URL = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=7";
+  var FLOOD_URL = "https://environment.data.gov.uk/flood-monitoring/id/floods";
+  var FLOOD_LEVELS = {
+    1: { label: "Severe flood warning", band: "severe", note: "Danger to life. Act now." },
+    2: { label: "Flood warning", band: "severe", note: "Flooding is expected. Act now." },
+    3: { label: "Flood alert", band: "strong", note: "Flooding is possible. Be prepared." },
+    4: { label: "No longer in force", band: "moderate", note: "The warning has been withdrawn." }
+  };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -107,6 +114,59 @@
       " · source NASA EONET");
   }
 
+
+  function renderFloods(data) {
+    var list = document.getElementById("hz-floods");
+    if (!list) return;
+    var items = (data.items || []).filter(function (f) { return f.severityLevel; });
+    items.sort(function (a, b) { return a.severityLevel - b.severityLevel; });
+    list.innerHTML = "";
+    if (!items.length) {
+      list.appendChild(el("p", "cellbox",
+        "No flood warnings or alerts in force in England at this moment."));
+    }
+    items.slice(0, 40).forEach(function (f) {
+      var lvl = FLOOD_LEVELS[f.severityLevel] || { label: f.severityLevel, band: "moderate", note: "" };
+      var row = el("div", "hz-row");
+      var tag = el("span", "hz-mag", "L" + f.severityLevel);
+      tag.setAttribute("data-band", lvl.band);
+      row.appendChild(tag);
+      var body = el("div", "hz-body");
+      body.appendChild(el("p", "cellbox", f.description || "Area not named"));
+      var area = f.floodArea || {};
+      var meta = lvl.label;
+      if (area.riverOrSea) meta += " · " + area.riverOrSea;
+      if (area.county) meta += " · " + area.county;
+      if (f.timeRaised) meta += " · raised " + fmtClock(f.timeRaised) + " (" + ageWords(f.timeRaised) + ")";
+      body.appendChild(el("p", "hz-meta cellbox", meta));
+      if (f.message) {
+        body.appendChild(el("p", "hz-meta cellbox", f.message.slice(0, 260)));
+      }
+      row.appendChild(body);
+      if (f["@id"]) {
+        var link = el("a", "hz-link", "EA");
+        link.href = f["@id"];
+        link.rel = "noopener";
+        row.appendChild(link);
+      }
+      list.appendChild(row);
+    });
+    var counts = { 1: 0, 2: 0, 3: 0 };
+    items.forEach(function (f) { if (counts[f.severityLevel] != null) counts[f.severityLevel]++; });
+    setStatus("hz-flood-status",
+      counts[1] + " severe · " + counts[2] + " warnings · " + counts[3] +
+      " alerts in force · checked " + fmtClock(new Date().toISOString()) +
+      " · next check in 60 s · source Environment Agency");
+  }
+
+  function pollFloods() {
+    load(FLOOD_URL, renderFloods, function (e) {
+      setStatus("hz-flood-status", "The Environment Agency feed did not answer just now (" +
+        e.message + "). The list is empty because the read failed, not because the water went away.");
+    });
+    setTimeout(pollFloods, 60000);
+  }
+
   function load(url, ok, fail) {
     fetch(url, { cache: "no-store" })
       .then(function (r) {
@@ -121,6 +181,8 @@
     setStatus("hz-quake-status", "The USGS feed did not answer just now (" + e.message +
       "). Nothing is being hidden — the list is empty because the read failed.");
   });
+
+  pollFloods();
 
   load(EONET_URL, renderEvents, function (e) {
     setStatus("hz-event-status", "The NASA feed did not answer just now (" + e.message + ").");

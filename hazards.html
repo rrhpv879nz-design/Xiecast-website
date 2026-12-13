@@ -28,11 +28,24 @@
     opens: every earthquake the United States Geological Survey recorded in the last
     24 hours, and every open natural event NASA is tracking — wildfires, storms,
     floods, volcanoes, sea ice. Nothing is stored and nothing is invented.</p>
+    <p class="cellbox">Flood warnings for England are read straight from the
+    Environment Agency and checked again every minute the page is open. Earthquakes
+    come from USGS, natural events from NASA.</p>
     <p class="cellbox">This page relays. It does not predict, and it does not issue
     warnings. A warning that saves a life has to come from the agency that owns the
     sensors, the models and the legal duty — the met office, the geological survey,
     the civil protection service. What we can honestly do is put their information in
     front of you faster and in one place, and be clear about which is which.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Floods — England, live</h2>
+    <p id="hz-flood-status" class="hz-status cellbox">Reading the Environment Agency feed…</p>
+    <div id="hz-floods" class="hz-list"></div>
+    <p class="hz-meta cellbox">This panel checks the Environment Agency's own feed every
+    60 seconds while the page is open. The Agency issues and withdraws these warnings;
+    the level, the area and the wording are theirs, unchanged. A severe warning means
+    danger to life — follow it, do not wait for us.</p>
   </section>
 
   <section class="panel xs-panel">
@@ -98,6 +111,22 @@
     do too. Weather-webcam networks usually require a key and forbid re-serving their
     images. So the registry has to be built camera by camera, with the terms recorded
     next to each one — that is the work, and it is the honest way to do it.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>Fifteen seconds — what is true and what is not</h2>
+    <p class="cellbox"><strong>Checking every fifteen seconds is easy.</strong> A small
+    program can ask the official feeds that often and cost almost nothing.</p>
+    <p class="cellbox"><strong>Getting fresher warnings that way is not.</strong> The
+    sources publish on their own clocks: USGS within a minute of a quake, the
+    Environment Agency every fifteen minutes, NASA's fire detections a few times a day.
+    Asking more often does not make the answer newer. A page that says "checked 4
+    seconds ago" while the underlying warning is twenty minutes old is not faster — it
+    is just louder.</p>
+    <p class="cellbox"><strong>Where fifteen seconds genuinely helps</strong> is the
+    relay, not the detection: the moment an agency publishes, we can have it on a page
+    that loads on a weak signal, in plain words, with the level and the area at the top.
+    That is worth building, and it is what this page already does every minute.</p>
   </section>
 
   <section class="panel xs-panel">
