@@ -2455,3 +2455,56 @@ a.xs-v { color: var(--blue-bright); }
 /* ---------- Header weather icon ---------- */
 
 .wc-ico { width: 1.4rem; height: 1.4rem; flex: none; display: block; }
+
+/* ---------- Lane blocks ---------- */
+
+.lane-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 0.7rem;
+  max-width: 1180px;
+  margin: 1rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.lane-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.85rem 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(30, 24, 14, 0.78), rgba(10, 9, 7, 0.78));
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.lane-block:hover,
+.lane-block:focus-visible {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.lb-ico { width: 26px; height: 26px; margin-bottom: 0.15rem; }
+.lb-name { font-weight: 700; font-size: 1.02rem; }
+.lb-sub { color: var(--muted); font-size: 0.82rem; }
+
+.lb-tag {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.75rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #c9a25e;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.08rem 0.42rem;
+}
+
+@media (max-width: 860px) {
+  .rail { flex-wrap: wrap; overflow-x: visible; }
+}

@@ -25,21 +25,62 @@
   <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
 </header>
 
-<section id="xiescan-front" class="xs-front" aria-label="XieScan — the multi-chain scanner">
-  <h2 class="xs-front-title">XieScan <span class="xs-front-sub">— the multi-chain scanner</span></h2>
-  <p class="cellbox">Every network makes you come to their own scanner to
-  check an address — XieScan is one place that searches them all.</p>
-  <form class="xs-form" action="xiescan.html" method="get">
-    <input type="text" name="q"
-      placeholder="Paste any address or transaction hash…"
-      aria-label="Address or transaction hash"
-      autocomplete="off" autocapitalize="none" spellcheck="false">
-    <button type="submit" class="xs-go">Scan it</button>
-  </form>
-  <p class="cellbox">Links out only: XieScan opens the explorers' own
-  pages — it fetches nothing and holds no keys.
-  <a href="xiescan.html">Open XieScan</a></p>
-</section>
+    <section class="lane-blocks" aria-label="Where to go">
+      <a class="lane-block" href="#local-weather">
+        <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.4" fill="#ffc14d"/>
+          <g stroke="#ffc14d" stroke-width="1.7" stroke-linecap="round">
+            <line x1="12" y1="2.6" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.4"/>
+            <line x1="2.6" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.4" y2="12"/>
+          </g>
+        </svg>
+        <span class="lb-name">Weather</span>
+        <span class="lb-sub">Rain odds, sea, UV, air</span>
+        <span class="lb-tag">Live</span>
+      </a>
+      <a class="lane-block" href="#crypto-board">
+        <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="#ffc14d"><rect x="3" y="13" width="3.6" height="8" rx="1"/>
+          <rect x="10.2" y="8" width="3.6" height="13" rx="1"/>
+          <rect x="17.4" y="4" width="3.6" height="17" rx="1"/></g>
+        </svg>
+        <span class="lb-name">Crypto</span>
+        <span class="lb-sub">1,000 coins, live prices</span>
+        <span class="lb-tag">Live</span>
+      </a>
+      <a class="lane-block" href="xiescan.html">
+        <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#ffc14d" stroke-width="1.8"/>
+          <line x1="15" y1="15" x2="21" y2="21" stroke="#ffc14d" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="lb-name">XieScan</span>
+        <span class="lb-sub">Any wallet or contract</span>
+        <span class="lb-tag">Live</span>
+      </a>
+      <a class="lane-block" href="xiesea.html">
+        <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="#ffc14d" stroke-width="1.7" stroke-linecap="round">
+            <path d="M3 9c2.2 0 2.2 2 4.4 2S9.6 9 11.8 9s2.2 2 4.4 2 2.2-2 4.4-2"/>
+            <path d="M3 15c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"/>
+          </g>
+        </svg>
+        <span class="lb-name">XieSea</span>
+        <span class="lb-sub">NFT wallets, six chains</span>
+        <span class="lb-tag">Testing</span>
+      </a>
+      <a class="lane-block" href="pedigrees.html">
+        <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="#ffc14d" stroke-width="1.6" stroke-linecap="round">
+            <path d="M12 4v5M12 9H6v5M12 9h6v5M6 14v3M18 14v3"/>
+          </g>
+          <g fill="#ffc14d"><circle cx="12" cy="3.4" r="1.9"/><circle cx="6" cy="19" r="1.9"/>
+          <circle cx="18" cy="19" r="1.9"/></g>
+        </svg>
+        <span class="lb-name">Pedigrees</span>
+        <span class="lb-sub">Sire and dam, 77 books</span>
+        <span class="lb-tag">Testing</span>
+      </a>
+    </section>
 
 <section id="local-weather" class="local-strip" aria-label="Weather where you are">
   <div class="lw-row">
@@ -197,6 +238,7 @@
   </nav>
 
   <main class="content">
+
 
     <section class="hero">
       <svg class="brain-hero" viewBox="0 0 72 72" aria-hidden="true">
