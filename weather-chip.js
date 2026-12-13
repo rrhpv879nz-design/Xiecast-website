@@ -88,7 +88,7 @@
       String(at.getHours()).padStart(2, "0") + ":" + String(at.getMinutes()).padStart(2, "0");
     a.innerHTML =
       icon(v.code, v.day) +
-      '<span class="wc-temp">' + v.temp + "°</span>" +
+      (v.temp == null ? "" : '<span class="wc-temp">' + v.temp + "°</span>") +
       '<span class="wc-meta"><span class="wc-place"></span><span class="wc-sky"></span></span>';
     a.querySelector(".wc-place").textContent = v.place;
     a.querySelector(".wc-sky").textContent = v.sky;
@@ -125,7 +125,11 @@
     fetchWeather().then(function (v) {
       writeCache(v);
       paint(v);
-    }).catch(function () { /* the chip is optional; stay quiet */ });
+    }).catch(function () {
+      /* Never leave a hole in the header: an unfilled chip still leads
+       * to the weather strip, where a place can be typed. */
+      paint({ at: Date.now(), place: "Weather", temp: null, sky: "Tap for a place", code: 3, day: true });
+    });
   }
 
   if (document.readyState === "loading") {

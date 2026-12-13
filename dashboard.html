@@ -100,33 +100,6 @@
   <a class="back" href="./">← Back to the board</a>
 </header>
 <main>
-  <p class="lead">One page for every lane. Each lane keeps its own data, its own licence and its own
-  page — nothing is mixed, and everything says where it came from and when it was read.</p>
-
-  <h3 class="section" id="here">Weather where you are</h3>
-  <div class="panel">
-    <div class="here">
-      <div>
-        <div class="here-temp" id="here-temp">—</div>
-        <div class="here-place" id="here-place">Finding your position…</div>
-      </div>
-      <div class="here-facts">
-        <div class="fact"><b>Feels like</b><span id="f-feels">—</span></div>
-        <div class="fact"><b>Wind</b><span id="f-wind">—</span></div>
-        <div class="fact"><b>Humidity</b><span id="f-hum">—</span></div>
-        <div class="fact"><b>Today</b><span id="f-range">—</span></div>
-      </div>
-    </div>
-    <div class="here-actions">
-      <input id="here-town" type="text" placeholder="Or type a town or postcode" aria-label="Town or postcode" autocomplete="off">
-      <button class="btn" id="here-find" type="button">Read that place</button>
-      <button class="btn ghost" id="here-locate" type="button">Use my location</button>
-    </div>
-    <div class="here-status" id="here-status"></div>
-    <p class="here-note">Your position never leaves the browser: the forecast comes straight from
-    Open-Meteo and the place name from BigDataCloud. Nothing is stored and nothing is logged by us.</p>
-  </div>
-
   <h3 class="section" id="prices">Live prices — top 24 by market cap</h3>
   <div class="panel">
     <div class="strip" id="coin-strip"></div>
@@ -441,27 +414,14 @@
   });
 
   /* ---------- start ---------- */
-  $("here-locate").addEventListener("click", locate);
-
-  /* The panel should not open on dashes: read an approximate place from
-   * the connection first, then let the button refine it with the device. */
-  (function autoHere() {
-    fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en")
-      .then(function (r) { return r.json(); })
-      .then(function (g) {
-        if (!g || typeof g.latitude !== "number") return;
-        var name = [g.city || g.locality || g.principalSubdivision, g.countryName]
-          .filter(Boolean).join(", ");
-        status("Approximate — from your connection.");
-        forecast(g.latitude, g.longitude, name);
-      })
-      .catch(function () {});
-  })();
-  $("here-find").addEventListener("click", findTown);
-  $("here-town").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); findTown(); }
-  });
-  autoLocate();
+  if ($("here-locate")) {
+    $("here-locate").addEventListener("click", locate);
+    $("here-find").addEventListener("click", findTown);
+    $("here-town").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); findTown(); }
+    });
+    autoLocate();
+  }
   readPrices();
   setInterval(readPrices, 30000);
 })();
