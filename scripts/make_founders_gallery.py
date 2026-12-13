@@ -17,9 +17,24 @@ DRAWN = datetime.now(timezone.utc).strftime("%d %B %Y, %H:%M UTC")
 cards = "\n".join(
     f'''      <figure class="crest">
         <img src="{p["file"]}?v={BUILD}" alt="{p["name"]}" loading="lazy" width="400" height="400">
-        <figcaption>N&ordm; {p["token"]:03d} &middot; {p["subject"]} &middot; {p["scene"]}</figcaption>
+        <figcaption>N&ordm; {p["token"]:03d} &middot; {p["subject"].title()} &middot; {p["sky"].title()}</figcaption>
       </figure>'''
     for p in manifest["pieces"]
+)
+
+def clean_title(title):
+    name = title.split(":", 1)[-1]
+    for ext in (".jpg", ".jpeg", ".png"):
+        if name.lower().endswith(ext):
+            name = name[: -len(ext)]
+    return name.replace("_", " ").strip()
+
+
+credit_rows = "\n".join(
+    f'      <li><strong>{clean_title(v["title"])}</strong> &mdash; '
+    f'{v.get("artist") or "NASA, ESA, CSA, STScI"} &middot; {v.get("license") or "public domain"}'
+    f'{" &middot; <a href=\"" + v["source"].split("?")[0] + "\">source</a>" if v.get("source") else ""}</li>'
+    for v in manifest.get("skies", {}).values()
 )
 
 page = f'''<!DOCTYPE html>
@@ -55,6 +70,14 @@ page = f'''<!DOCTYPE html>
     color: var(--amber);
     opacity: .8;
   }}
+  .credit-list {{
+    margin: .8rem 0 0;
+    padding-left: 1.1rem;
+    font-size: .8rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }}
+  .credit-list strong {{ color: var(--text, #e8e8ea); font-weight: 500; }}
   .crest figcaption {{
     margin-top: .3rem;
     font-size: .7rem;
@@ -78,11 +101,16 @@ page = f'''<!DOCTYPE html>
 <main class="xs-main">
   <section class="panel">
     <h1>The founders crests</h1>
-    <p class="cellbox">One hundred crests, one per place on the founders list. Every
-    one is the site in miniature: the XIE brain at the centre, drawn as a circuit board
-    with its traces and solder pads, and behind it a scene &mdash; a deep field of
-    galaxies, the Webb mirror array, a nebula seen close up, columns of cold gas, a sky
-    full of falling stars, rain, sea swell, or a price chart.</p>
+    <p class="cellbox">One hundred crests, one per place on the founders list. Behind
+    each one is a real James Webb photograph &mdash; the Pillars of Creation, the first
+    deep field, the Cosmic Cliffs, Stephan's Quintet, the Southern Ring, the Tarantula,
+    the Phantom Galaxy, the Cartwheel, the Ring Nebula, Jupiter &mdash; zoomed into a
+    different corner of the frame on every place, so no two crests crop the sky the same
+    way.</p>
+    <p class="cellbox">Over the photograph sits the XIE brain, drawn as a circuit board
+    with its traces and solder pads, and below it a plate with the lane mark and the
+    place number. Every picture keeps its credit, and the credits are listed under the
+    set.</p>
     <p class="cellbox">Below the brain sits the mark of the lane that place stands for:
     rain, sun, storm, horseshoe, track, ball, dart, candles, coin, wallet, wave, star,
     comet, satellite, scales, tree, camera, lens. Ten colourways, and a slight tilt or
@@ -101,6 +129,16 @@ page = f'''<!DOCTYPE html>
     <div class="crest-grid">
 {cards}
     </div>
+  </section>
+
+  <section class="panel">
+    <h2>Image credits</h2>
+    <ul class="credit-list">
+{credit_rows}
+    </ul>
+    <p class="fineprint">These photographs are public domain, released by NASA,
+    ESA, CSA and STScI. Each crest keeps its credit on the picture itself, so the
+    credit travels with the token.</p>
   </section>
 </main>
 
