@@ -128,6 +128,11 @@
       <p>NFT collections and wallets across six chains, read from the chains themselves.</p>
       <span class="tag live">Live</span>
     </a>
+    <a class="card" href="nft-archive.html">
+      <h2>NFT Archive</h2>
+      <p>Multi-chain NFT records from 2017 forward: contract, supply and date of birth, read from the chains, not OpenSea.</p>
+      <span class="tag build">In build</span>
+    </a>
     <a class="card" href="space.html">
       <h2>Space</h2>
       <p>The Sun as the observatories see it, the asteroids due to pass near Earth, and the latest Webb and Hubble release pictures.</p>
@@ -237,6 +242,7 @@
   </footer>
 </main>
 
+<script src="fast-prices.js"></script>
 <script>
 (function () {
   "use strict";
@@ -344,6 +350,10 @@
   }
 
   /* ---------- latest prices ---------- */
+  var dashRowsBySymbol = {};
+  var dashCells = {};
+  var dashFastStarted = false;
+
   function money(v) {
     if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-GB");
     if (v >= 1) return "$" + v.toFixed(2);
@@ -353,6 +363,8 @@
   function paint(coins, built) {
     var box = $("coin-strip");
     box.innerHTML = "";
+    dashCells = {};
+    dashRowsBySymbol = {};
     coins.forEach(function (c) {
       var chg = typeof c.price_change_percentage_24h === "number"
         ? c.price_change_percentage_24h : null;
@@ -372,15 +384,44 @@
         : (chg >= 0 ? "+" : "\u2212") + Math.abs(chg).toFixed(2) + "%";
       cell.appendChild(sym); cell.appendChild(px); cell.appendChild(ch);
       box.appendChild(cell);
+      dashCells[c.id] = { price: px, chg: ch };
+      dashRowsBySymbol[String(c.symbol || "").toUpperCase()] = c;
     });
     var at = built ? built.slice(11, 16) : "\u2014";
     var foot = $("strip-foot");
     foot.textContent = "Board built at " + at + " UTC \u00b7 " + coins.length +
-      " coins \u00b7 Source: CoinGecko paid build (5-minute refresh) \u00b7 ";
+      " coins \u00b7 Near-instant OKX/Coinbase \u00b7 Source: CoinGecko paid build \u00b7 ";
     var a = document.createElement("a");
     a.href = "index.html#crypto-board";
     a.textContent = "open the full board \u2192";
     foot.appendChild(a);
+  }
+
+  function startDashFast(list) {
+    if (!window.XieFast) return;
+    if (!dashFastStarted) {
+      dashFastStarted = true;
+      XieFast.start({
+        rows: list,
+        onPrice: function (sym, price, change) {
+          var c = dashRowsBySymbol[sym];
+          if (!c) return;
+          c.current_price = price;
+          if (change !== null && change !== undefined) {
+            c.price_change_percentage_24h = change;
+          }
+          var cell = dashCells[c.id];
+          if (!cell) return;
+          cell.price.textContent = money(price);
+          var pct = c.price_change_percentage_24h;
+          cell.chg.className = "chg " + (pct == null ? "" : pct >= 0 ? "up" : "down");
+          cell.chg.textContent = pct == null ? "\u2014"
+            : (pct >= 0 ? "+" : "\u2212") + Math.abs(pct).toFixed(2) + "%";
+        }
+      });
+    } else {
+      XieFast.setRows(list);
+    }
   }
 
   function readPrices() {
@@ -413,6 +454,7 @@
                 };
               });
             paint(list, board.built);
+            startDashFast(list);
           });
       })
       .catch(function (e) {

@@ -4884,7 +4884,7 @@
   }
 
   var CB = { data: null, query: "", page: 1, perPage: 50, selected: null,
-             universeState: "loading" };
+             selectedId: null, universeState: "loading" };
 
   function fmtStamp(iso) {
     var d = new Date(iso);
@@ -4934,40 +4934,177 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
 
-  // An SVG sparkline from the artefact's own series. Fewer
-  // than two points is not a chart and renders as a plain
-  // absence — a line is never invented.
+  // An SVG chart from the artefact's own series. The small row chart stays
+  // quiet; the token page gets a grid, an area, a baseline, an SMA and a
+  // last-price marker. A line is never invented when there are too few points.
+  var sparkSeq = 0;
+
+  function shortPrice(v) {
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString();
+    if (v >= 1) return "$" + Number(v).toFixed(2);
+    return "$" + String(Number(Number(v).toPrecision(3)));
+  }
+
+  function movingAverage(points, n) {
+    var out = [];
+    for (var i = 0; i < points.length; i++) {
+      if (i < n - 1) { out.push(null); continue; }
+      var total = 0;
+      for (var j = i - n + 1; j <= i; j++) total += points[j];
+      out.push(total / n);
+    }
+    return out;
+  }
+
   function sparkSvg(points, width, height, className) {
     var wrap = el("span", className || "cb-spark");
     if (!points || points.length < 2) {
       wrap.textContent = "No chart published";
       return wrap;
     }
+    var big = className === "cb-spark-big";
     var min = Math.min.apply(null, points);
     var max = Math.max.apply(null, points);
     var span = max - min;
     var pad = span === 0 ? Math.abs(max) * 0.01 || 1 : span * 0.08;
     min -= pad; max += pad; span = max - min;
     var step = width / (points.length - 1);
+    var up = points[points.length - 1] >= points[0];
+    var color = up ? "#4ade80" : "#f87171";
+    function yFor(v) { return (height - ((v - min) / span) * height); }
     var pts = points.map(function (v, i) {
-      var x = (i * step).toFixed(1);
-      var y = (height - ((v - min) / span) * height).toFixed(1);
-      return x + "," + y;
+      return (i * step).toFixed(1) + "," + yFor(v).toFixed(1);
     }).join(" ");
+
     var svg = document.createElementNS(SVGNS, "svg");
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.setAttribute("class", "cb-spark-svg");
     svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "7-day range " + shortPrice(min + pad) +
+      " to " + shortPrice(max - pad));
+
+    if (big) {
+      var defs = document.createElementNS(SVGNS, "defs");
+      var grad = document.createElementNS(SVGNS, "linearGradient");
+      var gid = "sparkGrad" + (++sparkSeq);
+      grad.setAttribute("id", gid);
+      grad.setAttribute("x1", "0"); grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "0"); grad.setAttribute("y2", "1");
+      var stop1 = document.createElementNS(SVGNS, "stop");
+      stop1.setAttribute("offset", "0"); stop1.setAttribute("stop-color", color);
+      stop1.setAttribute("stop-opacity", "0.28");
+      var stop2 = document.createElementNS(SVGNS, "stop");
+      stop2.setAttribute("offset", "1"); stop2.setAttribute("stop-color", color);
+      stop2.setAttribute("stop-opacity", "0");
+      grad.appendChild(stop1); grad.appendChild(stop2); defs.appendChild(grad);
+      svg.appendChild(defs);
+
+      for (var gy = 1; gy < 4; gy++) {
+        var gl = document.createElementNS(SVGNS, "line");
+        gl.setAttribute("x1", "0"); gl.setAttribute("x2", String(width));
+        gl.setAttribute("y1", (height * gy / 4).toFixed(1));
+        gl.setAttribute("y2", (height * gy / 4).toFixed(1));
+        gl.setAttribute("class", "cb-grid");
+        svg.appendChild(gl);
+      }
+      for (var gx = 1; gx < 6; gx++) {
+        var gv = document.createElementNS(SVGNS, "line");
+        gv.setAttribute("x1", (width * gx / 6).toFixed(1));
+        gv.setAttribute("x2", (width * gx / 6).toFixed(1));
+        gv.setAttribute("y1", "0"); gv.setAttribute("y2", String(height));
+        gv.setAttribute("class", "cb-grid");
+        svg.appendChild(gv);
+      }
+      var baseY = yFor(points[0]).toFixed(1);
+      var base = document.createElementNS(SVGNS, "line");
+      base.setAttribute("x1", "0"); base.setAttribute("x2", String(width));
+      base.setAttribute("y1", baseY); base.setAttribute("y2", baseY);
+      base.setAttribute("class", "cb-baseline");
+      svg.appendChild(base);
+
+      var area = document.createElementNS(SVGNS, "path");
+      area.setAttribute("d", "M0," + height + " L" + pts.split(" ").join(" L") +
+        " L" + width + "," + height + " Z");
+      area.setAttribute("fill", "url(#" + gid + ")");
+      area.setAttribute("class", "cb-area");
+      svg.appendChild(area);
+    }
+
     var line = document.createElementNS(SVGNS, "polyline");
     line.setAttribute("points", pts);
     line.setAttribute("fill", "none");
     line.setAttribute("stroke-width", "1.6");
     line.setAttribute("vector-effect", "non-scaling-stroke");
-    var up = points[points.length - 1] >= points[0];
     line.setAttribute("class", up ? "cb-line-up" : "cb-line-down");
     svg.appendChild(line);
+
+    if (big && points.length >= 5) {
+      var avg = movingAverage(points, 5);
+      var smaPts = [];
+      for (var i = 0; i < avg.length; i++) {
+        if (avg[i] === null) continue;
+        smaPts.push((i * step).toFixed(1) + "," + yFor(avg[i]).toFixed(1));
+      }
+      if (smaPts.length > 1) {
+        var sma = document.createElementNS(SVGNS, "polyline");
+        sma.setAttribute("points", smaPts.join(" "));
+        sma.setAttribute("class", "cb-sma");
+        svg.appendChild(sma);
+      }
+    }
+
+    var lastX = width, lastY = yFor(points[points.length - 1]);
+    var dot = document.createElementNS(SVGNS, "circle");
+    dot.setAttribute("cx", String(lastX));
+    dot.setAttribute("cy", lastY.toFixed(1));
+    dot.setAttribute("r", big ? "3.4" : "2");
+    dot.setAttribute("fill", color);
+    dot.setAttribute("class", "cb-last");
+    svg.appendChild(dot);
+
+    if (big) {
+      var hi = document.createElementNS(SVGNS, "text");
+      hi.setAttribute("x", String(width - 2)); hi.setAttribute("y", "11");
+      hi.setAttribute("text-anchor", "end"); hi.setAttribute("class", "cb-axis");
+      hi.textContent = shortPrice(max - pad);
+      svg.appendChild(hi);
+      var lo = document.createElementNS(SVGNS, "text");
+      lo.setAttribute("x", String(width - 2)); lo.setAttribute("y", String(height - 2));
+      lo.setAttribute("text-anchor", "end"); lo.setAttribute("class", "cb-axis");
+      lo.textContent = shortPrice(min + pad);
+      svg.appendChild(lo);
+    }
+
     wrap.appendChild(svg);
     return wrap;
+  }
+
+  function indicatorStats(points) {
+    if (!points || points.length < 3) return null;
+    var sma = movingAverage(points, 7);
+    var sma7 = sma[sma.length - 1];
+    var gains = 0, losses = 0, n = Math.min(14, points.length - 1);
+    for (var i = points.length - n; i < points.length; i++) {
+      var d = points[i] - points[i - 1];
+      if (d >= 0) gains += d; else losses -= d;
+    }
+    var rsi = losses === 0 ? 100 : 100 - 100 / (1 + (gains / n) / (losses / n));
+    var rets = [];
+    for (var j = 1; j < points.length; j++) {
+      if (points[j - 1] > 0 && points[j] > 0) {
+        rets.push(Math.log(points[j] / points[j - 1]));
+      }
+    }
+    var mean = rets.reduce(function (a, b) { return a + b; }, 0) / rets.length;
+    var variance = rets.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / rets.length;
+    var vol = Math.sqrt(variance) * Math.sqrt(365 * 4) * 100;
+    return {
+      sma: sma7,
+      rsi: rsi,
+      vol: vol,
+      momentum: (points[points.length - 1] / points[0] - 1) * 100
+    };
   }
 
   function statBox(label, value, sub) {
@@ -5313,7 +5450,7 @@
     var chart = el("p", "cb-chartcell cellbox");
     chart.appendChild(sparkSvg(c.sparkline_7d, 96, 28, "cb-spark"));
     row.appendChild(chart);
-    function open() { CB.selected = c; renderUniverse(); }
+    function open() { CB.selected = c; CB.selectedId = c.id; renderUniverse(); }
     row.addEventListener("click", open);
     row.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" || ev.key === " ") {
@@ -5361,7 +5498,7 @@
     var back = el("button", "cb-back", "\u2190 Back to the full list");
     back.type = "button";
     back.addEventListener("click", function () {
-      CB.selected = null; renderUniverse();
+      CB.selected = null; CB.selectedId = null; renderUniverse();
     });
     box.appendChild(back);
     box.appendChild(el("h3", "cellbox",
@@ -5386,6 +5523,19 @@
       box.appendChild(el("p", "cb-detail-range cellbox",
         "7-day range in the chart: low " + fmtPrice(lo) +
         " \u00b7 high " + fmtPrice(hi)));
+    }
+    var ind = indicatorStats(c.sparkline_7d);
+    if (ind) {
+      var indRow = el("div", "cb-stats");
+      indRow.appendChild(statBox("SMA 7", fmtPrice(ind.sma), "last 7 six-hour points"));
+      indRow.appendChild(statBox("RSI 14", ind.rsi.toFixed(1), "0–100 · not a signal"));
+      indRow.appendChild(statBox("Volatility", ind.vol.toFixed(1) + "%", "annualised from 6-hour points"));
+      indRow.appendChild(statBox("Momentum", fmtPct(ind.momentum), "7-day"));
+      box.appendChild(indRow);
+      box.appendChild(el("p", "cb-detail-note cellbox",
+        "Prototype indicators computed from the same 28-point 7-day series. " +
+        "Display-only: no buy/sell signal, no probability, and no claim until " +
+        "the forward journal has a record."));
     }
     box.appendChild(el("p", "cb-detail-note cellbox",
       "Daily history for every token accrues in XieCast's own " +
@@ -5535,11 +5685,14 @@
   /* Paid build lane: the browser never sees the CoinGecko key. It reads
    * the 5-minute board files built by GitHub Actions with the Pro key. */
   function appendLiveStrip(body) {
+    if (window.XieFast) XieFast.stop();
     var wrap = el("div", "cb-live");
     wrap.id = "cb-live";
     var head = el("div", "cb-live-head");
-    head.appendChild(el("span", "cb-live-badge", "5 MIN"));
-    head.appendChild(el("span", "cb-live-note", "Top 250 coins from the paid CoinGecko build, refreshed about every 5 minutes. The snapshot below is older."));
+    var badge = el("span", "cb-live-badge", "5 MIN");
+    var note = el("span", "cb-live-note", "Top 250 coins from the paid CoinGecko build, refreshed about every 5 minutes. The snapshot below is older.");
+    head.appendChild(badge);
+    head.appendChild(note);
     var strip = el("div", "cb-live-strip");
     var foot = el("p", "cb-live-foot", "Reading the latest board build…");
     wrap.appendChild(head);
@@ -5551,6 +5704,9 @@
     var cells = {};
     var skip = {};
     var boardStamp = null;
+    var rowsBySymbol = {};
+    var fastStatus = {};
+    var fastSeen = {};
 
     function money(v) {
       if (v == null || isNaN(v)) return "—";
@@ -5584,10 +5740,49 @@
       node.classList.toggle("down", pct < 0);
     }
 
+    function updateFastBadge() {
+      var active = fastStatus.okx || fastStatus.coinbase || fastSeen.OKX || fastSeen.Coinbase;
+      badge.textContent = active ? "LIVE" : "5 MIN";
+      note.textContent = active
+        ? "Top 250: near-instant OKX/Coinbase ticks; the rest is the 5-minute paid build."
+        : "Top 250 coins from the paid CoinGecko build, refreshed about every 5 minutes. The snapshot below is older.";
+    }
+
     function stamp() {
       var at = boardStamp ? boardStamp.slice(11, 16) : "—";
+      var fast = fastStatus.okx || fastStatus.coinbase;
       foot.textContent = "Board built at " + at + " UTC · " + rows.length +
-        " coins · Source: CoinGecko paid build (5-minute refresh)";
+        " coins · " + (fast ? "near-instant OKX/Coinbase · " : "") +
+        "Source: CoinGecko paid build";
+    }
+
+    function startFast() {
+      if (!window.XieFast) return;
+      XieFast.start({
+        rows: rows,
+        onPrice: function (sym, price, change, source) {
+          var r = rowsBySymbol[sym];
+          if (!r) return;
+          r.current_price = price;
+          if (change !== null && change !== undefined) {
+            r.price_change_percentage_24h = change;
+          }
+          var cell = cells[r.id];
+          if (cell) {
+            cell.price.textContent = money(price);
+            paintChange(cell.chg, r.price_change_percentage_24h);
+          }
+          var first = !fastSeen[source];
+          fastSeen[source] = true;
+          if (first) stamp();
+          updateFastBadge();
+        },
+        onStatus: function (s) {
+          fastStatus = s || {};
+          updateFastBadge();
+          stamp();
+        }
+      });
     }
 
     function readBoard() {
@@ -5622,12 +5817,16 @@
       } else {
         rows = list;
       }
+      rowsBySymbol = {};
       rows.forEach(function (c) {
+        var sym = String(c.symbol || "").toUpperCase();
+        if (sym && !rowsBySymbol[sym]) rowsBySymbol[sym] = c;
         var cell = cells[c.id];
         if (!cell) return;
         cell.price.textContent = money(c.current_price);
         paintChange(cell.chg, c.price_change_percentage_24h);
       });
+      if (window.XieFast) XieFast.setRows(rows);
       stamp();
     }
 
@@ -5649,6 +5848,7 @@
         })
         .then(function (coins) {
           apply(coins, true);
+          startFast();
           if (liveTimer) clearInterval(liveTimer);
           liveTimer = setInterval(tick, 30000);
         })
@@ -5668,6 +5868,18 @@
     body.innerHTML = "";
     CB.data = data;
     CB.selected = null; CB.page = 1; CB.query = "";
+    var tokenHash = (location.hash || "").match(/^#cb-token-(.+)$/);
+    if (tokenHash) CB.selectedId = decodeURIComponent(tokenHash[1]).toLowerCase();
+    if (CB.selectedId && data.universe && data.universe.coins) {
+      (data.universe.coins || []).some(function (c) {
+        if (c.id === CB.selectedId ||
+            String(c.symbol || "").toLowerCase() === CB.selectedId) {
+          CB.selected = c;
+          return true;
+        }
+        return false;
+      });
+    }
 
     if (data.status !== "ok") {
       body.appendChild(el("p", "cb-unavailable cellbox",

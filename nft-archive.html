@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFT Archive — multi-chain, from 2017 | XieCast</title>
+<meta name="description" content="A multi-chain NFT archive read from the chains themselves: contract, standard, supply and date of birth, with no marketplace gatekeeper.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NFT Archive">
+<link rel="icon" href="icon-192.png">
+<style>
+.nfa-chains { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0; }
+.nfa-chip { background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .88rem; cursor: pointer; }
+.nfa-chip[aria-pressed="true"] { border-color: var(--blue-bright); color: var(--blue-bright); }
+.nfa-chip small { color: var(--muted); margin-left: .35rem; }
+.nfa-controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .8rem 0; }
+.nfa-controls input { flex: 1 1 16rem; background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; font: inherit; }
+.nfa-count { color: var(--muted); font-size: .9rem; }
+.nfa-row { display: grid; grid-template-columns: 1.6fr .7fr .9fr .55fr .7fr; gap: .5rem;
+  align-items: baseline; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+.nfa-row.head { color: var(--muted); font-size: .78rem; text-transform: uppercase;
+  letter-spacing: .06em; border-bottom-color: var(--line); }
+.nfa-name { font-weight: 600; }
+.nfa-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem;
+  color: var(--muted); overflow-wrap: anywhere; }
+.nfa-born { font-variant-numeric: tabular-nums; }
+.nfa-status { color: var(--muted); }
+@media (max-width: 760px) {
+  .nfa-row { grid-template-columns: 1.4fr .8fr .8fr; }
+  .nfa-row .nfa-standard, .nfa-row .nfa-supply { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <p><a class="back" href="xiesea.html">← Open XieSea</a></p>
+    <h1>NFT Archive — every chain, from 2017</h1>
+    <p class="cellbox xs-explainer">OpenSea makes you pick a chain and can hide
+    older collections behind a marketplace decision. This archive reads the
+    chains themselves: the contract, its standard, its supply and the date the
+    contract was born. No marketplace gatekeeper, and no invented dates.</p>
+
+    <div class="nfa-chains" id="nfa-chains" role="group" aria-label="Chain"></div>
+
+    <div class="nfa-controls">
+      <input type="search" id="nfa-search" placeholder="Search a collection or contract…"
+        aria-label="Search a collection or contract" autocomplete="off" spellcheck="false">
+      <span class="nfa-count" id="nfa-count"></span>
+    </div>
+
+    <div class="nfa-status" id="nfa-status">Reading the archive…</div>
+    <div id="nfa-rows" aria-live="polite"></div>
+
+    <h2>What “born” means</h2>
+    <p class="cellbox xs-explainer">“Born” is the date the contract was created
+    on its chain, taken from the creation transaction. It is not a marketplace
+    listing date and not a first-sale date. When a source does not publish the
+    creation transaction, the row says “not published” rather than guessing.</p>
+    <p class="cellbox" id="nfa-note"></p>
+    <p class="cellbox"><a href="xiesea.html">Read a wallet or contract on any chain in XieSea →</a></p>
+  </section>
+</main>
+
+<script src="nft-archive.js"></script>
+<script src="weather-chip.js" defer></script>
+<script src="i18n/i18n.js" defer></script>
+</body>
+</html>
