@@ -73,7 +73,8 @@
 .nfa-top-row:last-child { border-bottom: 0; }
 .nfa-top-rank { color: var(--muted); font-variant-numeric: tabular-nums; }
 .nfa-top-name { min-width: 0; }
-.nfa-top-name a { color: var(--text); font-weight: 600; text-decoration: none; }
+.nfa-top-name a { color: var(--text); font-weight: 600; text-decoration: none;
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nfa-top-name a:hover { color: var(--blue-bright); }
 .nfa-top-sub { color: var(--muted); font-size: .74rem; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; }
@@ -84,6 +85,7 @@
 .nfa-top-empty { color: var(--muted); padding: .8rem 0; }
 .nfa-top .pos { color: #67e8a5; }
 .nfa-top .neg { color: #ff8d8d; }
+.nfa-top-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .7rem; }
 .nfa-badge.popular { border-color: #f4b942; color: #f4b942; }
 @media (max-width: 760px) {
   .nfa-top { padding: .75rem; }
@@ -120,6 +122,11 @@
       <h2 id="nfa-top-title">Top 50 NFT collections — floor, volume, market cap</h2>
       <p class="nfa-status" id="nfa-top-status">Reading the top 50…</p>
       <p class="nfa-top-note" id="nfa-top-note"></p>
+      <div class="nfa-top-filters" role="group" aria-label="Filter the top collections">
+        <button class="nfa-chip" type="button" data-top-filter="all" aria-pressed="true">All</button>
+        <button class="nfa-chip" type="button" data-top-filter="popular" aria-pressed="false">Popular</button>
+        <button class="nfa-chip" type="button" data-top-filter="new" aria-pressed="false">New</button>
+      </div>
       <div class="nfa-top-head" aria-hidden="true">
         <span>#</span><span>Collection</span><span>Floor</span><span>24h</span>
         <span>Volume 24h</span><span>Market cap</span><span>Chart</span>
@@ -160,7 +167,7 @@
   </section>
 </main>
 
-<script src="nft-archive-v3.js"></script>
+<script src="nft-archive-v4.js"></script>
 <script src="weather-chip.js" defer></script>
 <script src="i18n/i18n.js" defer></script>
 </body>

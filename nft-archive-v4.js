@@ -3,6 +3,7 @@
   var DATA = null;
   var REL = null;
   var TOP = null;
+  var topFilter = "all";
   var chain = "all";
   var query = "";
 
@@ -338,18 +339,38 @@
       return;
     }
     var rows = TOP.top || [];
+    var popularCount = rows.filter(function (r) { return r.popular; }).length;
+    var newCount = rows.filter(function (r) { return r.new_in_list; }).length;
     var when = fmtDateTime(TOP.generated_utc);
     if (status) {
       status.textContent = "Updated " + when.date + " " + when.time + " · " +
-        rows.length + " collections · refreshes every 5 minutes · " + (TOP.source || "CoinGecko");
+        rows.length + " collections · " + popularCount + " popular · " + newCount +
+        " new · refreshes every 5 minutes · " + (TOP.source || "CoinGecko");
     }
+    document.querySelectorAll("[data-top-filter]").forEach(function (button) {
+      var key = button.getAttribute("data-top-filter");
+      var count = key === "popular" ? popularCount : key === "new" ? newCount : rows.length;
+      button.textContent = button.textContent.replace(/\s*\(\d+\)$/, "") + " (" + count + ")";
+      button.setAttribute("aria-pressed", key === topFilter ? "true" : "false");
+    });
+    var shown = rows.filter(function (r) {
+      if (topFilter === "popular") return !!r.popular;
+      if (topFilter === "new") return !!r.new_in_list;
+      return true;
+    });
     if (note) note.textContent = (TOP.chart_note || "") + " " + (TOP.note || "");
     if (!rows.length) {
       box.appendChild(el("p", "nfa-top-empty", "No collection was returned. " +
         "That is an empty result, not a claim that the market is empty."));
       return;
     }
-    rows.forEach(function (r) {
+    if (!shown.length) {
+      box.appendChild(el("p", "nfa-top-empty",
+        topFilter === "new" ? "No collection entered the list since the previous full build." :
+        "No collection matches this filter."));
+      return;
+    }
+    shown.forEach(function (r) {
       var row = el("div", "nfa-top-row");
       row.appendChild(el("div", "nfa-top-rank", String(r.rank)));
 
@@ -426,6 +447,13 @@
       renderRows();
     });
   }
+
+  document.querySelectorAll("[data-top-filter]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      topFilter = button.getAttribute("data-top-filter") || "all";
+      renderTop();
+    });
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
