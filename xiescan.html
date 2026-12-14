@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XieScan — the multi-chain scanner | XieCast</title>
-<meta name="description" content="XieScan is XieCast's multi-chain scanner: paste any wallet address or transaction hash and get one-tap routes to check it on every network's own explorer. Links out only — XieScan fetches nothing.">
+<title>XieScan — every wallet, every chain | XieCast</title>
+<meta name="description" content="XieScan is XieCast's wallet finder: paste any wallet address or transaction hash and read it across Ethereum, Base, Optimism, Arbitrum, Polygon, BNB Chain and Avalanche through public RPC endpoints, with a direct explorer link for every chain. No account, no middleman.">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
@@ -14,6 +14,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="XieScan">
 <link rel="icon" href="icon-192.png">
+<style>
+.xs-onchain { border-top: 1px solid var(--line); padding-top: .8rem; }
+.xs-chainrow { display: grid; grid-template-columns: 7.5rem 3.2rem 1fr auto;
+  gap: .6rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.xs-chainname { font-weight: 600; }
+.xs-chainmeta { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.xs-chainstate { color: var(--text); font-size: .9rem; overflow-wrap: anywhere; }
+.xs-unanswered { color: var(--muted); }
+@media (max-width: 720px) {
+  .xs-chainrow { grid-template-columns: 6.5rem 1fr auto; }
+  .xs-chainmeta { display: none; }
+}
+</style>
 </head>
 <body>
 
@@ -27,16 +40,21 @@
 
 <main class="xs-main">
   <section class="panel xs-panel">
-    <h1>XieScan — the multi-chain scanner</h1>
-    <p class="cellbox xs-explainer">Every network makes you come to
-    their own scanner to check an address — XieScan is one place that
-    searches them all. Paste any wallet address or transaction hash,
-    and XieScan shows you where to check it on every network it could
-    belong to.</p>
-    <p class="cellbox">XieScan fetches nothing and searches nothing
-    itself. It recognises the shape of what you paste and links you
-    to the explorers' own pages — you check the networks yourself,
-    first-hand.</p>
+    <h1>XieScan — every wallet, every chain</h1>
+    <p class="cellbox xs-explainer">Every network makes you go to its
+    own scanner to check a wallet. XieScan reads seven EVM chains in
+    one place: paste a wallet or a transaction hash, and it asks each
+    chain directly through public RPC endpoints. No account, no API
+    key, no middleman. Every chain row carries its own explorer link,
+    so you can check the wallet at the source.</p>
+    <p class="cellbox">For a wallet it reads the native balance and the
+    number of outgoing transactions on each chain. A contract address
+    is identified as code and points to the Crypto Board's token
+    explorer for name, symbol, decimals and supply. For a transaction
+    it reads the receipt, block and status. NFTs are a separate search
+    on <a href="xiesea.html">XieSea</a>. Bitcoin, Solana, Tron and Sui
+    are not EVM, so those keep their explorer links rather than a
+    guessed answer.</p>
 
     <div class="cb-viewtoggle" role="group" aria-label="View">
       <span class="cb-viewlabel cellbox">View:</span>
@@ -46,8 +64,8 @@
 
     <form id="xs-page-form" class="xs-form" action="xiescan.html" method="get">
       <input type="text" id="xs-page-input" name="q"
-        placeholder="Paste any address or transaction hash…"
-        aria-label="Address or transaction hash"
+        placeholder="Paste any wallet address or transaction hash…"
+        aria-label="Wallet address or transaction hash"
         autocomplete="off" autocapitalize="none" spellcheck="false">
       <button type="submit" class="xs-go">Scan it</button>
     </form>
@@ -63,21 +81,26 @@
     That is why every chain-derived figure on XieCast carries a
     "check it on the explorer" link, and why XieScan exists: don't
     take our word for anything you can read first-hand.</p>
-    <p class="cellbox">Networks covered: Ethereum, Base, Arbitrum,
-    BNB Chain, Polygon and Avalanche (the EVM family, plus the
-    Blockscan all-chain route), Solana, Bitcoin, Tron and Sui.
-    An address shape XieScan does not recognise gets an honest
-    answer, never a guessed link.</p>
+    <p class="cellbox">Networks read directly: Ethereum, Base, Optimism,
+    Arbitrum, Polygon, BNB Chain and Avalanche. Explorer routes also cover
+    the Blockscan all-chain search, Solana, Bitcoin, Tron and Sui. An
+    address shape XieScan does not recognise gets an honest answer, never
+    a guessed link.</p>
+    <p class="cellbox">Looking for a token contract? Use the
+    <a href="index.html#token-explorer">multi-chain token explorer on the
+    Crypto Board</a>. Looking for NFTs? Use <a href="xiesea.html">XieSea</a>
+    or the <a href="nft-archive.html">NFT archive</a>.</p>
     <p class="cellbox"><a href="index.html">← Back to XieCast</a></p>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p class="cellbox">XieScan is part of XieCast. Links out only:
-  no fetching, no API keys, no proxying.</p>
+  <p class="cellbox">XieScan is part of XieCast. Seven EVM chains are
+  read from public RPC endpoints; no API keys, no proxying. Non-EVM
+  chains open their own explorers.</p>
 </footer>
 
-<script src="xiescan.js"></script>
+<script src="xiescan-app-v3.js"></script>
 <script src="weather-chip.js" defer></script>
 <script src="i18n/i18n.js" defer></script>
 </body>

@@ -33,6 +33,30 @@
   color: var(--muted); overflow-wrap: anywhere; }
 .nfa-born { font-variant-numeric: tabular-nums; }
 .nfa-status { color: var(--muted); }
+.nfa-new { margin: 1.2rem 0 1.6rem; padding: 1rem; border: 1px solid var(--line);
+  border-radius: 14px; background: var(--panel-2); }
+.nfa-new h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.nfa-new h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+.nfa-rel { display: grid; grid-template-columns: 7.5rem 1fr 7rem; gap: .8rem;
+  padding: .65rem 0; border-bottom: 1px solid var(--line); align-items: start; }
+.nfa-rel-when { font-variant-numeric: tabular-nums; color: var(--text); font-size: .9rem; }
+.nfa-rel-when span { display: block; color: var(--muted); font-size: .8rem; }
+.nfa-rel-name { font-weight: 600; }
+.nfa-rel-chain { color: var(--blue-bright); font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .05em; margin-right: .4rem; }
+.nfa-rel-desc { color: var(--muted); font-size: .9rem; margin: .2rem 0 0; }
+.nfa-rel-count { text-align: right; color: var(--muted); font-size: .82rem; }
+.nfa-badge { display: inline-block; margin-left: .4rem; padding: .05rem .4rem;
+  border-radius: 999px; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em;
+  border: 1px solid var(--line); color: var(--muted); }
+.nfa-badge.new { border-color: var(--blue-bright); color: var(--blue-bright); }
+.nfa-watch { display: grid; grid-template-columns: 6.5rem 1fr 8rem; gap: .8rem;
+  padding: .6rem 0; border-bottom: 1px solid var(--line); align-items: start; }
+.nfa-desc { color: var(--muted); font-size: .82rem; margin: .15rem 0 0; }
+@media (max-width: 760px) {
+  .nfa-rel, .nfa-watch { grid-template-columns: 5.5rem 1fr; }
+  .nfa-rel-count, .nfa-watch .nfa-rel-count { grid-column: 2; text-align: left; }
+}
 @media (max-width: 760px) {
   .nfa-row { grid-template-columns: 1.4fr .8fr .8fr; }
   .nfa-row .nfa-standard, .nfa-row .nfa-supply { display: none; }
@@ -58,6 +82,18 @@
     chains themselves: the contract, its standard, its supply and the date the
     contract was born. No marketplace gatekeeper, and no invented dates.</p>
 
+    <section class="nfa-new" aria-labelledby="nfa-new-title">
+      <h2 id="nfa-new-title">New &amp; upcoming — every chain together</h2>
+      <p class="nfa-status" id="nfa-new-status">Reading the last 24 hours…</p>
+      <div id="nfa-new-rows" aria-live="polite"></div>
+      <h3>Upcoming — watchlist</h3>
+      <p class="nfa-status" id="nfa-watch-status">Reading the watchlist…</p>
+      <div id="nfa-watch-rows" aria-live="polite"></div>
+      <p class="cellbox xs-explainer">A date and time print only when the
+      project has published one. Recurring and campaign entries keep their
+      cadence instead of a guessed date.</p>
+    </section>
+
     <div class="nfa-chains" id="nfa-chains" role="group" aria-label="Chain"></div>
 
     <div class="nfa-controls">
@@ -79,7 +115,7 @@
   </section>
 </main>
 
-<script src="nft-archive.js"></script>
+<script src="nft-archive-v2.js"></script>
 <script src="weather-chip.js" defer></script>
 <script src="i18n/i18n.js" defer></script>
 </body>
