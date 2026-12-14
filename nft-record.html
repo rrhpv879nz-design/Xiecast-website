@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The founders record — what is held, and what the chain holds | XieCast</title>
+<meta name="description" content="One hundred founders crests, counted honestly: artwork, metadata and on-chain ownership, each stated separately.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; margin: 1rem 0; }
+  .stat { border: 1px solid rgba(255,178,36,.25); border-radius: 10px; padding: .9rem 1rem; }
+  .stat b { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--amber); font-weight: 600; }
+  .stat span { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .35rem; }
+  .stat small { display: block; font-size: .74rem; color: var(--muted); margin-top: .3rem; }
+  .record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .6rem; margin-top: 1rem; }
+  .piece { border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: .4rem; background: rgba(255,255,255,.02); }
+  .piece img { width: 100%; height: auto; display: block; border-radius: 7px; }
+  .piece p { margin: .35rem 0 0; font-size: .66rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .chip { display: inline-block; margin-top: .25rem; padding: .1rem .4rem; border-radius: 999px; font-size: .6rem; letter-spacing: .06em; }
+  .chip.held { background: rgba(74,222,128,.14); color: #86efac; }
+  .chip.chain { background: rgba(255,178,36,.14); color: var(--amber); }
+  .chain-row { font-size: .84rem; line-height: 1.7; color: var(--muted); }
+  .chain-row code { color: var(--text, #e8e8ea); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel">
+    <h1>The founders record</h1>
+    <p class="cellbox">A collection can be complete in one sense and empty in another.
+    The pictures can all be drawn while not a single token exists. This page counts the
+    two separately, so nobody has to guess which is which.</p>
+    <div class="stats" id="stats"></div>
+    <p class="build-stamp" id="stamp"></p>
+  </section>
+
+  <section class="panel">
+    <h2>The chain</h2>
+    <div class="chain-row" id="chain"></div>
+    <p class="cellbox" style="margin-top:.9rem">Ownership is read straight from the chain
+    with <code>eth_call</code> &mdash; no marketplace, no indexer, no key. What the page
+    says is what the chain says. When the mint happens, the owner column fills in on its
+    own and this page starts reporting a real share read from the blockchain.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Every piece</h2>
+    <div class="record-grid" id="pieces"></div>
+  </section>
+</main>
+
+<script src="nft-record.js"></script>
+</body>
+</html>
