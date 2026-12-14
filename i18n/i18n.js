@@ -3,6 +3,7 @@
    connection comes from, then the language their browser already speaks. */
 (function () {
   var STORE = "xie.lang";
+  var COUNTRY_SEEN = null;
   var COUNTRY = { ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", UY: "es", VE: "es",
     BR: "pt", PT: "pt", FR: "fr", BE: "fr", CH: "fr", CN: "zh", HK: "zh", TW: "zh", SG: "zh",
     JP: "ja", AE: "ar", SA: "ar", QA: "ar", EG: "ar", DE: "de", AT: "de", TR: "tr", IN: "hi", TH: "th" };
@@ -21,7 +22,7 @@
   function byConnection(done) {
     var finished = false, timer = setTimeout(function () { if (!finished) { finished = true; done(null); } }, 1500);
     fetch("https://ipwho.is/?fields=country_code").then(function (r) { return r.json(); })
-      .then(function (d) { if (finished) return; finished = true; clearTimeout(timer); done(COUNTRY[d && d.country_code] || null); })
+      .then(function (d) { if (finished) return; finished = true; clearTimeout(timer); COUNTRY_SEEN = d && d.country_code; done(COUNTRY[COUNTRY_SEEN] || null); })
       .catch(function () { if (!finished) { finished = true; clearTimeout(timer); done(null); } });
   }
   function paint(code, strings, register) {
@@ -43,7 +44,20 @@
     if (place && strings.email_placeholder) place.setAttribute("placeholder", strings.email_placeholder);
     var brand = document.querySelector("[data-i18n-brand]");
     if (brand && strings.tagline) brand.textContent = strings.tagline;
+    market();
     document.dispatchEvent(new CustomEvent("xie:language", { detail: { code: code } }));
+  }
+  function market() {
+    fetch("i18n/markets.json").then(function (r) { return r.json(); }).then(function (m) {
+      var entry = m.launch.concat(m.hold).filter(function (x) { return x.code === COUNTRY_SEEN; })[0];
+      var paid = !!(entry && entry.paid);
+      document.body.setAttribute("data-market", entry ? entry.code : "unknown");
+      document.body.setAttribute("data-paid", paid ? "yes" : "no");
+      if (!paid) {
+        var gates = document.querySelectorAll("[data-paid]");
+        for (var i = 0; i < gates.length; i++) gates[i].style.display = "none";
+      }
+    }).catch(function () { /* no market file: sell nothing, hide nothing */ });
   }
   function switcher(register, current) {
     var ready = register.filter(function (l) { return l.ready; });
