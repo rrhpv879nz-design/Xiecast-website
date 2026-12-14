@@ -264,18 +264,49 @@
       var min = Math.min.apply(null, points);
       var max = Math.max.apply(null, points);
       var span = max - min || 1;
-      var coords = points.map(function (v, i) {
-        var x = (i / (points.length - 1)) * 100;
-        var y = 30 - ((v - min) / span) * 28;
-        return x.toFixed(2) + "," + y.toFixed(2);
-      }).join(" ");
-      shape = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-      shape.setAttribute("points", coords);
-      shape.setAttribute("fill", "none");
-      shape.setAttribute("stroke", points[points.length - 1] >= points[0] ? "#67e8a5" : "#ff8d8d");
-      shape.setAttribute("stroke-width", "1.8");
-      shape.setAttribute("vector-effect", "non-scaling-stroke");
-      label += row.chart_source === "observed_floor" ?
+      var xy = points.map(function (v, i) {
+        return [
+          (i / (points.length - 1)) * 100,
+          30 - ((v - min) / span) * 28
+        ];
+      });
+      var color = points[points.length - 1] >= points[0] ? "#67e8a5" : "#ff8d8d";
+      var start = 0;
+      if (row.chart_seeded && xy.length > 2) {
+        var ref = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        ref.setAttribute("x1", xy[0][0].toFixed(2));
+        ref.setAttribute("y1", xy[0][1].toFixed(2));
+        ref.setAttribute("x2", xy[1][0].toFixed(2));
+        ref.setAttribute("y2", xy[1][1].toFixed(2));
+        ref.setAttribute("stroke", color);
+        ref.setAttribute("stroke-width", "1.2");
+        ref.setAttribute("stroke-dasharray", "2 2");
+        ref.setAttribute("opacity", "0.7");
+        ref.setAttribute("vector-effect", "non-scaling-stroke");
+        svg.appendChild(ref);
+        start = 1;
+      }
+      if (xy.length - start >= 2) {
+        shape = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        shape.setAttribute("points", xy.slice(start).map(function (p) {
+          return p[0].toFixed(2) + "," + p[1].toFixed(2);
+        }).join(" "));
+        shape.setAttribute("fill", "none");
+        shape.setAttribute("stroke", color);
+        shape.setAttribute("stroke-width", "1.8");
+        shape.setAttribute("vector-effect", "non-scaling-stroke");
+      }
+      if (row.chart_seeded) {
+        var dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", xy[xy.length - 1][0].toFixed(2));
+        dot.setAttribute("cy", xy[xy.length - 1][1].toFixed(2));
+        dot.setAttribute("r", "1.6");
+        dot.setAttribute("fill", color);
+        svg.appendChild(dot);
+      }
+      label += row.chart_seeded ?
+        " dashed 24-hour reference, solid observed five-minute floor" :
+        row.chart_source === "observed_floor" ?
         " observed at each five-minute build" :
         row.chart_source === "derived_24h" ?
         " now and 24 hours ago, two published points" : " over the last 24 hours";
