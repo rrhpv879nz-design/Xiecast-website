@@ -74,7 +74,18 @@
     el("ui-calibration").innerHTML = html + "</tbody></table>";
   }
 
-  function renderCards(cards) {
+  function formIndex(form) {
+    var map = {};
+    ((form && form.races) || []).forEach(function (race) {
+      race.dogs.forEach(function (dog) {
+        map[race.track + "|" + race.date + "|" + race.race_no + "|" + dog.dog] = dog.runs || [];
+      });
+    });
+    return map;
+  }
+
+  function renderCards(cards, form) {
+    var formMap = formIndex(form);
     var s = cards.summary || {};
     el("ui-card-figures").innerHTML =
       "<strong>" + (s.meetings || 0) + "</strong> meetings · <strong>" + (s.races || 0) +
@@ -87,12 +98,25 @@
       html += '<article class="gh-race"><header><h3>' + esc(meeting.track) + " · " + meeting.date +
         "</h3><span class=\"gh-meta\">" + meeting.races.length + " races</span></header>";
       html += '<table class="gh-table"><thead><tr><th>Race</th><th>Off</th><th>Grade</th>' +
-        "<th>Distance</th><th>Runners</th></tr></thead><tbody>";
+        "<th>Distance</th><th>Runner</th><th>Last three</th><th>Best time</th></tr></thead><tbody>";
       meeting.races.forEach(function (race) {
-        var names = race.runners.map(function (r) { return r.trap + ". " + r.dog; }).join(" · ");
-        html += "<tr><td>" + race.race_no + "</td><td>" + esc(race.off_time || "—") + "</td><td>" +
-          esc(race.grade || "—") + "</td><td>" + (race.distance_y || "—") + "y</td><td>" +
-          esc(names) + "</td></tr>";
+        race.runners.forEach(function (runner, index) {
+          var runs = formMap[meeting.track + "|" + meeting.date + "|" + race.race_no + "|" + runner.dog] || [];
+          var lastThree = runs.slice(0, 3).map(function (r) { return r.position || "–"; }).join("-");
+          var wanted = race.distance_y;
+          var times = runs.filter(function (r) {
+            var yards = r.distance ? parseInt(String(r.distance), 10) : null;
+            return r.win_time && yards && wanted && Math.abs(yards - wanted) <= 5;
+          }).map(function (r) { return r.win_time; });
+          var best = times.length ? Math.min.apply(null, times) : null;
+          html += "<tr>" +
+            (index === 0 ? "<td rowspan=\"" + race.runners.length + "\">" + race.race_no + "</td>" +
+              "<td rowspan=\"" + race.runners.length + "\">" + esc(race.off_time || "—") + "</td>" +
+              "<td rowspan=\"" + race.runners.length + "\">" + esc(race.grade || "—") + "</td>" +
+              "<td rowspan=\"" + race.runners.length + "\">" + (race.distance_y || "—") + "y</td>" : "") +
+            "<td>" + runner.trap + ". " + esc(runner.dog) + "</td><td>" + esc(lastThree || "—") +
+            "</td><td>" + (best ? n(best, 2) + " s" : "—") + "</td></tr>";
+        });
       });
       html += "</tbody></table></article>";
     });
@@ -178,16 +202,17 @@
     get("data/sports/gri-results.json").catch(function () { return null; }),
     get("data/sports/gbgb.json").catch(function () { return null; }),
     get("data/sports/horses.json").catch(function () { return null; }),
-    get("data/sports/gri-cards.json").catch(function () { return null; })
+    get("data/sports/gri-cards.json").catch(function () { return null; }),
+    get("data/sports/gri-form.json").catch(function () { return null; })
   ]).then(function (data) {
-    var gri = data[0], gbgb = data[1], horses = data[2], cards = data[3];
+    var gri = data[0], gbgb = data[1], horses = data[2], cards = data[3], form = data[4];
     if (gri) { renderIreland(gri); renderCalibration(gri.meetings); }
     else { el("ui-ie-figures").textContent = "The Irish snapshot did not load."; }
     if (gbgb) renderUKDogs(gbgb);
     else { el("ui-uk-figures").textContent = "The UK snapshot did not load."; }
     if (horses) renderHorses(horses);
     else { el("ui-horse-figures").textContent = "The horse snapshot did not load."; }
-    if (cards) renderCards(cards);
+    if (cards) renderCards(cards, form);
     else { el("ui-card-figures").textContent = "The cards did not load."; }
   });
 })();
