@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "kind": "sports-signal-model-scorecards",
+ "generated_utc": "2026-12-14T00:38:19Z",
+ "note": "Every number here comes from a time-split test: the model is fitted on earlier data and scored on later data it never saw. Where a model does not beat the market, the card says so.",
+ "cards": [
+  {
+   "title": "Horse speed",
+   "question": "From the going, the distance, the horse's own form and its sire and dam, how fast will it run?",
+   "rows": 906027,
+   "split": "trained to 2014, tested on later years",
+   "headline": "16.8% less error than a conditions-only baseline",
+   "metrics": [
+    {
+     "name": "Baseline RMSE",
+     "value": 0.5781
+    },
+    {
+     "name": "Model RMSE",
+     "value": 0.481
+    },
+    {
+     "name": "Baseline R\u00b2",
+     "value": 0.514
+    },
+    {
+     "name": "Model R\u00b2",
+     "value": 0.6636
+    }
+   ],
+   "verdict": "Real signal, measured out of sample. Speed, not winners.",
+   "key": "horses"
+  },
+  {
+   "title": "Greyhound win",
+   "question": "From the trap, the grade, the dog's recent speed and the field it faces, who wins?",
+   "rows": 1225957,
+   "split": "trained to 2025-06-30, tested on later dates",
+   "headline": "top pick wins 27.3% of races against 17.8% for a blind pick",
+   "metrics": [
+    {
+     "name": "Blind pick log-loss",
+     "value": 0.4809
+    },
+    {
+     "name": "Model log-loss",
+     "value": 0.4697
+    },
+    {
+     "name": "Blind pick top-pick win",
+     "value": 17.8
+    },
+    {
+     "name": "Model top-pick win",
+     "value": 27.3
+    }
+   ],
+   "verdict": "Better than guessing. Not yet better than the market.",
+   "key": "dogs"
+  },
+  {
+   "title": "Against the market",
+   "question": "Does the model know something the starting price does not?",
+   "rows": 1281,
+   "split": "217 Irish races, scored on the last day",
+   "headline": "market log-loss 0.4261 against 0.5002 for the model",
+   "metrics": [
+    {
+     "name": "Market log-loss",
+     "value": 0.4261
+    },
+    {
+     "name": "Model log-loss",
+     "value": 0.5002
+    },
+    {
+     "name": "Runners rated above the price",
+     "value": 32
+    },
+    {
+     "name": "Wins against market's expectation",
+     "value": -0.7
+    }
+   ],
+   "verdict": "The market is still ahead. The harness runs daily so this can change.",
+   "key": "market"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the models say — and what they don't | XieCast</title>
+<meta name="description" content="Three honest scorecards: a horse speed model, a greyhound win model, and both measured against the market. Time-split tests, published whatever the answer.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel">
+    <h1>What the models say — and what they don&rsquo;t</h1>
+    <p class="cellbox">Three scorecards, each from a test where the model was fitted on
+    earlier data and scored on later data it had never seen. No random splits, no shuffling,
+    no peeking. If a model loses, the card says it lost.</p>
+    <p class="hz-meta" id="models-stamp">Loading&hellip;</p>
+  </section>
+
+  <div id="models-cards"></div>
+
+  <section class="panel xs-panel">
+    <h2>How to read a log-loss</h2>
+    <p class="cellbox">Log-loss scores a probability, not a guess. A model that says 30%
+    and is right 30% of the time scores better than one that says 90% and is right half the
+    time. Lower is better, and the market&rsquo;s number is the one to beat &mdash; not the
+    blind pick.</p>
+    <p class="cellbox">A top pick is the runner the model rates highest in a race. A blind
+    pick is one runner chosen at random. If those two numbers are the same, the model has
+    learned nothing.</p>
+  </section>
+
+  <section class="panel xs-panel">
+    <h2>What we will not do</h2>
+    <p class="cellbox">We will not call these predictions, and we will not put a price on a
+    race until a model has beaten the market out of sample for long enough to believe it.
+    A scorecard that only appears when the numbers are good is advertising, not evidence.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="cellbox">XieCast — <a href="index.html">Home</a> ·
+  <a href="uk-ireland.html">UK &amp; Ireland</a> · <a href="greyhounds.html">Greyhounds</a> ·
+  <a href="legal.html">Terms</a></p>
+</footer>
+
+<script src="models.js"></script>
+</body>
+</html>
