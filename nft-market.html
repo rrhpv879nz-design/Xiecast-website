@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The market — the biggest collections on every chain | XieCast</title>
+<meta name="description" content="The top NFT collections across chains in one table: floor price, volume, holders, the day the contract was born, and a week of floor prices.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+  .chip-btn { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: var(--muted);
+    border-radius: 999px; padding: .32rem .8rem; font-size: .74rem; letter-spacing: .05em; cursor: pointer; }
+  .chip-btn.on { border-color: rgba(255,178,36,.5); color: var(--amber); background: rgba(255,178,36,.1); }
+  .search { width: 100%; max-width: 320px; padding: .5rem .7rem; border-radius: 8px; margin-bottom: .6rem;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: var(--text, #e8e8ea); }
+  table.mkt { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  table.mkt th { text-align: left; font-weight: 500; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); padding: .45rem .4rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+  table.mkt td { padding: .45rem .4rem; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; }
+  table.mkt img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; display: block; }
+  .name { display: block; color: var(--text, #e8e8ea); }
+  .sub { display: block; font-size: .68rem; color: var(--muted); }
+  .up { color: #86efac; } .down { color: #fca5a5; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .spark { display: block; }
+  @media (max-width: 760px) { .hide-sm { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel">
+    <h1>The market</h1>
+    <p class="cellbox">The biggest collections, on every chain we can read, in one
+    table. Floor price, volume, how many people hold one, the day the contract was
+    born, and a week of floor prices drawn small. No account, no wallet, nothing to
+    connect.</p>
+    <p class="build-stamp" id="stamp"></p>
+    <div class="chips" id="chains"></div>
+    <input class="search" id="search" type="search" placeholder="Filter by name" aria-label="Filter collections by name">
+    <div id="table"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Where the numbers come from</h2>
+    <p class="cellbox">Prices and volumes are published by CoinGecko, which reads them
+    from the marketplaces. Birth dates are read from the chain itself through Blockscout:
+    the contract's creation transaction, not a claim by anybody. Each row carries its
+    contract address, so any line here can be checked without asking us.</p>
+    <p class="cellbox">A collection that is not ranked by market cap will not appear here,
+    however old or however good. That is a limit of the ranking, not a judgement of the
+    collection. <a href="nft-wallet.html">The wallet finder</a> is the other way round:
+    give it an address and it lists what that address holds, ranked or not.</p>
+  </section>
+</main>
+
+<script src="nft-market.js"></script>
+</body>
+</html>

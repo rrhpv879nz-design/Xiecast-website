@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wallet finder — everything an address holds, on every chain | XieCast</title>
+<meta name="description" content="Paste a wallet address and see every NFT it holds across Ethereum, Base, Polygon, Optimism and Arbitrum — including the old ones the marketplaces hide.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  .finder { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; }
+  .finder input { flex: 1 1 320px; padding: .55rem .7rem; border-radius: 8px; background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.14); color: var(--text, #e8e8ea); font-size: .86rem; }
+  .finder button { padding: .55rem 1rem; border-radius: 8px; border: 1px solid rgba(255,178,36,.5);
+    background: rgba(255,178,36,.12); color: var(--amber); font-size: .8rem; letter-spacing: .06em; cursor: pointer; }
+  .toggles { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .74rem; color: var(--muted); margin-bottom: .8rem; }
+  .toggles label { display: flex; align-items: center; gap: .35rem; cursor: pointer; }
+  .counts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 1rem; }
+  .count { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: .35rem .6rem; font-size: .74rem; color: var(--muted); }
+  .count b { color: var(--amber); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .7rem; }
+  .item { border: 1px solid rgba(255,255,255,.08); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,.02); }
+  .item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #0b0f18; }
+  .item .meta { padding: .4rem .5rem .5rem; }
+  .item .coll { display: block; font-size: .72rem; color: var(--text, #e8e8ea); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .tok { display: block; font-size: .64rem; color: var(--muted); margin-top: .15rem; }
+  .msg { font-size: .82rem; color: var(--muted); margin: .5rem 0; }
+  .spam { opacity: .55; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel">
+    <h1>The wallet finder</h1>
+    <p class="cellbox">Paste an address and see everything it holds, on five chains at
+    once. This is the view that marketplaces do not give you: a token from 2017 with no
+    marketplace listing still sits in the wallet, and still shows up here.</p>
+    <div class="finder">
+      <input id="address" type="text" spellcheck="false" autocomplete="off"
+             placeholder="0x… wallet address" aria-label="Wallet address">
+      <button id="go" type="button">Look it up</button>
+    </div>
+    <div class="toggles">
+      <label><input id="hideSpam" type="checkbox" checked> Hide spam</label>
+      <label><input id="hideAirdrops" type="checkbox"> Hide airdrops</label>
+    </div>
+    <div class="counts" id="counts"></div>
+    <div class="msg" id="msg">Nothing is stored and nothing is connected. The address is
+    read through Alchemy's public NFT interface and shown back to you.</div>
+    <div class="grid" id="results"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Why old tokens go missing</h2>
+    <p class="cellbox">A marketplace lists what it has indexed. A contract from 2017 with
+    a hundred tokens, no trading and no verified collection page is easy to leave out, and
+    once left out it does not come back by searching. The chain never forgot it; the shop
+    front did. Reading the wallet directly skips the shop front.</p>
+  </section>
+</main>
+
+<script src="nft-wallet.js"></script>
+</body>
+</html>
