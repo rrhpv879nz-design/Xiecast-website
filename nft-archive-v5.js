@@ -275,7 +275,9 @@
       shape.setAttribute("stroke", points[points.length - 1] >= points[0] ? "#67e8a5" : "#ff8d8d");
       shape.setAttribute("stroke-width", "1.8");
       shape.setAttribute("vector-effect", "non-scaling-stroke");
-      label += row.chart_source === "derived_24h" ?
+      label += row.chart_source === "observed_floor" ?
+        " observed at each five-minute build" :
+        row.chart_source === "derived_24h" ?
         " now and 24 hours ago, two published points" : " over the last 24 hours";
     } else {
       var vals = [row.change_7d_pct, row.change_14d_pct, row.change_30d_pct];
