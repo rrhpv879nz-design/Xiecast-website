@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "kind": "sports-signal-model-scorecards",
- "generated_utc": "2026-12-14T00:45:44Z",
+ "generated_utc": "2026-12-14T01:33:47Z",
  "note": "Every number here comes from a time-split test: the model is fitted on earlier data and scored on later data it never saw. Where a model does not beat the market, the card says so.",
  "cards": [
   {
@@ -84,6 +84,72 @@
    ],
    "verdict": "The market is still ahead. The harness runs daily so this can change.",
    "key": "market"
+  },
+  {
+   "title": "Irish season",
+   "question": "Ninety days of Irish racing: can a model learn to beat the price?",
+   "rows": 21411,
+   "split": "3637 races to 2026-11-16, scored on later dates",
+   "headline": "model log-loss 0.4534 against 0.4201 for the starting price",
+   "metrics": [
+    {
+     "name": "Blind pick log-loss",
+     "value": 0.4558
+    },
+    {
+     "name": "Model log-loss",
+     "value": 0.4534
+    },
+    {
+     "name": "Market log-loss",
+     "value": 0.4201
+    },
+    {
+     "name": "Market top-pick win",
+     "value": 36.8
+    },
+    {
+     "name": "Model top-pick win",
+     "value": 20.8
+    },
+    {
+     "name": "Wins against the price's expectation",
+     "value": null
+    }
+   ],
+   "verdict": "The price is still ahead, and the value check agrees with it.",
+   "key": "irish"
+  },
+  {
+   "title": "Breeding",
+   "question": "Does the sire and dam tell you anything the form does not?",
+   "rows": 21411,
+   "split": "3637 Irish races to 2026-11-16",
+   "headline": "pedigree alone reaches log-loss 0.455 against 0.4558 for a blind pick",
+   "metrics": [
+    {
+     "name": "Blind pick log-loss",
+     "value": 0.4558
+    },
+    {
+     "name": "Form only log-loss",
+     "value": 0.454
+    },
+    {
+     "name": "Pedigree only log-loss",
+     "value": 0.455
+    },
+    {
+     "name": "Both log-loss",
+     "value": 0.4538
+    },
+    {
+     "name": "Change from adding breeding",
+     "value": 0.04
+    }
+   ],
+   "verdict": "Breeding is already priced into what the dog has done.",
+   "key": "pedigree"
   }
  ]
 }
