@@ -5596,16 +5596,13 @@
         .then(function (m) {
           boardStamp = m.generated_utc || m.fetched_utc || null;
           var shards = (m.universe && m.universe.coin_shards) || ["data/crypto/coins-1.json"];
-          return Promise.all(shards.map(function (p) {
-            return fetch(p, { cache: "no-store" }).then(function (r) { return r.json(); });
-          })).then(function (parts) {
-            var coins = [];
-            parts.forEach(function (p) {
-              (p.coins || []).forEach(function (c) { coins.push(c); });
+          return fetch(shards[0], { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (part) {
+              var coins = (part.coins || []).slice();
+              coins.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); });
+              return coins;
             });
-            coins.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); });
-            return coins;
-          });
         });
     }
 

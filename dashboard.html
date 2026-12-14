@@ -100,7 +100,7 @@
   <a class="back" href="./">← Back to the board</a>
 </header>
 <main>
-  <h3 class="section" id="prices">Live prices — top 24 by market cap</h3>
+  <h3 class="section" id="prices">Latest prices — top 24 by market cap</h3>
   <div class="panel">
     <div class="strip" id="coin-strip"></div>
     <p class="strip-foot" id="strip-foot">Reading CoinGecko…</p>
@@ -115,7 +115,7 @@
     </a>
     <a class="card" href="index.html#crypto-board">
       <h2>Crypto</h2>
-      <p>The full board of 1,000 coins, live prices across exchanges, trade tape, DEX pools and chain value.</p>
+      <p>The full board of 1,000 coins, market prices across exchanges, trade tape, DEX pools and chain value.</p>
       <span class="tag live">Live</span>
     </a>
     <a class="card" href="xiescan.html">
@@ -343,7 +343,7 @@
     });
   }
 
-  /* ---------- live prices ---------- */
+  /* ---------- latest prices ---------- */
   function money(v) {
     if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-GB");
     if (v >= 1) return "$" + v.toFixed(2);
@@ -394,16 +394,13 @@
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (m) {
             var shards = (m.universe && m.universe.coin_shards) || ["data/crypto/coins-1.json"];
-            return Promise.all(shards.map(function (p) {
-              return fetch(p, { cache: "no-store" }).then(function (r) { return r.json(); });
-            })).then(function (parts) {
-              var coins = [];
-              parts.forEach(function (p) {
-                (p.coins || []).forEach(function (c) { coins.push(c); });
+            return fetch(shards[0], { cache: "no-store" })
+              .then(function (r) { return r.json(); })
+              .then(function (part) {
+                var coins = (part.coins || []).slice();
+                coins.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); });
+                return { coins: coins, built: m.generated_utc || m.fetched_utc };
               });
-              coins.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); });
-              return { coins: coins, built: m.generated_utc || m.fetched_utc };
-            });
           })
           .then(function (board) {
             var list = board.coins.filter(function (c) { return !skip[c.id]; })
