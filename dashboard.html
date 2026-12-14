@@ -350,7 +350,7 @@
     return "$" + v.toPrecision(3);
   }
 
-  function paint(coins) {
+  function paint(coins, built) {
     var box = $("coin-strip");
     box.innerHTML = "";
     coins.forEach(function (c) {
@@ -373,11 +373,10 @@
       cell.appendChild(sym); cell.appendChild(px); cell.appendChild(ch);
       box.appendChild(cell);
     });
-    var at = new Date().toLocaleTimeString("en-GB",
-      { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC" });
+    var at = built ? built.slice(11, 16) : "\u2014";
     var foot = $("strip-foot");
-    foot.textContent = "Prices read at " + at + " UTC \u00b7 " + coins.length +
-      " coins \u00b7 Source: CoinGecko \u00b7 ";
+    foot.textContent = "Board built at " + at + " UTC \u00b7 " + coins.length +
+      " coins \u00b7 Source: CoinGecko paid build (5-minute refresh) \u00b7 ";
     var a = document.createElement("a");
     a.href = "index.html#crypto-board";
     a.textContent = "open the full board \u2192";
@@ -391,16 +390,36 @@
       .then(function (j) {
         var skip = {};
         (j.ids || []).forEach(function (id) { skip[id] = 1; });
-        return fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc" +
-          "&per_page=30&page=1&sparkline=false&price_change_percentage=24h")
+        return fetch("data/crypto/manifest.json", { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-          .then(function (list) {
-            return list.filter(function (c) { return !skip[c.id]; }).slice(0, 24);
+          .then(function (m) {
+            var shards = (m.universe && m.universe.coin_shards) || ["data/crypto/coins-1.json"];
+            return Promise.all(shards.map(function (p) {
+              return fetch(p, { cache: "no-store" }).then(function (r) { return r.json(); });
+            })).then(function (parts) {
+              var coins = [];
+              parts.forEach(function (p) {
+                (p.coins || []).forEach(function (c) { coins.push(c); });
+              });
+              coins.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); });
+              return { coins: coins, built: m.generated_utc || m.fetched_utc };
+            });
+          })
+          .then(function (board) {
+            var list = board.coins.filter(function (c) { return !skip[c.id]; })
+              .slice(0, 24)
+              .map(function (c) {
+                return {
+                  id: c.id, symbol: c.symbol, name: c.name,
+                  current_price: c.price_usd,
+                  price_change_percentage_24h: c.change_24h_pct
+                };
+              });
+            paint(list, board.built);
           });
       })
-      .then(paint)
       .catch(function (e) {
-        $("strip-foot").textContent = "CoinGecko did not answer (" + e.message +
+        $("strip-foot").textContent = "The board file did not answer (" + e.message +
           "). The full board may still be readable.";
       });
   }

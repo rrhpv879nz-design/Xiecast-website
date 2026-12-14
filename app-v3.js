@@ -5532,14 +5532,16 @@
    * render, then just the prices every 30 seconds. Each cell carries the
    * moment it was read; a failed tick leaves the last good numbers in
    * place and says so. */
+  /* Paid build lane: the browser never sees the CoinGecko key. It reads
+   * the 5-minute board files built by GitHub Actions with the Pro key. */
   function appendLiveStrip(body) {
     var wrap = el("div", "cb-live");
     wrap.id = "cb-live";
     var head = el("div", "cb-live-head");
-    head.appendChild(el("span", "cb-live-badge", "LIVE"));
-    head.appendChild(el("span", "cb-live-note", "Top 250 coins, read directly from CoinGecko every 30 seconds. These are current; the snapshot below is not."));
+    head.appendChild(el("span", "cb-live-badge", "5 MIN"));
+    head.appendChild(el("span", "cb-live-note", "Top 250 coins from the paid CoinGecko build, refreshed about every 5 minutes. The snapshot below is older."));
     var strip = el("div", "cb-live-strip");
-    var foot = el("p", "cb-live-foot", "Reading live prices…");
+    var foot = el("p", "cb-live-foot", "Reading the latest board build…");
     wrap.appendChild(head);
     wrap.appendChild(strip);
     wrap.appendChild(foot);
@@ -5547,6 +5549,8 @@
 
     var rows = [];
     var cells = {};
+    var skip = {};
+    var boardStamp = null;
 
     function money(v) {
       if (v == null || isNaN(v)) return "—";
@@ -5581,26 +5585,61 @@
     }
 
     function stamp() {
-      foot.textContent = "Prices read at " + new Date().toISOString().slice(11, 19) + " UTC · " + rows.length + " coins · Source: CoinGecko";
+      var at = boardStamp ? boardStamp.slice(11, 16) : "—";
+      foot.textContent = "Board built at " + at + " UTC · " + rows.length +
+        " coins · Source: CoinGecko paid build (5-minute refresh)";
+    }
+
+    function readBoard() {
+      return fetch("data/crypto/manifest.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (m) {
+          boardStamp = m.generated_utc || m.fetched_utc || null;
+          var shards = (m.universe && m.universe.coin_shards) || ["data/crypto/coins-1.json"];
+          return Promise.all(shards.map(function (p) {
+            return fetch(p, { cache: "no-store" }).then(function (r) { return r.json(); });
+          })).then(function (parts) {
+            var coins = [];
+            parts.forEach(function (p) {
+              (p.coins || []).forEach(function (c) { coins.push(c); });
+            });
+            coins.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); });
+            return coins;
+          });
+        });
+    }
+
+    function apply(coins, initial) {
+      var list = coins.filter(function (c) { return !skip[c.id]; }).slice(0, 250).map(function (c) {
+        return {
+          id: c.id, symbol: c.symbol, name: c.name,
+          current_price: c.price_usd,
+          price_change_percentage_24h: c.change_24h_pct
+        };
+      });
+      if (!list.length) throw new Error("empty");
+      var missing = list.some(function (c) { return !cells[c.id]; });
+      if (initial || list.length !== rows.length || missing) {
+        rows = list;
+        build(list);
+      } else {
+        rows = list;
+      }
+      rows.forEach(function (c) {
+        var cell = cells[c.id];
+        if (!cell) return;
+        cell.price.textContent = money(c.current_price);
+        paintChange(cell.chg, c.price_change_percentage_24h);
+      });
+      stamp();
     }
 
     function tick() {
-      var ids = rows.map(function (r) { return r.id; }).join(",");
-      fetch("https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd&include_24hr_change=true", { cache: "no-store" })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          rows.forEach(function (r) {
-            var q = d[r.id];
-            var cell = cells[r.id];
-            if (!q || !cell) return;
-            cell.price.textContent = money(q.usd);
-            paintChange(cell.chg, q.usd_24h_change);
-          });
-          stamp();
-        })
-        .catch(function () {
-          foot.textContent = "Live prices are unavailable right now — the numbers above are the last ones read, not current. The snapshot below is unaffected.";
-        });
+      readBoard().then(function (coins) {
+        apply(coins, false);
+      }).catch(function () {
+        foot.textContent = "The board file is unavailable right now — the numbers above are the last good build, not live.";
+      });
     }
 
     function load() {
@@ -5608,27 +5647,16 @@
         .then(function (r) { return r.ok ? r.json() : { ids: [] }; })
         .catch(function () { return { ids: [] }; })
         .then(function (j) {
-          var skip = {};
           (j.ids || []).forEach(function (id) { skip[id] = 1; });
-          return fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false&price_change_percentage=24h", { cache: "no-store" })
-            .then(function (r) { return r.json(); })
-            .then(function (list) {
-              return Array.isArray(list) ? list.filter(function (c) { return !skip[c.id]; }) : list;
-            });
+          return readBoard();
         })
-        .then(function (list) {
-          if (!Array.isArray(list) || !list.length) throw new Error("empty");
-          rows = list;
-          build(list);
-          list.forEach(function (c) {
-            paintChange(cells[c.id].chg, c.price_change_percentage_24h);
-          });
-          stamp();
+        .then(function (coins) {
+          apply(coins, true);
           if (liveTimer) clearInterval(liveTimer);
           liveTimer = setInterval(tick, 30000);
         })
         .catch(function () {
-          foot.textContent = "Live prices are unavailable right now. The snapshot below is unaffected.";
+          foot.textContent = "The board file is unavailable right now. The snapshot below is unaffected.";
         });
     }
 
