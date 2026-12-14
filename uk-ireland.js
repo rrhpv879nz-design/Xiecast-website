@@ -74,6 +74,31 @@
     el("ui-calibration").innerHTML = html + "</tbody></table>";
   }
 
+  function renderCards(cards) {
+    var s = cards.summary || {};
+    el("ui-card-figures").innerHTML =
+      "<strong>" + (s.meetings || 0) + "</strong> meetings · <strong>" + (s.races || 0) +
+      "</strong> races · <strong>" + (s.runners || 0) + "</strong> runners on the card · next " +
+      ((s.dates || []).slice(0, 3).join(", ") || "—");
+
+    var meetings = (cards.meetings || []).slice(0, 4);
+    var html = "";
+    meetings.forEach(function (meeting) {
+      html += '<article class="gh-race"><header><h3>' + esc(meeting.track) + " · " + meeting.date +
+        "</h3><span class=\"gh-meta\">" + meeting.races.length + " races</span></header>";
+      html += '<table class="gh-table"><thead><tr><th>Race</th><th>Off</th><th>Grade</th>' +
+        "<th>Distance</th><th>Runners</th></tr></thead><tbody>";
+      meeting.races.forEach(function (race) {
+        var names = race.runners.map(function (r) { return r.trap + ". " + r.dog; }).join(" · ");
+        html += "<tr><td>" + race.race_no + "</td><td>" + esc(race.off_time || "—") + "</td><td>" +
+          esc(race.grade || "—") + "</td><td>" + (race.distance_y || "—") + "y</td><td>" +
+          esc(names) + "</td></tr>";
+      });
+      html += "</tbody></table></article>";
+    });
+    el("ui-cards").innerHTML = html || '<p class="hz-meta">No cards published yet.</p>';
+  }
+
   function renderIreland(gri) {
     var s = gri.summary;
     el("ui-ie-figures").innerHTML =
@@ -152,14 +177,17 @@
   Promise.all([
     get("data/sports/gri-results.json").catch(function () { return null; }),
     get("data/sports/gbgb.json").catch(function () { return null; }),
-    get("data/sports/horses.json").catch(function () { return null; })
+    get("data/sports/horses.json").catch(function () { return null; }),
+    get("data/sports/gri-cards.json").catch(function () { return null; })
   ]).then(function (data) {
-    var gri = data[0], gbgb = data[1], horses = data[2];
+    var gri = data[0], gbgb = data[1], horses = data[2], cards = data[3];
     if (gri) { renderIreland(gri); renderCalibration(gri.meetings); }
     else { el("ui-ie-figures").textContent = "The Irish snapshot did not load."; }
     if (gbgb) renderUKDogs(gbgb);
     else { el("ui-uk-figures").textContent = "The UK snapshot did not load."; }
     if (horses) renderHorses(horses);
     else { el("ui-horse-figures").textContent = "The horse snapshot did not load."; }
+    if (cards) renderCards(cards);
+    else { el("ui-card-figures").textContent = "The cards did not load."; }
   });
 })();
