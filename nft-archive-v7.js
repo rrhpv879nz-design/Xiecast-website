@@ -307,7 +307,7 @@
       label += row.chart_seeded ?
         " dashed 24-hour reference, solid observed five-minute floor" :
         row.chart_source === "observed_floor" ?
-        " observed at each five-minute build" :
+        " observed floor, half-hour points" :
         row.chart_source === "derived_24h" ?
         " now and 24 hours ago, two published points" : " over the last 24 hours";
     } else {
