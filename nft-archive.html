@@ -61,6 +61,40 @@
   .nfa-row { grid-template-columns: 1.4fr .8fr .8fr; }
   .nfa-row .nfa-standard, .nfa-row .nfa-supply { display: none; }
 }
+.nfa-top { margin: 1.2rem 0 1.6rem; padding: 1rem; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--panel-2); }
+.nfa-top h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.nfa-top-head, .nfa-top-row { display: grid;
+  grid-template-columns: 2rem minmax(9rem, 1.7fr) .8fr .75fr .85fr 1fr 6.4rem;
+  gap: .45rem; align-items: center; }
+.nfa-top-head { color: var(--muted); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .06em; padding: .35rem 0 .45rem; border-bottom: 1px solid var(--line); }
+.nfa-top-row { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.nfa-top-row:last-child { border-bottom: 0; }
+.nfa-top-rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+.nfa-top-name { min-width: 0; }
+.nfa-top-name a { color: var(--text); font-weight: 600; text-decoration: none; }
+.nfa-top-name a:hover { color: var(--blue-bright); }
+.nfa-top-sub { color: var(--muted); font-size: .74rem; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.nfa-top-num { font-variant-numeric: tabular-nums; font-size: .86rem; }
+.nfa-top-num small { display: block; color: var(--muted); font-size: .7rem; }
+.nfa-top-chart { width: 100%; height: 2rem; display: block; }
+.nfa-top-note { color: var(--muted); font-size: .76rem; margin: .45rem 0 .8rem; }
+.nfa-top-empty { color: var(--muted); padding: .8rem 0; }
+.nfa-top .pos { color: #67e8a5; }
+.nfa-top .neg { color: #ff8d8d; }
+.nfa-badge.popular { border-color: #f4b942; color: #f4b942; }
+@media (max-width: 760px) {
+  .nfa-top { padding: .75rem; }
+  .nfa-top-head { display: none; }
+  .nfa-top-row { grid-template-columns: 1.5rem minmax(0, 1fr) 5.2rem;
+    row-gap: .2rem; padding: .65rem 0; }
+  .nfa-top-row .nfa-top-vol, .nfa-top-row .nfa-top-mcap { display: none; }
+  .nfa-top-row .nfa-top-chart { grid-column: 3; grid-row: 1 / span 2; }
+  .nfa-top-row .nfa-top-24h { grid-column: 2; grid-row: 2; }
+  .nfa-top-row .nfa-top-floor { grid-column: 3; grid-row: 2; text-align: right; }
+}
 </style>
 </head>
 <body>
@@ -81,6 +115,17 @@
     older collections behind a marketplace decision. This archive reads the
     chains themselves: the contract, its standard, its supply and the date the
     contract was born. No marketplace gatekeeper, and no invented dates.</p>
+
+    <section class="nfa-top" aria-labelledby="nfa-top-title">
+      <h2 id="nfa-top-title">Top 50 NFT collections — floor, volume, market cap</h2>
+      <p class="nfa-status" id="nfa-top-status">Reading the top 50…</p>
+      <p class="nfa-top-note" id="nfa-top-note"></p>
+      <div class="nfa-top-head" aria-hidden="true">
+        <span>#</span><span>Collection</span><span>Floor</span><span>24h</span>
+        <span>Volume 24h</span><span>Market cap</span><span>Chart</span>
+      </div>
+      <div id="nfa-top-rows" aria-live="polite"></div>
+    </section>
 
     <section class="nfa-new" aria-labelledby="nfa-new-title">
       <h2 id="nfa-new-title">New &amp; upcoming — every chain together</h2>
@@ -115,7 +160,7 @@
   </section>
 </main>
 
-<script src="nft-archive-v2.js"></script>
+<script src="nft-archive-v3.js"></script>
 <script src="weather-chip.js" defer></script>
 <script src="i18n/i18n.js" defer></script>
 </body>

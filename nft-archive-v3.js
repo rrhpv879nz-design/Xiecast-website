@@ -2,6 +2,7 @@
   "use strict";
   var DATA = null;
   var REL = null;
+  var TOP = null;
   var chain = "all";
   var query = "";
 
@@ -210,6 +211,179 @@
     });
   }
 
+
+  function fmtUsd(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+    return "$" + Number(n).toFixed(2);
+  }
+
+  function fmtFloor(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    if (n >= 1000) return "$" + Math.round(n).toLocaleString("en-GB");
+    if (n >= 1) return "$" + Number(n).toFixed(2);
+    return "$" + Number(n).toFixed(4);
+  }
+
+  function fmtPct(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return (n > 0 ? "+" : "") + Number(n).toFixed(1) + "%";
+  }
+
+  function pctClass(n) {
+    if (n === null || n === undefined || isNaN(n)) return "";
+    return n >= 0 ? "pos" : "neg";
+  }
+
+  function chainName(c) {
+    var names = {
+      ethereum: "Ethereum", base: "Base", optimism: "Optimism",
+      arbitrum: "Arbitrum", polygon: "Polygon", "binance-smart-chain": "BNB Chain",
+      avalanche: "Avalanche", solana: "Solana", "the-open-network": "TON"
+    };
+    return names[c] || c || "—";
+  }
+
+  function shortContract(c) {
+    return c && c.length > 12 ? c.slice(0, 6) + "…" + c.slice(-4) : (c || "");
+  }
+
+  function makeChart(row) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "nfa-top-chart");
+    svg.setAttribute("viewBox", "0 0 100 32");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    var points = (row.chart || []).filter(function (v) { return v !== null && !isNaN(v); });
+    var label = row.name + " floor price";
+    var shape;
+    if (points.length >= 2) {
+      var min = Math.min.apply(null, points);
+      var max = Math.max.apply(null, points);
+      var span = max - min || 1;
+      var coords = points.map(function (v, i) {
+        var x = (i / (points.length - 1)) * 100;
+        var y = 30 - ((v - min) / span) * 28;
+        return x.toFixed(2) + "," + y.toFixed(2);
+      }).join(" ");
+      shape = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      shape.setAttribute("points", coords);
+      shape.setAttribute("fill", "none");
+      shape.setAttribute("stroke", points[points.length - 1] >= points[0] ? "#67e8a5" : "#ff8d8d");
+      shape.setAttribute("stroke-width", "1.8");
+      shape.setAttribute("vector-effect", "non-scaling-stroke");
+      label += " over the last 24 hours";
+    } else {
+      var vals = [row.change_7d_pct, row.change_14d_pct, row.change_30d_pct];
+      var usable = vals.filter(function (v) {
+        return v !== null && v !== undefined && !isNaN(v);
+      });
+      if (!usable.length && row.change_24h_pct !== null && row.change_24h_pct !== undefined &&
+          !isNaN(row.change_24h_pct)) {
+        vals = [row.change_24h_pct];
+        usable = vals;
+        label += " 24 hour move";
+      } else {
+        label += " 7, 14 and 30 day trend bars";
+      }
+      if (!usable.length) {
+        var flat = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        flat.setAttribute("x1", "4"); flat.setAttribute("x2", "96");
+        flat.setAttribute("y1", "16"); flat.setAttribute("y2", "16");
+        flat.setAttribute("stroke", "var(--line)"); flat.setAttribute("stroke-width", "1");
+        svg.appendChild(flat);
+        var txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", "50"); txt.setAttribute("y", "20");
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("font-size", "7"); txt.setAttribute("fill", "var(--muted)");
+        txt.textContent = "no chart";
+        svg.appendChild(txt);
+        label += "; no chart published";
+      } else {
+        var maxAbs = Math.max.apply(null, usable.map(function (v) {
+          return Math.abs(v);
+        }).concat([1]));
+        usable.forEach(function (v, i) {
+          var h = Math.max(2, (Math.abs(v) / maxAbs) * 13);
+          var x = usable.length === 1 ? 40 : 8 + i * (84 / (usable.length - 1));
+          var bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          bar.setAttribute("x", String(x - 10));
+          bar.setAttribute("width", "20");
+          bar.setAttribute("y", String(v >= 0 ? 16 - h : 16));
+          bar.setAttribute("height", String(h));
+          bar.setAttribute("fill", v >= 0 ? "#67e8a5" : "#ff8d8d");
+          bar.setAttribute("opacity", "0.8");
+          svg.appendChild(bar);
+        });
+      }
+    }
+    if (shape) svg.appendChild(shape);
+    var title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    title.textContent = label;
+    svg.appendChild(title);
+    return svg;
+  }
+
+  function renderTop() {
+    var box = $("nfa-top-rows");
+    var status = $("nfa-top-status");
+    var note = $("nfa-top-note");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!TOP) {
+      if (status) status.textContent = "The top-50 file did not load. Nothing is guessed in its place.";
+      return;
+    }
+    var rows = TOP.top || [];
+    var when = fmtDateTime(TOP.generated_utc);
+    if (status) {
+      status.textContent = "Updated " + when.date + " " + when.time + " · " +
+        rows.length + " collections · refreshes every 5 minutes · " + (TOP.source || "CoinGecko");
+    }
+    if (note) note.textContent = (TOP.chart_note || "") + " " + (TOP.note || "");
+    if (!rows.length) {
+      box.appendChild(el("p", "nfa-top-empty", "No collection was returned. " +
+        "That is an empty result, not a claim that the market is empty."));
+      return;
+    }
+    rows.forEach(function (r) {
+      var row = el("div", "nfa-top-row");
+      row.appendChild(el("div", "nfa-top-rank", String(r.rank)));
+
+      var name = el("div", "nfa-top-name");
+      var a = el("a", null, r.name || r.id);
+      a.href = "https://www.coingecko.com/en/nft/" + encodeURIComponent(r.id);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = r.description || r.name || r.id;
+      name.appendChild(a);
+      var sub = el("div", "nfa-top-sub", chainName(r.chain) +
+        (r.contract ? " · " + shortContract(r.contract) : ""));
+      if (r.popular) sub.appendChild(el("span", "nfa-badge popular", "Popular"));
+      if (r.new_in_list) sub.appendChild(el("span", "nfa-badge new", "New"));
+      name.appendChild(sub);
+      row.appendChild(name);
+
+      row.appendChild(el("div", "nfa-top-num nfa-top-floor", fmtFloor(r.floor_usd)));
+      var change = el("div", "nfa-top-num nfa-top-24h " + pctClass(r.change_24h_pct),
+        fmtPct(r.change_24h_pct));
+      row.appendChild(change);
+      row.appendChild(el("div", "nfa-top-num nfa-top-vol", fmtUsd(r.volume_24h_usd)));
+      row.appendChild(el("div", "nfa-top-num nfa-top-mcap", fmtUsd(r.market_cap_usd)));
+      row.appendChild(makeChart(r));
+      box.appendChild(row);
+    });
+  }
+
+  function loadTop() {
+    fetch("data/nft-top.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) { TOP = d; renderTop(); })
+      .catch(function () { renderTop(); });
+  }
+
   function start() {
     var status = $("nfa-status");
     fetch("data/nft-archive.json", { cache: "no-store" })
@@ -228,6 +402,8 @@
         if (status) status.textContent = "The archive file did not load (" + e.message +
           "). Nothing is shown in its place.";
       });
+    loadTop();
+    setInterval(loadTop, 300000);
     fetch("data/nft-releases.json", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
