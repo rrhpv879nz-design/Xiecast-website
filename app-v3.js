@@ -4885,6 +4885,20 @@
 
   var CB = { data: null, query: "", page: 1, perPage: 50, selected: null,
              selectedId: null, universeState: "loading" };
+  var tableRows = {};
+
+  document.addEventListener("xie-price", function (ev) {
+    var d = ev.detail || {};
+    var nodes = tableRows[d.symbol];
+    if (!nodes) return;
+    nodes.forEach(function (n) {
+      n.price.textContent = fmtPrice(d.price);
+      if (d.change !== null && d.change !== undefined) {
+        n.pct.textContent = fmtPct(d.change);
+        n.pct.className = pctClass(d.change);
+      }
+    });
+  });
 
   function fmtStamp(iso) {
     var d = new Date(iso);
@@ -5437,11 +5451,17 @@
       c.rank === null || c.rank === undefined ? "\u2014" : String(c.rank)));
     row.appendChild(el("p", "cb-name cellbox",
       c.name + " (" + c.symbol + ")"));
-    row.appendChild(el("p", "cb-price cellbox", fmtPrice(c.price_usd)));
+    var priceNode = el("p", "cb-price cellbox", fmtPrice(c.price_usd));
+    row.appendChild(priceNode);
     var p24 = el("p", "cb-pct cellbox");
-    p24.appendChild(el("span", pctClass(c.change_24h_pct),
-      fmtPct(c.change_24h_pct)));
+    var p24Span = el("span", pctClass(c.change_24h_pct), fmtPct(c.change_24h_pct));
+    p24.appendChild(p24Span);
     row.appendChild(p24);
+    var sym = String(c.symbol || "").toUpperCase();
+    if (sym) {
+      if (!tableRows[sym]) tableRows[sym] = [];
+      tableRows[sym].push({ price: priceNode, pct: p24Span });
+    }
     var p7 = el("p", "cb-pct cellbox");
     p7.appendChild(el("span", pctClass(c.change_7d_pct),
       fmtPct(c.change_7d_pct)));
@@ -5461,6 +5481,7 @@
   }
 
   function renderRows() {
+    tableRows = {};
     var rowsBox = document.getElementById("cb-rows");
     var info = document.getElementById("cb-pageinfo");
     var match = document.getElementById("cb-match");
@@ -5772,6 +5793,11 @@
             cell.price.textContent = money(price);
             paintChange(cell.chg, r.price_change_percentage_24h);
           }
+          try {
+            document.dispatchEvent(new CustomEvent("xie-price", {
+              detail: { symbol: sym, price: price, change: change }
+            }));
+          } catch (e) {}
           var first = !fastSeen[source];
           fastSeen[source] = true;
           if (first) stamp();
