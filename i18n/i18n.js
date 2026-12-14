@@ -6,7 +6,8 @@
   var COUNTRY_SEEN = null;
   var COUNTRY = { ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", UY: "es", VE: "es",
     BR: "pt", PT: "pt", FR: "fr", BE: "fr", CH: "fr", CN: "zh", HK: "zh", TW: "zh", SG: "zh",
-    JP: "ja", AE: "ar", SA: "ar", QA: "ar", EG: "ar", DE: "de", AT: "de", TR: "tr", IN: "hi", TH: "th" };
+    JP: "ja", AE: "ar", SA: "ar", QA: "ar", EG: "ar", DE: "de", AT: "de", TR: "tr", IN: "hi", TH: "th",
+    IT: "it", RU: "ru" };
   var NAV = { "models.html": "nav_models", "tracks.html": "nav_tracks", "racing.html": "nav_racing",
     "greyhounds.html": "nav_dogs", "join.html": "nav_join" };
 
@@ -53,11 +54,18 @@
       var paid = !!(entry && entry.paid);
       document.body.setAttribute("data-market", entry ? entry.code : "unknown");
       document.body.setAttribute("data-paid", paid ? "yes" : "no");
-      if (!paid) {
-        var gates = document.querySelectorAll("[data-paid]");
-        for (var i = 0; i < gates.length; i++) gates[i].style.display = "none";
-      }
-    }).catch(function () { /* no market file: sell nothing, hide nothing */ });
+      var gates = document.querySelectorAll("[data-paid]:not(body)");
+      for (var i = 0; i < gates.length; i++) gates[i].style.display = paid ? "" : "none";
+      var frees = document.querySelectorAll("[data-free-only]");
+      for (var j = 0; j < frees.length; j++) frees[j].style.display = paid ? "none" : "block";
+    }).catch(function () {
+      /* Fail closed: if the market file cannot be read, sell nothing. */
+      var gates = document.querySelectorAll("[data-paid]:not(body)");
+      for (var i = 0; i < gates.length; i++) gates[i].style.display = "none";
+      var frees = document.querySelectorAll("[data-free-only]");
+      for (var j = 0; j < frees.length; j++) frees[j].style.display = "block";
+      document.body.setAttribute("data-paid", "no");
+    });
   }
   function switcher(register, current) {
     var ready = register.filter(function (l) { return l.ready; });

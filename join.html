@@ -24,19 +24,20 @@
 <main class="xs-main">
   <section class="panel xs-panel">
     <h1>Founder membership</h1>
-    <p class="join-price">£29 <span class="join-price-note">once — not a subscription, never renews</span></p>
+    <p class="join-price" data-paid>£29 <span class="join-price-note">once — not a subscription, never renews</span></p>
     <p class="cellbox">You pay once and you are a founder. Your price never goes up,
     because you were here first.</p>
-    <div id="join-action" class="join-action">
-      <p class="cellbox" id="join-note">Payments open on Monday. Leave your email and
+    <div id="join-action" class="join-action" data-paid>
+      <p class="cellbox" id="join-note">Payments open on 24 December at the earliest. No card is charged before then. Leave your email and
       you will be told the moment the button works.</p>
       <a class="join-button" id="join-button" href="#join-notify" aria-disabled="true">
         Join — £29
       </a>
     </div>
+    <p class="cellbox" data-free-only style="display:none">Paid membership is not open in your country yet. The free tier remains available.</p>
   </section>
 
-  <section class="panel xs-panel">
+  <section class="panel xs-panel" data-paid>
     <h2>What the £29 buys</h2>
     <ul class="hz-links">
       <li>Founder access to XieCast, kept for as long as XieCast runs.</li>
@@ -57,10 +58,10 @@
     Kingdom. You could lose what you paid. Only spend what you can afford to lose.</p>
   </section>
 
-  <section class="panel xs-panel">
+  <section class="panel xs-panel" data-paid>
     <h2>Paying, cancelling, refunds</h2>
     <p class="cellbox">Payment is taken by card through Stripe. We never see or store
-    your card details — Stripe handles them and pays the money to us.</p>
+    your card details — Stripe handles them and pays the money to us. No payment is taken before 24 December 2026.</p>
     <p class="cellbox">You have <strong>14 days from the day you pay to change your
     mind</strong> and get a full refund, for any reason, without giving one. Email
     <a href="mailto:hello@xiecast.com">hello@xiecast.com</a> and we refund to the

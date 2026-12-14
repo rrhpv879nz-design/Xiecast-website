@@ -1,197 +1,865 @@
-<!DOCTYPE html>
-<html lang="en-GB">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hazards — what is happening now, and who says so | XieCast</title>
-<meta name="description" content="Every earthquake of the last 24 hours and every open natural event NASA is tracking, relayed live from USGS and NASA EONET, with the official warning services listed alongside and a plain account of what a camera can and cannot prove.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style-v2.css">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#04060c">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<title>Hazards worldwide &middot; ภัยพิบัติทั่วโลก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px; background: #080d16; color: #e7eefb;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", Tahoma, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 34px 0 10px; color: #b9c9e3; }
+h3 { font-size: 15px; margin: 0 0 2px; }
+a { color: #8ab4ff; }
+small, .fineprint, .where, .basis, .licence, .terms, .attribution, .muted { color: #8fa0b8; }
+.status { margin: 0 0 4px; color: #a9b8cf; }
+.summary { margin: 10px 0 0; font-weight: 600; }
+.honest { border-left: 3px solid #3a6ea5; padding: 8px 12px; background: #0d1624; color: #b9c9e3; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+.card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 13px; }
+.card.level-alert { border-color: #ff5c5c; }
+.card.level-watch { border-color: #ffb020; }
+.card.level-unknown { border-color: #5c6678; }
+.card-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.badge.alert, .badge.red { background: #5a1717; color: #ff9b9b; }
+.badge.watch, .badge.orange { background: #4d3408; color: #ffc45c; }
+.badge.quiet, .badge.green { background: #12351f; color: #7fe0a3; }
+.badge.unknown { background: #2a3140; color: #b7c0d0; }
+.metrics { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 13px; }
+.metrics th { text-align: left; font-weight: 500; color: #a9b8cf; padding: 3px 6px 3px 0; }
+.metrics td { padding: 3px 6px; text-align: right; }
+.metrics td.threshold { text-align: right; color: #8fa0b8; font-size: 12px; }
+.metrics tr.muted td, .metrics tr.muted th { opacity: .62; }
+.reasons { margin: 6px 0; padding-left: 18px; color: #d7e2f3; }
+.reasons li { margin: 2px 0; }
+.partial, .feed-error { color: #ffb020; font-size: 13px; }
+.quiet-line { color: #7fe0a3; }
+.section-intro { color: #a9b8cf; margin: 0 0 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid #1e2c42; border-radius: 10px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th, .data-table td { padding: 7px 9px; border-bottom: 1px solid #172235; text-align: left; vertical-align: top; }
+.data-table th { background: #0d1624; color: #a9b8cf; font-weight: 600; position: sticky; top: 0; }
+.data-table tr:last-child td { border-bottom: 0; }
+.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cameras { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.camera-card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; overflow: hidden; }
+.camera-card img { display: block; width: 100%; height: auto; background: #05080e; }
+.camera-placeholder { min-height: 150px; display: grid; place-items: center; background: #05080e; color: #8fa0b8; }
+.camera-body { padding: 12px; }
+.camera-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.button { display: inline-block; padding: 7px 10px; border-radius: 7px; background: #1d4f8f; color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }
+.button.secondary { background: #24344d; }
+.enso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.enso-stat { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 11px; }
+.enso-stat strong { display: block; font-size: 20px; margin: 3px 0; }
+.enso-label { color: #8fa0b8; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.enso-note { color: #d7e2f3; }
+.cpc { margin: 10px 0; padding: 10px 14px; border-left: 3px solid #3a6ea5; background: #0d1624; color: #d7e2f3; }
+.cpc footer { color: #8fa0b8; font-size: 12px; margin-top: 6px; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.link-group { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 11px; }
+.link-group ul { margin: 6px 0 0; padding-left: 18px; }
+.link-group li { margin: 3px 0; }
+footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42; color: #8fa0b8; font-size: 13px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.brand { font-weight: 700; letter-spacing: .02em; color: #b9c9e3; }
+.lang { display: flex; align-items: center; gap: 7px; color: #a9b8cf; font-size: 13px; }
+.lang select { background: #0d1624; color: #e7eefb; border: 1px solid #2a3550;
+  border-radius: 7px; padding: 6px 8px; font: inherit; }
+@media (max-width: 560px) { .topbar { align-items: flex-start; flex-direction: column; } }
+[dir="rtl"] .metrics th, [dir="rtl"] .data-table th, [dir="rtl"] .data-table td { text-align: right; }
+[dir="rtl"] .metrics td { text-align: left; }
+
+</style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="brand">
-    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
-    <span class="wordmark">XieCast</span>
+<main>
+  <div class="topbar">
+    <div class="brand">XieCast</div>
+    <label class="lang" for="lang-select"><span data-i18n="language">Language</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="th">ไทย</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+        <option value="tr">Türkçe</option>
+      </select>
+    </label>
   </div>
-  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
-</header>
+  <h1 data-i18n="title">Hazards worldwide</h1>
+  <p class="status">Built 2026-12-14 07:28:22 UTC. <span data-i18n="subtitle">Worldwide rainfall screen, official event feeds and real cameras.</span></p>
+  <p class="summary"><strong>0</strong> <span data-i18n="level_alert">alert</span> &middot; <strong>3</strong> <span data-i18n="level_watch">watch</span> &middot; <strong>31</strong> <span data-i18n="level_quiet">quiet</span> &middot; <strong>0</strong> <span data-i18n="level_unknown">unknown</span></p>
+  <p class="honest" data-i18n-html="honesty">This page is a screening and relay page. It does not issue warnings. Every alert carries the name of the agency that issued it. Missing data is shown as <strong>unknown</strong>, never as a reassuring zero. Free for smallholders; commercial and enterprise use requires the paid tier.</p>
+  <p class="cellbox">Rain is sampled over a 1 km box around each city. The threshold history is ERA5 (~25 km); a free 1 km global archive does not exist, so the page does not claim one.</p>
 
-<main class="xs-main">
-  <section class="panel xs-panel">
-    <h1>Hazards — what is happening now</h1>
-    <p class="cellbox">Three feeds, all read live in your browser: every earthquake
-    the United States Geological Survey recorded in the last 24 hours, every open
-    natural event NASA is tracking — wildfires, storms, floods, volcanoes, sea ice —
-    and every flood warning in force in England from the Environment Agency. Nothing
-    is stored and nothing is invented.</p>
-    <p class="cellbox">Flood warnings for England are read straight from the
-    Environment Agency and checked again every minute the page is open. Earthquakes
-    come from USGS, natural events from NASA.</p>
-    <p class="cellbox">This page relays. It does not predict, and it does not issue
-    warnings. A warning that saves a life has to come from the agency that owns the
-    sensors, the models and the legal duty — the met office, the geological survey,
-    the civil protection service. What we can honestly do is put their information in
-    front of you faster and in one place, and be clear about which is which.</p>
-  </section>
+  <h2 data-i18n="watch_list">Watch list</h2>
+  <p class="section-intro" data-i18n="watch_intro">Each place is compared with its own history, not a single national number. Urban flooding uses 1 h and 3 h rain; river flooding and landslides use 24 h and 48 h rain.</p>
+  <div class="cards">
+    <article class="card level-watch">
+      <div class="card-head">
+        <div>
+          <h3>Buenos Aires</h3>
+          <p class="where">Argentina &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge watch" data-level="watch">Watch</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4.3 / <span data-i18n="level_alert">alert</span> 9</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>12.7 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 10.7 / <span data-i18n="level_alert">alert</span> 19.2</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>21.8 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>22.3 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>7.5 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>13.9 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-reason-metric="rain_3h" data-reason-value="12.7" data-reason-level="watch" data-reason-threshold="10.7">3 h rain 12.7 mm &gt;= watch 10.7 mm</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-watch">
+      <div class="card-head">
+        <div>
+          <h3>Cork</h3>
+          <p class="where">Ireland &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge watch" data-level="watch">Watch</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>3.8 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 15.4 / <span data-i18n="level_alert">alert</span> 26.3</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>28.9 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 23.9 / <span data-i18n="level_alert">alert</span> 41.4</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>3 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>2.3 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-reason-metric="rain_48h" data-reason-value="28.9" data-reason-level="watch" data-reason-threshold="23.9">48 h rain 28.9 mm &gt;= watch 23.9 mm</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-watch">
+      <div class="card-head">
+        <div>
+          <h3>Piura</h3>
+          <p class="where">Peru &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge watch" data-level="watch">Watch</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4.7 / <span data-i18n="level_alert">alert</span> 20.2</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>10.6 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 9.3 / <span data-i18n="level_alert">alert</span> 36.9</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>3.6 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>2.2 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-reason-metric="rain_48h" data-reason-value="10.6" data-reason-level="watch" data-reason-threshold="9.3">48 h rain 10.6 mm &gt;= watch 9.3 mm</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Brisbane</h3>
+          <p class="where">Australia &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 16.3 / <span data-i18n="level_alert">alert</span> 44.6</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>1.8 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 28.7 / <span data-i18n="level_alert">alert</span> 72.6</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>8.4 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>4.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Sydney</h3>
+          <p class="where">Australia &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.6 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.5 / <span data-i18n="level_alert">alert</span> 5.1</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.6 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 6.1 / <span data-i18n="level_alert">alert</span> 12.4</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0.9 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>1.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>13.4 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Dhaka</h3>
+          <p class="where">Bangladesh &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 24 / <span data-i18n="level_alert">alert</span> 50.8</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 45.4 / <span data-i18n="level_alert">alert</span> 83.2</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>79.2 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_warning">air warning</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>21.5 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Rio de Janeiro</h3>
+          <p class="where">Brazil &middot;
+            <span data-hazard="landslide">landslide / slope</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 16.6 / <span data-i18n="level_alert">alert</span> 33.6</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 28.9 / <span data-i18n="level_alert">alert</span> 53.5</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>38.3 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.9 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Sao Paulo</h3>
+          <p class="where">Brazil &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.9 / <span data-i18n="level_alert">alert</span> 6.6</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 6.6 / <span data-i18n="level_alert">alert</span> 12.8</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>4.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>9.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>37.4 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>33.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Santiago</h3>
+          <p class="where">Chile &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.9 / <span data-i18n="level_alert">alert</span> 5.2</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 7.1 / <span data-i18n="level_alert">alert</span> 13.5</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>16.3 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>33.3 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Beijing</h3>
+          <p class="where">China &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.9 / <span data-i18n="level_alert">alert</span> 8.9</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 9.2 / <span data-i18n="level_alert">alert</span> 20.3</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>20.8 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Chengdu</h3>
+          <p class="where">China &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>2.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 16 / <span data-i18n="level_alert">alert</span> 38.9</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>2.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 27.9 / <span data-i18n="level_alert">alert</span> 66.3</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>17.9 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.7 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Guangzhou</h3>
+          <p class="where">China &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.8 / <span data-i18n="level_alert">alert</span> 8</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 8.4 / <span data-i18n="level_alert">alert</span> 16.4</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>2.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>21.6 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>5.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Shanghai</h3>
+          <p class="where">China &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.2 / <span data-i18n="level_alert">alert</span> 6.7</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 7.7 / <span data-i18n="level_alert">alert</span> 15.5</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>8.9 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>11.5 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>673.5 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Bogota</h3>
+          <p class="where">Colombia &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2 / <span data-i18n="level_alert">alert</span> 4.8</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4.3 / <span data-i18n="level_alert">alert</span> 8.8</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>3.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>10 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.3 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Guayaquil</h3>
+          <p class="where">Ecuador &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>5.7 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 22.3 / <span data-i18n="level_alert">alert</span> 44.5</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>23.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 42.5 / <span data-i18n="level_alert">alert</span> 76.5</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>3.9 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>8569.4 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Mumbai</h3>
+          <p class="where">India &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.4 / <span data-i18n="level_alert">alert</span> 7.1</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 8.7 / <span data-i18n="level_alert">alert</span> 18.1</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>33.8 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Jakarta</h3>
+          <p class="where">Indonesia &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.3 / <span data-i18n="level_alert">alert</span> 6.8</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.5 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 6.7 / <span data-i18n="level_alert">alert</span> 12.1</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>3.9 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>23.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>41.6 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>76.6 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Dublin</h3>
+          <p class="where">Ireland &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 1.8 / <span data-i18n="level_alert">alert</span> 3.4</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4.1 / <span data-i18n="level_alert">alert</span> 7.5</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>25.5 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>2.6 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>32.1 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Nairobi</h3>
+          <p class="where">Kenya &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 1.6 / <span data-i18n="level_alert">alert</span> 4.8</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.6 / <span data-i18n="level_alert">alert</span> 9.5</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>7.5 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>1.6 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Lagos</h3>
+          <p class="where">Nigeria &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.2 / <span data-i18n="level_alert">alert</span> 5.1</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4.5 / <span data-i18n="level_alert">alert</span> 10</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>2.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>2.2 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>91.3 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_warning">air warning</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>95.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Lima</h3>
+          <p class="where">Peru &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 1 / <span data-i18n="level_alert">alert</span> 2.1</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 1.9 / <span data-i18n="level_alert">alert</span> 4</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>9.3 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>36.1 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Manila</h3>
+          <p class="where">Philippines &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.2 / <span data-i18n="level_alert">alert</span> 6.9</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 6.7 / <span data-i18n="level_alert">alert</span> 14.6</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0.8 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0.9 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>14.2 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>43.9 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Bangkok</h3>
+          <p class="where">Thailand &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.4 / <span data-i18n="level_alert">alert</span> 7.3</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 6.6 / <span data-i18n="level_alert">alert</span> 12.8</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>1.2 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>1.9 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>17.8 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.7 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Chiang Mai</h3>
+          <p class="where">Thailand &middot;
+            <span data-hazard="landslide">landslide / slope</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 24.5 / <span data-i18n="level_alert">alert</span> 42.1</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 44.2 / <span data-i18n="level_alert">alert</span> 71.2</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>7.9 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.2 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Mae Sai</h3>
+          <p class="where">Thailand &middot;
+            <span data-hazard="landslide">landslide / slope</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 25.8 / <span data-i18n="level_alert">alert</span> 42</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>1.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 46.6 / <span data-i18n="level_alert">alert</span> 73.4</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>16.5 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>11.3 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Pattaya</h3>
+          <p class="where">Thailand &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.9 / <span data-i18n="level_alert">alert</span> 6.3</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 5.8 / <span data-i18n="level_alert">alert</span> 11.4</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>4.8 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>5.8 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.7 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Phuket</h3>
+          <p class="where">Thailand &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.7 / <span data-i18n="level_alert">alert</span> 5.9</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.5 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 6.1 / <span data-i18n="level_alert">alert</span> 10.8</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>5.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>6.6 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>&mdash;</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Belfast</h3>
+          <p class="where">United Kingdom &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 11.7 / <span data-i18n="level_alert">alert</span> 20</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>10.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 19.7 / <span data-i18n="level_alert">alert</span> 29.6</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>2 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.6 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Cardiff</h3>
+          <p class="where">United Kingdom &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 14.9 / <span data-i18n="level_alert">alert</span> 24.8</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 24.9 / <span data-i18n="level_alert">alert</span> 38.8</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>2.4 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>12.5 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Edinburgh</h3>
+          <p class="where">United Kingdom &middot;
+            <span data-hazard="river_flood">river flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="muted"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_3h">3 h rain</th><td>0.3 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="relevant"><th data-i18n="rain_24h">24 h rain</th><td>0.4 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 11.2 / <span data-i18n="level_alert">alert</span> 19.1</td></tr><tr class="relevant"><th data-i18n="rain_48h">48 h rain</th><td>9.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 18.7 / <span data-i18n="level_alert">alert</span> 29.9</td></tr><tr><th data-i18n="pm25">PM2.5</th><td>1.4 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.2 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>London</h3>
+          <p class="where">United Kingdom &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 1.8 / <span data-i18n="level_alert">alert</span> 3.3</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.2 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4 / <span data-i18n="level_alert">alert</span> 7.2</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0.3 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0.5 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>3.8 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>42.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Houston</h3>
+          <p class="where">United States &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 4.8 / <span data-i18n="level_alert">alert</span> 11.1</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 10.7 / <span data-i18n="level_alert">alert</span> 23.1</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>4.9 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>29.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>Miami</h3>
+          <p class="where">United States &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3 / <span data-i18n="level_alert">alert</span> 7.2</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 5.9 / <span data-i18n="level_alert">alert</span> 13.9</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>115.7 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>4.9 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>12.8 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article>
+    <article class="card level-quiet">
+      <div class="card-head">
+        <div>
+          <h3>New York</h3>
+          <p class="where">United States &middot;
+            <span data-hazard="urban_flood">urban / drainage flood</span></p>
+        </div>
+        <span class="badge quiet" data-level="quiet">Quiet</span>
+      </div>
+      <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 3.5 / <span data-i18n="level_alert">alert</span> 7</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 8.2 / <span data-i18n="level_alert">alert</span> 16.2</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>11.5 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>21.1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>13.6 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>3.4 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
+      <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
+      <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      
+    </article></div>
 
-  <section class="panel xs-panel">
-    <h2>Every location, on one map</h2>
-    <p id="hz-map-count" class="hz-status cellbox">Plotting…</p>
-    <div id="hz-map" class="hz-map"></div>
-    <p class="hz-meta cellbox">Red circles are earthquakes, sized by magnitude. Blue
-    are flood warnings and alerts, placed at the centre of the flood area the
-    Environment Agency publishes. Amber are NASA's open natural events. Every row
-    below also carries its own latitude and longitude, taken from the source, with a
-    link to the open map so you can see the ground yourself. The map draws nothing
-    we were not given: if a source publishes no coordinates, the row says so.</p>
-  </section>
+  <h2 data-i18n="real_cameras">Real cameras</h2>
+  <p class="section-intro" data-i18n="cameras_intro">Stills are shown only where the licence allows re-use with attribution. Every other camera opens in the provider's own player. Nothing is hotlinked from a source that forbids it.</p>
+  <h3 data-i18n="stills">Stills we may show</h3>
+  <div class="cameras">
+    <article class="camera-card">
+      <img src="https://www.drivebc.ca/images/331.jpg" alt="DriveBC - Highway 1 at Prest Road, Chilliwack" loading="lazy" referrerpolicy="no-referrer">
+      <div class="camera-body">
+        <h3>DriveBC - Highway 1 at Prest Road, Chilliwack</h3>
+        <p class="where">British Columbia, Canada &middot; DriveBC</p>
+        <p class="licence">Open Government Licence - British Columbia</p>
+        <p class="attribution">Contains information licensed under the Open Government Licence - British Columbia.</p>
+        
+        <p class="terms"><a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <img src="https://www.drivebc.ca/images/370.jpg" alt="DriveBC - Highway 97C at Highway 5A junction, Aspen Grove" loading="lazy" referrerpolicy="no-referrer">
+      <div class="camera-body">
+        <h3>DriveBC - Highway 97C at Highway 5A junction, Aspen Grove</h3>
+        <p class="where">British Columbia, Canada &middot; DriveBC</p>
+        <p class="licence">Open Government Licence - British Columbia</p>
+        <p class="attribution">Contains information licensed under the Open Government Licence - British Columbia.</p>
+        
+        <p class="terms"><a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article></div>
+  <h3 data-i18n="live_links">Live camera links</h3>
+  <div class="cameras">
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Pattaya - Soi Buakhao</h3>
+        <p class="where">Pattaya, Thailand &middot; SkylineWebcams / YouTube live</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/thailand/eastern-thailand/pattaya/soi-buakhao.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a><a class="button secondary" href="https://www.youtube.com/watch?v=Mqe-8X70ZNU" target="_blank" rel="noopener" data-i18n="open_stream">Open live stream</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Bangkok - Sukhumvit</h3>
+        <p class="where">Bangkok, Thailand &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/thailand/central-thailand/bangkok/sukhumvit.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Phuket - Sainamyen Road</h3>
+        <p class="where">Phuket, Thailand &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/thailand/kathu-district/phuket/sainamyen-road.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Shanghai - skyline</h3>
+        <p class="where">Shanghai, China &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/china/shanghai/shanghai/skyline-of-shanghai.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Dublin - Temple Bar</h3>
+        <p class="where">Dublin, Ireland &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ireland/leinster/dublin/temple-bar.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Buenos Aires - Obelisco</h3>
+        <p class="where">Buenos Aires, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/buenos-aires/buenos-aires/obelisco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Santiago - panorama</h3>
+        <p class="where">Santiago, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/santiago/santiago/panorama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>London - Transport for London traffic cameras</h3>
+        <p class="where">London, United Kingdom &middot; Transport for London</p>
+        <p class="licence">TfL Transport Data Service terms; review before re-serving. This page links to TfL&#x27;s own camera pages.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.tfl.gov.uk/traffic/status" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>California - Caltrans highway cameras</h3>
+        <p class="where">California, United States &middot; Caltrans</p>
+        <p class="licence">Caltrans publishes traveller information; the exact image re-use terms need review. This page links out.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://dot.ca.gov/travel" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://dot.ca.gov/privacy-policy" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article></div>
 
-  <section class="panel xs-panel">
-    <h2>Floods — England, live</h2>
-    <p id="hz-flood-status" class="hz-status cellbox">Reading the Environment Agency feed…</p>
-    <div id="hz-floods" class="hz-list"></div>
-    <p class="hz-meta cellbox">This panel checks the Environment Agency's own feed every
-    60 seconds while the page is open. The Agency issues and withdraws these warnings;
-    the level, the area and the wording are theirs, unchanged. A severe warning means
-    danger to life — follow it, do not wait for us.</p>
-  </section>
+  <h2 data-i18n="earthquakes">Earthquakes worldwide</h2>
+  
+    <p class="section-intro">Worldwide, magnitude 4.5 and above, last 24 hours. 18 events;
+    213 events at all magnitudes in the same window.</p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th data-i18n="time">Time (UTC)</th><th data-i18n="magnitude">Magnitude</th><th data-i18n="place">Place</th><th data-i18n="depth">Depth</th><th data-i18n="source">Source</th></tr></thead>
+      <tbody><tr><td class="mono">2026-12-13 21:13 UTC</td><td><strong>M5.4</strong></td><td>73 km ENE of Dingxi, China</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 19:45 UTC</td><td><strong>M5.4</strong></td><td>266 km ESE of Attu Station, Alaska</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61d" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 02:09 UTC</td><td><strong>M5.2</strong></td><td>77 km ENE of Hihifo, Tonga</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62m" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 22:09 UTC</td><td><strong>M5.2</strong></td><td>5 km ESE of Santa Catarina Roatina, Mexico</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 04:55 UTC</td><td><strong>M5.1</strong></td><td>108 km WNW of Gizo, Solomon Islands</td><td>95.5 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 18:15 UTC</td><td><strong>M5.1</strong></td><td>144 km ESE of Kimbe, Papua New Guinea</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u616" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 08:39 UTC</td><td><strong>M5.1</strong></td><td>15 km SW of Lata, Solomon Islands</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5za" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 08:55 UTC</td><td><strong>M5</strong></td><td>212 km ESE of Yigo Village, Guam</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zg" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 06:41 UTC</td><td><strong>M4.9</strong></td><td>236 km E of Inhambane, Mozambique</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63f" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 03:07 UTC</td><td><strong>M4.9</strong></td><td>South Sandwich Islands region</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62v" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 17:13 UTC</td><td><strong>M4.8</strong></td><td>150 km W of Houma, Tonga</td><td>232.8 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u612" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 16:53 UTC</td><td><strong>M4.7</strong></td><td>19 km WNW of Ōtsuchi, Japan</td><td>66.1 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u611" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 13:27 UTC</td><td><strong>M4.7</strong></td><td>43 km NNW of Malfa, Italy</td><td>299.1 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60k" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 22:03 UTC</td><td><strong>M4.6</strong></td><td>21 km ENE of Bagacay, Philippines</td><td>85.8 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61x" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 12:41 UTC</td><td><strong>M4.6</strong></td><td>24 km WSW of Ovalle, Chile</td><td>58.1 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u609" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 07:52 UTC</td><td><strong>M4.6</strong></td><td>64 km SW of Merizo Village, Guam</td><td>7.0 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5z8" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 13:06 UTC</td><td><strong>M4.5</strong></td><td>253 km NNE of Lospalos, Timor Leste</td><td>304.5 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60h" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 10:34 UTC</td><td><strong>M4.5</strong></td><td>110 km SW of Brisas Barra de Suchiate, Mexico</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zs" target="_blank" rel="noopener">USGS</a></td></tr></tbody>
+    </table></div>
 
-  <section class="panel xs-panel">
-    <h2>Earthquakes — last 24 hours</h2>
-    <p id="hz-quake-status" class="hz-status cellbox">Reading the USGS feed…</p>
-    <div id="hz-quakes" class="hz-list"></div>
-    <p class="hz-meta cellbox">Magnitude, place, time and depth are USGS values,
-    unchanged. The colour band is ours: 6.0 and above severe, 5.0–5.9 strong,
-    below that moderate. It describes the size of the quake, not the damage —
-    damage depends on depth, ground and buildings, and USGS PAGER is the feed
-    that estimates it.</p>
-  </section>
+  <h2 data-i18n="natural_events">Natural events worldwide</h2>
+  
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th data-i18n="event">Event</th><th data-i18n="category">Category</th><th data-i18n="updated">Last update (UTC)</th><th data-i18n="source">Source</th></tr></thead>
+      <tbody><tr><td>Tropical Cyclone Kaani</td><td>Severe Storms</td><td class="mono">2026-12-11 06:00:00 UTC</td><td><a href="https://www.metoc.navy.mil/jtwc/products/io0626.tcw" target="_blank" rel="noopener">Source</a></td></tr><tr><td>Karangtang Volcano, Indonesia</td><td>Volcanoes</td><td class="mono">2026-12-08 00:00:00 UTC</td><td><a href="https://volcano.si.edu/volcano.cfm?vn=267020" target="_blank" rel="noopener">Source</a></td></tr><tr><td>Tropical Cyclone Bertrand</td><td>Severe Storms</td><td class="mono">2026-12-14 00:00:00 UTC</td><td><a href="https://www.metoc.navy.mil/jtwc/products/sh0527.tcw" target="_blank" rel="noopener">Source</a></td></tr></tbody>
+    </table></div>
 
-  <section class="panel xs-panel">
-    <h2>Natural events — last seven days</h2>
-    <p id="hz-event-status" class="hz-status cellbox">Reading the NASA feed…</p>
-    <div id="hz-events" class="hz-list"></div>
-    <p class="hz-meta cellbox">Titles and categories are NASA EONET values. An open
-    event means it is still being tracked, not that it is growing.</p>
-  </section>
+  <h2 data-i18n="gdacs">Global flood, storm and volcano alerts</h2>
+  
+    <p class="section-intro">Global flood, cyclone and volcano alerts from GDACS. Green is a low-impact notification; Orange and Red are the ones to read. This page relays the alert, it does not issue it. <span class="muted">Also on GDACS but not shown here: Drought 13, Wildfire 177.</span></p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th data-i18n="alert">Alert</th><th data-i18n="type">Type</th><th data-i18n="event">Event</th><th data-i18n="country">Country</th><th data-i18n="from">From</th><th data-i18n="source">Source</th></tr></thead>
+      <tbody><tr><td><span class="badge green">Green</span></td><td>Tropical cyclone</td><td>Green notification for tropical cyclone BERTRAND-27. Population affected by Category 1 (120 km/h) wind speeds or higher is 0  (0 in Tropical Storm).</td><td></td><td class="mono">Thu, 03 Dec 2026 06:00:00 GMT</td><td><a href="http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=1001353" target="_blank" rel="noopener">GDACS</a></td></tr><tr><td><span class="badge green">Green</span></td><td>Tropical cyclone</td><td>Green notification for tropical cyclone KAANI-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0  (0 in Tropical Storm).</td><td></td><td class="mono">Tue, 08 Dec 2026 06:00:00 GMT</td><td><a href="http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=1001355" target="_blank" rel="noopener">GDACS</a></td></tr><tr><td><span class="badge green">Green</span></td><td>Tropical cyclone</td><td>Green notification for tropical cyclone YANI-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 371 .</td><td>Cook Islands</td><td class="mono">Fri, 11 Dec 2026 18:00:00 GMT</td><td><a href="http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=1001356" target="_blank" rel="noopener">GDACS</a></td></tr></tbody>
+    </table></div>
 
-  <section class="panel xs-panel">
-    <h2>Where the real warnings live</h2>
-    <p class="cellbox">If you are in danger now, these are the services that carry
-    the authority, and each one is free to read:</p>
-    <ul class="hz-links">
-      <li><a href="https://www.gdacs.org/" rel="noopener">GDACS</a> — the global
-      alert system run by the European Commission and the UN. Earthquakes, cyclones,
-      floods, volcanoes, droughts, with an orange or red level that means act now.</li>
-      <li><a href="https://www.nhc.noaa.gov/" rel="noopener">National Hurricane Center</a>
-      — every Atlantic and eastern Pacific storm, with cone and watches.</li>
-      <li><a href="https://emergency.copernicus.eu/" rel="noopener">Copernicus Emergency
-      Management</a> — satellite mapping activated by a country when a flood, fire or
-      quake has happened.</li>
-      <li><a href="https://firms.modaps.eosdis.nasa.gov/" rel="noopener">NASA FIRMS</a>
-      — satellite fire detections, updated several times a day, the closest thing to
-      seeing a forest fire start.</li>
-      <li><a href="https://earthquake.usgs.gov/earthquakes/map/" rel="noopener">USGS
-      earthquakes</a> — the map behind the list above, with PAGER impact estimates.</li>
-      <li><a href="https://reliefweb.int/" rel="noopener">ReliefWeb</a> — the UN
-      humanitarian picture once an event has become a disaster.</li>
-      <li><a href="https://www.metoffice.gov.uk/" rel="noopener">Met Office</a> and
-      your national meteorological service — the only body that issues weather
-      warnings for your country.</li>
-    </ul>
-  </section>
+  <h2 data-i18n="england_floods">England flood warnings</h2>
+  
+    <p class="section-intro">In force in England: 0 severe, 0 warnings, 3 alerts. England only. Scotland, Wales, Northern Ireland and Ireland have their own services; links are below.</p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th data-i18n="level">Level</th><th data-i18n="area">Area</th><th data-i18n="river_sea">River or sea</th><th data-i18n="county">County</th><th data-i18n="raised">Raised (UTC)</th><th data-i18n="source">Source</th></tr></thead>
+      <tbody><tr><td>Flood alert</td><td>Tyne and Wear coast</td><td>North Sea</td><td>County Durham, Hartlepool, North Tyneside, South Tyneside, Sunderland</td><td class="mono">2026-12-12T09:08:26</td><td><a href="http://environment.data.gov.uk/flood-monitoring/id/floodAreas/121WAC922" target="_blank" rel="noopener">EA</a></td></tr><tr><td>Flood alert</td><td>The tidal River Waveney from Ellingham to Breydon Water</td><td>Waveney</td><td>Norfolk, Suffolk</td><td class="mono">2026-12-13T12:20:04</td><td><a href="http://environment.data.gov.uk/flood-monitoring/id/floodAreas/054WATBT3" target="_blank" rel="noopener">EA</a></td></tr><tr><td>Flood alert</td><td>The tidal Rivers Bure, Ant and Thurne</td><td>Bure, Ant, Thurne</td><td>Norfolk</td><td class="mono">2026-12-13T12:15:29</td><td><a href="http://environment.data.gov.uk/flood-monitoring/id/floodAreas/054WATBT1" target="_blank" rel="noopener">EA</a></td></tr></tbody>
+    </table></div>
 
-  <section class="panel xs-panel">
-    <h2>Cameras — what they can and cannot prove</h2>
-    <p class="cellbox">A camera is the cheapest sensor there is, and there are tens of
-    thousands of public ones. The London traffic cameras already on this site are read
-    every time the board is built: brightness, contrast, colour, and how much edge
-    detail survives. Compared with that camera's own normal, that says whether the
-    view is flatter than usual — which is what rain, spray, fog and low cloud do to a
-    picture.</p>
-    <p class="cellbox">What a still cannot do: it cannot tell you how much rain fell,
-    what the wind is doing, whether the road is freezing, or whether a slope is about
-    to move. It sees one frame of one direction. A camera pointed at a hillside in
-    Brazil may never see the landslide, because the landslide happens out of frame or
-    at night. Anyone claiming a photo proves a disaster is guessing.</p>
-    <p class="cellbox">Each camera network also has its own licence. Transport for
-    London publishes its jam cameras openly. Many city and state transport departments
-    do too. Weather-webcam networks usually require a key and forbid re-serving their
-    images. So the registry has to be built camera by camera, with the terms recorded
-    next to each one — that is the work, and it is the honest way to do it.</p>
-  </section>
-
-  <section class="panel xs-panel">
-    <h2>How fresh is each part</h2>
-    <div class="hz-table-wrap">
-      <table class="hz-table">
-        <thead>
-          <tr><th>What</th><th>Who publishes it</th><th>They update</th><th>We check</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Flood warnings, England</td><td>Environment Agency</td><td>about every 15 minutes</td><td>every 60 s</td></tr>
-          <tr><td>Earthquakes, worldwide</td><td>USGS</td><td>within about a minute</td><td>every 60 s</td></tr>
-          <tr><td>Fires, storms, volcanoes, floods</td><td>NASA EONET</td><td>a few times a day</td><td>every 5 min</td></tr>
-          <tr><td>Camera frames</td><td>TfL, Caltrans, DriveBC</td><td>1–5 minutes</td><td>every 30 s on the watch server</td></tr>
-        </tbody>
-      </table>
+  <h2 data-i18n="enso">El Ni&ntilde;o / La Ni&ntilde;a</h2>
+  
+    <div class="enso-grid">
+      <div class="enso-stat"><span class="enso-label" data-i18n="state">State</span><strong>El Niño Advisory</strong><small>SON 2026</small></div>
+      <div class="enso-stat"><span class="enso-label" data-i18n="oni">ONI</span><strong>2.73 &deg;C</strong><small>Very Strong &middot; record in the series</small></div>
+      <div class="enso-stat"><span class="enso-label" data-i18n="roni">RONI</span><strong>2.15 &deg;C</strong><small>Very Strong</small></div>
+      <div class="enso-stat"><span class="enso-label" data-i18n="nino12_monthly">Ni&ntilde;o-1+2 monthly</span><strong>5.68 &deg;C</strong><small data-i18n="coastal">coastal Peru / Ecuador</small></div>
+      <div class="enso-stat"><span class="enso-label" data-i18n="nino12_weekly">Ni&ntilde;o-1+2 weekly</span><strong>6.4 &deg;C</strong><small>week centred 2026-12-02</small></div>
     </div>
-    <p class="hz-meta cellbox">The last column is the honest one to look at. Asking
-    more often than the source updates cannot make the news newer — it only makes the
-    page noisier. These are the numbers the page actually runs at today.</p>
-  </section>
+    <p class="enso-note">Nino-1+2 is the coastal Peru/Ecuador strip. A coastal El Nino can flood that coast while the basin-wide indices sit near neutral.</p>
+    <blockquote class="cpc">A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.<footer>10 December 2026</footer></blockquote>
+    <p class="fineprint">Source: NOAA Climate Prediction Center via the XieCast ENSO board. Measured indices, not a XieCast forecast.</p>
 
-  <section class="panel xs-panel">
-    <h2>Fifteen seconds — what is true and what is not</h2>
-    <p class="cellbox"><strong>Checking every fifteen seconds is easy.</strong> A small
-    program can ask the official feeds that often and cost almost nothing.</p>
-    <p class="cellbox"><strong>Getting fresher warnings that way is not.</strong> The
-    sources publish on their own clocks: USGS within a minute of a quake, the
-    Environment Agency every fifteen minutes, NASA's fire detections a few times a day.
-    Asking more often does not make the answer newer. A page that says "checked 4
-    seconds ago" while the underlying warning is twenty minutes old is not faster — it
-    is just louder.</p>
-    <p class="cellbox"><strong>Where fifteen seconds genuinely helps</strong> is the
-    relay, not the detection: the moment an agency publishes, we can have it on a page
-    that loads on a weak signal, in plain words, with the level and the area at the top.
-    That is worth building, and it is what this page already does every minute.</p>
-  </section>
+  <h2 data-i18n="official_services">Official warning services</h2>
+  <p class="section-intro" data-i18n="official_intro">For an official warning, go to the agency that owns it. This page is not a substitute.</p>
+  <div class="link-grid"><div class="link-group"><h3>Global</h3><ul><li><a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a></li><li><a href="https://reliefweb.int/" target="_blank" rel="noopener">ReliefWeb</a></li><li><a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS earthquakes</a></li><li><a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET</a></li><li><a href="https://wmo.int/" target="_blank" rel="noopener">WMO</a></li></ul></div><div class="link-group"><h3>Thailand</h3><ul><li><a href="https://www.tmd.go.th/" target="_blank" rel="noopener">Thai Meteorological Department</a></li><li><a href="https://www.rid.go.th/" target="_blank" rel="noopener">Royal Irrigation Department</a></li><li><a href="https://www.disaster.go.th/" target="_blank" rel="noopener">Disaster Prevention and Mitigation</a></li></ul></div><div class="link-group"><h3>China</h3><ul><li><a href="https://www.cma.gov.cn/" target="_blank" rel="noopener">China Meteorological Administration</a></li></ul></div><div class="link-group"><h3>South America</h3><ul><li><a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">Peru SENAMHI</a></li><li><a href="https://www.inamhi.gob.ec/" target="_blank" rel="noopener">Ecuador INAMHI</a></li><li><a href="https://www.cemaden.gov.br/" target="_blank" rel="noopener">Brazil CEMADEN</a></li></ul></div><div class="link-group"><h3>UK and Ireland</h3><ul><li><a href="https://www.metoffice.gov.uk/" target="_blank" rel="noopener">Met Office</a></li><li><a href="https://www.gov.uk/check-flooding" target="_blank" rel="noopener">England flood warnings</a></li><li><a href="https://www.sepa.org.uk/" target="_blank" rel="noopener">SEPA Scotland</a></li><li><a href="https://naturalresources.wales/" target="_blank" rel="noopener">Natural Resources Wales</a></li><li><a href="https://www.daera-ni.gov.uk/" target="_blank" rel="noopener">DAERA Northern Ireland</a></li><li><a href="https://www.met.ie/" target="_blank" rel="noopener">Met Eireann</a></li><li><a href="https://www.floodinfo.ie/" target="_blank" rel="noopener">Ireland flood info</a></li></ul></div><div class="link-group"><h3>Asia</h3><ul><li><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India IMD</a></li><li><a href="https://www.bmkg.go.id/" target="_blank" rel="noopener">Indonesia BMKG</a></li><li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener">Philippines PAGASA</a></li><li><a href="https://live4.bmd.gov.bd/" target="_blank" rel="noopener">Bangladesh BMD</a></li></ul></div><div class="link-group"><h3>Elsewhere</h3><ul><li><a href="https://www.weather.gov/" target="_blank" rel="noopener">US National Weather Service</a></li><li><a href="http://www.bom.gov.au/" target="_blank" rel="noopener">Australia Bureau of Meteorology</a></li><li><a href="https://nimet.gov.ng/" target="_blank" rel="noopener">Nigeria NiMet</a></li><li><a href="https://meteo.go.ke/" target="_blank" rel="noopener">Kenya Met</a></li></ul></div></div>
 
-  <section class="panel xs-panel">
-    <h2>How this becomes a warning system, in order</h2>
-    <ol class="hz-steps">
-      <li><strong>Relay what exists.</strong> Done above, live, with the source named
-      on every line.</li>
-      <li><strong>Build a licence-cleared camera registry</strong>, place by place,
-      starting with the networks that publish openly. Every entry carries its terms.</li>
-      <li><strong>Measure every frame against that camera's own history</strong>, so a
-      change is visible even when nobody is watching. Already working for London.</li>
-      <li><strong>Only then train a classifier</strong>, on frames we have labelled
-      ourselves: dry, wet, snow, fog, night, smoke. It can then say "this camera looks
-      wetter than its normal" with a measured confidence, not a guess.</li>
-      <li><strong>Alerts stay with the agencies.</strong> Our job is to carry their
-      warning to the person faster, in their language, on a page that loads on a weak
-      signal — and to never once cry wolf on our own authority.</li>
-    </ol>
-    <p class="hz-meta cellbox">Step 5 is the one that matters most. A warning system
-    that issues its own alerts without the sensors and the responsibility behind them
-    does not save lives; it teaches people to ignore warnings.</p>
-  </section>
+  <footer class="page">
+    <p><strong data-i18n="sources">Sources:</strong> Open-Meteo forecast and historical archive (rain, air, river; data CC BY 4.0); USGS (earthquakes); NASA EONET (natural events); GDACS (global alerts); Environment Agency (England floods, OGL v3.0); NOAA CPC (ENSO).</p>
+    <p><strong data-i18n="licence">Licence boundary:</strong> the free Open-Meteo API is non-commercial. The free tier uses it. A paid tier must move to a paid Open-Meteo plan, ERA5 directly, or ECMWF Open Data before it sells access.</p>
+    <p><strong data-i18n="cameras_note">Cameras:</strong> DriveBC stills are re-used under the Open Government Licence &ndash; British Columbia. SkylineWebcams, TfL and Caltrans are linked out because their terms do not permit this page to re-serve their stills. The provider's terms apply when you open them.</p>
+    <p data-i18n="free_for">Built by XieCast. Free for smallholders; paid for commercial and enterprise users. Never a substitute for an official warning.</p>
+    <p class="fineprint" data-i18n="paid_gate">Paid tier is enabled only in markets verified as legally permitted. Where it is not enabled, the free tier remains available.</p>
+    <p class="fineprint" data-i18n="lang_note">Interface language. Source names, alert text and detailed notes remain in English.</p>
+  </footer>
 </main>
-
-<footer class="site-footer">
-  <p class="cellbox">Earthquake and event data: USGS and NASA EONET, read live and
-  shown unchanged. This page is a relay, not a warning service.</p>
-</footer>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="hazards.js" defer></script>
-<script src="i18n/i18n.js" defer></script>
+<script>
+(function () {
+  var LANGS = ["en", "th", "es", "fr", "de", "pt", "it", "ru", "ar", "hi", "ja", "zh", "tr"];
+  var STORE = "xie.hazards.lang";
+  var dict = null;
+  function choose() {
+    var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+    if (q && LANGS.indexOf(q) >= 0) return q;
+    try {
+      var saved = localStorage.getItem(STORE);
+      if (saved && LANGS.indexOf(saved) >= 0) return saved;
+    } catch (e) {}
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    var code = String(nav).slice(0, 2).toLowerCase();
+    return LANGS.indexOf(code) >= 0 ? code : "en";
+  }
+  function apply(code) {
+    if (!dict) return;
+    var t = dict[code] || dict.en || {};
+    var fallback = dict.en || {};
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    document.title = (t.title || fallback.title || "Hazards") + " · XieCast";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      var value = t[key] || fallback[key];
+      if (value) nodes[i].textContent = value;
+    }
+    var htmlNodes = document.querySelectorAll("[data-i18n-html]");
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hkey = htmlNodes[j].getAttribute("data-i18n-html");
+      var hvalue = t[hkey] || fallback[hkey];
+      if (hvalue) htmlNodes[j].innerHTML = hvalue;
+    }
+    var badges = document.querySelectorAll("[data-level]");
+    for (var k = 0; k < badges.length; k++) {
+      var lv = badges[k].getAttribute("data-level");
+      var lvText = t["level_" + lv] || fallback["level_" + lv];
+      if (lvText) badges[k].textContent = lvText;
+    }
+    var hazards = document.querySelectorAll("[data-hazard]");
+    for (var m = 0; m < hazards.length; m++) {
+      var hz = hazards[m].getAttribute("data-hazard");
+      var hzText = t["hazard_" + hz] || fallback["hazard_" + hz];
+      if (hzText) hazards[m].textContent = hzText;
+    }
+    var reasons = document.querySelectorAll("[data-reason-metric]");
+    for (var r = 0; r < reasons.length; r++) {
+      var metric = reasons[r].getAttribute("data-reason-metric");
+      var value = reasons[r].getAttribute("data-reason-value");
+      var level = reasons[r].getAttribute("data-reason-level");
+      var limit = reasons[r].getAttribute("data-reason-threshold");
+      var metricText = t[metric] || fallback[metric] || metric;
+      var levelText = t["level_" + level] || fallback["level_" + level] || level;
+      reasons[r].textContent = metricText + " " + value + " mm >= " + levelText + " " + limit + " mm";
+    }
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = code;
+  }
+  function load(code) {
+    fetch("i18n/hazards.json").then(function (r) { return r.json(); }).then(function (all) {
+      dict = all;
+      apply(code);
+    }).catch(function () { /* English stays; the page is still usable */ });
+  }
+  var current = choose();
+  var sel = document.getElementById("lang-select");
+  if (sel) {
+    sel.value = current;
+    sel.addEventListener("change", function () {
+      var next = sel.value;
+      current = next;
+      try { localStorage.setItem(STORE, next); } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set("lang", next);
+      history.replaceState(null, "", url);
+      apply(next);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { load(current); });
+  } else {
+    load(current);
+  }
+})();
+</script>
 </body>
 </html>
