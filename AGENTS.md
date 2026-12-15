@@ -8,7 +8,7 @@ This repository is the public site for **XIE / XieCast**. The owner is a solo fo
 - **XieFlight** — flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.
 - **XieScan** — wallet and transaction reader across public chains, no account, no middleman.
 - **XieSea** — multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.
-- **XIE AI layer** — agents that read, test, verify and write. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.
+- **XIE AI layer** — five voting workers, one tier-2 manager and one separate red team. The manager and red team do not vote.
 - **Deception and security** — deception hardening and decoy cells. The owner's target is 100 decoy cells.
 - **Second brain** — the shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal.
 
@@ -17,9 +17,11 @@ Rules that must not drift:
 - Do not invent data, cameras or thresholds. A camera needs a real source, a real view and a stated threshold.
 - Do not frame worldwide hazard work as Thailand-only. China, South America, the UK winter, Ireland and El Niño all matter. Pattaya drainage flooding is a real example.
 - Do not call ADS-B a cancellation. Official airport or airline status confirms that.
-- Three agents are real today: Camera Watch, XieFlight Reader and XieFlight Consistency. Verifier, Writer and Auditor are planned, not running. The shared Learner/memory service is not a fourth agent.
-- The supervisor is the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert until tier 3 is proven.
-- Autonomy is tier 1 now: read and report. Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.
+- Seven agents are real today: five voting workers (Flight Evidence, Official Board, Timeline, Camera Watch, Memory Keeper), one manager and one red team. The manager and red team do not vote.
+- Voting: 5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks. The red team challenges; it does not vote.
+- The manager runs at tier 2: it can coordinate and propose, but a human approves a deploy or a passenger alert. Tier 3 at 99.9% reliability is the target, not a claim.
+- Manager model: strongest deterministic reasoning model, temperature 0, structured JSON and tool use.
+- Red-team model: a different model family from the workers and manager, independent context, higher temperature, no access to the manager's conclusion before it forms its own.
 - The second brain is not optional. Read `data/second-brain-brief.md` or run `python3 scripts/build_second_brain.py --brief` before changing the site.
 - Before finishing, add any new decision or correction to `data/second-brain-journal.json`, then rebuild the brain.
 - Do not say something is built unless it is in the repository or the second brain.

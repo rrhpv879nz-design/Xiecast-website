@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T08:23:57Z",
+  "updated_utc": "2026-12-15T08:45:00Z",
   "concepts": [
     {
       "id": "xieflight",
@@ -13,7 +13,7 @@
           "check": "flight_reader",
           "status": "active",
           "priority": 1,
-          "assigned_to": "flight-reader-1"
+          "assigned_to": "flight-evidence-1"
         },
         {
           "id": "official-check",
@@ -21,7 +21,15 @@
           "check": "flight_consistency",
           "status": "active",
           "priority": 1,
-          "assigned_to": "flight-consistency-2"
+          "assigned_to": "official-board-2"
+        },
+        {
+          "id": "flight-timeline",
+          "name": "Compare first-seen times with the official board",
+          "check": "flight_timeline",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "timeline-3"
         },
         {
           "id": "alert-writer",
@@ -30,6 +38,15 @@
           "status": "queued",
           "priority": 2,
           "assigned_to": null
+        },
+        {
+          "id": "red-team",
+          "name": "Challenge the result before the manager decides",
+          "check": "red_team",
+          "status": "challenge",
+          "priority": 1,
+          "assigned_to": "red-team-0",
+          "votes": false
         }
       ]
     },
@@ -45,7 +62,7 @@
           "check": "camera",
           "status": "active",
           "priority": 1,
-          "assigned_to": "camera-1"
+          "assigned_to": "camera-4"
         },
         {
           "id": "camera-sample",
@@ -53,7 +70,7 @@
           "check": "camera",
           "status": "queued",
           "priority": 2,
-          "assigned_to": "camera-1"
+          "assigned_to": "camera-4"
         }
       ]
     },
@@ -115,9 +132,9 @@
           "id": "memory-keeper",
           "name": "Keep the brief, journal and lessons current",
           "check": "memory",
-          "status": "queued",
+          "status": "active",
           "priority": 2,
-          "assigned_to": "camera-1"
+          "assigned_to": "memory-5"
         }
       ]
     }

@@ -124,10 +124,48 @@ def memory_checks():
     return checks, issues
 
 
+
+def flight_timeline_checks():
+    issues = []
+    checks = 0
+    comp = load("flight-time-comparison.json", {})
+    summary = comp.get("summary", {})
+    samples = comp.get("samples", [])
+    checks += check(issues, bool(samples), "high", "the first-seen comparison has no samples")
+    checks += check(issues, summary.get("official_delayed_or_cancelled", 0) > 0, "high", "the first-seen comparison has no official delayed or cancelled flight")
+    checks += check(issues, len(samples) >= summary.get("official_delayed_or_cancelled", 0), "medium", "the first-seen comparison lost official samples")
+    checks += check(issues, all(s.get("official_first_seen_utc") for s in samples), "high", "a timeline sample has no official first-seen time")
+    checks += check(issues, all(s.get("official_status_class") in ("delayed", "cancelled", "on_time") for s in samples), "medium", "a timeline sample has an unknown official status class")
+    checks += check(issues, all(s.get("adsb_lead_minutes") is None or isinstance(s.get("adsb_lead_minutes"), (int, float)) for s in samples), "medium", "a timeline sample has a non-numeric lead time")
+    checks += check(issues, age(comp.get("generated_utc")) is not None and age(comp.get("generated_utc")) <= STALE, "medium", "the first-seen comparison is older than one hour")
+    return checks, issues
+
+
+def red_team_checks():
+    """Challenge the result. These are challenges, not worker votes or failures."""
+    issues = []
+    checks = 0
+    alerts = load("flight-alerts.json", {})
+    verifications = load("flight-verifications.json", {})
+    items = verifications.get("checks", [])
+    counts = verifications.get("counts", {})
+    unverified = [c for c in items if c.get("official_status") == "unverified"]
+    checks += check(issues, not unverified, "challenge", f"{len(unverified)} alerts have no official match; do not publish them as confirmed")
+    bad_source = [c for c in items if c.get("official_status") == "official_cancelled" and not c.get("official_source_url")]
+    checks += check(issues, not bad_source, "challenge", f"{len(bad_source)} cancellation claims have no source URL")
+    mismatch = [c for c in items if c.get("official_status") == "official_on_time" and c.get("adsb_kind")]
+    checks += check(issues, not mismatch, "challenge", f"{len(mismatch)} ADS-B alerts conflict with an on-time official board")
+    checks += check(issues, age(verifications.get("generated_utc")) is not None and age(verifications.get("generated_utc")) <= STALE, "challenge", "the official check is stale")
+    checks += check(issues, verifications.get("counts", {}).get("alerts") == len(alerts.get("alerts", [])), "challenge", "the official check does not cover every alert")
+    checks += check(issues, bool(verifications.get("note")), "challenge", "the official check has no honesty note")
+    return checks, issues
+
 CHECKS = {
     "camera": camera_checks,
     "flight_reader": flight_reader_checks,
     "flight_consistency": flight_consistency_checks,
+    "flight_timeline": flight_timeline_checks,
+    "red_team": red_team_checks,
     "memory": memory_checks,
 }
 
@@ -191,12 +229,69 @@ def auto_assign(concepts, workforce):
 def pick_agent(workforce, skill, load_by_agent):
     candidates = []
     for agent in workforce.get("agents", []):
+        if agent.get("role") != "worker" and skill != "red_team":
+            continue
         skills = set(agent.get("skills", []))
         if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills):
             candidates.append(agent)
     if not candidates:
         return None
     return min(candidates, key=lambda a: (load_by_agent.get(a["id"], 0), a["id"]))
+
+
+def build_vote(jobs, workforce):
+    voters = [a for a in workforce.get("agents", []) if a.get("role") == "worker" and a.get("votes")]
+    votes = []
+    for agent in voters:
+        job = next((j for j in jobs if j.get("assigned_to") == agent["id"] and j.get("check") not in ("red_team", "none")), None)
+        if job is None:
+            value = "abstain"
+        elif job.get("status") == "pass":
+            value = "yes"
+        elif job.get("status") == "fail":
+            value = "no"
+        else:
+            value = "abstain"
+        votes.append({"agent": agent["id"], "name": agent["name"], "job": job.get("id") if job else None, "vote": value})
+    counts = {k: sum(1 for v in votes if v["vote"] == k) for k in ("yes", "no", "abstain")}
+    if counts["abstain"]:
+        result = f"{counts['yes']}-{counts['no']}-{counts['abstain']}"
+    else:
+        result = f"{counts['yes']}-{counts['no']}"
+    rules = workforce.get("voting", {}).get("rules", {})
+    rule = rules.get(result, "blocked")
+    official = next((j for j in jobs if j.get("workload") == "official-check"), None)
+    official_ok = bool(official and official.get("status") == "pass")
+    red = next((j for j in jobs if j.get("check") == "red_team"), None)
+    red_status = red.get("status") if red else "missing"
+    manager = next((a for a in workforce.get("agents", []) if a.get("role") == "manager"), None)
+    if not official_ok:
+        decision, reason = "block", "The official board job did not pass. No claim can be published."
+    elif red_status == "challenge":
+        decision, reason = "review", "The red team raised a challenge. The manager must resolve it before a human approves."
+    elif rule == "strong":
+        decision, reason = "propose_publish", "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves."
+    elif rule == "review":
+        decision, reason = "review", "4-1 vote. The manager must review the dissenting worker."
+    elif rule == "escalate":
+        decision, reason = "escalate", "3-2 or split vote. Send to the human; do not publish."
+    else:
+        decision, reason = "block", "The vote did not reach a usable rule."
+    return {
+        "voters": len(voters),
+        "votes": votes,
+        "counts": counts,
+        "result": result,
+        "rule": rule,
+        "official_board_pass": official_ok,
+        "red_team": red_status,
+        "manager": manager.get("id") if manager else None,
+        "manager_tier": manager.get("tier", 2) if manager else 2,
+        "decision": decision,
+        "reason": reason,
+        "manager_review_required": True,
+        "autonomous_send": False,
+    }
 
 
 def run(concepts, workforce, schedule, only_concept=None):
@@ -207,7 +302,7 @@ def run(concepts, workforce, schedule, only_concept=None):
 
     jobs = []
     active_total = active_passed = active_failed = 0
-    total_checks = total_issues = schedule_passed = schedule_failed = picked_up = 0
+    total_checks = total_issues = schedule_passed = schedule_failed = picked_up = challenges = 0
     load_by_agent = {}
     for concept in concepts.get("concepts", []):
         for workload in concept.get("workloads", []):
@@ -261,16 +356,23 @@ def run(concepts, workforce, schedule, only_concept=None):
                 total_issues += 1
             else:
                 checks, issues = fn()
-                result.update({"checks": checks, "failed": len(issues), "issues": issues, "status": "pass" if not issues else "fail"})
                 total_checks += checks
-                total_issues += len(issues)
-                schedule_passed += 1 if not issues else 0
-                schedule_failed += 1 if issues else 0
-                if is_active:
-                    active_passed += 1 if not issues else 0
-                    active_failed += 1 if issues else 0
+                if job.get("check") == "red_team":
+                    result.update({"checks": checks, "failed": 0, "issues": issues, "status": "challenge" if issues else "pass"})
+                    challenges += 1 if issues else 0
+                    schedule_passed += 1 if not issues else 0
+                    if not is_active:
+                        picked_up += 1
                 else:
-                    picked_up += 1
+                    result.update({"checks": checks, "failed": len(issues), "issues": issues, "status": "pass" if not issues else "fail"})
+                    total_issues += len(issues)
+                    schedule_passed += 1 if not issues else 0
+                    schedule_failed += 1 if issues else 0
+                    if is_active:
+                        active_passed += 1 if not issues else 0
+                        active_failed += 1 if issues else 0
+                    else:
+                        picked_up += 1
         jobs.append(result)
 
     CONCEPTS.write_text(json.dumps(concepts, indent=2) + "\n")
@@ -283,6 +385,8 @@ def run(concepts, workforce, schedule, only_concept=None):
             failed = sum(j.get("failed", 0) for j in related)
             if any(j.get("status") == "fail" for j in related):
                 status = "fail"
+            elif any(j.get("status") == "challenge" for j in related):
+                status = "challenge"
             elif any(j.get("status") == "pass" for j in related):
                 status = "pass"
             elif any(j.get("status") == "manual" for j in related):
@@ -303,37 +407,51 @@ def run(concepts, workforce, schedule, only_concept=None):
     report_agents = []
     for agent in workforce.get("agents", []):
         owned = [f"{c['id']}/{w['id']}" for c in concepts.get("concepts", []) for w in c.get("workloads", []) if w.get("assigned_to") == agent["id"]]
-        done = [j for j in jobs if j.get("assigned_to") == agent["id"] and j.get("status") in ("pass", "fail")]
+        done = [j for j in jobs if j.get("assigned_to") == agent["id"] and j.get("status") in ("pass", "fail", "challenge")]
         failed = sum(j.get("failed", 0) for j in done)
+        challenged = any(j.get("status") == "challenge" for j in done)
         report_agents.append({
             "id": agent["id"],
             "name": agent["name"],
+            "role": agent.get("role", "worker"),
+            "votes": bool(agent.get("votes")),
             "skills": agent.get("skills", []),
             "preferred": agent.get("preferred"),
-            "tier": workforce.get("autonomy", {}).get("current_tier", 1),
+            "tier": agent.get("tier", workforce.get("autonomy", {}).get("current_tier", 1)),
             "assigned": owned,
             "load": len(owned),
             "jobs_done": len(done),
             "checks": sum(j.get("checks", 0) for j in done),
             "failed": failed,
-            "status": "fail" if failed else ("pass" if done else "idle"),
+            "status": "fail" if failed else ("challenge" if challenged else ("pass" if done else "idle")),
         })
 
+    vote = build_vote(jobs, workforce)
+    for agent in report_agents:
+        if agent.get("role") == "manager":
+            agent["status"] = vote["decision"]
+            agent["decision"] = vote["decision"]
+        if agent.get("role") == "red_team" and vote.get("red_team") == "challenge":
+            agent["status"] = "challenge"
     payload = {
         "generated_utc": iso(now()),
         "mode": workforce.get("mode", "supervised"),
         "supervisor": workforce.get("supervisor"),
         "rule": workforce.get("rule"),
+        "model_policy": workforce.get("model_policy", {}),
         "schedule_rule": schedule.get("rule"),
         "autonomy": {
             "current_tier": workforce.get("autonomy", {}).get("current_tier", 1),
             "target_tier": workforce.get("autonomy", {}).get("target_tier", 3),
             "target_reliability": workforce.get("autonomy", {}).get("target_reliability", 0.999),
             "tier_3_ready": False,
-            "reason": "Tier 1 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts.",
+            "reason": "Tier 2 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts.",
         },
         "summary": {
             "agents": len(workforce.get("agents", [])),
+            "workers": sum(1 for a in workforce.get("agents", []) if a.get("role") == "worker"),
+            "manager": sum(1 for a in workforce.get("agents", []) if a.get("role") == "manager"),
+            "red_team": sum(1 for a in workforce.get("agents", []) if a.get("role") == "red_team"),
             "concepts": len(report_concepts),
             "active_concepts": sum(1 for c in report_concepts if c["status"] == "active"),
             "active_workloads": active_total,
@@ -346,13 +464,15 @@ def run(concepts, workforce, schedule, only_concept=None):
             "schedule_passed": schedule_passed,
             "schedule_failed": schedule_failed,
             "picked_up": picked_up,
+            "challenges": challenges,
         },
         "concepts": report_concepts,
         "agents": report_agents,
         "schedule": jobs,
+        "vote": vote,
     }
     OUT.write_text(json.dumps(payload, indent=2) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {active_passed}/{active_total} active workloads passing, {picked_up} next jobs picked up, {total_issues} issues")
+    print(f"wrote {OUT.relative_to(ROOT)}: {active_passed}/{active_total} worker jobs passing, {picked_up} next jobs picked up, {challenges} challenges, vote {vote['result']} -> {vote['decision']}")
     return 0
 
 

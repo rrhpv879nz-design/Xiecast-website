@@ -1,30 +1,57 @@
 {
-  "generated_utc": "2026-12-15T08:27:47Z",
+  "generated_utc": "2026-12-15T08:46:44Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
-  "rule": "Every concept has its own workload list. Agents are a shared pool and can be switched between workloads. A human approves a deploy or a passenger alert until tier 3 is proven.",
-  "schedule_rule": "Run the list in order. After each job finishes, the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
+  "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
+  "model_policy": {
+    "manager": {
+      "job": "run the schedule, collect the five votes, apply the rules, write the decision record",
+      "temperature": 0,
+      "needs": [
+        "strong reasoning",
+        "structured JSON output",
+        "tool use",
+        "long context"
+      ],
+      "family": "different from the red team"
+    },
+    "red_team": {
+      "job": "attack the result independently and report a challenge; never vote",
+      "temperature": 0.7,
+      "needs": [
+        "different model family from the workers and manager",
+        "independent context",
+        "web or official-source tools"
+      ],
+      "family": "different from the workers and manager"
+    }
+  },
+  "schedule_rule": "Run the five worker jobs, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "autonomy": {
-    "current_tier": 1,
+    "current_tier": 2,
     "target_tier": 3,
     "target_reliability": 0.999,
     "tier_3_ready": false,
-    "reason": "Tier 1 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts."
+    "reason": "Tier 2 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts."
   },
   "summary": {
-    "agents": 3,
+    "agents": 7,
+    "workers": 5,
+    "manager": 1,
+    "red_team": 1,
     "concepts": 6,
     "active_concepts": 3,
-    "active_workloads": 3,
-    "assigned": 3,
-    "passing": 3,
+    "active_workloads": 5,
+    "assigned": 5,
+    "passing": 5,
     "failing": 0,
-    "checks": 40,
+    "checks": 52,
     "failed": 0,
-    "schedule_jobs": 6,
-    "schedule_passed": 5,
+    "schedule_jobs": 8,
+    "schedule_passed": 6,
     "schedule_failed": 0,
-    "picked_up": 2
+    "picked_up": 2,
+    "challenges": 1
   },
   "concepts": [
     {
@@ -37,7 +64,7 @@
           "id": "flight-reader",
           "name": "Read flight pages and alerts",
           "status": "pass",
-          "assigned_to": "flight-reader-1",
+          "assigned_to": "flight-evidence-1",
           "checks": 7,
           "failed": 0,
           "issues": []
@@ -46,7 +73,16 @@
           "id": "official-check",
           "name": "Match every alert to the official board",
           "status": "pass",
-          "assigned_to": "flight-consistency-2",
+          "assigned_to": "official-board-2",
+          "checks": 7,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "flight-timeline",
+          "name": "Compare first-seen times with the official board",
+          "status": "pass",
+          "assigned_to": "timeline-3",
           "checks": 7,
           "failed": 0,
           "issues": []
@@ -59,6 +95,20 @@
           "checks": 0,
           "failed": 0,
           "issues": []
+        },
+        {
+          "id": "red-team",
+          "name": "Challenge the result before the manager decides",
+          "status": "challenge",
+          "assigned_to": "red-team-0",
+          "checks": 5,
+          "failed": 0,
+          "issues": [
+            {
+              "severity": "challenge",
+              "message": "3 alerts have no official match; do not publish them as confirmed"
+            }
+          ]
         }
       ]
     },
@@ -72,7 +122,7 @@
           "id": "camera-registry",
           "name": "Keep the camera registry real and current",
           "status": "pass",
-          "assigned_to": "camera-1",
+          "assigned_to": "camera-4",
           "checks": 11,
           "failed": 0,
           "issues": []
@@ -81,7 +131,7 @@
           "id": "camera-sample",
           "name": "Measure a rotating camera sample",
           "status": "pass",
-          "assigned_to": "camera-1",
+          "assigned_to": "camera-4",
           "checks": 11,
           "failed": 0,
           "issues": []
@@ -149,7 +199,7 @@
           "id": "memory-keeper",
           "name": "Keep the brief, journal and lessons current",
           "status": "pass",
-          "assigned_to": "camera-1",
+          "assigned_to": "memory-5",
           "checks": 4,
           "failed": 0,
           "issues": []
@@ -159,36 +209,17 @@
   ],
   "agents": [
     {
-      "id": "camera-1",
-      "name": "Camera Watch",
-      "skills": [
-        "camera",
-        "site",
-        "memory"
-      ],
-      "preferred": "xiecamera",
-      "tier": 1,
-      "assigned": [
-        "xiecamera/camera-registry",
-        "xiecamera/camera-sample",
-        "second-brain/memory-keeper"
-      ],
-      "load": 3,
-      "jobs_done": 3,
-      "checks": 26,
-      "failed": 0,
-      "status": "pass"
-    },
-    {
-      "id": "flight-reader-1",
-      "name": "XieFlight Reader",
+      "id": "flight-evidence-1",
+      "name": "Flight Evidence",
+      "role": "worker",
+      "votes": true,
       "skills": [
         "flight",
         "site",
         "memory"
       ],
       "preferred": "xieflight",
-      "tier": 1,
+      "tier": 2,
       "assigned": [
         "xieflight/flight-reader"
       ],
@@ -199,15 +230,17 @@
       "status": "pass"
     },
     {
-      "id": "flight-consistency-2",
-      "name": "XieFlight Consistency",
+      "id": "official-board-2",
+      "name": "Official Board",
+      "role": "worker",
+      "votes": true,
       "skills": [
         "flight",
         "consistency",
         "memory"
       ],
       "preferred": "xieflight",
-      "tier": 1,
+      "tier": 2,
       "assigned": [
         "xieflight/official-check"
       ],
@@ -216,6 +249,113 @@
       "checks": 7,
       "failed": 0,
       "status": "pass"
+    },
+    {
+      "id": "timeline-3",
+      "name": "Timeline",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "timeline",
+        "memory"
+      ],
+      "preferred": "xieflight",
+      "tier": 2,
+      "assigned": [
+        "xieflight/flight-timeline"
+      ],
+      "load": 1,
+      "jobs_done": 1,
+      "checks": 7,
+      "failed": 0,
+      "status": "pass"
+    },
+    {
+      "id": "camera-4",
+      "name": "Camera Watch",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "camera",
+        "site",
+        "memory"
+      ],
+      "preferred": "xiecamera",
+      "tier": 2,
+      "assigned": [
+        "xiecamera/camera-registry",
+        "xiecamera/camera-sample"
+      ],
+      "load": 2,
+      "jobs_done": 2,
+      "checks": 22,
+      "failed": 0,
+      "status": "pass"
+    },
+    {
+      "id": "memory-5",
+      "name": "Memory Keeper",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "memory",
+        "site"
+      ],
+      "preferred": "second-brain",
+      "tier": 2,
+      "assigned": [
+        "second-brain/memory-keeper"
+      ],
+      "load": 1,
+      "jobs_done": 1,
+      "checks": 4,
+      "failed": 0,
+      "status": "pass"
+    },
+    {
+      "id": "manager-0",
+      "name": "Manager",
+      "role": "manager",
+      "votes": false,
+      "skills": [
+        "manager",
+        "vote",
+        "flight",
+        "camera",
+        "memory"
+      ],
+      "preferred": "xieflight",
+      "tier": 2,
+      "assigned": [],
+      "load": 0,
+      "jobs_done": 0,
+      "checks": 0,
+      "failed": 0,
+      "status": "review",
+      "decision": "review"
+    },
+    {
+      "id": "red-team-0",
+      "name": "Red Team",
+      "role": "red_team",
+      "votes": false,
+      "skills": [
+        "red_team",
+        "flight",
+        "consistency",
+        "memory"
+      ],
+      "preferred": "xieflight",
+      "tier": 2,
+      "assigned": [
+        "xieflight/red-team"
+      ],
+      "load": 1,
+      "jobs_done": 1,
+      "checks": 5,
+      "failed": 0,
+      "status": "challenge"
     }
   ],
   "schedule": [
@@ -225,7 +365,7 @@
       "concept": "xieflight",
       "workload": "flight-reader",
       "check": "flight_reader",
-      "assigned_to": "flight-reader-1",
+      "assigned_to": "flight-evidence-1",
       "checks": 7,
       "failed": 0,
       "issues": [],
@@ -238,7 +378,20 @@
       "concept": "xieflight",
       "workload": "official-check",
       "check": "flight_consistency",
-      "assigned_to": "flight-consistency-2",
+      "assigned_to": "official-board-2",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-flight-timeline"
+    },
+    {
+      "order": 3,
+      "id": "job-flight-timeline",
+      "concept": "xieflight",
+      "workload": "flight-timeline",
+      "check": "flight_timeline",
+      "assigned_to": "timeline-3",
       "checks": 7,
       "failed": 0,
       "issues": [],
@@ -246,12 +399,12 @@
       "next_job": "job-camera-registry"
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "job-camera-registry",
       "concept": "xiecamera",
       "workload": "camera-registry",
       "check": "camera",
-      "assigned_to": "camera-1",
+      "assigned_to": "camera-4",
       "checks": 11,
       "failed": 0,
       "issues": [],
@@ -259,25 +412,43 @@
       "next_job": "job-memory-keeper"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "job-memory-keeper",
       "concept": "second-brain",
       "workload": "memory-keeper",
       "check": "memory",
-      "assigned_to": "camera-1",
+      "assigned_to": "memory-5",
       "checks": 4,
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-red-team"
+    },
+    {
+      "order": 6,
+      "id": "job-red-team",
+      "concept": "xieflight",
+      "workload": "red-team",
+      "check": "red_team",
+      "assigned_to": "red-team-0",
+      "checks": 5,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "challenge",
+          "message": "3 alerts have no official match; do not publish them as confirmed"
+        }
+      ],
+      "status": "challenge",
       "next_job": "job-camera-sample"
     },
     {
-      "order": 5,
+      "order": 7,
       "id": "job-camera-sample",
       "concept": "xiecamera",
       "workload": "camera-sample",
       "check": "camera",
-      "assigned_to": "camera-1",
+      "assigned_to": "camera-4",
       "checks": 11,
       "failed": 0,
       "issues": [],
@@ -285,7 +456,7 @@
       "next_job": "job-alert-writer"
     },
     {
-      "order": 6,
+      "order": 8,
       "id": "job-alert-writer",
       "concept": "xieflight",
       "workload": "alert-writer",
@@ -297,5 +468,55 @@
       "status": "manual",
       "next_job": null
     }
-  ]
+  ],
+  "vote": {
+    "voters": 5,
+    "votes": [
+      {
+        "agent": "flight-evidence-1",
+        "name": "Flight Evidence",
+        "job": "job-flight-reader",
+        "vote": "yes"
+      },
+      {
+        "agent": "official-board-2",
+        "name": "Official Board",
+        "job": "job-official-check",
+        "vote": "yes"
+      },
+      {
+        "agent": "timeline-3",
+        "name": "Timeline",
+        "job": "job-flight-timeline",
+        "vote": "yes"
+      },
+      {
+        "agent": "camera-4",
+        "name": "Camera Watch",
+        "job": "job-camera-registry",
+        "vote": "yes"
+      },
+      {
+        "agent": "memory-5",
+        "name": "Memory Keeper",
+        "job": "job-memory-keeper",
+        "vote": "yes"
+      }
+    ],
+    "counts": {
+      "yes": 5,
+      "no": 0,
+      "abstain": 0
+    },
+    "result": "5-0",
+    "rule": "strong",
+    "official_board_pass": true,
+    "red_team": "challenge",
+    "manager": "manager-0",
+    "manager_tier": 2,
+    "decision": "review",
+    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
+    "manager_review_required": true,
+    "autonomous_send": false
+  }
 }

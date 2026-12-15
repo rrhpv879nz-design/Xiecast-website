@@ -61,13 +61,17 @@ Until those exist, the signup page stores the request on the device and says del
 
 ## AI workload design
 
-Each concept has its own workload list in `data/ai-concepts.json`. The three active agents are a shared pool and can be switched between workloads:
+Each concept has its own workload list in `data/ai-concepts.json`. Five workers vote:
 
-- Camera Watch owns the camera registry workload.
-- XieFlight Reader owns the flight reader workload.
-- XieFlight Consistency owns the official-check workload.
+- Flight Evidence owns the flight reader workload.
+- Official Board owns the official-check workload.
+- Timeline owns the first-seen comparison.
+- Camera Watch owns the camera registry.
+- Memory Keeper owns the second-brain brief and journal.
 
-`python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.
+The Manager is separate at tier 2. It collects the five votes, runs the rule and proposes a decision. It does not vote and cannot send alone. The Red Team is separate. It challenges the result but does not vote.
+
+Voting rules: 5-0 is strong, 4-1 is review, 3-2 or split is escalate, and an official contradiction blocks. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 3 at 99.9% reliability is the target, not a current claim.
 
 ## AI agent design
 

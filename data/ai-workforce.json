@@ -1,36 +1,142 @@
 {
-  "updated_utc": "2026-12-15T08:30:00Z",
+  "updated_utc": "2026-12-15T08:45:00Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
-  "rule": "Every concept has its own workload list. Agents are a shared pool and can be switched between workloads. A human approves a deploy or a passenger alert until tier 3 is proven.",
+  "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
+  "voting": {
+    "voters": 5,
+    "rules": {
+      "5-0": "strong",
+      "4-1": "review",
+      "3-2": "escalate",
+      "2-2-1": "escalate",
+      "other": "blocked"
+    },
+    "official_contradiction": "block",
+    "red_team": "challenge_only"
+  },
   "autonomy": {
-    "current_tier": 1,
+    "current_tier": 2,
     "target_tier": 3,
     "target_reliability": 0.999,
     "tiers": {
       "1": "read and report only",
-      "2": "propose a fix; a human approves it",
+      "2": "coordinate and propose; a human approves the send",
       "3": "fix and deploy inside guardrails; 99.9% reliability target"
     }
   },
   "agents": [
     {
-      "id": "camera-1",
+      "id": "flight-evidence-1",
+      "name": "Flight Evidence",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "site",
+        "memory"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "official-board-2",
+      "name": "Official Board",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "consistency",
+        "memory"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "timeline-3",
+      "name": "Timeline",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "timeline",
+        "memory"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "camera-4",
       "name": "Camera Watch",
-      "skills": ["camera", "site", "memory"],
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "camera",
+        "site",
+        "memory"
+      ],
       "preferred": "xiecamera"
     },
     {
-      "id": "flight-reader-1",
-      "name": "XieFlight Reader",
-      "skills": ["flight", "site", "memory"],
+      "id": "memory-5",
+      "name": "Memory Keeper",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "memory",
+        "site"
+      ],
+      "preferred": "second-brain"
+    },
+    {
+      "id": "manager-0",
+      "name": "Manager",
+      "role": "manager",
+      "votes": false,
+      "tier": 2,
+      "skills": [
+        "manager",
+        "vote",
+        "flight",
+        "camera",
+        "memory"
+      ],
       "preferred": "xieflight"
     },
     {
-      "id": "flight-consistency-2",
-      "name": "XieFlight Consistency",
-      "skills": ["flight", "consistency", "memory"],
+      "id": "red-team-0",
+      "name": "Red Team",
+      "role": "red_team",
+      "votes": false,
+      "challenge": true,
+      "tier": 2,
+      "skills": [
+        "red_team",
+        "flight",
+        "consistency",
+        "memory"
+      ],
       "preferred": "xieflight"
     }
-  ]
+  ],
+  "model_policy": {
+    "manager": {
+      "job": "run the schedule, collect the five votes, apply the rules, write the decision record",
+      "temperature": 0,
+      "needs": [
+        "strong reasoning",
+        "structured JSON output",
+        "tool use",
+        "long context"
+      ],
+      "family": "different from the red team"
+    },
+    "red_team": {
+      "job": "attack the result independently and report a challenge; never vote",
+      "temperature": 0.7,
+      "needs": [
+        "different model family from the workers and manager",
+        "independent context",
+        "web or official-source tools"
+      ],
+      "family": "different from the workers and manager"
+    }
+  }
 }

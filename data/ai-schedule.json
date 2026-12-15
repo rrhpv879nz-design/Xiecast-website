@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-15T08:35:00Z",
-  "rule": "Run the list in order. After each job finishes, the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
+  "updated_utc": "2026-12-15T08:45:00Z",
+  "rule": "Run the five worker jobs, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "jobs": [
     {
       "order": 1,
@@ -20,6 +20,14 @@
     },
     {
       "order": 3,
+      "id": "job-flight-timeline",
+      "concept": "xieflight",
+      "workload": "flight-timeline",
+      "check": "flight_timeline",
+      "status": "pending"
+    },
+    {
+      "order": 4,
       "id": "job-camera-registry",
       "concept": "xiecamera",
       "workload": "camera-registry",
@@ -27,7 +35,7 @@
       "status": "pending"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "job-memory-keeper",
       "concept": "second-brain",
       "workload": "memory-keeper",
@@ -35,7 +43,15 @@
       "status": "pending"
     },
     {
-      "order": 5,
+      "order": 6,
+      "id": "job-red-team",
+      "concept": "xieflight",
+      "workload": "red-team",
+      "check": "red_team",
+      "status": "pending"
+    },
+    {
+      "order": 7,
       "id": "job-camera-sample",
       "concept": "xiecamera",
       "workload": "camera-sample",
@@ -43,7 +59,7 @@
       "status": "pending"
     },
     {
-      "order": 6,
+      "order": 8,
       "id": "job-alert-writer",
       "concept": "xieflight",
       "workload": "alert-writer",

@@ -30,18 +30,19 @@ BRAND = [
     ("XieFlight", "Flight disruption alerts that try to warn a passenger before the airport or airline app. Official status confirms a cancellation."),
     ("XieScan", "A wallet and transaction reader across chains, with no account and no middleman."),
     ("XieSea", "A multi-chain NFT reader that reads the chains directly, with no key and no marketplace gatekeeper."),
-    ("XIE AI layer", "AI agents that read, test, verify and write. One agent owns cameras; two own XieFlight. The supervisor keeps control until tier 3 is proven."),
+    ("XIE AI layer", "Five voting workers, one tier-2 manager and one separate red team. The manager proposes; a human approves the send until tier 3 is proven."),
     ("Deception and security", "Deception hardening and decoy cells. The owner's target is 100 decoy cells."),
     ("Second brain", "Shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal."),
 ]
 
 TEAM = [
-    {"name": "Camera Watch", "status": "active", "job": "Owns the camera section: registry, observations, terms and honest limits."},
-    {"name": "XieFlight Reader", "status": "active", "job": "Owns the XieFlight pages, the alert list and the evidence files."},
-    {"name": "XieFlight Consistency", "status": "active", "job": "Matches every possible disruption to the official airport board and keeps unverified alerts unverified."},
-    {"name": "Verifier", "status": "planned", "job": "Goes deeper into official airline and airport sources before a claim is published."},
-    {"name": "Writer", "status": "planned", "job": "Turns a verified fact into a short passenger message."},
-    {"name": "Auditor", "status": "planned", "job": "Records what was sent, when, and from which source."},
+    {"name": "Flight Evidence", "status": "active", "role": "worker", "job": "Reads the XieFlight pages, alert list and aircraft evidence."},
+    {"name": "Official Board", "status": "active", "role": "worker", "job": "Matches every possible disruption to the official airport board."},
+    {"name": "Timeline", "status": "active", "role": "worker", "job": "Compares our first-seen time with the official first-seen time."},
+    {"name": "Camera Watch", "status": "active", "role": "worker", "job": "Owns the camera registry, observations, terms and honest limits."},
+    {"name": "Memory Keeper", "status": "active", "role": "worker", "job": "Keeps the brief, journal and lessons current."},
+    {"name": "Manager", "status": "active", "role": "manager", "job": "Runs the process at tier 2, collects the five votes and proposes a decision. Does not vote or send alone."},
+    {"name": "Red Team", "status": "active", "role": "red_team", "job": "Challenges the result before the manager decides. Does not vote."},
 ]
 
 CURATED_FACTS = [
@@ -345,7 +346,7 @@ def write_brief(payload):
         "- XieCast is the public, evidence-first data site.",
         "- XieFlight is the flight-disruption alert product: warn earlier, label the evidence, and let official status confirm a cancellation.",
         "- XieScan and XieSea read wallets and NFTs directly from public chains.",
-        "- The XIE AI layer is being built in slices. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.",
+        "- The XIE AI layer has five voting workers, one manager and one red team. The manager and red team do not vote.",
         "- Deception and security hardening is a first-class product area. The owner's target is 100 decoy cells.",
         "- The second brain is the shared memory. It is not optional and it is not a replacement for the source file.",
         "",
@@ -357,10 +358,13 @@ def write_brief(payload):
         "",
         "## Test team",
         "- Active: " + ", ".join(a["name"] for a in active) + ".",
-        "- Planned: " + ", ".join(a["name"] for a in planned) + ".",
-        "- Do not claim the planned agents are running.",
-        "- Supervisor: the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert.",
-        "- Autonomy: tier 1 now (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.",
+        ("- Planned: " + ", ".join(a["name"] for a in planned) + ".") if planned else "- No planned agents. The seven active roles are the team.",
+        "- Do not claim a planned agent is running.",
+        "- Supervisor: the human owner plus the assistant. The manager runs at tier 2: it can coordinate and propose, but a human approves a deploy or a passenger alert.",
+        "- Voting: five workers. 5-0 is strong, 4-1 is review, 3-2 or split is escalate, an official contradiction blocks. The red team challenges but does not vote.",
+        "- Autonomy: tier 2 now (coordinate and propose). Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.",
+        "- Manager model: strongest deterministic reasoning model, temperature 0, structured JSON and tool use. It runs the schedule and proposes; it does not vote.",
+        "- Red-team model: a different model family from the workers and manager, independent context, higher temperature, no access to the manager's conclusion before it forms its own. It challenges; it does not vote.",
         "",
         "## Workloads by concept",
     ]

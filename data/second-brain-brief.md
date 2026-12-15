@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T08:27:48Z
+Generated: 2026-12-15T08:47:36Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -8,7 +8,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - XieCast is the public, evidence-first data site.
 - XieFlight is the flight-disruption alert product: warn earlier, label the evidence, and let official status confirm a cancellation.
 - XieScan and XieSea read wallets and NFTs directly from public chains.
-- The XIE AI layer is being built in slices. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.
+- The XIE AI layer has five voting workers, one manager and one red team. The manager and red team do not vote.
 - Deception and security hardening is a first-class product area. The owner's target is 100 decoy cells.
 - The second brain is the shared memory. It is not optional and it is not a replacement for the source file.
 
@@ -18,32 +18,37 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieFlight**: Flight disruption alerts that try to warn a passenger before the airport or airline app. Official status confirms a cancellation.
 - **XieScan**: A wallet and transaction reader across chains, with no account and no middleman.
 - **XieSea**: A multi-chain NFT reader that reads the chains directly, with no key and no marketplace gatekeeper.
-- **XIE AI layer**: AI agents that read, test, verify and write. One agent owns cameras; two own XieFlight. The supervisor keeps control until tier 3 is proven.
+- **XIE AI layer**: Five voting workers, one tier-2 manager and one separate red team. The manager proposes; a human approves the send until tier 3 is proven.
 - **Deception and security**: Deception hardening and decoy cells. The owner's target is 100 decoy cells.
 - **Second brain**: Shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal.
 
 ## Test team
-- Active: Camera Watch, XieFlight Reader, XieFlight Consistency.
-- Planned: Verifier, Writer, Auditor.
-- Do not claim the planned agents are running.
-- Supervisor: the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert.
-- Autonomy: tier 1 now (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.
+- Active: Flight Evidence, Official Board, Timeline, Camera Watch, Memory Keeper, Manager, Red Team.
+- No planned agents. The seven active roles are the team.
+- Do not claim a planned agent is running.
+- Supervisor: the human owner plus the assistant. The manager runs at tier 2: it can coordinate and propose, but a human approves a deploy or a passenger alert.
+- Voting: five workers. 5-0 is strong, 4-1 is review, 3-2 or split is escalate, an official contradiction blocks. The red team challenges but does not vote.
+- Autonomy: tier 2 now (coordinate and propose). Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.
+- Manager model: strongest deterministic reasoning model, temperature 0, structured JSON and tool use. It runs the schedule and proposes; it does not vote.
+- Red-team model: a different model family from the workers and manager, independent context, higher temperature, no access to the manager's conclusion before it forms its own. It challenges; it does not vote.
 
 ## Workloads by concept
-- **XieFlight** (active): flight-reader → flight-reader-1, official-check → flight-consistency-2.
-- **XieCamera** (active): camera-registry → camera-1.
+- **XieFlight** (active): flight-reader → flight-evidence-1, official-check → official-board-2, flight-timeline → timeline-3.
+- **XieCamera** (active): camera-registry → camera-4.
 - **XieScan** (planned): no active workload yet.
 - **XieSea** (planned): no active workload yet.
 - **Hazards** (planned): no active workload yet.
-- **Second brain** (active): no active workload yet.
+- **Second brain** (active): memory-keeper → memory-5.
 
 ## Schedule
 - 1. `job-flight-reader` → xieflight/flight-reader (flight_reader).
 - 2. `job-official-check` → xieflight/official-check (flight_consistency).
-- 3. `job-camera-registry` → xiecamera/camera-registry (camera).
-- 4. `job-memory-keeper` → second-brain/memory-keeper (memory).
-- 5. `job-camera-sample` → xiecamera/camera-sample (camera).
-- 6. `job-alert-writer` → xieflight/alert-writer (none).
+- 3. `job-flight-timeline` → xieflight/flight-timeline (flight_timeline).
+- 4. `job-camera-registry` → xiecamera/camera-registry (camera).
+- 5. `job-memory-keeper` → second-brain/memory-keeper (memory).
+- 6. `job-red-team` → xieflight/red-team (red_team).
+- 7. `job-camera-sample` → xiecamera/camera-sample (camera).
+- 8. `job-alert-writer` → xieflight/alert-writer (none).
 
 The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.
 
@@ -58,6 +63,7 @@ The scheduler runs the list in order. After each job it looks at the next pendin
 - **One camera agent, two XieFlight agents** (2026-12-15): The owner set the split: one AI owns the camera section, two AIs own XieFlight. The assistant is the supervisor for now. data/ai-workforce.json records the three owners and their scopes. scripts/ai_workforce.py checks each owner and writes data/ai-workforce-report.json. Autonomy is tier 1 (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 until it is earned.
 - **Separate workloads for each concept** (2026-12-15): The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.
 - **After one job, check the schedule and do the next** (2026-12-15): The owner added a scheduler rule: when an agent finishes a job in a workload, it must check the schedule automatically and do the next job in the list. data/ai-schedule.json is the ordered list. scripts/ai_workforce.py runs the list, assigns the next job to a free agent with the right skill, records the result and keeps going. In the latest run the team finished the flight reader, official check and camera registry jobs, then picked up the memory-keeper and camera-sample jobs without a new instruction. The alert-writer job stays manual until a human approves a passenger message.
+- **Five workers, one manager, one red team** (2026-12-15): The owner chose five voting workers, one separate manager and one separate red-team challenger. The five workers are Flight Evidence, Official Board, Timeline, Camera Watch and Memory Keeper. The manager is tier 2: it runs the schedule, collects the votes and proposes a decision, but it does not vote and cannot send alone. The red team challenges the result and does not vote. Vote rules: 5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks. For the two separate AIs, the manager should be the strongest deterministic reasoning model with structured output and a different model family from the red team; the red team should be a different vendor/model family, higher temperature, independent context and no access to the manager's conclusion before it forms its own. Do not make the red team a voter.
 
 ## Open items
 - Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.

@@ -21,7 +21,7 @@
       "name": "XieSea"
     },
     {
-      "meaning": "AI agents that read, test, verify and write. One agent owns cameras; two own XieFlight. The supervisor keeps control until tier 3 is proven.",
+      "meaning": "Five voting workers, one tier-2 manager and one separate red team. The manager proposes; a human approves the send until tier 3 is proven.",
       "name": "XIE AI layer"
     },
     {
@@ -35,13 +35,13 @@
   ],
   "counts": {
     "brand": 8,
-    "facts": 23,
-    "journal": 10,
+    "facts": 24,
+    "journal": 11,
     "lessons": 20,
     "notes": 42,
     "pages": 27,
     "sources": 12,
-    "team": 6,
+    "team": 7,
     "tools": 22
   },
   "facts": [
@@ -148,6 +148,12 @@
       "topic": "Second brain"
     },
     {
+      "id": "fact:board-count",
+      "source": "data/airport-status.json",
+      "statement": "The official board has 893 departure rows across 12 airports.",
+      "topic": "Data"
+    },
+    {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
       "statement": "The airport view has 811 board rows, 277 airborne contacts and 70 aircraft on the ground.",
@@ -174,17 +180,17 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 3 agents across 6 concepts; 3 of 3 active workloads pass. The schedule has 6 jobs and the team picked up 2 after finishing an earlier job.",
+      "statement": "The workforce has 7 agents across 6 concepts; 5 of 5 active workloads pass. The schedule has 8 jobs and the team picked up 2 after finishing an earlier job.",
       "topic": "AI team"
     },
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 657 of 657 checks with 0 open issues.",
+      "statement": "The last AI test run passed 663 of 663 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:27:48Z",
+  "generated_utc": "2026-12-15T08:47:36Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -339,18 +345,24 @@
       ],
       "text": "The owner added a scheduler rule: when an agent finishes a job in a workload, it must check the schedule automatically and do the next job in the list. data/ai-schedule.json is the ordered list. scripts/ai_workforce.py runs the list, assigns the next job to a free agent with the right skill, records the result and keeps going. In the latest run the team finished the flight reader, official check and camera registry jobs, then picked up the memory-keeper and camera-sample jobs without a new instruction. The alert-writer job stays manual until a human approves a passenger message.",
       "title": "After one job, check the schedule and do the next"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-five-workers-manager-red-team",
+      "source": "owner instruction, 2026-12-15",
+      "tags": [
+        "ai-team",
+        "voting",
+        "manager",
+        "red-team",
+        "tier-2",
+        "owner-instruction"
+      ],
+      "text": "The owner chose five voting workers, one separate manager and one separate red-team challenger. The five workers are Flight Evidence, Official Board, Timeline, Camera Watch and Memory Keeper. The manager is tier 2: it runs the schedule, collects the votes and proposes a decision, but it does not vote and cannot send alone. The red team challenges the result and does not vote. Vote rules: 5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks. For the two separate AIs, the manager should be the strongest deterministic reasoning model with structured output and a different model family from the red team; the red team should be a different vendor/model family, higher temperature, independent context and no access to the manager's conclusion before it forms its own. Do not make the red team a voter.",
+      "title": "Five workers, one manager, one red team"
     }
   ],
   "lessons": [
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:8da736954a",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "summary says 876 board rows but the board has 0"
-    },
     {
       "area": "airport-traffic",
       "id": "lesson:consistency:bb779c1d52",
@@ -521,12 +533,21 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "summary says 875 board rows but the board has 893"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:db341078c5",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "the autonomy tier is not 1 now and 3 target"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:3eb3652eca",
+      "id": "note:bcb55729ce",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -535,16 +556,16 @@
       "title": "Agents"
     },
     {
-      "id": "note:e5810125ec",
+      "id": "note:ff67cb5ed5",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
       ],
-      "text": "This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:\n\n- **XieCast** \u2014 the public, evidence-first data site: weather, flight, hazards, crypto, NFTs, pedigrees.\n- **XieFlight** \u2014 flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.\n- **XieScan** \u2014 wallet and transaction reader across public chains, no account, no middleman.\n- **XieSea** \u2014 multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.\n- **XIE AI layer** \u2014 agents that read, test, verify and write. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.\n- **Deception and security** \u2014 deception hardening and decoy cells. The owner's target is 100 decoy cells.\n- **Second brain** \u2014 the shared memory for the owner",
+      "text": "This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:\n\n- **XieCast** \u2014 the public, evidence-first data site: weather, flight, hazards, crypto, NFTs, pedigrees.\n- **XieFlight** \u2014 flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.\n- **XieScan** \u2014 wallet and transaction reader across public chains, no account, no middleman.\n- **XieSea** \u2014 multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.\n- **XIE AI layer** \u2014 five voting workers, one tier-2 manager and one separate red team. The manager and red team do not vote.\n- **Deception and security** \u2014 deception hardening and decoy cells. The owner's target is 100 decoy cells.\n- **Second brain** \u2014 the shared memory for the owner and the AI team: facts,",
       "title": "START HERE \u2014 XIE memory and plan (read before any change)"
     },
     {
-      "id": "note:0fed7c5914",
+      "id": "note:8a30ba4453",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -553,7 +574,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:b3a455bfb2",
+      "id": "note:eae7e10cd7",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -562,7 +583,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:33bf1a242e",
+      "id": "note:edf8a577ac",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -571,7 +592,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:b32007bfe7",
+      "id": "note:9ff2db03ab",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -580,7 +601,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:50abb64927",
+      "id": "note:6c70d3cdbe",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -589,7 +610,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:ea881912f2",
+      "id": "note:3f4655fcd0",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -598,7 +619,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3a9bcca9fb",
+      "id": "note:3fdcb7257c",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -607,7 +628,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:597459e797",
+      "id": "note:714b608037",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -616,7 +637,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:38cedfaf22",
+      "id": "note:b749b8a39f",
       "source": "README.md",
       "tags": [
         "README"
@@ -625,7 +646,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:ec0c8e074b",
+      "id": "note:aab3f7f774",
       "source": "README.md",
       "tags": [
         "README"
@@ -634,7 +655,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:2cddc628bb",
+      "id": "note:f9ca16fe5e",
       "source": "README.md",
       "tags": [
         "README"
@@ -643,7 +664,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:29dbce09da",
+      "id": "note:a44bd96a9d",
       "source": "README.md",
       "tags": [
         "README"
@@ -652,7 +673,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:65547da6ae",
+      "id": "note:c4f866d009",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -662,7 +683,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:a6e3841d06",
+      "id": "note:30595c855c",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -672,7 +693,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:66de1b88f0",
+      "id": "note:0d5affef0e",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -682,7 +703,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:ca866e6b18",
+      "id": "note:3a1aa7108d",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -692,7 +713,7 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:c5476d0823",
+      "id": "note:937db923c9",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -703,7 +724,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:b3af1879ae",
+      "id": "note:d5adcdfd98",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -714,7 +735,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:e32252f29e",
+      "id": "note:1f4be25f17",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -725,7 +746,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:333ed07759",
+      "id": "note:bd02058667",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -736,7 +757,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:9d62d226f3",
+      "id": "note:2d310cd229",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -747,7 +768,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:9830f4b5e6",
+      "id": "note:2afbee22b2",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -758,7 +779,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:a0dbcc2665",
+      "id": "note:82e0d6ebbe",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -769,7 +790,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1a32d14751",
+      "id": "note:1e490dc8db",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -780,7 +801,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:116001c089",
+      "id": "note:e95cfce989",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -791,7 +812,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:8725d5dd1a",
+      "id": "note:1b1c1a02b0",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -802,7 +823,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:a876e2e452",
+      "id": "note:69f2167f79",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -813,7 +834,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:573e27a865",
+      "id": "note:f032e61824",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -824,7 +845,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:5db6a92e7a",
+      "id": "note:de7b7dc985",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -835,7 +856,7 @@
       "title": "Output"
     },
     {
-      "id": "note:34550d306b",
+      "id": "note:10177e9b35",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -846,7 +867,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:c8c7e5c1f3",
+      "id": "note:85395e019e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -857,7 +878,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:6f0363f85c",
+      "id": "note:daf86b35c8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -868,7 +889,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:3c4e2d796f",
+      "id": "note:e4028d2edf",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -879,7 +900,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:719bec557b",
+      "id": "note:10a314253b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -890,7 +911,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:b66578b18c",
+      "id": "note:59d4cb029d",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -901,7 +922,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:de3fb0ad4f",
+      "id": "note:f453fe6e1f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -912,18 +933,18 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:3459dadef8",
+      "id": "note:2b5b127dd8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
         "DISRUPTION",
         "ALERTS"
       ],
-      "text": "Each concept has its own workload list in `data/ai-concepts.json`. The three active agents are a shared pool and can be switched between workloads:\n\n- Camera Watch owns the camera registry workload.\n- XieFlight Reader owns the flight reader workload.\n- XieFlight Consistency owns the official-check workload.\n\n`python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.",
+      "text": "Each concept has its own workload list in `data/ai-concepts.json`. Five workers vote:\n\n- Flight Evidence owns the flight reader workload.\n- Official Board owns the official-check workload.\n- Timeline owns the first-seen comparison.\n- Camera Watch owns the camera registry.\n- Memory Keeper owns the second-brain brief and journal.\n\nThe Manager is separate at tier 2. It collects the five votes, runs the rule and proposes a decision. It does not vote and cannot send alone. The Red Team is separate. It challenges the result but does not vote.\n\nVoting rules: 5-0 is strong, 4-1 is review, 3-2 or split is escalate, and an official contradiction blocks. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job a",
       "title": "AI workload design"
     },
     {
-      "id": "note:f15507bb60",
+      "id": "note:4536b6dee5",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -934,7 +955,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:68aecc4f7b",
+      "id": "note:6cf2d2277f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -945,7 +966,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:63c191d41a",
+      "id": "note:f47ab788ae",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -964,7 +985,7 @@
       ],
       "id": "page:60b1937947",
       "path": "ai-tests.html",
-      "purpose": "Camera Watch owns the camera section. XieFlight Reader and XieFlight Consistency own the flight pages and the official check. The shared lanes read, compare and remember. The checks are deterministic and do not invent facts. The supervisor keeps control now; tier 3 at 99.9% reliability is the target",
+      "purpose": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. The checks are deterministic and do not invent facts. A human approves any deploy or passenger alert; tier 3 at 99.9% reliability is the target, not a claim.",
       "title": "AI test team \u00b7 XieCast"
     },
     {
@@ -1271,34 +1292,46 @@
   ],
   "team": [
     {
-      "job": "Owns the camera section: registry, observations, terms and honest limits.",
+      "job": "Reads the XieFlight pages, alert list and aircraft evidence.",
+      "name": "Flight Evidence",
+      "role": "worker",
+      "status": "active"
+    },
+    {
+      "job": "Matches every possible disruption to the official airport board.",
+      "name": "Official Board",
+      "role": "worker",
+      "status": "active"
+    },
+    {
+      "job": "Compares our first-seen time with the official first-seen time.",
+      "name": "Timeline",
+      "role": "worker",
+      "status": "active"
+    },
+    {
+      "job": "Owns the camera registry, observations, terms and honest limits.",
       "name": "Camera Watch",
+      "role": "worker",
       "status": "active"
     },
     {
-      "job": "Owns the XieFlight pages, the alert list and the evidence files.",
-      "name": "XieFlight Reader",
+      "job": "Keeps the brief, journal and lessons current.",
+      "name": "Memory Keeper",
+      "role": "worker",
       "status": "active"
     },
     {
-      "job": "Matches every possible disruption to the official airport board and keeps unverified alerts unverified.",
-      "name": "XieFlight Consistency",
+      "job": "Runs the process at tier 2, collects the five votes and proposes a decision. Does not vote or send alone.",
+      "name": "Manager",
+      "role": "manager",
       "status": "active"
     },
     {
-      "job": "Goes deeper into official airline and airport sources before a claim is published.",
-      "name": "Verifier",
-      "status": "planned"
-    },
-    {
-      "job": "Turns a verified fact into a short passenger message.",
-      "name": "Writer",
-      "status": "planned"
-    },
-    {
-      "job": "Records what was sent, when, and from which source.",
-      "name": "Auditor",
-      "status": "planned"
+      "job": "Challenges the result before the manager decides. Does not vote.",
+      "name": "Red Team",
+      "role": "red_team",
+      "status": "active"
     }
   ],
   "tools": [

@@ -48,8 +48,8 @@
     <a href="hazards.html">Hazards</a>
   </nav>
   <div class="eyebrow">XieCast test team</div>
-  <h1>One camera agent. Two XieFlight agents.</h1>
-  <p>Camera Watch owns the camera section. XieFlight Reader and XieFlight Consistency own the flight pages and the official check. The shared lanes read, compare and remember. The checks are deterministic and do not invent facts. The supervisor keeps control now; tier 3 at 99.9% reliability is the target, not a claim.</p>
+  <h1>Five workers. One manager. One red team.</h1>
+  <p>Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. The checks are deterministic and do not invent facts. A human approves any deploy or passenger alert; tier 3 at 99.9% reliability is the target, not a claim.</p>
 
   <div class="cards">
     <div class="card"><span>Checks</span><strong id="checks">—</strong></div>
@@ -68,6 +68,9 @@
 
   <h2>Automatic schedule</h2>
   <div id="schedule" class="empty">Loading the job list…</div>
+
+  <h2>Vote and manager</h2>
+  <div id="vote" class="empty">Loading the vote…</div>
 
   <h2>The shared test lanes</h2>
   <div id="lanes" class="empty">Loading the last run…</div>
@@ -99,6 +102,9 @@
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
+  function tone(status) {
+    return status === "pass" ? "good" : status === "fail" ? "bad" : (status === "challenge" || status === "review" || status === "manual") ? "warn" : "muted";
+  }
   function table(headers, rows) {
     var html = "<table><thead><tr>";
     headers.forEach(function (h) { html += "<th>" + esc(h) + "</th>"; });
@@ -123,23 +129,34 @@
       if (!host) return;
       var a = data.autonomy || {};
       var rows = (data.agents || []).map(function (agent) {
-        return [esc(agent.name), esc(agent.preferred || "—"), "<span class=\"" + (agent.status === "pass" ? "good" : "bad") + "\">" + esc(agent.status) + "</span>", "<span class=\"num\">" + esc(agent.checks) + "</span>", "<span class=\"num " + (agent.failed ? "bad" : "muted") + "\">" + esc(agent.failed) + "</span>", "Tier " + esc(agent.tier)];
+        return [esc(agent.name), esc(agent.role), esc(agent.preferred || "—"), "<span class=\"" + tone(agent.status) + "\">" + esc(agent.status) + "</span>", "<span class=\"num\">" + esc(agent.checks) + "</span>", "<span class=\"num " + (agent.failed ? "bad" : "muted") + "\">" + esc(agent.failed) + "</span>", "Tier " + esc(agent.tier)];
       });
-      host.outerHTML = table(["Agent", "Home", "Status", "Checks", "Failed", "Autonomy"], rows) +
+      host.outerHTML = table(["Agent", "Role", "Home", "Status", "Checks", "Failed", "Autonomy"], rows) +
         "<p class=\"note\">" + esc(data.mode) + " · supervisor: " + esc(data.supervisor) + " · current tier " + esc(a.current_tier) + " → target tier " + esc(a.target_tier) + " at " + esc((Number(a.target_reliability) * 100).toFixed(1)) + "% reliability. " + esc(a.reason) + "</p>";
       var names = {};
       (data.agents || []).forEach(function (agent) { names[agent.id] = agent.name; });
       var workRows = [];
       (data.concepts || []).forEach(function (concept) {
         (concept.workloads || []).forEach(function (w) {
-          workRows.push([esc(concept.name) + " <span class=\"muted\">[" + esc(concept.status) + "]</span>", esc(w.name), esc(names[w.assigned_to] || "unassigned"), "<span class=\"" + (w.status === "pass" ? "good" : w.status === "fail" ? "bad" : "muted") + "\">" + esc(w.status) + "</span>", "<span class=\"num\">" + esc(w.checks) + "</span>"]);
+          workRows.push([esc(concept.name) + " <span class=\"muted\">[" + esc(concept.status) + "]</span>", esc(w.name), esc(names[w.assigned_to] || "unassigned"), "<span class=\"" + tone(w.status) + "\">" + esc(w.status) + "</span>", "<span class=\"num\">" + esc(w.checks) + "</span>"]);
         });
       });
       var wl = document.getElementById("workloads");
       if (wl) wl.outerHTML = table(["Concept", "Workload", "Owner", "Status", "Checks"], workRows) +
         "<p class=\"note\">Switch an owner with <code>python3 scripts/ai_workforce.py --assign AGENT CONCEPT/WORKLOAD</code>. The supervisor approves any deploy.</p>";
+      var vote = data.vote || {};
+      var voteRows = (vote.votes || []).map(function (v) {
+        return [esc(v.name), esc(v.job || "—"), "<span class=\"" + (v.vote === "yes" ? "good" : v.vote === "no" ? "bad" : "muted") + "\">" + esc(v.vote) + "</span>"];
+      });
+      var voteHost = document.getElementById("vote");
+      if (voteHost) voteHost.outerHTML = table(["Worker", "Job", "Vote"], voteRows) +
+        "<p class=\"note\"><strong>Result " + esc(vote.result || "—") + "</strong> · rule " + esc(vote.rule || "—") +
+        " · red team " + esc(vote.red_team || "—") + " · manager tier " + esc(vote.manager_tier || "—") +
+        " · decision " + esc(vote.decision || "—") + ". " + esc(vote.reason || "") +
+        " Human approval required: " + (vote.manager_review_required ? "yes" : "no") + ". Autonomous send: " + (vote.autonomous_send ? "yes" : "no") + ".</p>";
+
       var scheduleRows = (data.schedule || []).map(function (job) {
-        return [esc(job.order), esc(job.id), esc(job.concept) + "/" + esc(job.workload), esc(names[job.assigned_to] || "unassigned"), "<span class=\"" + (job.status === "pass" ? "good" : job.status === "fail" ? "bad" : "muted") + "\">" + esc(job.status) + "</span>", "<span class=\"num\">" + esc(job.checks) + "</span>", esc(job.next_job || "end")];
+        return [esc(job.order), esc(job.id), esc(job.concept) + "/" + esc(job.workload), esc(names[job.assigned_to] || "unassigned"), "<span class=\"" + tone(job.status) + "\">" + esc(job.status) + "</span>", "<span class=\"num\">" + esc(job.checks) + "</span>", esc(job.next_job || "end")];
       });
       var sch = document.getElementById("schedule");
       if (sch) sch.outerHTML = table(["Order", "Job", "Concept/Workload", "Owner", "Status", "Checks", "Next job"], scheduleRows) +
