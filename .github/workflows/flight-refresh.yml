@@ -11,6 +11,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +36,9 @@ jobs:
       - name: Group airports and sky
         run: python3 scripts/build_airport_traffic.py
       - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
         run: |
           git config user.name "XieCast flight bot"
           git config user.email "hello@xiecast.com"

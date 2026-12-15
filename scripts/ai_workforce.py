@@ -22,6 +22,7 @@ CONCEPTS = DATA / "ai-concepts.json"
 WORKFORCE = DATA / "ai-workforce.json"
 SCHEDULE = DATA / "ai-schedule.json"
 OUT = DATA / "ai-workforce-report.json"
+HISTORY = DATA / "ai-workforce-history.json"
 STALE = 3600
 
 
@@ -272,7 +273,9 @@ def red_team_ai_review(vote, jobs, workforce):
     if result.get("status") != "ok":
         return {"status": result.get("status"), "provider": result.get("provider"), "model": result.get("model"), "message": result.get("message", "")}
     data = result.get("json") or {}
-    challenge = bool(data.get("challenge"))
+    if not isinstance(data.get("challenge"), bool):
+        return {"status": "invalid", "provider": result.get("provider"), "model": result.get("model"), "message": "The red-team model returned no boolean challenge."}
+    challenge = data["challenge"]
     guardrail = ""
     if challenge and vote.get("decision") == "propose_publish":
         vote["decision"] = "review"
@@ -305,6 +308,8 @@ def manager_ai_review(vote, jobs, workforce):
         return {"status": result.get("status"), "provider": result.get("provider"), "model": result.get("model"), "message": result.get("message", "")}
     data = result.get("json") or {}
     recommended = data.get("decision")
+    if recommended not in DECISION_RANK:
+        return {"status": "invalid", "provider": result.get("provider"), "model": result.get("model"), "recommended_decision": recommended, "message": "The manager model returned no valid decision."}
     guardrail = ""
     if recommended in DECISION_RANK:
         if DECISION_RANK[recommended] > DECISION_RANK.get(vote.get("decision"), 0):
@@ -378,6 +383,36 @@ def build_vote(jobs, workforce):
         "manager_review_required": True,
         "autonomous_send": False,
     }
+
+
+def append_history(payload):
+    try:
+        history = json.loads(HISTORY.read_text())
+        if not isinstance(history, list):
+            history = []
+    except (OSError, ValueError):
+        history = []
+    manager = payload.get("ai", {}).get("manager", {})
+    red_team = payload.get("ai", {}).get("red_team", {})
+    entry = {
+        "generated_utc": payload.get("generated_utc"),
+        "local_team": payload.get("local_team", False),
+        "decision": payload.get("vote", {}).get("decision"),
+        "manager_status": manager.get("status"),
+        "red_team_status": red_team.get("status"),
+        "manager_model": manager.get("model") or "rules_only",
+        "red_team_model": red_team.get("model") or "rules_only",
+        "manager_guardrail": manager.get("guardrail", ""),
+        "red_team_guardrail": red_team.get("guardrail", ""),
+        "workers_passing": payload.get("summary", {}).get("passing"),
+        "checks": payload.get("summary", {}).get("checks"),
+        "failed": payload.get("summary", {}).get("failed"),
+    }
+    if history and history[0].get("generated_utc") == entry["generated_utc"]:
+        history[0] = entry
+    else:
+        history.insert(0, entry)
+    HISTORY.write_text(json.dumps(history[:50], indent=2) + "\n")
 
 
 def run(concepts, workforce, schedule, only_concept=None, local_team=False):
@@ -530,6 +565,7 @@ def run(concepts, workforce, schedule, only_concept=None, local_team=False):
     payload = {
         "generated_utc": iso(now()),
         "mode": workforce.get("mode", "supervised"),
+        "local_team": bool(local_team),
         "supervisor": workforce.get("supervisor"),
         "rule": workforce.get("rule"),
         "model_policy": workforce.get("model_policy", {}),
@@ -569,6 +605,7 @@ def run(concepts, workforce, schedule, only_concept=None, local_team=False):
         "ai": {"manager": manager_ai, "red_team": red_ai},
     }
     OUT.write_text(json.dumps(payload, indent=2) + "\n")
+    append_history(payload)
     print(f"wrote {OUT.relative_to(ROOT)}: {active_passed}/{active_total} worker jobs passing, {picked_up} next jobs picked up, {challenges} challenges, vote {vote['result']} -> {vote['decision']} (manager {manager_ai.get('status')}, red team {red_ai.get('status')})")
     return 0
 

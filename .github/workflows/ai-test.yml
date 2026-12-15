@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Flight refresh"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -14,7 +17,9 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,10 +43,13 @@ jobs:
       - name: Rebuild the second brain with this run's lessons
         run: python3 scripts/build_second_brain.py
       - name: Commit the report and memory
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
         run: |
           git config user.name "XieCast test bot"
           git config user.email "hello@xiecast.com"
-          git add data/ai-test-report.json data/ai-test-memory.json data/second-brain.json data/second-brain-brief.md data/ai-workforce.json data/ai-concepts.json data/ai-schedule.json data/ai-workforce-report.json
+          git add data/ai-test-report.json data/ai-test-memory.json data/second-brain.json data/second-brain-brief.md data/ai-workforce.json data/ai-concepts.json data/ai-schedule.json data/ai-workforce-report.json data/ai-workforce-history.json
           if git diff --cached --quiet; then
             echo "No change"
           else

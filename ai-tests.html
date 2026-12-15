@@ -75,6 +75,12 @@
   <h2>Local model weights</h2>
   <div id="local-models" class="empty">Loading local model check…</div>
 
+  <h2>Model run history</h2>
+  <div id="model-history" class="empty">Loading model runs…</div>
+
+  <h2>Automatic refresh health</h2>
+  <div id="refresh-health" class="empty">Loading refresh times…</div>
+
   <h2>The shared test lanes</h2>
   <div id="lanes" class="empty">Loading the last run…</div>
 
@@ -200,6 +206,59 @@
       var host = document.getElementById("local-models");
       if (host) host.textContent = "Local model check unavailable: " + err.message;
     });
+
+  fetch("data/ai-workforce-history.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var host = document.getElementById("model-history");
+      if (!host) return;
+      var rows = (data || []).slice(0, 10).map(function (run) {
+        return [esc(run.generated_utc), esc(run.decision), esc(run.manager_status), esc(run.red_team_status),
+          esc(run.manager_model), esc(run.red_team_model), run.local_team ? "local CPU" : "CI"];
+      });
+      host.outerHTML = rows.length ? table(["Run time", "Decision", "Manager", "Red team", "Manager model", "Red team model", "Where"], rows) +
+        "<p class=\"note\">Each row is one team run. A rules_only row means no model was configured for that role.</p>" :
+        "<div class=\"empty\">No model runs yet.</div>";
+    })
+    .catch(function (err) {
+      var host = document.getElementById("model-history");
+      if (host) host.textContent = "Model run history unavailable: " + err.message;
+    });
+
+  var refreshSources = [
+    {name: "Flight snapshot", url: "data/flights-uk.json", limit: 3600},
+    {name: "Flight alerts", url: "data/flight-alerts.json", limit: 3600},
+    {name: "Official flight checks", url: "data/flight-verifications.json", limit: 3600},
+    {name: "Camera observations", url: "data/camera-observations.json", limit: 21600},
+    {name: "Space snapshot", url: "data/comets.json", limit: 3600}
+  ];
+  function ageText(iso) {
+    var stamp = Date.parse(iso);
+    if (!stamp) return "no timestamp";
+    var minutes = Math.max(0, Math.round((Date.now() - stamp) / 60000));
+    if (minutes < 60) return minutes + " min ago";
+    var hours = Math.round(minutes / 60);
+    if (hours < 48) return hours + " h ago";
+    return Math.round(hours / 24) + " d ago";
+  }
+  Promise.all(refreshSources.map(function (source) {
+    return fetch(source.url + "?t=" + Date.now(), {cache: "no-store"})
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { return {name: source.name, at: data.generated_utc, limit: source.limit}; })
+      .catch(function () { return {name: source.name, at: null, limit: source.limit}; });
+  })).then(function (items) {
+    var host = document.getElementById("refresh-health");
+    if (!host) return;
+    var rows = items.map(function (item) {
+      var stamp = Date.parse(item.at);
+      var age = stamp ? Math.max(0, Math.round((Date.now() - stamp) / 1000)) : null;
+      var fresh = age != null && age <= item.limit;
+      return [esc(item.name), esc(item.at || "—"), esc(ageText(item.at)),
+        "<span class=\"" + (fresh ? "good" : "bad") + "\">" + (fresh ? "fresh" : "stale") + "</span>"];
+    });
+    host.outerHTML = table(["Source", "Last generated", "Age", "Status"], rows) +
+      "<p class=\"note\">Automatic schedules: flight every 5 minutes, camera every 6 hours, space every 30 minutes. The AI team runs after every successful flight refresh, plus a 30-minute fallback. A red row means the refresh has not run or has failed.</p>";
+  });
 
   fetch("data/ai-test-report.json?t=" + Date.now(), {cache:"no-store"})
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })

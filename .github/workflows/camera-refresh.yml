@@ -11,6 +11,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +24,9 @@ jobs:
       - name: Measure a rotating sample
         run: python3 scripts/camera_watch.py 60
       - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
         run: |
           git config user.name "XieCast camera bot"
           git config user.email "hello@xiecast.com"
