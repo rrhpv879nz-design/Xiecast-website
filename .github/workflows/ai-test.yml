@@ -61,6 +61,11 @@ jobs:
             done
             exit 1
           fi
+      - name: Queue the data refreshes that are due
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/dispatch_due_refreshes.py
       - name: Hold the five-minute cadence
         if: always()
         timeout-minutes: 4
