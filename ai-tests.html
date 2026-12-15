@@ -48,8 +48,8 @@
     <a href="hazards.html">Hazards</a>
   </nav>
   <div class="eyebrow">XieCast test team</div>
-  <h1>Three test lanes that read, check and remember</h1>
-  <p>The team reads every local page and the flight data, checks that the numbers agree, then compares the result with the previous run. New problems are separated from known problems and fixed problems. The checks are deterministic and do not invent facts. Three lanes are active now; the six-agent plan is in the <a href="second-brain.html">second brain</a>.</p>
+  <h1>One camera agent. Two XieFlight agents.</h1>
+  <p>Camera Watch owns the camera section. XieFlight Reader and XieFlight Consistency own the flight pages and the official check. The shared lanes read, compare and remember. The checks are deterministic and do not invent facts. The supervisor keeps control now; tier 3 at 99.9% reliability is the target, not a claim.</p>
 
   <div class="cards">
     <div class="card"><span>Checks</span><strong id="checks">—</strong></div>
@@ -60,7 +60,10 @@
     <div class="card"><span>Resolved</span><strong id="resolved">—</strong></div>
   </div>
 
-  <h2>The three lanes</h2>
+  <h2>Who owns what</h2>
+  <div id="workforce" class="empty">Loading the three agents…</div>
+
+  <h2>The shared test lanes</h2>
   <div id="lanes" class="empty">Loading the last run…</div>
 
   <h2>Open issues</h2>
@@ -107,6 +110,23 @@
       return [esc(i.lane), "<span class=\"" + (i.severity === "high" ? "bad" : i.severity === "medium" ? "warn" : "muted") + "\">" + esc(i.severity) + "</span>", esc(i.area), esc(i.message)];
     }));
   }
+  fetch("data/ai-workforce-report.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var host = document.getElementById("workforce");
+      if (!host) return;
+      var a = data.autonomy || {};
+      var rows = (data.agents || []).map(function (agent) {
+        return [esc(agent.name), esc(agent.scope), "<span class=\"" + (agent.status === "pass" ? "good" : "bad") + "\">" + esc(agent.status) + "</span>", "<span class=\"num\">" + esc(agent.checks) + "</span>", "<span class=\"num " + (agent.failed ? "bad" : "muted") + "\">" + esc(agent.failed) + "</span>", "Tier " + esc(agent.tier)];
+      });
+      host.outerHTML = table(["Agent", "Scope", "Status", "Checks", "Failed", "Autonomy"], rows) +
+        "<p class=\"note\">" + esc(data.mode) + " · supervisor: " + esc(data.supervisor) + " · current tier " + esc(a.current_tier) + " → target tier " + esc(a.target_tier) + " at " + esc((Number(a.target_reliability) * 100).toFixed(1)) + "% reliability. " + esc(a.reason) + "</p>";
+    })
+    .catch(function (err) {
+      var host = document.getElementById("workforce");
+      if (host) host.textContent = "Could not load the workforce report: " + err.message;
+    });
+
   fetch("data/ai-test-report.json?t=" + Date.now(), {cache:"no-store"})
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {

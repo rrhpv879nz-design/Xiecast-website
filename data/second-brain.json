@@ -21,7 +21,7 @@
       "name": "XieSea"
     },
     {
-      "meaning": "AI agents that read, test, verify and write. The three-lane test team is the first working slice.",
+      "meaning": "AI agents that read, test, verify and write. One agent owns cameras; two own XieFlight. The supervisor keeps control until tier 3 is proven.",
       "name": "XIE AI layer"
     },
     {
@@ -36,13 +36,13 @@
   "counts": {
     "brand": 8,
     "facts": 23,
-    "journal": 7,
+    "journal": 8,
     "lessons": 20,
     "notes": 41,
     "pages": 27,
     "sources": 12,
     "team": 6,
-    "tools": 21
+    "tools": 22
   },
   "facts": [
     {
@@ -180,11 +180,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 649 of 649 checks with 0 open issues.",
+      "statement": "The last AI test run passed 653 of 653 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:20:11Z",
+  "generated_utc": "2026-12-15T08:22:09Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -295,6 +295,21 @@
       ],
       "text": "The owner corrected another drift: the active product is XieFlight, not the camera page. The next step is the official check for every possible ADS-B disruption. scripts/verify_flight_alerts.py now matches each alert to the connected official airport board, writes data/flight-verifications.json, and flight-alerts.html shows the aircraft evidence beside the official status. An alert with no board match stays unverified. A cancellation claim needs the official cancelled status and the source URL. The three test lanes now cover this file, and the flight refresh workflow runs the check every five minutes.",
       "title": "Back to XieFlight: official check first"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-workforce-split",
+      "source": "owner instruction, 2026-12-15",
+      "tags": [
+        "ai-team",
+        "workforce",
+        "xieflight",
+        "cameras",
+        "autonomy",
+        "owner-instruction"
+      ],
+      "text": "The owner set the split: one AI owns the camera section, two AIs own XieFlight. The assistant is the supervisor for now. data/ai-workforce.json records the three owners and their scopes. scripts/ai_workforce.py checks each owner and writes data/ai-workforce-report.json. Autonomy is tier 1 (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 until it is earned.",
+      "title": "One camera agent, two XieFlight agents"
     }
   ],
   "lessons": [
@@ -496,7 +511,7 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:\n\n- **XieCast** \u2014 the public, evidence-first data site: weather, flight, hazards, crypto, NFTs, pedigrees.\n- **XieFlight** \u2014 flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.\n- **XieScan** \u2014 wallet and transaction reader across public chains, no account, no middleman.\n- **XieSea** \u2014 multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.\n- **XIE AI layer** \u2014 agents that read, test, verify and write. Three test lanes are active now; six agents are the target.\n- **Deception and security** \u2014 deception hardening and decoy cells. The owner's target is 100 decoy cells.\n- **Second brain** \u2014 the shared memory for the owner and the AI team: facts, pa",
+      "text": "This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:\n\n- **XieCast** \u2014 the public, evidence-first data site: weather, flight, hazards, crypto, NFTs, pedigrees.\n- **XieFlight** \u2014 flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.\n- **XieScan** \u2014 wallet and transaction reader across public chains, no account, no middleman.\n- **XieSea** \u2014 multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.\n- **XIE AI layer** \u2014 agents that read, test, verify and write. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.\n- **Deception and security** \u2014 deception hardening and decoy cells. The owner's target is 100 decoy cells.\n- **Second brain** \u2014 the shared memory for the owner",
       "title": "START HERE \u2014 XIE memory and plan (read before any change)"
     },
     {
@@ -904,11 +919,12 @@
   "pages": [
     {
       "data": [
-        "data/ai-test-report.json"
+        "data/ai-test-report.json",
+        "data/ai-workforce-report.json"
       ],
       "id": "page:60b1937947",
       "path": "ai-tests.html",
-      "purpose": "The team reads every local page and the flight data, checks that the numbers agree, then compares the result with the previous run. New problems are separated from known problems and fixed problems. The checks are deterministic and do not invent facts. Three lanes are active now; the six-agent plan ",
+      "purpose": "Camera Watch owns the camera section. XieFlight Reader and XieFlight Consistency own the flight pages and the official check. The shared lanes read, compare and remember. The checks are deterministic and do not invent facts. The supervisor keeps control now; tier 3 at 99.9% reliability is the target",
       "title": "AI test team \u00b7 XieCast"
     },
     {
@@ -1215,22 +1231,22 @@
   ],
   "team": [
     {
-      "job": "Opens every local page and checks the title, language, assets and required data.",
-      "name": "Reader",
+      "job": "Owns the camera section: registry, observations, terms and honest limits.",
+      "name": "Camera Watch",
       "status": "active"
     },
     {
-      "job": "Checks that the board, airborne list, forecast and airport view agree.",
-      "name": "Consistency",
+      "job": "Owns the XieFlight pages, the alert list and the evidence files.",
+      "name": "XieFlight Reader",
       "status": "active"
     },
     {
-      "job": "Compares each run with the previous run and records new, known and fixed issues.",
-      "name": "Learner",
+      "job": "Matches every possible disruption to the official airport board and keeps unverified alerts unverified.",
+      "name": "XieFlight Consistency",
       "status": "active"
     },
     {
-      "job": "Checks a claim against the official airport or airline source before it is published.",
+      "job": "Goes deeper into official airline and airport sources before a claim is published.",
       "name": "Verifier",
       "status": "planned"
     },
@@ -1251,6 +1267,12 @@
       "name": "ai_test_team.py",
       "path": "scripts/ai_test_team.py",
       "purpose": "Three test lanes that read the site, check the data and learn from each run."
+    },
+    {
+      "id": "tool:5f3d948edd",
+      "name": "ai_workforce.py",
+      "path": "scripts/ai_workforce.py",
+      "purpose": "Run the three supervised agents: one on cameras, two on XieFlight."
     },
     {
       "id": "tool:0792e24535",

@@ -230,6 +230,15 @@ def consistency(run):
     obs_age = (now_utc() - obs_stamp).total_seconds() if obs_stamp else None
     run.check("consistency", obs_age is not None and obs_age <= 21600, "medium", "camera-observation-stale", "cameras", "camera observations are older than six hours or have no timestamp")
 
+    workforce = load_json("ai-workforce-report.json", {})
+    run.check("consistency", workforce.get("summary", {}).get("agents") == 3, "high", "workforce-agents", "ai-workforce", "the workforce report does not have three agents")
+    run.check("consistency", workforce.get("summary", {}).get("passing") == 3, "high", "workforce-passing", "ai-workforce", "one or more of the three agents is failing")
+    run.check("consistency", workforce.get("autonomy", {}).get("current_tier") == 1 and workforce.get("autonomy", {}).get("target_tier") == 3, "medium", "workforce-tier", "ai-workforce", "the autonomy tier is not 1 now and 3 target")
+    run.check("consistency", workforce.get("autonomy", {}).get("tier_3_ready") is False, "medium", "workforce-ready", "ai-workforce", "tier 3 is claimed ready before it is proven")
+    wstamp = parse_time(workforce.get("generated_utc"))
+    wage = (now_utc() - wstamp).total_seconds() if wstamp else None
+    run.check("consistency", wage is not None and wage <= STALE_SECONDS, "medium", "workforce-stale", "ai-workforce", "the workforce report is older than one hour or has no timestamp")
+
     brain = load_json("second-brain.json", {})
     brief = ROOT / "data" / "second-brain-brief.md"
     brief_text = brief.read_text(errors="replace") if brief.exists() else ""
@@ -323,6 +332,7 @@ def learner(run):
     observations = load_json("camera-observations.json", {})
     camera_networks = cameras.get("networks", [])
     camera_total = cameras.get("total_cameras", 0)
+    workforce = load_json("ai-workforce-report.json", {})
     brain = load_json("second-brain.json", {})
     report = {
         "generated_utc": now,
@@ -335,6 +345,11 @@ def learner(run):
         "flight_verifications": {
             "generated_utc": verifications.get("generated_utc"),
             "counts": verifications.get("counts", {}),
+        },
+        "workforce": {
+            "generated_utc": workforce.get("generated_utc"),
+            "summary": workforce.get("summary", {}),
+            "autonomy": workforce.get("autonomy", {}),
         },
         "second_brain": {
             "generated_utc": brain.get("generated_utc"),

@@ -8,7 +8,7 @@ This repository is the public site for **XIE / XieCast**. The owner is a solo fo
 - **XieFlight** — flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.
 - **XieScan** — wallet and transaction reader across public chains, no account, no middleman.
 - **XieSea** — multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.
-- **XIE AI layer** — agents that read, test, verify and write. Three test lanes are active now; six agents are the target.
+- **XIE AI layer** — agents that read, test, verify and write. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.
 - **Deception and security** — deception hardening and decoy cells. The owner's target is 100 decoy cells.
 - **Second brain** — the shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal.
 
@@ -17,7 +17,9 @@ Rules that must not drift:
 - Do not invent data, cameras or thresholds. A camera needs a real source, a real view and a stated threshold.
 - Do not frame worldwide hazard work as Thailand-only. China, South America, the UK winter, Ireland and El Niño all matter. Pattaya drainage flooding is a real example.
 - Do not call ADS-B a cancellation. Official airport or airline status confirms that.
-- Three test lanes are real today: Reader, Consistency and Learner. Verifier, Writer and Auditor are planned, not running.
+- Three agents are real today: Camera Watch, XieFlight Reader and XieFlight Consistency. Verifier, Writer and Auditor are planned, not running. The shared Learner/memory service is not a fourth agent.
+- The supervisor is the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert until tier 3 is proven.
+- Autonomy is tier 1 now: read and report. Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.
 - The second brain is not optional. Read `data/second-brain-brief.md` or run `python3 scripts/build_second_brain.py --brief` before changing the site.
 - Before finishing, add any new decision or correction to `data/second-brain-journal.json`, then rebuild the brain.
 - Do not say something is built unless it is in the repository or the second brain.
@@ -45,7 +47,8 @@ The compact brief is regenerated on every build and is committed. The full searc
 - The `Flight refresh` workflow runs the official check after `airport_watch.py`, so `data/flight-verifications.json` is refreshed every five minutes.
 - `scripts/build_second_brain.py` indexes facts, pages, sources, tools, notes and AI-test lessons into `data/second-brain.json`; `second-brain.html` searches it. The AI test workflow rebuilds it after every run.
 - `data/second-brain-journal.json` is hand-written owner context (not generated). It records today's worldwide-hazard/camera/threshold correction, the missing-airport list, and the decision to run three test lanes now and grow to six later.
-- `scripts/ai_test_team.py` runs three active test lanes: Reader (pages and local assets), Consistency (flight, airport and sky JSON) and Learner (new/known/fixed issues against `data/ai-test-memory.json`). It writes `data/ai-test-report.json`; `ai-tests.html` shows the result. `.github/workflows/ai-test.yml` runs it every 30 minutes. The six-agent plan (Reader, Consistency, Learner, Verifier, Writer, Auditor) lives in `data/second-brain.json`; only the first three are active.
+- `scripts/ai_test_team.py` runs the shared test lanes: Reader (pages and local assets), Consistency (flight, airport, camera and sky JSON) and Learner (new/known/fixed issues against `data/ai-test-memory.json`). It writes `data/ai-test-report.json`; `ai-tests.html` shows the result. `.github/workflows/ai-test.yml` runs it every 30 minutes.
+- `data/ai-workforce.json` assigns the three active agents: Camera Watch (1) and XieFlight Reader + XieFlight Consistency (2). `scripts/ai_workforce.py` writes `data/ai-workforce-report.json`. The supervisor approves deploys and passenger alerts; the target is tier 3 at 99.9% reliability, not a current claim.
 - `scripts/build_airport_traffic.py` groups the official boards with the airborne route list and the ground contacts. It writes `data/airport-traffic.json`; `flight-airports.html` shows board counts, inbound/outbound sky traffic and aircraft on the ground.
 - `airport_watch.py` attaches `registration` and `aircraft_type` when the callsign is visible in `data/flights-uk.json`. The forecast shows an exact tail only when ADS-B sees it; otherwise it shows the airline fleet prefix (for example G-EZ/G-UZ for easyJet), never a guessed registration.
 - Competitor scan: `docs/FLIGHT_ALERT_COMPETITORS.md`. The consumer alert market is crowded; the measurable differentiator is UK regional lead time with transparent evidence.

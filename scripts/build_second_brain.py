@@ -30,16 +30,16 @@ BRAND = [
     ("XieFlight", "Flight disruption alerts that try to warn a passenger before the airport or airline app. Official status confirms a cancellation."),
     ("XieScan", "A wallet and transaction reader across chains, with no account and no middleman."),
     ("XieSea", "A multi-chain NFT reader that reads the chains directly, with no key and no marketplace gatekeeper."),
-    ("XIE AI layer", "AI agents that read, test, verify and write. The three-lane test team is the first working slice."),
+    ("XIE AI layer", "AI agents that read, test, verify and write. One agent owns cameras; two own XieFlight. The supervisor keeps control until tier 3 is proven."),
     ("Deception and security", "Deception hardening and decoy cells. The owner's target is 100 decoy cells."),
     ("Second brain", "Shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal."),
 ]
 
 TEAM = [
-    {"name": "Reader", "status": "active", "job": "Opens every local page and checks the title, language, assets and required data."},
-    {"name": "Consistency", "status": "active", "job": "Checks that the board, airborne list, forecast and airport view agree."},
-    {"name": "Learner", "status": "active", "job": "Compares each run with the previous run and records new, known and fixed issues."},
-    {"name": "Verifier", "status": "planned", "job": "Checks a claim against the official airport or airline source before it is published."},
+    {"name": "Camera Watch", "status": "active", "job": "Owns the camera section: registry, observations, terms and honest limits."},
+    {"name": "XieFlight Reader", "status": "active", "job": "Owns the XieFlight pages, the alert list and the evidence files."},
+    {"name": "XieFlight Consistency", "status": "active", "job": "Matches every possible disruption to the official airport board and keeps unverified alerts unverified."},
+    {"name": "Verifier", "status": "planned", "job": "Goes deeper into official airline and airport sources before a claim is published."},
     {"name": "Writer", "status": "planned", "job": "Turns a verified fact into a short passenger message."},
     {"name": "Auditor", "status": "planned", "job": "Records what was sent, when, and from which source."},
 ]
@@ -336,7 +336,7 @@ def write_brief(payload):
         "- XieCast is the public, evidence-first data site.",
         "- XieFlight is the flight-disruption alert product: warn earlier, label the evidence, and let official status confirm a cancellation.",
         "- XieScan and XieSea read wallets and NFTs directly from public chains.",
-        "- The XIE AI layer is being built in slices. Three test lanes are active now; six agents are the target.",
+        "- The XIE AI layer is being built in slices. One agent owns cameras; two agents own XieFlight. Six agents are the long-term target.",
         "- Deception and security hardening is a first-class product area. The owner's target is 100 decoy cells.",
         "- The second brain is the shared memory. It is not optional and it is not a replacement for the source file.",
         "",
@@ -350,6 +350,8 @@ def write_brief(payload):
         "- Active: " + ", ".join(a["name"] for a in active) + ".",
         "- Planned: " + ", ".join(a["name"] for a in planned) + ".",
         "- Do not claim the planned agents are running.",
+        "- Supervisor: the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert.",
+        "- Autonomy: tier 1 now (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.",
         "",
         "## Today's journal",
     ]

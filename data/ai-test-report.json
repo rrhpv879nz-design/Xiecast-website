@@ -15,83 +15,8 @@
     },
     "generated_utc": "2026-12-15T08:18:24Z"
   },
-  "generated_utc": "2026-12-15T08:20:11Z",
+  "generated_utc": "2026-12-15T08:22:09Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 23,
-        "reader": 592
-      },
-      "failed": 1,
-      "known": 1,
-      "new": 0,
-      "passed": {
-        "consistency": 22,
-        "reader": 592
-      },
-      "resolved": 5,
-      "run_utc": "2026-12-15T08:08:58Z"
-    },
-    {
-      "checks": {
-        "consistency": 23,
-        "reader": 592
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 23,
-        "reader": 592
-      },
-      "resolved": 1,
-      "run_utc": "2026-12-15T08:09:11Z"
-    },
-    {
-      "checks": {
-        "consistency": 23,
-        "reader": 593
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 23,
-        "reader": 593
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T08:09:43Z"
-    },
-    {
-      "checks": {
-        "consistency": 23,
-        "reader": 592
-      },
-      "failed": 6,
-      "known": 0,
-      "new": 6,
-      "passed": {
-        "consistency": 19,
-        "reader": 590
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T08:10:12Z"
-    },
-    {
-      "checks": {
-        "consistency": 24,
-        "reader": 592
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 24,
-        "reader": 592
-      },
-      "resolved": 6,
-      "run_utc": "2026-12-15T08:10:51Z"
-    },
     {
       "checks": {
         "consistency": 24,
@@ -304,26 +229,101 @@
     },
     {
       "checks": {
-        "consistency": 54,
+        "consistency": 48,
         "reader": 595
       },
       "failed": 0,
       "known": 0,
       "new": 0,
       "passed": {
-        "consistency": 54,
+        "consistency": 48,
         "reader": 595
       },
       "resolved": 0,
       "run_utc": "2026-12-15T08:20:11Z"
+    },
+    {
+      "checks": {
+        "consistency": 53,
+        "reader": 595
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 53,
+        "reader": 595
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:21:27Z"
+    },
+    {
+      "checks": {
+        "consistency": 53,
+        "reader": 595
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 53,
+        "reader": 595
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:21:30Z"
+    },
+    {
+      "checks": {
+        "consistency": 53,
+        "reader": 595
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 53,
+        "reader": 595
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:21:40Z"
+    },
+    {
+      "checks": {
+        "consistency": 53,
+        "reader": 594
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 53,
+        "reader": 594
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:21:52Z"
+    },
+    {
+      "checks": {
+        "consistency": 59,
+        "reader": 594
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 59,
+        "reader": 594
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:22:09Z"
     }
   ],
   "issues": [],
   "lanes": {
     "consistency": {
-      "checks": 48,
+      "checks": 53,
       "failed": 0,
-      "passed": 48
+      "passed": 53
     },
     "learner": {
       "checks": 0,
@@ -334,9 +334,9 @@
       "resolved": 0
     },
     "reader": {
-      "checks": 595,
+      "checks": 594,
       "failed": 0,
-      "passed": 595
+      "passed": 594
     }
   },
   "learning": {
@@ -344,32 +344,49 @@
     "new": [],
     "resolved": []
   },
-  "run": 33,
+  "run": 38,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 23,
-      "journal": 7,
+      "journal": 8,
       "lessons": 20,
       "notes": 41,
       "pages": 27,
       "sources": 12,
       "team": 6,
-      "tools": 21
+      "tools": 22
     },
-    "generated_utc": "2026-12-15T08:20:11Z"
+    "generated_utc": "2026-12-15T08:21:51Z"
   },
   "summary": {
-    "checks": 649,
+    "checks": 653,
     "failed": 0,
     "high": 0,
     "known": 0,
     "low": 0,
     "medium": 0,
     "new": 0,
-    "passed": 649,
+    "passed": 653,
     "resolved": 0
   },
-  "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used."
+  "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
+  "workforce": {
+    "autonomy": {
+      "current_tier": 1,
+      "reason": "Tier 1 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts.",
+      "target_reliability": 0.999,
+      "target_tier": 3,
+      "tier_3_ready": false
+    },
+    "generated_utc": "2026-12-15T08:22:09Z",
+    "summary": {
+      "agents": 3,
+      "checks": 26,
+      "failed": 0,
+      "failing": 0,
+      "passing": 3
+    }
+  }
 }

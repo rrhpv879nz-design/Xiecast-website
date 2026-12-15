@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-15T08:22:09Z",
+  "mode": "supervised",
+  "supervisor": "human owner + assistant",
+  "rule": "One agent owns the camera section. Two agents own XieFlight. They may read, check and propose. A human approves a deploy or a passenger alert until tier 3 is proven.",
+  "autonomy": {
+    "current_tier": 1,
+    "target_tier": 3,
+    "target_reliability": 0.999,
+    "tier_3_ready": false,
+    "reason": "Tier 1 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts."
+  },
+  "summary": {
+    "agents": 3,
+    "passing": 3,
+    "failing": 0,
+    "checks": 26,
+    "failed": 0
+  },
+  "agents": [
+    {
+      "id": "camera-1",
+      "name": "Camera Watch",
+      "scope": "cameras",
+      "tier": 1,
+      "status": "pass",
+      "checks": 11,
+      "failed": 0,
+      "issues": []
+    },
+    {
+      "id": "flight-reader-1",
+      "name": "XieFlight Reader",
+      "scope": "xieflight-reader",
+      "tier": 1,
+      "status": "pass",
+      "checks": 8,
+      "failed": 0,
+      "issues": []
+    },
+    {
+      "id": "flight-consistency-2",
+      "name": "XieFlight Consistency",
+      "scope": "xieflight-consistency",
+      "tier": 1,
+      "status": "pass",
+      "checks": 7,
+      "failed": 0,
+      "issues": []
+    }
+  ]
+}
