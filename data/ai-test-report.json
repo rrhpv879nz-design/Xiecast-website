@@ -13,25 +13,10 @@
       "unverified": 1,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T23:16:03Z"
+    "generated_utc": "2026-12-15T23:19:27Z"
   },
-  "generated_utc": "2026-12-15T23:18:50Z",
+  "generated_utc": "2026-12-15T23:22:08Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 3,
-      "known": 2,
-      "new": 1,
-      "passed": {
-        "consistency": 71,
-        "reader": 1636
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T22:16:13Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1636
       },
       "failed": 1,
       "known": 1,
       "new": 0,
       "passed": {
-        "consistency": 79,
+        "consistency": 73,
         "reader": 1636
       },
       "resolved": 0,
       "run_utc": "2026-12-15T23:18:50Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1636
+      },
+      "failed": 4,
+      "known": 1,
+      "new": 3,
+      "passed": {
+        "consistency": 76,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T23:22:08Z"
     }
   ],
   "issues": [
@@ -325,19 +325,40 @@
       "lane": "consistency",
       "message": "forecast observed count is larger than its rows",
       "severity": "low"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "consistency:633d1c5512",
+      "lane": "consistency",
+      "message": "one or more active worker jobs is failing",
+      "severity": "high"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "consistency:eababa4b47",
+      "lane": "consistency",
+      "message": "a voting worker has no passing workload",
+      "severity": "high"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "consistency:b5cba351e8",
+      "lane": "consistency",
+      "message": "a scheduled job failed",
+      "severity": "high"
     }
   ],
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 1,
-      "passed": 73
+      "failed": 4,
+      "passed": 70
     },
     "learner": {
-      "checks": 1,
-      "failed": 0,
+      "checks": 4,
+      "failed": 3,
       "known": 1,
-      "new": 0,
+      "new": 3,
       "passed": 0,
       "resolved": 0
     },
@@ -357,10 +378,32 @@
         "severity": "low"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "ai-workforce",
+        "id": "consistency:633d1c5512",
+        "lane": "consistency",
+        "message": "one or more active worker jobs is failing",
+        "severity": "high"
+      },
+      {
+        "area": "ai-workforce",
+        "id": "consistency:eababa4b47",
+        "lane": "consistency",
+        "message": "a voting worker has no passing workload",
+        "severity": "high"
+      },
+      {
+        "area": "ai-workforce",
+        "id": "consistency:b5cba351e8",
+        "lane": "consistency",
+        "message": "a scheduled job failed",
+        "severity": "high"
+      }
+    ],
     "resolved": []
   },
-  "run": 187,
+  "run": 188,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -374,17 +417,17 @@
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-15T23:18:49Z"
+    "generated_utc": "2026-12-15T23:22:07Z"
   },
   "summary": {
     "checks": 1716,
-    "failed": 1,
-    "high": 0,
+    "failed": 4,
+    "high": 3,
     "known": 1,
     "low": 1,
     "medium": 0,
-    "new": 0,
-    "passed": 1715,
+    "new": 3,
+    "passed": 1712,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -396,25 +439,25 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T23:18:49Z",
+    "generated_utc": "2026-12-15T23:22:08Z",
     "summary": {
-      "active_concepts": 7,
-      "active_workloads": 11,
+      "active_concepts": 8,
+      "active_workloads": 12,
       "agents": 7,
       "ai_manager": "rules_only",
       "ai_red_team": "rules_only",
-      "assigned": 11,
+      "assigned": 12,
       "challenges": 1,
-      "checks": 255,
+      "checks": 256,
       "concepts": 23,
-      "failed": 0,
-      "failing": 0,
+      "failed": 11,
+      "failing": 1,
       "manager": 1,
       "passing": 11,
       "picked_up": 22,
       "red_team": 1,
-      "schedule_failed": 0,
-      "schedule_jobs": 35,
+      "schedule_failed": 1,
+      "schedule_jobs": 36,
       "schedule_passed": 32,
       "workers": 5
     }

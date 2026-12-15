@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T23:18:50Z
+Generated: 2026-12-15T23:22:08Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -45,7 +45,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieWeather** (active): weather-refresh → camera-4.
 - **Weather alerts** (planned): no active workload yet.
 - **Agriculture weather** (planned): no active workload yet.
-- **XieSports** (planned): no active workload yet.
+- **XieSports** (active): pedigree-research → memory-5.
 - **XieBrain** (planned): no active workload yet.
 - **XieResearch** (planned): no active workload yet.
 - **Pricing** (planned): no active workload yet.
@@ -82,6 +82,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 22. `job-research-notes` → xieresearch/research-notes (research).
 - 23. `job-pricing-tiers` → pricing/tier-page (pricing).
 - 24. `job-data-register` → xiedata/data-register (data_register).
+- 24. `job-pedigree-research` → xiesports/pedigree-research (pedigree).
 - 25. `job-team-page` → xie-team/team-page (team).
 - 26. `job-guide-pages` → xie-guide/guide-pages (guide).
 - 27. `job-camera-alerts` → xiecamera-alerts/camera-alert-plan (camera_alerts).

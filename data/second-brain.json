@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 21,
+    "lessons": 24,
     "notes": 52,
     "pages": 68,
     "sources": 21,
@@ -150,13 +150,13 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 33 board rows, 47 airborne contacts and 30 aircraft on the ground.",
+      "statement": "The airport view has 33 board rows, 50 airborne contacts and 28 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 47 contacts and 35 with an arrival estimate.",
+      "statement": "The airborne list has 50 contacts and 36 with an arrival estimate.",
       "topic": "Data"
     },
     {
@@ -174,7 +174,7 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 23 concepts; 11 of 11 active workloads pass. The schedule has 35 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 23 concepts; 11 of 12 active workloads pass. The schedule has 36 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1715 of 1716 checks with 1 open issues.",
+      "statement": "The last AI test run passed 1712 of 1716 checks with 4 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T23:18:50Z",
+  "generated_utc": "2026-12-15T23:22:08Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -444,12 +444,48 @@
   ],
   "lessons": [
     {
+      "area": "ai-workforce",
+      "first_seen": "2026-12-15T23:22:08Z",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T23:22:08Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "first_seen": "2026-12-15T23:22:08Z",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T23:22:08Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "first_seen": "2026-12-15T23:22:08Z",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T23:22:08Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "a voting worker has no passing workload"
+    },
+    {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "lesson:consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:18:50Z",
-      "seen_count": 41,
+      "last_seen": "2026-12-15T23:22:08Z",
+      "seen_count": 42,
       "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
