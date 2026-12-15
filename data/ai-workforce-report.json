@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T21:14:09Z",
+  "generated_utc": "2026-12-15T21:15:53Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 7,
     "active_workloads": 11,
     "assigned": 11,
-    "passing": 8,
-    "failing": 3,
-    "checks": 243,
-    "failed": 13,
+    "passing": 11,
+    "failing": 0,
+    "checks": 256,
+    "failed": 0,
     "schedule_jobs": 35,
-    "schedule_passed": 26,
-    "schedule_failed": 7,
+    "schedule_passed": 33,
+    "schedule_failed": 0,
     "picked_up": 22,
     "challenges": 0,
     "ai_manager": "rules_only",
@@ -203,46 +203,20 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 8,
-          "failed": 4,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the hazards page has no live hazard panel"
-            },
-            {
-              "severity": "medium",
-              "message": "the live hazard panel does not separate the feed from a warning"
-            },
-            {
-              "severity": "medium",
-              "message": "the wildfire panel does not link the NASA satellite products"
-            },
-            {
-              "severity": "medium",
-              "message": "the wildfire panel overstates what the ISS can detect"
-            }
-          ]
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "threshold-check",
           "name": "Check real thresholds and camera sources",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 9,
-          "failed": 2,
-          "issues": [
-            {
-              "severity": "high",
-              "message": "the hazards page does not say it is a relay, not a warning service"
-            },
-            {
-              "severity": "medium",
-              "message": "the hazards page does not explain missing data"
-            }
-          ]
+          "checks": 11,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "mobile-alert-relay",
@@ -298,16 +272,11 @@
         {
           "id": "coin-board",
           "name": "Read the coin board and chain tools",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "flight-evidence-1",
-          "checks": 6,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the crypto page does not link the live board"
-            }
-          ]
+          "checks": 7,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -337,34 +306,20 @@
         {
           "id": "weather-refresh",
           "name": "Refresh the named city forecasts",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 2,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the weather page has no city refresh panel"
-            },
-            {
-              "severity": "medium",
-              "message": "the weather page does not mark a missing city"
-            }
-          ]
+          "checks": 13,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "weather-board",
           "name": "Read the weather boards",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 5,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the weather page does not separate forecast from warning"
-            }
-          ]
+          "checks": 6,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -377,16 +332,11 @@
         {
           "id": "alert-plan",
           "name": "Plan the mobile warning path",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 5,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the alert page does not state its send limit"
-            }
-          ]
+          "checks": 6,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -535,20 +485,11 @@
         {
           "id": "camera-snapshot",
           "name": "Take alert-review camera snapshots",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 7,
-          "failed": 2,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the alert page has no camera snapshot panel"
-            },
-            {
-              "severity": "medium",
-              "message": "the alert page does not limit the camera claim"
-            }
-          ]
+          "checks": 9,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "camera-alert-plan",
@@ -662,9 +603,9 @@
       ],
       "load": 5,
       "jobs_done": 5,
-      "checks": 28,
-      "failed": 1,
-      "status": "fail"
+      "checks": 29,
+      "failed": 0,
+      "status": "pass"
     },
     {
       "id": "official-board-2",
@@ -744,9 +685,9 @@
       ],
       "load": 16,
       "jobs_done": 15,
-      "checks": 144,
-      "failed": 12,
-      "status": "fail"
+      "checks": 156,
+      "failed": 0,
+      "status": "pass"
     },
     {
       "id": "memory-5",
@@ -919,19 +860,10 @@
       "workload": "threshold-check",
       "check": "hazards",
       "assigned_to": "camera-4",
-      "checks": 9,
-      "failed": 2,
-      "issues": [
-        {
-          "severity": "high",
-          "message": "the hazards page does not say it is a relay, not a warning service"
-        },
-        {
-          "severity": "medium",
-          "message": "the hazards page does not explain missing data"
-        }
-      ],
-      "status": "fail",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-hazard-live"
     },
     {
@@ -941,27 +873,10 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 8,
-      "failed": 4,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the hazards page has no live hazard panel"
-        },
-        {
-          "severity": "medium",
-          "message": "the live hazard panel does not separate the feed from a warning"
-        },
-        {
-          "severity": "medium",
-          "message": "the wildfire panel does not link the NASA satellite products"
-        },
-        {
-          "severity": "medium",
-          "message": "the wildfire panel overstates what the ISS can detect"
-        }
-      ],
-      "status": "fail",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-mobile-alert-relay"
     },
     {
@@ -1023,15 +938,10 @@
       "workload": "coin-board",
       "check": "crypto",
       "assigned_to": "flight-evidence-1",
-      "checks": 6,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the crypto page does not link the live board"
-        }
-      ],
-      "status": "fail",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-market-search"
     },
     {
@@ -1054,15 +964,10 @@
       "workload": "weather-board",
       "check": "weather",
       "assigned_to": "camera-4",
-      "checks": 5,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the weather page does not separate forecast from warning"
-        }
-      ],
-      "status": "fail",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-weather-refresh"
     },
     {
@@ -1072,19 +977,10 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 2,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the weather page has no city refresh panel"
-        },
-        {
-          "severity": "medium",
-          "message": "the weather page does not mark a missing city"
-        }
-      ],
-      "status": "fail",
+      "checks": 13,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-weather-alerts"
     },
     {
@@ -1094,15 +990,10 @@
       "workload": "alert-plan",
       "check": "weather_alerts",
       "assigned_to": "camera-4",
-      "checks": 5,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the alert page does not state its send limit"
-        }
-      ],
-      "status": "fail",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-agriculture"
     },
     {
@@ -1229,19 +1120,10 @@
       "workload": "camera-snapshot",
       "check": "camera_alert_snapshot",
       "assigned_to": "camera-4",
-      "checks": 7,
-      "failed": 2,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the alert page has no camera snapshot panel"
-        },
-        {
-          "severity": "medium",
-          "message": "the alert page does not limit the camera claim"
-        }
-      ],
-      "status": "fail",
+      "checks": 9,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-flight-alert-rules"
     },
     {
