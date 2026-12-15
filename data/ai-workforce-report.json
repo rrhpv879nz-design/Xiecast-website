@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-15T11:03:38Z",
+  "generated_utc": "2026-12-15T11:07:25Z",
   "mode": "supervised",
-  "local_team": false,
+  "local_team": true,
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
   "model_policy": {
@@ -77,8 +77,8 @@
     "schedule_failed": 0,
     "picked_up": 6,
     "challenges": 0,
-    "ai_manager": "rules_only",
-    "ai_red_team": "rules_only"
+    "ai_manager": "ok",
+    "ai_red_team": "ok"
   },
   "concepts": [
     {
@@ -375,8 +375,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "propose_publish",
-      "decision": "propose_publish"
+      "status": "review",
+      "decision": "review"
     },
     {
       "id": "red-team-0",
@@ -517,29 +517,29 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-red-team"
-    },
-    {
-      "order": 10,
-      "id": "job-red-team",
-      "concept": "xieflight",
-      "workload": "red-team",
-      "check": "red_team",
-      "assigned_to": "red-team-0",
-      "checks": 6,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
       "next_job": "job-camera-sample"
     },
     {
-      "order": 11,
+      "order": 10,
       "id": "job-camera-sample",
       "concept": "xiecamera",
       "workload": "camera-sample",
       "check": "camera",
       "assigned_to": "camera-4",
       "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-red-team"
+    },
+    {
+      "order": 11,
+      "id": "job-red-team",
+      "concept": "xieflight",
+      "workload": "red-team",
+      "check": "red_team",
+      "assigned_to": "red-team-0",
+      "checks": 6,
       "failed": 0,
       "issues": [],
       "status": "pass",
@@ -604,19 +604,40 @@
     "red_team": "pass",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "propose_publish",
-    "reason": "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves.",
+    "decision": "review",
+    "reason": "The red-team model raised a challenge. The manager must resolve it before a human approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },
   "ai": {
     "manager": {
-      "status": "rules_only",
-      "message": "No manager model configured; the deterministic manager rules ran."
+      "status": "ok",
+      "provider": "openai",
+      "model": "qwen3-8b-manager",
+      "recommended_decision": "review",
+      "note": "Red-team challenge requires manager review before approval.",
+      "risks": [
+        "Red-team challenge unresolved",
+        "Potential oversight in approval process"
+      ],
+      "questions": [
+        "What specific concerns did the red-team model raise?",
+        "Is there a need for additional verification before proceeding?"
+      ],
+      "guardrail": ""
     },
     "red_team": {
-      "status": "rules_only",
-      "message": "No red-team model configured; the deterministic red-team checks ran."
+      "status": "ok",
+      "provider": "openai",
+      "model": "llama-3.1-8b-red-team",
+      "challenge": true,
+      "summary": "No contradiction with Official Board, but no Official Board vote provided.",
+      "questions": [
+        "Why is Official Board's vote missing from the vote list?",
+        "Is there any evidence of Official Board's vote?",
+        "Is the decision made based on the Official Board's vote or other factors?"
+      ],
+      "guardrail": "upgraded to review"
     }
   }
 }

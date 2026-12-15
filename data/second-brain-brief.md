@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T11:03:38Z
+Generated: 2026-12-15T11:07:25Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -51,8 +51,8 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 7. `job-xiesea-nft` → xiesea/nft-reader (xiesea).
 - 8. `job-hazards-threshold` → hazards/threshold-check (hazards).
 - 9. `job-site-health` → site/site-health (site).
-- 10. `job-red-team` → xieflight/red-team (red_team).
-- 11. `job-camera-sample` → xiecamera/camera-sample (camera).
+- 10. `job-camera-sample` → xiecamera/camera-sample (camera).
+- 11. `job-red-team` → xieflight/red-team (red_team).
 - 12. `job-alert-writer` → xieflight/alert-writer (none).
 
 The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.
