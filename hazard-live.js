@@ -63,7 +63,7 @@
       box.appendChild(el("p", "muted", "No M2.5+ earthquake in the last hour. That is not a quiet claim; it only means this screen found none above 2.5."));
       return box;
     }
-    rows.slice(0, 6).forEach(function (feature) {
+    rows.slice(0, 3).forEach(function (feature) {
       var props = feature.properties || {};
       var mag = Number(props.mag).toFixed(1);
       box.appendChild(row("M" + mag + " · " + (props.place || "unknown place"), when(props.time), props.url));
@@ -79,7 +79,7 @@
       box.appendChild(el("p", "muted", "No open events returned."));
       return box;
     }
-    rows.slice(0, 6).forEach(function (event) {
+    rows.slice(0, 3).forEach(function (event) {
       var category = (event.categories && event.categories[0] && event.categories[0].title) || "Natural event";
       var geometry = (event.geometry || []);
       var latest = geometry.length ? geometry[geometry.length - 1] : {};
@@ -118,7 +118,7 @@
     if (!alerts.length) {
       box.appendChild(el("p", "muted", "No active flood or rain alert came back from the feeds that answered. That is not a claim that no flood exists."));
     }
-    alerts.slice(0, 8).forEach(function (item) {
+    alerts.slice(0, 3).forEach(function (item) {
       var detail = [item.country, item.event, item.area].filter(Boolean).join(" · ");
       box.appendChild(row(item.headline || item.event || "Flood alert", detail + (item.expires ? " · expires " + when(item.expires) : ""), item.url));
     });
