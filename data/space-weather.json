@@ -1,7 +1,7 @@
 {
   "board": "XieCast Space Weather Board",
   "register": "Measured, not predicted.",
-  "generated_utc": "2026-12-15T16:23:55Z",
+  "generated_utc": "2026-12-15T21:07:18Z",
   "status": "ok",
   "attribution": {
     "swpc": "Data: NOAA Space Weather Prediction Center (SWPC) \u2014 Solar Region Summary, observed solar regions, GOES X-ray flux and flare events, and the 3-Day Forecast. NOAA data are in the public domain in the United States. XieCast is not affiliated with or endorsed by NOAA or SWPC; values and forecasts are SWPC's, shown with their own timestamps.",
@@ -85,17 +85,38 @@
       "source": "NOAA Space Weather Prediction Center (SWPC)",
       "srs_number": 346,
       "issued_utc": "2026-12-15T00:30:00Z",
-      "region_count": 4,
-      "total_spots_counted": 14,
+      "region_count": 5,
+      "total_spots_counted": 16,
       "regions": [
         {
+          "number": 4587,
+          "location": "S03W0*",
+          "carrington_longitude": 115,
+          "area_millionths": 210,
+          "mcintosh_class": "Cso",
+          "longitudinal_extent_deg": 5,
+          "spot_count": 8,
+          "magnetic_type": "B",
+          "flare_probability_percent": {
+            "c": null,
+            "m": null,
+            "x": null
+          },
+          "proton_probability_percent": null,
+          "flares_24h": {
+            "c": 0,
+            "m": 0,
+            "x": 0
+          }
+        },
+        {
           "number": 4592,
-          "location": "N17E24",
-          "carrington_longitude": 349,
+          "location": "N18E24",
+          "carrington_longitude": 348,
           "area_millionths": 20,
           "mcintosh_class": "Hrx",
-          "longitudinal_extent_deg": 1,
-          "spot_count": 2,
+          "longitudinal_extent_deg": 2,
+          "spot_count": 1,
           "magnetic_type": "A",
           "flare_probability_percent": {
             "c": null,
@@ -111,10 +132,10 @@
         },
         {
           "number": 4588,
-          "location": "S11W87",
-          "carrington_longitude": 99,
+          "location": "S11W89",
+          "carrington_longitude": 101,
           "area_millionths": 10,
-          "mcintosh_class": "Bxo",
+          "mcintosh_class": "Dro",
           "longitudinal_extent_deg": 6,
           "spot_count": 4,
           "magnetic_type": "B",
@@ -131,13 +152,13 @@
           }
         },
         {
-          "number": 4587,
-          "location": "S03W0*",
-          "carrington_longitude": 115,
-          "area_millionths": 210,
-          "mcintosh_class": "Cso",
-          "longitudinal_extent_deg": 5,
-          "spot_count": 8,
+          "number": 4593,
+          "location": "S19E57",
+          "carrington_longitude": 315,
+          "area_millionths": 20,
+          "mcintosh_class": "Dro",
+          "longitudinal_extent_deg": 6,
+          "spot_count": 3,
           "magnetic_type": "B",
           "flare_probability_percent": {
             "c": null,
@@ -180,18 +201,18 @@
       "status": "ok",
       "source": "NOAA Space Weather Prediction Center (SWPC)",
       "latest": {
-        "feed_time_tag": "2026-12-15T16:20:00Z",
+        "feed_time_tag": "2026-12-15T21:03:00Z",
         "satellite": 18,
-        "current_class_at_feed_time": "B3.8",
+        "current_class_at_feed_time": "B3.4",
         "latest_event": {
-          "begin_time": "2026-12-15T04:56:00Z",
-          "max_time": "2026-12-15T05:05:00Z",
-          "max_class": "B5.5"
+          "begin_time": "2026-12-15T16:33:00Z",
+          "max_time": "2026-12-15T16:40:00Z",
+          "max_class": "B5.4"
         }
       },
       "xray_flux": {
-        "current": "B3.8",
-        "max_6h": "B5.5",
+        "current": "B3.4",
+        "max_6h": "B5.4",
         "band": "GOES X-ray"
       },
       "radio_blackout_probabilities": {
@@ -355,10 +376,10 @@
   "capture": {
     "status": "capturing",
     "note": "SWPC's issued Solar Region Summary and 3-Day Forecast are frozen at fetch into an append-only, hash-chained archive, so what SWPC published on a given day can later be checked against what the Sun did. The GOES X-ray feeds, the observed-regions feed and the SDO latest images are rolling feeds with no issue time; they are not captured, and every value taken from them carries its own timestamp in this artefact.",
-    "captures": 52,
+    "captures": 53,
     "chain_entries": 3,
     "chain_verified": true,
-    "latest_capture_utc": "2026-12-15T16:23:55Z"
+    "latest_capture_utc": "2026-12-15T21:07:18Z"
   },
   "build_notes": {
     "capture": "duplicate seq 3 at 2026-12-12T12:16:41Z"
