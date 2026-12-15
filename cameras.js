@@ -35,6 +35,52 @@
       total.textContent = reg.total_cameras.toLocaleString() + " cameras in " +
         (reg.networks || []).length + " networks, registry built " + fmt(reg.generated_utc) + ".";
     }
+    renderLiveCameras(reg);
+  }
+
+  function renderLiveCameras(reg) {
+    var host = document.getElementById("cw-live");
+    if (!host) {
+      host = document.createElement("section");
+      host.id = "cw-live";
+      var anchor = document.getElementById("cw-sample");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor);
+      else document.body.appendChild(host);
+    }
+    var net = (reg.networks || []).filter(function (n) { return n.key === "tfl"; })[0] ||
+      (reg.networks || [])[0];
+    if (!net || !net.cameras || !net.cameras.length) return;
+    var cameras = net.cameras.slice(0, 8);
+    host.innerHTML = '<h2 style="margin-top:1.5rem">Live camera stills</h2>' +
+      '<p class="cellbox">' + net.name + ' — ' + net.note +
+      ' Images below are loaded from the publisher and refreshed every 60 seconds.</p>' +
+      '<div id="cw-live-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem"></div>';
+    var grid = document.getElementById("cw-live-grid");
+    var imgs = [];
+    cameras.forEach(function (cam) {
+      var fig = document.createElement("figure");
+      fig.style.margin = "0";
+      var img = document.createElement("img");
+      img.alt = cam.name + " live camera still";
+      img.style.width = "100%";
+      img.style.borderRadius = "10px";
+      img.style.display = "block";
+      img.src = cam.image_url + (cam.image_url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+      fig.appendChild(img);
+      var cap = document.createElement("figcaption");
+      cap.className = "cellbox";
+      cap.style.fontSize = ".72rem";
+      cap.textContent = cam.name;
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+      imgs.push(img);
+    });
+    setInterval(function () {
+      imgs.forEach(function (img) {
+        var base = img.src.split("?t=")[0];
+        img.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+      });
+    }, 60000);
   }
 
   function renderSample(obs) {

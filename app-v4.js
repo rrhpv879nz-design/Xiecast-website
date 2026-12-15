@@ -6423,6 +6423,8 @@
     if (!place || place.lat == null || place.lon == null) return;
     liveSeq += 1;
     var seq = liveSeq;
+    var starting = document.getElementById("lw-place-sub");
+    if (starting) starting.textContent = "Live now — updating…";
     if (liveTimer) clearInterval(liveTimer);
 
     function load() {
