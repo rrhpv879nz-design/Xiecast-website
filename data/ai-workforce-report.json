@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T16:19:07Z",
+  "generated_utc": "2026-12-15T16:24:09Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,11 +70,11 @@
     "assigned": 11,
     "passing": 6,
     "failing": 5,
-    "checks": 237,
-    "failed": 18,
+    "checks": 236,
+    "failed": 19,
     "schedule_jobs": 35,
-    "schedule_passed": 23,
-    "schedule_failed": 9,
+    "schedule_passed": 22,
+    "schedule_failed": 10,
     "picked_up": 22,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -317,11 +317,16 @@
         {
           "id": "coin-board",
           "name": "Read the coin board and chain tools",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "flight-evidence-1",
-          "checks": 7,
-          "failed": 0,
-          "issues": []
+          "checks": 6,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the crypto page does not link the live board"
+            }
+          ]
         }
       ]
     },
@@ -689,9 +694,9 @@
       ],
       "load": 5,
       "jobs_done": 5,
-      "checks": 29,
-      "failed": 0,
-      "status": "pass"
+      "checks": 28,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "official-board-2",
@@ -1059,10 +1064,15 @@
       "workload": "coin-board",
       "check": "crypto",
       "assigned_to": "flight-evidence-1",
-      "checks": 7,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 6,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the crypto page does not link the live board"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-market-search"
     },
     {

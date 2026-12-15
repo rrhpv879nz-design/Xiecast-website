@@ -37,9 +37,9 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 27,
+    "lessons": 31,
     "notes": 51,
-    "pages": 71,
+    "pages": 67,
     "sources": 12,
     "team": 7,
     "tools": 38
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 565 board rows, 281 airborne contacts and 68 aircraft on the ground.",
+      "statement": "The airport view has 558 board rows, 276 airborne contacts and 64 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 281 contacts and 192 with an arrival estimate.",
+      "statement": "The airborne list has 276 contacts and 183 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 442 future departures, 24 high risk and 174 medium risk.",
+      "statement": "The later-day forecast has 431 future departures, 20 high risk and 167 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1758 of 1788 checks with 30 open issues.",
+      "statement": "The last AI test run passed 1663 of 1686 checks with 23 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T16:19:07Z",
+  "generated_utc": "2026-12-15T16:24:09Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,8 +448,8 @@
       "first_seen": "2026-12-15T14:21:10Z",
       "id": "lesson:consistency:425a5fa8a8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:19:07Z",
-      "seen_count": 24,
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 25,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -460,8 +460,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:19:07Z",
-      "seen_count": 30,
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 31,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +472,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:19:07Z",
-      "seen_count": 30,
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 31,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +484,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:19:07Z",
-      "seen_count": 30,
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 31,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,45 +496,84 @@
       "first_seen": "2026-12-15T16:04:31Z",
       "id": "lesson:reader:389454cfa5",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:19:07Z",
-      "seen_count": 4,
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 5,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "xiepower.html points at missing file weather-list.html#grid-board"
     },
     {
+      "area": "weather-alerts.html",
+      "first_seen": "2026-12-15T16:24:09Z",
+      "id": "lesson:reader:4b4fd226bf",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "weather-alerts.html points at missing file weather-forecast.html"
+    },
+    {
       "area": "xieweather.html",
       "first_seen": "2026-12-15T16:14:29Z",
       "id": "lesson:reader:6704927a65",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:19:07Z",
-      "seen_count": 2,
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 3,
       "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "xieweather.html does not load the shared language file"
     },
     {
-      "area": "hazards.html",
-      "first_seen": "2026-12-15T16:19:07Z",
-      "id": "lesson:reader:aeb1df7a64",
+      "area": "weather-alerts.html",
+      "first_seen": "2026-12-15T16:24:09Z",
+      "id": "lesson:reader:bca9b117ae",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:19:07Z",
+      "last_seen": "2026-12-15T16:24:09Z",
       "seen_count": 1,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
-      "title": "hazards.html points at missing file hazards-services.html"
+      "title": "weather-alerts.html points at missing file weather-cities.html"
     },
     {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
+      "area": "weather-alerts.html",
+      "first_seen": "2026-12-15T16:24:09Z",
+      "id": "lesson:reader:c0ac397c50",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 1,
       "severity": "high",
       "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
+      "status": "open",
+      "title": "weather-alerts.html points at missing file weather-climate.html"
+    },
+    {
+      "area": "weather-alerts.html",
+      "first_seen": "2026-12-15T16:24:09Z",
+      "id": "lesson:reader:db78449ff5",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "weather-alerts.html points at missing file weather-radar.html"
+    },
+    {
+      "area": "weather-alerts.html",
+      "first_seen": "2026-12-15T16:24:09Z",
+      "id": "lesson:reader:e8981650ae",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:24:09Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "weather-alerts.html points at missing file weather-now.html"
     },
     {
       "area": "ai-workforce",
@@ -706,6 +745,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "weather.html points at missing file weather-radar.html"
+    },
+    {
+      "area": "hazards.html",
+      "id": "lesson:reader:aeb1df7a64",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "hazards.html points at missing file hazards-services.html"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -1410,6 +1458,13 @@
     },
     {
       "data": [],
+      "id": "page:dc0a69b664",
+      "path": "hazards-services.html",
+      "purpose": "XieHazards \u00b7 official services",
+      "title": "Official warning services | XieCast"
+    },
+    {
+      "data": [],
       "id": "page:1daac1ae2d",
       "path": "hazards-smoke-live.html",
       "purpose": "\u2190 All hazards \u00b7 Smoke watch",
@@ -1564,48 +1619,10 @@
     },
     {
       "data": [],
-      "id": "page:ea0a5dfe55",
-      "path": "weather-cities.html",
-      "purpose": "XieWeather \u00b7 cities",
-      "title": "City weather \u2014 ten rows per page | XieCast"
-    },
-    {
-      "data": [
-        "data/enso.json",
-        "data/trackers.json"
-      ],
-      "id": "page:daa18adb5f",
-      "path": "weather-climate.html",
-      "purpose": "XieWeather \u00b7 climate",
-      "title": "Climate trackers and ENSO \u2014 one board | XieCast"
-    },
-    {
-      "data": [],
-      "id": "page:39e2a40b21",
-      "path": "weather-forecast.html",
-      "purpose": "XieWeather \u00b7 seven days",
-      "title": "7-day forecast \u2014 one city | XieCast"
-    },
-    {
-      "data": [],
       "id": "page:944cc32399",
       "path": "weather-globe.html",
       "purpose": "Loading the 3D globe\u2026",
       "title": "3D weather globe \u2014 one board | XieCast"
-    },
-    {
-      "data": [],
-      "id": "page:44bb38802c",
-      "path": "weather-now.html",
-      "purpose": "XieWeather \u00b7 now",
-      "title": "Weather now \u2014 one city | XieCast"
-    },
-    {
-      "data": [],
-      "id": "page:da7389669d",
-      "path": "weather-radar.html",
-      "purpose": "XieWeather \u00b7 radar",
-      "title": "Rain radar \u2014 one board | XieCast"
     },
     {
       "data": [],
