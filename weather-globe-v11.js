@@ -183,7 +183,7 @@
     return html + "</tbody></table>";
   }
 
-  function cityPopupHtml(props, live) {
+  function cityPopupHtml(props, live, camera) {
     live = live || {};
     var name = props.name || String(props.headline || "City").split(",")[0];
     var country = props.country || "";
@@ -215,6 +215,13 @@
     html += "<div class='xie-popup-kicker'>City weather</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
     html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + esc(condition || "Conditions unavailable") + "</span></div>";
+    if (camera && camera.image_url) {
+      html += "<a class='xie-popup-camera-link' href='" + esc(camera.image_url) + "' target='_blank' rel='noopener'>";
+      html += "<img class='xie-popup-camera' src='" + esc(camera.image_url) + "' alt='Live camera still from " + esc(camera.network || "the city") + "' loading='lazy' onerror=\"this.style.display='none'\">";
+      html += "<span>Open live camera still · " + esc(camera.place || camera.network || "") + "</span></a>";
+    } else if (props.camera_network) {
+      html += "<a class='xie-popup-link' href='cameras.html' target='_blank' rel='noopener'>Open camera watch</a>";
+    }
     if (hasForecast) {
       html += "<div class='xie-popup-tabs' role='tablist'>";
       html += "<button type='button' class='xie-popup-tab is-on' data-popup-tab='now'>Now</button>";
@@ -457,6 +464,18 @@
     });
   }
 
+  function fetchCameraStill(network) {
+    if (!network) return Promise.resolve(null);
+    return fetch("data/camera-observations.json", { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("camera " + response.status);
+      return response.json();
+    }).then(function (data) {
+      var rows = data.cameras || [];
+      for (var i = 0; i < rows.length; i += 1) if (rows[i].network === network && rows[i].image_url) return rows[i];
+      return null;
+    }).catch(function () { return null; });
+  }
+
   function cityPopup(props, lngLat) {
     var token = ++cityPopupToken;
     var lat = pick(props.lat, props.latitude);
@@ -464,13 +483,13 @@
     showPopup(cityPopupHtml(props, null), lngLat);
     if (lat === null || lon === null) return;
     function load(initial) {
-      fetchCityLive(lat, lon).then(function (live) {
+      Promise.all([fetchCityLive(lat, lon), fetchCameraStill(props.camera_network)]).then(function (rows) {
         if (token !== cityPopupToken || !popup) return;
-        popup.setHTML(cityPopupHtml(props, live));
+        popup.setHTML(cityPopupHtml(props, rows[0], rows[1]));
         wirePopupTabs();
       }).catch(function () {
         if (initial && token === cityPopupToken && popup) {
-          popup.setHTML(cityPopupHtml(props, {}));
+          popup.setHTML(cityPopupHtml(props, {}, null));
           wirePopupTabs();
         }
       });
