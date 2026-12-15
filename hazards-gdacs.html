@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDACS global alerts — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · GDACS</p>
+  <h1>Global alerts, one page.</h1>
+  <p class="sector-lead">GDACS publishes flood, cyclone, volcano and other notifications. Green is a low-impact notification; Orange and Red are the ones to read. This page relays the alert; it does not issue it.</p>
+  <div class="sector-badges"><span class="sector-badge">GDACS</span><span class="sector-badge">10 rows per page</span><span class="sector-badge">Alert level kept</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-gdacs.html" aria-current="page">GDACS</a><a href="hazards-england-floods.html">England floods</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-enso.html">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="board-status" class="board-status">Reading the GDACS snapshot…</p>
+  <div id="board-body"></div>
+  <p class="board-note">Source: GDACS. A Green notification is not a no-risk statement; it is the publisher’s low-impact level. Orange and Red need a human read.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function when(value) { if (!value) return "—"; var d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
+  fetch("data/globe/gdacs.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var byEvent = {};
+    (data.features || []).forEach(function (feature) {
+      var p = feature.properties || {};
+      var key = p.eventtype + "-" + p.eventid;
+      if (!byEvent[key] || String(p.fromdate || "") > String(byEvent[key].fromdate || "")) byEvent[key] = p;
+    });
+    var rows = Object.keys(byEvent).map(function (key) { return byEvent[key]; }).slice(0, 100);
+    body.innerHTML = rows.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Alert</th><th>Type</th><th>Event</th><th>Country</th><th>From</th><th>Source</th></tr></thead><tbody>' + rows.map(function (p) {
+      return "<tr><td>" + esc(p.alertlevel || "—") + "</td><td>" + esc(p.eventtype || "—") + "</td><td>" + esc(p.name || p.eventname || "—") + "</td><td>" + esc(p.country || "—") + "</td><td class=\"num\">" + esc(when(p.fromdate)) + "</td><td><a href=\"" + esc(p.url || "https://www.gdacs.org/") + "\" target=\"_blank\" rel=\"noopener\">GDACS</a></td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">GDACS returned no alert rows. That is not a quiet claim.</div>';
+    status.textContent = rows.length + " GDACS events · snapshot " + (data.generated_utc || "unknown time");
+    status.className = "board-status";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function (error) {
+    status.textContent = "The GDACS snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No GDACS feed is available. The page will not invent an alert.</div>';
+  });
+})();
+</script>
+</body>
+</html>

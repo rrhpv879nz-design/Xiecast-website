@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural events — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · natural events</p>
+  <h1>Natural events, ten rows at a time.</h1>
+  <p class="sector-lead">NASA EONET lists open storms, volcanoes, fires and other natural events. A satellite detection is not a ground confirmation; each row links to the source.</p>
+  <div class="sector-badges"><span class="sector-badge">NASA EONET</span><span class="sector-badge">10 rows per page</span><span class="sector-badge">Source linked</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html" aria-current="page">Events</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-england-floods.html">England floods</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-enso.html">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="board-status" class="board-status">Reading the NASA EONET snapshot…</p>
+  <div id="board-body"></div>
+  <p class="board-note">Source: NASA EONET. The snapshot is a relay; it is not an official warning and it does not confirm damage.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function when(value) { if (!value) return "—"; var d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
+  fetch("data/hazard-live.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var rows = (data.nasa_events || []).slice(0, 100);
+    body.innerHTML = rows.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Event</th><th>Category</th><th>Updated</th><th>Source</th></tr></thead><tbody>' + rows.map(function (e) {
+      return "<tr><td>" + esc(e.title) + "</td><td>" + esc(e.category) + "</td><td class=\"num\">" + esc(when(e.date_utc)) + "</td><td><a href=\"" + esc(e.url) + "\" target=\"_blank\" rel=\"noopener\">EONET source</a></td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">NASA EONET returned no open events. That is not a quiet claim.</div>';
+    status.textContent = rows.length + " open events · snapshot " + (data.generated_utc || "unknown time");
+    status.className = "board-status";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function (error) {
+    status.textContent = "The NASA EONET snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No event feed is available. The page will not invent events.</div>';
+  });
+})();
+</script>
+</body>
+</html>
