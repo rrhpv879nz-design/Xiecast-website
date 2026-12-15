@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T08:15:11Z
+Generated: 2026-12-15T08:20:11Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -34,6 +34,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **Second brain decision** (2026-12-15): The second brain is built as a generated, searchable index of facts, pages, data sources, tools, notes and lessons. It is not a replacement for the source file. Every entry names its source. The AI test workflow rebuilds it after every test run. The owner wants the second brain to remember today's conversation so the next session does not repeat the same work or the same mistakes.
 - **Open items to carry forward** (2026-12-15): Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.
 - **Memory failure and the fix** (2026-12-15): The assistant built the second brain and then worked as if it did not exist. That is the failure this entry fixes. From now on the session starts with AGENTS.md and data/second-brain-brief.md, or with python3 scripts/build_second_brain.py --brief. The brief carries the XIE brand plan, the active three-lane test team, the six-agent plan, today's journal and the open items. The AI test workflow builds the brain before the test and rebuilds it after, so new lessons are not lost. Do not say a thing is built unless it is in the second brain or in the repository.
+- **Back to XieFlight: official check first** (2026-12-15): The owner corrected another drift: the active product is XieFlight, not the camera page. The next step is the official check for every possible ADS-B disruption. scripts/verify_flight_alerts.py now matches each alert to the connected official airport board, writes data/flight-verifications.json, and flight-alerts.html shows the aircraft evidence beside the official status. An alert with no board match stays unverified. A cancellation claim needs the official cancelled status and the source URL. The three test lanes now cover this file, and the flight refresh workflow runs the check every five minutes.
 
 ## Open items
 - Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T08:15:00Z",
+  "updated_utc": "2026-12-15T08:20:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -95,6 +95,20 @@
         "process",
         "xie-plan",
         "ai-team"
+      ],
+      "source": "owner correction, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-xieflight-official-check",
+      "date": "2026-12-15",
+      "title": "Back to XieFlight: official check first",
+      "text": "The owner corrected another drift: the active product is XieFlight, not the camera page. The next step is the official check for every possible ADS-B disruption. scripts/verify_flight_alerts.py now matches each alert to the connected official airport board, writes data/flight-verifications.json, and flight-alerts.html shows the aircraft evidence beside the official status. An alert with no board match stays unverified. A cancellation claim needs the official cancelled status and the source URL. The three test lanes now cover this file, and the flight refresh workflow runs the check every five minutes.",
+      "tags": [
+        "xieflight",
+        "official-check",
+        "verifier",
+        "ai-team",
+        "owner-correction"
       ],
       "source": "owner correction, 2026-12-15"
     }

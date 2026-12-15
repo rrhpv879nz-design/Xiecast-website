@@ -34,6 +34,10 @@
   .message.show { display:block; }
   .warn { border-color:rgba(255,176,112,.35); background:rgba(255,144,64,.08); color:#ffd2aa; font-size:.78rem; padding:.75rem .9rem; border-radius:10px; margin-top:18px; }
   .small { color:var(--muted); font-size:.76rem; }
+  .vrow { border-top:1px solid var(--line); padding:.7rem 0; }
+  .vbadge { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:.08rem .4rem; font-size:.68rem; color:var(--accent); }
+  .vbadge.official_cancelled { color:#ff9b9b; border-color:rgba(255,120,120,.4); }
+  .vbadge.official_delayed { color:var(--warn); border-color:rgba(255,176,112,.4); }
   @media (max-width:700px) { .grid, .row { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -72,6 +76,12 @@
   </div>
 
   <div class="card">
+    <h2>Current evidence and official check</h2>
+    <p>Each ADS-B possible disruption is shown next to the official airport board. The board can confirm a delay or a cancellation; the aircraft evidence cannot.</p>
+    <div id="verification-list" class="small">Loading the current check…</div>
+  </div>
+
+  <div class="card">
     <h2>Join the alert waitlist</h2>
     <p>Tell us where you fly from and how to reach you. We will only use this to contact you about the alert service.</p>
     <form id="waitlist">
@@ -103,6 +113,7 @@
   </div>
 </div>
 
+<script src="flight-verifications.js" defer></script>
 <script>
 (function () {
   var ENDPOINT = ""; // Set to a real signup endpoint when the backend exists.

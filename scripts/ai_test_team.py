@@ -122,7 +122,7 @@ def reader(run):
         except ValueError as exc:
             run.check("reader", False, "high", f"json:{name}", "data", f"{name} is not valid JSON: {exc}")
 
-    for name in ("flight-eta-list.json", "flight-forecast.json", "airport-traffic.json", "airport-status-summary.json"):
+    for name in ("flight-eta-list.json", "flight-forecast.json", "airport-traffic.json", "airport-status-summary.json", "flight-verifications.json"):
         payload = load_json(name, {})
         stamp = parse_time(payload.get("generated_utc"))
         age = (now_utc() - stamp).total_seconds() if stamp else None
@@ -191,6 +191,44 @@ def consistency(run):
     if board:
         bad_classes = [r for r in board if r.get("status_class") in (None, "", "unknown")]
         run.check("consistency", not bad_classes, "low", "board-unknown", "airport-status", f"{len(bad_classes)} board rows still have an unknown status class")
+
+    verifications = load_json("flight-verifications.json", {})
+    alerts = load_json("flight-alerts.json", {})
+    vchecks = verifications.get("checks", [])
+    alert_ids = {a.get("id") for a in alerts.get("alerts", [])}
+    run.check("consistency", verifications.get("counts", {}).get("alerts") == len(alerts.get("alerts", [])), "high", "verification-count", "flight-verifications", "the official check does not cover every ADS-B alert")
+    run.check("consistency", {c.get("alert_id") for c in vchecks} == alert_ids, "medium", "verification-ids", "flight-verifications", "the official check has alert IDs that do not match the alert list")
+    allowed = {"official_cancelled", "official_delayed", "official_on_time", "unverified"}
+    run.check("consistency", all(c.get("official_status") in allowed for c in vchecks), "high", "verification-status", "flight-verifications", "an official check has an unknown status")
+    bad_cancel = [c for c in vchecks if c.get("official_status") == "official_cancelled" and (not c.get("official_source_url") or "cancel" not in str(c.get("official_label", "")).lower())]
+    run.check("consistency", not bad_cancel, "high", "verification-cancel", "flight-verifications", f"{len(bad_cancel)} cancellation claims have no official source or cancellation label")
+    bad_unverified = [c for c in vchecks if c.get("official_status") == "unverified" and c.get("official_source_url")]
+    run.check("consistency", not bad_unverified, "medium", "verification-unverified", "flight-verifications", f"{len(bad_unverified)} unverified checks still carry an official source")
+    vstamp = parse_time(verifications.get("generated_utc"))
+    vage = (now_utc() - vstamp).total_seconds() if vstamp else None
+    run.check("consistency", vage is not None and vage <= STALE_SECONDS, "medium", "verification-stale", "flight-verifications", "the official check is older than one hour or has no timestamp")
+
+    cameras = load_json("cameras.json", {})
+    observations = load_json("camera-observations.json", {})
+    camera_networks = cameras.get("networks", [])
+    camera_total = cameras.get("total_cameras", 0)
+    run.check("consistency", camera_total > 0, "high", "camera-total", "cameras", "the camera registry has no cameras")
+    run.check("consistency", camera_total == sum(n.get("count", 0) for n in camera_networks), "medium", "camera-counts", "cameras", "network counts do not add up to the registry total")
+    run.check("consistency", camera_total == sum(len(n.get("cameras", [])) for n in camera_networks), "medium", "camera-rows", "cameras", "network camera lists do not add up to the registry total")
+    for net in camera_networks:
+        name = net.get("name") or net.get("key") or "network"
+        run.check("consistency", str(net.get("terms", "")).startswith("https://"), "medium", "camera-terms", name, f"{name} has no https terms link")
+        run.check("consistency", net.get("count", 0) == len(net.get("cameras", [])), "medium", "camera-net-count", name, f"{name} count does not match its camera list")
+        bad = [c for c in net.get("cameras", []) if not str(c.get("image_url", "")).startswith("https://") or "example.com" in str(c.get("image_url", "")) or "placeholder" in str(c.get("image_url", "")).lower()]
+        run.check("consistency", not bad, "high", "camera-images", name, f"{name} has {len(bad)} cameras without a real https image URL")
+    registry_stamp = parse_time(cameras.get("generated_utc"))
+    registry_age = (now_utc() - registry_stamp).total_seconds() if registry_stamp else None
+    run.check("consistency", registry_age is not None and registry_age <= 172800, "medium", "camera-stale", "cameras", "the camera registry is older than 48 hours or has no timestamp")
+    run.check("consistency", observations.get("registry_total") == camera_total, "high", "camera-observation-total", "cameras", f"camera observations cover {observations.get('registry_total')} cameras but the registry has {camera_total}")
+    run.check("consistency", observations.get("sampled", 0) > 0 and len(observations.get("cameras", [])) > 0, "medium", "camera-sample", "cameras", "camera observations contain no sample")
+    obs_stamp = parse_time(observations.get("generated_utc"))
+    obs_age = (now_utc() - obs_stamp).total_seconds() if obs_stamp else None
+    run.check("consistency", obs_age is not None and obs_age <= 21600, "medium", "camera-observation-stale", "cameras", "camera observations are older than six hours or have no timestamp")
 
     brain = load_json("second-brain.json", {})
     brief = ROOT / "data" / "second-brain-brief.md"
@@ -265,9 +303,39 @@ def learner(run):
         "resolved": len(resolved),
     }
     severity = {level: sum(1 for i in run.issues if i["severity"] == level) for level in ("high", "medium", "low")}
+    verifications = load_json("flight-verifications.json", {})
+    alerts = load_json("flight-alerts.json", {})
+    vchecks = verifications.get("checks", [])
+    alert_ids = {a.get("id") for a in alerts.get("alerts", [])}
+    run.check("consistency", verifications.get("counts", {}).get("alerts") == len(alerts.get("alerts", [])), "high", "verification-count", "flight-verifications", "the official check does not cover every ADS-B alert")
+    run.check("consistency", {c.get("alert_id") for c in vchecks} == alert_ids, "medium", "verification-ids", "flight-verifications", "the official check has alert IDs that do not match the alert list")
+    allowed = {"official_cancelled", "official_delayed", "official_on_time", "unverified"}
+    run.check("consistency", all(c.get("official_status") in allowed for c in vchecks), "high", "verification-status", "flight-verifications", "an official check has an unknown status")
+    bad_cancel = [c for c in vchecks if c.get("official_status") == "official_cancelled" and (not c.get("official_source_url") or "cancel" not in str(c.get("official_label", "")).lower())]
+    run.check("consistency", not bad_cancel, "high", "verification-cancel", "flight-verifications", f"{len(bad_cancel)} cancellation claims have no official source or cancellation label")
+    bad_unverified = [c for c in vchecks if c.get("official_status") == "unverified" and c.get("official_source_url")]
+    run.check("consistency", not bad_unverified, "medium", "verification-unverified", "flight-verifications", f"{len(bad_unverified)} unverified checks still carry an official source")
+    vstamp = parse_time(verifications.get("generated_utc"))
+    vage = (now_utc() - vstamp).total_seconds() if vstamp else None
+    run.check("consistency", vage is not None and vage <= STALE_SECONDS, "medium", "verification-stale", "flight-verifications", "the official check is older than one hour or has no timestamp")
+
+    cameras = load_json("cameras.json", {})
+    observations = load_json("camera-observations.json", {})
+    camera_networks = cameras.get("networks", [])
+    camera_total = cameras.get("total_cameras", 0)
     brain = load_json("second-brain.json", {})
     report = {
         "generated_utc": now,
+        "cameras": {
+            "total": camera_total,
+            "networks": len(camera_networks),
+            "registry_generated_utc": cameras.get("generated_utc"),
+            "observations_generated_utc": observations.get("generated_utc"),
+        },
+        "flight_verifications": {
+            "generated_utc": verifications.get("generated_utc"),
+            "counts": verifications.get("counts", {}),
+        },
         "second_brain": {
             "generated_utc": brain.get("generated_utc"),
             "counts": brain.get("counts", {}),

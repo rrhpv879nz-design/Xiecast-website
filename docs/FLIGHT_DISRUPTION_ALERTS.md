@@ -10,8 +10,9 @@ Warn a passenger about a possible delay, ground hold, diversion or cancellation 
 - `.github/workflows/flight-refresh.yml` refreshes it every five minutes.
 - `scripts/detect_flight_disruptions.py` compares the new snapshot with the previous state.
 - `data/flight-alerts.json` holds possible disruption evidence.
+- `scripts/verify_flight_alerts.py` matches each possible disruption to the connected official airport board and writes `data/flight-verifications.json`. An ADS-B alert stays unverified until the board names it.
 - `xieflight-uk-hd.html` shows a **Possible disruptions** panel and links each alert to the aircraft and a flight-status search.
-- `flight-alerts.html` is the alert signup and pricing page.
+- `flight-alerts.html` is the alert signup and pricing page, and shows the current evidence beside the official check.
 - `scripts/airport_watch.py` reads the official Heathrow JSON API and Gatwick live-flights feed every five minutes.
 - `scripts/predict_flight_delays.py` flags a departure when the aircraft is still on the ground after the official scheduled time.
 - `scripts/compare_flight_times.py` records the airport's first delayed/cancelled time and our first evidence time.
@@ -82,6 +83,7 @@ An ADS-B receiver can see a return to stand or a diversion before a public statu
 - [x] Full UK and Ireland ADS-B snapshot, refreshed every five minutes
 - [x] State comparison and possible-disruption JSON
 - [x] Alert panel on the flight board
+- [x] Official check for every possible ADS-B disruption, with unverified alerts kept unverified
 - [x] Persistent architecture note in GitHub
 - [ ] Official schedule and status feed
 - [ ] SMS and email delivery with consent

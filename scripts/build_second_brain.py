@@ -58,6 +58,8 @@ CURATED_FACTS = [
     ("Tests", "The AI test team has three deterministic lanes: Reader, Consistency and Learner."),
     ("Tests", "The Learner compares each run with the previous run and records new, known and fixed issues."),
     ("Tests", "A green test run means the checks passed, not that the product is perfect."),
+    ("XieFlight", "Every possible ADS-B disruption is checked against the connected official airport board before it is shown as a delay or cancellation."),
+    ("XieFlight", "An unverified ADS-B alert stays unverified. The official check names the airport, the board status and the source URL."),
     ("Second brain", "The second brain is generated from the repository, the flight data and the AI test memory."),
     ("Second brain", "The second brain is a map, not a source of truth. The source file is always named next to the fact."),
 ]
@@ -184,6 +186,7 @@ def facts():
     traffic = load("airport-traffic.json", {})
     eta = load("flight-eta-list.json", {})
     forecast = load("flight-forecast.json", {})
+    verifications = load("flight-verifications.json", {})
     report = load("ai-test-report.json", {})
 
     board = status.get("flights", [])
@@ -215,6 +218,14 @@ def facts():
             "topic": "Data",
             "statement": f"The later-day forecast has {forecast['counts'].get('future', 0)} future departures, {forecast['counts'].get('high', 0)} high risk and {forecast['counts'].get('medium', 0)} medium risk.",
             "source": "data/flight-forecast.json",
+        })
+    if verifications.get("counts"):
+        vc = verifications["counts"]
+        out.append({
+            "id": "fact:verification-count",
+            "topic": "Data",
+            "statement": f"The official check covers {vc.get('alerts', 0)} ADS-B alerts: {vc.get('official_cancelled', 0)} official cancellations, {vc.get('official_delayed', 0)} official delays and {vc.get('unverified', 0)} unverified.",
+            "source": "data/flight-verifications.json",
         })
     if report.get("summary"):
         s = report["summary"]

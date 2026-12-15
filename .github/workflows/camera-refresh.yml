@@ -1,0 +1,39 @@
+name: Camera refresh
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: camera-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image reader
+        run: python3 -m pip install --quiet pillow
+      - name: Rebuild the public camera registry
+        run: python3 scripts/build_camera_registry.py
+      - name: Measure a rotating sample
+        run: python3 scripts/camera_watch.py 60
+      - name: Commit if changed
+        run: |
+          git config user.name "XieCast camera bot"
+          git config user.email "hello@xiecast.com"
+          git add data/cameras.json data/camera-observations.json data/camera-history.json data/london.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh public camera registry and sample"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi
