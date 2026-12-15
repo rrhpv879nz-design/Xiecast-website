@@ -37,9 +37,9 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 25,
+    "lessons": 22,
     "notes": 52,
-    "pages": 67,
+    "pages": 68,
     "sources": 21,
     "team": 7,
     "tools": 40
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 131 board rows, 153 airborne contacts and 46 aircraft on the ground.",
+      "statement": "The airport view has 120 board rows, 147 airborne contacts and 53 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 153 contacts and 136 with an arrival estimate.",
+      "statement": "The airborne list has 147 contacts and 128 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 32 future departures, 1 high risk and 28 medium risk.",
+      "statement": "The later-day forecast has 30 future departures, 1 high risk and 29 medium risk.",
       "topic": "Data"
     },
     {
@@ -174,7 +174,7 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 23 concepts; 10 of 11 active workloads pass. The schedule has 35 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 23 concepts; 11 of 11 active workloads pass. The schedule has 35 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1695 of 1700 checks with 5 open issues.",
+      "statement": "The last AI test run passed 1714 of 1716 checks with 2 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T21:30:39Z",
+  "generated_utc": "2026-12-15T21:34:00Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -444,91 +444,28 @@
   ],
   "lessons": [
     {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T13:48:36Z",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T21:30:39Z",
-      "seen_count": 39,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T13:48:36Z",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T21:30:39Z",
-      "seen_count": 39,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "a scheduled job failed"
-    },
-    {
       "area": "airport-traffic",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-15T21:30:39Z",
-      "seen_count": 8,
+      "last_seen": "2026-12-15T21:34:00Z",
+      "seen_count": 9,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "per-airport board totals do not add up"
     },
     {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T13:48:36Z",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T21:30:39Z",
-      "seen_count": 39,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "a voting worker has no passing workload"
-    },
-    {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "lesson:consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T21:30:39Z",
-      "seen_count": 8,
+      "last_seen": "2026-12-15T21:34:00Z",
+      "seen_count": 9,
       "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "forecast observed count is larger than its rows"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
     },
     {
       "area": "ai-workforce",
@@ -682,6 +619,33 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "weather-alerts.html points at missing file weather-now.html"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -1310,6 +1274,15 @@
       "path": "founders-nft.html",
       "purpose": "One hundred founders crests, drawn once and never repeated: a brain for every place on the founders list.",
       "title": "The founders crests \u2014 one brain per place | XieCast"
+    },
+    {
+      "data": [
+        "data/sports/book-pedigree-index.json"
+      ],
+      "id": "page:9ccf8b90a0",
+      "path": "greyhound-pedigrees.html",
+      "purpose": "Search 21,971 named dogs from 77 public-domain stud books. Each entry gives the sire and dam. The books are dog registers, not a greyhound-only list.",
+      "title": "Greyhound pedigrees \u2014 stud books, sire and dam | XieCast"
     },
     {
       "data": [],
