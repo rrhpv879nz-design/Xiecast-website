@@ -119,9 +119,9 @@ def classify(status):
         return "departed"
     if "gate closed" in text:
         return "gate_closed"
-    if "boarding" in text or "final call" in text or "go to gate" in text or "gate open" in text or "gate closes" in text or "gate info" in text or "due to depart" in text or "departing at" in text:
+    if "boarding" in text or "final call" in text or "go to gate" in text or "gate open" in text or "gate closes" in text or "gate info" in text or "flight closing" in text or "due to depart" in text or "departing at" in text:
         return "boarding"
-    if "on time" in text or "on schedule" in text or "expected" in text or "scheduled" in text or "check in" in text or "check-in" in text or "bag drop" in text or "security" in text or "wait in lounge" in text:
+    if "on time" in text or "on schedule" in text or "expected" in text or "estimated" in text or "scheduled" in text or "check in" in text or "check-in" in text or "bag drop" in text or "security" in text or "wait in lounge" in text:
         return "on_time"
     return "unknown"
 

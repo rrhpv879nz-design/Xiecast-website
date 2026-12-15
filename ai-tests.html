@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI test team · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --warn:#ffb070; --good:#8ef0b0; --bad:#ff8f8f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .wrap { max-width:1250px; margin:0 auto; padding:22px 16px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:28px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.4rem .68rem; color:var(--text); text-decoration:none; font-size:.78rem; }
+  nav a.active { border-color:var(--warn); color:var(--warn); }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; }
+  h1 { margin:.25rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.03em; }
+  h2 { margin:28px 0 10px; font-size:1.1rem; }
+  p { color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card span { display:block; color:var(--muted); font-size:.62rem; text-transform:uppercase; letter-spacing:.08em; }
+  .card strong { font-size:1.4rem; font-variant-numeric:tabular-nums; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.73rem; }
+  th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:0; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .bad { color:var(--bad); }
+  .good { color:var(--good); }
+  .warn { color:var(--warn); }
+  .muted { color:var(--muted); }
+  .empty { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--muted); }
+  .note { font-size:.75rem; margin-top:14px; }
+  @media (max-width:900px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid { grid-template-columns:1fr; } table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a href="flight-airports.html">Airports</a>
+    <a href="flight-eta.html">In the air</a>
+    <a class="active" href="ai-tests.html">AI tests</a>
+    <a href="flight-alerts.html">Alerts</a>
+    <a href="hazards.html">Hazards</a>
+  </nav>
+  <div class="eyebrow">XieCast test team</div>
+  <h1>Three test lanes that read, check and remember</h1>
+  <p>The team reads every local page and the flight data, checks that the numbers agree, then compares the result with the previous run. New problems are separated from known problems and fixed problems. The checks are deterministic and do not invent facts.</p>
+
+  <div class="cards">
+    <div class="card"><span>Checks</span><strong id="checks">—</strong></div>
+    <div class="card"><span>Passed</span><strong id="passed">—</strong></div>
+    <div class="card"><span>Failed</span><strong id="failed">—</strong></div>
+    <div class="card"><span>New</span><strong id="new">—</strong></div>
+    <div class="card"><span>Known</span><strong id="known">—</strong></div>
+    <div class="card"><span>Resolved</span><strong id="resolved">—</strong></div>
+  </div>
+
+  <h2>The three lanes</h2>
+  <div id="lanes" class="empty">Loading the last run…</div>
+
+  <h2>Open issues</h2>
+  <div id="issues" class="empty">Loading issues…</div>
+
+  <div class="grid">
+    <div>
+      <h2>New this run</h2>
+      <div id="new-list" class="empty">Loading new issues…</div>
+    </div>
+    <div>
+      <h2>Fixed this run</h2>
+      <div id="resolved-list" class="empty">Loading fixed issues…</div>
+    </div>
+  </div>
+
+  <h2>Run history</h2>
+  <div id="history" class="empty">Loading history…</div>
+
+  <p class="note" id="note">The lanes read the site and data. They do not call an external model, so the same input gives the same result. A green run means the checks passed, not that the product is perfect.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function table(headers, rows) {
+    var html = "<table><thead><tr>";
+    headers.forEach(function (h) { html += "<th>" + esc(h) + "</th>"; });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr>";
+      row.forEach(function (cell) { html += "<td>" + cell + "</td>"; });
+      html += "</tr>";
+    });
+    return html + "</tbody></table>";
+  }
+  function list(items) {
+    if (!items || !items.length) return "<div class=\"empty\">None.</div>";
+    return table(["Lane", "Severity", "Area", "Issue"], items.map(function (i) {
+      return [esc(i.lane), "<span class=\"" + (i.severity === "high" ? "bad" : i.severity === "medium" ? "warn" : "muted") + "\">" + esc(i.severity) + "</span>", esc(i.area), esc(i.message)];
+    }));
+  }
+  fetch("data/ai-test-report.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var s = data.summary || {};
+      ["checks","passed","failed","new","known","resolved"].forEach(function (key) {
+        document.getElementById(key).textContent = s[key] == null ? "—" : s[key];
+      });
+      document.getElementById("failed").className = s.failed ? "bad" : "good";
+      document.getElementById("new").className = s.new ? "warn" : "good";
+      document.getElementById("resolved").className = s.resolved ? "good" : "";
+
+      var lanes = data.lanes || {};
+      var laneRows = Object.keys(lanes).map(function (name) {
+        var l = lanes[name] || {};
+        return [esc(name), "<span class=\"num\">" + (l.checks == null ? "—" : l.checks) + "</span>", "<span class=\"num good\">" + (l.passed == null ? "—" : l.passed) + "</span>", "<span class=\"num " + (l.failed ? "bad" : "muted") + "\">" + (l.failed == null ? "—" : l.failed) + "</span>"];
+      });
+      document.getElementById("lanes").outerHTML = table(["Lane", "Checks", "Passed", "Failed"], laneRows);
+
+      document.getElementById("issues").outerHTML = list(data.issues);
+      document.getElementById("new-list").outerHTML = list(data.learning && data.learning.new);
+      document.getElementById("resolved-list").outerHTML = list(data.learning && data.learning.resolved);
+
+      var history = (data.history || []).slice().reverse();
+      document.getElementById("history").outerHTML = history.length ? table(["Run time", "Checks", "Passed", "Failed", "New", "Known", "Fixed"], history.map(function (h) {
+        return [esc(h.run_utc), "<span class=\"num\">" + (h.checks ? h.checks.reader + h.checks.consistency : "—") + "</span>", "<span class=\"num\">" + (h.passed ? h.passed.reader + h.passed.consistency : "—") + "</span>", "<span class=\"num " + (h.failed ? "bad" : "muted") + "\">" + (h.failed == null ? "—" : h.failed) + "</span>", "<span class=\"num\">" + (h.new == null ? "—" : h.new) + "</span>", "<span class=\"num\">" + (h.known == null ? "—" : h.known) + "</span>", "<span class=\"num good\">" + (h.resolved == null ? "—" : h.resolved) + "</span>"];
+      })) : "<div class=\"empty\">No runs yet.</div>";
+      if (data.generated_utc) document.getElementById("note").textContent = "Last run " + data.generated_utc + ". " + (data.team || "");
+    })
+    .catch(function (err) {
+      document.getElementById("issues").textContent = "Could not load the test report: " + err.message;
+    });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>

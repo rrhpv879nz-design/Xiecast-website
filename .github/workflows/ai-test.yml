@@ -1,0 +1,35 @@
+name: AI test team
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-test-team
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read, check and learn
+        run: python3 scripts/ai_test_team.py
+      - name: Commit the report and memory
+        run: |
+          git config user.name "XieCast test bot"
+          git config user.email "hello@xiecast.com"
+          git add data/ai-test-report.json data/ai-test-memory.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Run AI test team"
+            git push
+          fi
