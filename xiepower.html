@@ -63,7 +63,7 @@
 <div class="xp-head"><h2>Active outages</h2><div class="xp-stamp" id="xp-stamp">Loading the utility feed…</div></div>
 <div class="xp-stats" id="xp-stats"></div>
 <div class="xp-note" id="xp-note">The page reads the committed snapshot and checks it every 60 seconds. The snapshot itself is refreshed every 5 minutes.</div>
-<div class="xp-table-wrap"><table class="xp-table"><thead><tr><th>Network</th><th>Type</th><th>Location</th><th>Customers</th><th>Started (source local)</th><th>Est. restore (source local)</th><th>Source</th></tr></thead><tbody id="xp-rows"><tr><td colspan="7" class="xp-empty">Loading…</td></tr></tbody></table></div>
+<div class="xp-table-wrap"><table class="xp-table" data-paginate><thead><tr><th>Network</th><th>Type</th><th>Location</th><th>Customers</th><th>Started (source local)</th><th>Est. restore (source local)</th><th>Source</th></tr></thead><tbody id="xp-rows"><tr><td colspan="7" class="xp-empty">Loading…</td></tr></tbody></table></div>
 </section>
 
 <section class="sector-panel"><h2>Where the feed comes from</h2><div class="xp-source" id="xp-sources"></div>
@@ -90,6 +90,7 @@
 <footer class="sector-footer">
   <p>XieCast — <a href="index.html">Home</a> · <a href="sectors.html">All sectors</a> · <a href="pricing.html">Pricing</a> · <a href="legal.html">Terms</a> · <a href="mailto:hello@xiecast.com">hello@xiecast.com</a></p>
 </footer>
+<script src="table-pager.js" defer></script>
 <script src="xiepower-v2.js" defer></script>
 <script src="i18n/i18n-v2.js" defer></script>
 </body>
