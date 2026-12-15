@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-15T23:48:58Z",
+  "generated_utc": "2026-12-15T23:51:56Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 2,
+    "future": 4,
     "high": 0,
     "medium": 0,
-    "low": 2,
-    "observed": 18,
+    "low": 4,
+    "observed": 17,
     "tail_known": 0
   },
   "airline_stats": {
@@ -22,9 +22,9 @@
       "rate": 100
     },
     "British Airways": {
-      "n": 5,
+      "n": 4,
       "late": 3,
-      "rate": 60
+      "rate": 75
     },
     "EASYJET": {
       "n": 1,
@@ -79,9 +79,9 @@
       "rate": 0
     },
     "LHR": {
-      "n": 12,
+      "n": 11,
       "late": 5,
-      "rate": 42
+      "rate": 45
     },
     "MAN": {
       "n": 2,
@@ -104,15 +104,15 @@
       "destination_name": "London Heathrow",
       "scheduled_local": "2026-12-16T05:30:00",
       "scheduled_utc": "2026-12-16T05:30:00Z",
-      "minutes_until": 341,
-      "risk_score": 23,
+      "minutes_until": 338,
+      "risk_score": 24,
       "risk_label": "low",
       "expected_delay_min": 18,
-      "confidence": "medium",
+      "confidence": "low",
       "factors": [
-        "airline 3/5 late",
-        "airport 6/18 late",
-        "network 6/18 late",
+        "airline 3/4 late",
+        "airport 6/17 late",
+        "network 6/17 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -122,7 +122,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 18,
+      "route_sample": 17,
       "regular_route": true
     },
     {
@@ -134,15 +134,15 @@
       "destination_name": "Amsterdam",
       "scheduled_local": "2026-12-16T05:40:00",
       "scheduled_utc": "2026-12-16T05:40:00Z",
-      "minutes_until": 351,
+      "minutes_until": 348,
       "risk_score": 22,
       "risk_label": "low",
       "expected_delay_min": 17,
       "confidence": "high",
       "factors": [
-        "airline 6/18 late",
-        "airport 6/18 late",
-        "network 6/18 late",
+        "airline 6/17 late",
+        "airport 6/17 late",
+        "network 6/17 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -152,7 +152,67 @@
       "tail_label": "fleet PH-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 18,
+      "route_sample": 17,
+      "regular_route": true
+    },
+    {
+      "airport": "ABZ",
+      "airport_name": "Aberdeen",
+      "flight_id": "KL910",
+      "airline": "KLM",
+      "destination": "AMS",
+      "destination_name": "Amsterdam",
+      "scheduled_local": "2026-12-16T05:50:00",
+      "scheduled_utc": "2026-12-16T05:50:00Z",
+      "minutes_until": 358,
+      "risk_score": 22,
+      "risk_label": "low",
+      "expected_delay_min": 17,
+      "confidence": "high",
+      "factors": [
+        "airline 6/17 late",
+        "airport 6/17 late",
+        "network 6/17 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet PH-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 17,
+      "regular_route": true
+    },
+    {
+      "airport": "EDI",
+      "airport_name": "EDI",
+      "flight_id": "AF1887",
+      "airline": "Air France",
+      "destination": null,
+      "destination_name": "Paris C D G",
+      "scheduled_local": "2026-12-16T05:50:00",
+      "scheduled_utc": "2026-12-16T05:50:00Z",
+      "minutes_until": 358,
+      "risk_score": 22,
+      "risk_label": "low",
+      "expected_delay_min": 17,
+      "confidence": "high",
+      "factors": [
+        "airline 6/17 late",
+        "airport 6/17 late",
+        "network 6/17 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet F-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 17,
       "regular_route": true
     }
   ]
