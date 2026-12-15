@@ -263,6 +263,26 @@
     return html;
   }
 
+  function powerPopupHtml(props) {
+    var title = props.headline || props.location || "Power outage";
+    var html = "<div class='xie-popup'>";
+    html += "<div class='xie-popup-kicker'>Power outage</div>";
+    html += "<strong class='xie-popup-title'>" + esc(title) + "</strong>";
+    html += "<div class='xie-popup-grid xie-popup-grid-one'>";
+    if (props.type) html += popupRow("Type", props.type === "unplanned" ? "Unplanned" : "Planned");
+    if (props.customers != null) html += popupRow("Customers", numberText(props.customers, 0, ""));
+    if (props.network) html += popupRow("Network", props.network);
+    if (props.status) html += popupRow("Status", props.status);
+    if (props.started) html += popupRow("Started", props.started);
+    if (props.restore) html += popupRow("Estimated restore", props.restore);
+    if (props.postcodes) html += popupRow("Postcodes", props.postcodes);
+    html += "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description)) + "</div>";
+    if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
+    html += "</div>";
+    return html;
+  }
+
   function floodPopupHtml(props) {
     var title = props.event || props.headline || props.title || "Flood alert";
     var html = "<div class='xie-popup'>";
@@ -423,6 +443,10 @@
       showPopup(floodPopupHtml(props), event.lngLat);
       return;
     }
+    if (layerId === "power-ring" || layerId === "power-symbol") {
+      showPopup(powerPopupHtml(props), event.lngLat);
+      return;
+    }
     var title = props.headline || props.title || props.name || props.event || "Map feature";
     var detail = [];
     if (props.source) detail.push(props.source);
@@ -481,16 +505,27 @@
 
   function addMapIcons() {
     var floodStyles = {
-      extreme: { fill: "#7f1d1d", border: "#fecaca", wave: "#fee2e2" },
-      severe: { fill: "#c2410c", border: "#fed7aa", wave: "#fff7ed" },
-      moderate: { fill: "#a16207", border: "#fef08a", wave: "#fffbeb" },
-      minor: { fill: "#0b63b6", border: "#bae6fd", wave: "#ffffff" }
+      extreme: { fill: "#7f1d1d", border: "#fecaca", wave: "#fee2e2", shape: "triangle" },
+      severe: { fill: "#c2410c", border: "#fed7aa", wave: "#fff7ed", shape: "square" },
+      moderate: { fill: "#a16207", border: "#fef08a", wave: "#fffbeb", shape: "circle" },
+      minor: { fill: "#0b63b6", border: "#bae6fd", wave: "#ffffff", shape: "square" }
     };
     Object.keys(floodStyles).forEach(function (level) {
       var style = floodStyles[level];
       addMapIcon("flood-" + level, 48, function (ctx) {
         ctx.fillStyle = style.fill;
-        roundedRect(ctx, 2, 2, 44, 44, 9);
+        if (style.shape === "triangle") {
+          ctx.beginPath();
+          ctx.moveTo(24, 3);
+          ctx.lineTo(45, 44);
+          ctx.lineTo(3, 44);
+          ctx.closePath();
+        } else if (style.shape === "circle") {
+          ctx.beginPath();
+          ctx.arc(24, 24, 21, 0, Math.PI * 2);
+        } else {
+          roundedRect(ctx, 2, 2, 44, 44, 9);
+        }
         ctx.fill();
         ctx.strokeStyle = style.border;
         ctx.lineWidth = 3;
@@ -498,7 +533,7 @@
         ctx.strokeStyle = style.wave;
         ctx.lineWidth = 4;
         ctx.lineCap = "round";
-        [18, 27, 36].forEach(function (y) {
+        (style.shape === "triangle" ? [28, 35] : [18, 27, 36]).forEach(function (y) {
           ctx.beginPath();
           ctx.moveTo(8, y);
           ctx.quadraticCurveTo(14, y - 6, 20, y);
@@ -809,7 +844,8 @@
       var features = powerOutages.filter(function (o) { return o.lat != null && o.lon != null; }).map(function (o) {
         return pointFeature(o.lat, o.lon, {
           id: o.id, network: o.network, type: o.type, customers: o.customers,
-          location: o.location, source_url: o.source_url,
+          location: o.location, source_url: o.source_url, status: o.status,
+          started: o.started_local, restore: o.estimated_restore_local, postcodes: o.postcodes,
           headline: (o.location || "Power outage") + " — " + o.network,
           description: (o.type === "unplanned" ? "Unplanned" : "Planned") +
             " outage" + (o.customers ? ", " + o.customers + " customers" : "") +

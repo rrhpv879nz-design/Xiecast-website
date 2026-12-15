@@ -93,10 +93,16 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 .xie-popup-tabs { display: flex; gap: .3rem; margin: .5rem 0 .4rem; }
 .xie-popup-tab { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0b1220; border-radius: 999px; padding: .28rem .6rem; font-size: .72rem; font-weight: 700; cursor: pointer; }
 .xie-popup-tab.is-on { background: #0b63b6; border-color: #0b63b6; color: #ffffff; }
-.xie-popup-table { border-collapse: collapse; width: 100%; font-size: .72rem; }
-.xie-popup-table th { color: #475569; font-weight: 700; text-align: right; padding: .22rem .16rem; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; background: #ffffff; }
+.xie-popup-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: .7rem; }
+.xie-popup-table th { color: #475569; font-weight: 700; text-align: right; padding: .28rem .2rem; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; background: #ffffff; vertical-align: bottom; }
 .xie-popup-table th:first-child, .xie-popup-table td:first-child { text-align: left; }
-.xie-popup-table td { color: #0b1220; text-align: right; padding: .2rem .16rem; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+.xie-popup-table td { color: #0b1220; text-align: right; padding: .28rem .2rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; overflow-wrap: anywhere; }
+.xie-popup-table th:nth-child(1), .xie-popup-table td:nth-child(1) { width: 15%; }
+.xie-popup-table th:nth-child(2), .xie-popup-table td:nth-child(2) { width: 15%; }
+.xie-popup-table th:nth-child(3), .xie-popup-table td:nth-child(3) { width: 22%; }
+.xie-popup-table th:nth-child(4), .xie-popup-table td:nth-child(4) { width: 19%; }
+.xie-popup-table th:nth-child(5), .xie-popup-table td:nth-child(5) { width: 8%; }
+.xie-popup-table th:nth-child(6), .xie-popup-table td:nth-child(6) { width: 21%; }
 .xie-popup-table tr:nth-child(even) td { background: #f8fafc; }
 .xie-popup [hidden] { display: none !important; }
 .xie-popup-text { color: #1e293b; font-size: .76rem; margin-top: .45rem; white-space: pre-line; }
