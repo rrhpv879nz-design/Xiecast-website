@@ -610,7 +610,8 @@ def power_world_checks():
     checks += check(issues, len(countries) >= 5, "high", "fewer than five country blocks are present")
     checks += check(issues, len(outages) > 0, "high", "the world outage file has no outages")
     checks += check(issues, len(data.get("sources") or []) >= 3, "medium", "fewer than three outage sources are named")
-    checks += check(issues, "not complete" in str(data.get("coverage", "")).lower() or "not every" in str(data.get("coverage", "")).lower(), "high", "the world outage file has no honest coverage note")
+    coverage_text = (str(data.get("coverage", "")) + " " + str(data.get("note", ""))).lower()
+    checks += check(issues, "not complete" in coverage_text or "not every" in coverage_text, "high", "the world outage file has no honest coverage note")
     checks += check(issues, all(c.get("name") and c.get("outages") is not None for c in countries), "high", "a country block has no name or outage list")
     return checks, issues
 
