@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 import urllib.parse
 import urllib.request
@@ -23,6 +24,7 @@ OUT = WEATHER / "city-refresh.json"
 INDEX = WEATHER / "index.json"
 MINI = WEATHER / "mini.json"
 API = "https://api.open-meteo.com/v1/forecast"
+EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=100"
 UA = {"User-Agent": "XieCast city weather refresh (hello@xiecast.com)"}
 BATCH = 50
 
@@ -141,6 +143,40 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def nasa_events() -> list[dict]:
+    try:
+        req = urllib.request.Request(EONET, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            events = json.load(resp).get("events", [])
+    except Exception:
+        return []
+    rows = []
+    for event in events:
+        geometry = event.get("geometry") or []
+        if not geometry:
+            continue
+        coords = geometry[-1].get("coordinates") or []
+        if len(coords) < 2:
+            continue
+        rows.append({
+            "title": event.get("title"),
+            "category": ((event.get("categories") or [{}])[0]).get("title", "Event"),
+            "lon": coords[0], "lat": coords[1],
+            "date": geometry[-1].get("date"),
+            "link": event.get("link"),
+        })
+    return rows
+
+
 def main() -> int:
     main_names = set()
     if MINI.exists():
@@ -158,6 +194,8 @@ def main() -> int:
                      "precipitation_sum,precipitation_probability_max,wind_gusts_10m_max",
             "timezone": "auto",
             "forecast_days": "5",
+            "current": "temperature_2m,precipitation,weather_code,wind_gusts_10m,is_day",
+            "minutely_15": "precipitation",
         })
         payload = None
         error = None
@@ -173,6 +211,21 @@ def main() -> int:
         for i, (name, country, lat, lon) in enumerate(batch):
             row = payload[i] if i < len(payload) else {}
             daily = row.get("daily") or {}
+            current = row.get("current") or {}
+            minutely = row.get("minutely_15") or {}
+            rain15 = minutely.get("precipitation") or []
+            code_now = current.get("weather_code")
+            live = {
+                "time": current.get("time"),
+                "temperature_c": current.get("temperature_2m"),
+                "rain_mm": current.get("precipitation"),
+                "weather_code": code_now,
+                "condition": WMO.get(code_now, "Unknown") if code_now is not None else None,
+                "gust_kmh": current.get("wind_gusts_10m"),
+                "is_day": current.get("is_day"),
+                "next_15m_mm": round(rain15[0], 2) if rain15 else None,
+                "next_60m_mm": round(sum(v for v in rain15[:4] if v is not None), 2) if rain15 else None,
+            }
             days = []
             for j, date in enumerate(daily.get("time") or []):
                 code = (daily.get("weather_code") or [None])[j]
@@ -194,9 +247,50 @@ def main() -> int:
                 "lon": lon,
                 "in_main_snapshot": (name.lower(), country.lower()) in main_names,
                 "status": "ok" if days else "no forecast returned",
-                "days": days,
+                "now": live,
+                "days": days[:1],
                 "error": error,
             })
+
+    camera_file = WEATHER.parent / "camera-alert-snapshots.json"
+    camera_data = json.loads(camera_file.read_text()) if camera_file.exists() else {}
+    camera_nets = camera_data.get("networks", [])
+    camera_match = {
+        "London": "Transport for London",
+        "Los Angeles": "Caltrans",
+        "San Francisco": "Caltrans",
+        "Vancouver": "DriveBC",
+    }
+    for row in results:
+        needle = camera_match.get(row["name"])
+        if not needle:
+            continue
+        for net in camera_nets:
+            if needle in net.get("name", ""):
+                row["camera"] = {
+                    "network": net.get("name"),
+                    "place": net.get("place"),
+                    "label": net.get("label"),
+                    "dominant_band": net.get("dominant_band"),
+                    "sampled": net.get("sampled"),
+                    "answered": net.get("answered"),
+                    "checked_utc": net.get("checked_utc"),
+                }
+                break
+
+    eonet = nasa_events()
+    for row in results:
+        nearest = None
+        for event in eonet:
+            km = distance_km(row["lat"], row["lon"], event["lat"], event["lon"])
+            if km <= 750 and (nearest is None or km < nearest["distance_km"]):
+                nearest = {
+                    "title": event["title"], "category": event["category"],
+                    "distance_km": round(km), "date": event["date"],
+                    "link": event["link"],
+                }
+        if nearest:
+            row["nasa"] = nearest
 
     with_data = [r for r in results if r["status"] == "ok"]
     payload = {
@@ -205,6 +299,8 @@ def main() -> int:
         "source": "Open-Meteo forecast API (best_match model blend)",
         "attribution": "Weather data by Open-Meteo.com, CC BY 4.0. Open-Meteo blends national weather models; this is not the ECMWF 0.25° snapshot used by the main board.",
         "note": "A city with no forecast is written as no forecast. It is never filled with a substitute number.",
+        "camera_note": "Where a camera network covers the city, the camera check is shown before the forecast. A still cannot prove rain; it compares this frame with that camera's own recent history.",
+        "nasa": {"source": "NASA EONET open events", "events": len(eonet), "note": "Nearby open natural events within 750 km, context only."},
         "main_snapshot": {
             "generated_utc": main_meta.get("generated_utc"),
             "place_count": main_meta.get("place_count"),
@@ -214,10 +310,13 @@ def main() -> int:
             "with_forecast": len(with_data),
             "without_forecast": len(results) - len(with_data),
             "not_in_main_snapshot": sum(1 for r in results if not r["in_main_snapshot"]),
+            "with_camera": sum(1 for r in results if r.get("camera")),
+            "with_now": sum(1 for r in results if (r.get("now") or {}).get("time")),
+            "with_nasa": sum(1 for r in results if r.get("nasa")),
         },
         "cities": results,
     }
-    OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"{OUT} written: {len(with_data)} of {len(results)} cities have a forecast")
     return 0 if with_data else 1
 

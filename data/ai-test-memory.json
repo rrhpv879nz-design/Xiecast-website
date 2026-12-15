@@ -305,20 +305,6 @@
   "resolved": [
     {
       "area": "airport-traffic",
-      "id": "consistency:4b8454b161",
-      "lane": "consistency",
-      "message": "traffic delayed count does not match the board",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "consistency:85151f443b",
-      "lane": "consistency",
-      "message": "traffic cancelled count does not match the board",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-traffic",
       "id": "consistency:bb779c1d52",
       "lane": "consistency",
       "message": "traffic board count does not match the deduplicated board",
@@ -442,6 +428,20 @@
       "lane": "consistency",
       "message": "one or more of the five worker jobs is failing",
       "severity": "high"
+    },
+    {
+      "area": "second-brain",
+      "id": "consistency:a53d48c10a",
+      "lane": "consistency",
+      "message": "the second brain page map is out of date: ['hazards-cameras.html', 'hazards-watch.html'] missing, [] extra",
+      "severity": "medium"
+    },
+    {
+      "area": "hazards-watch.html",
+      "id": "reader:6704927a65",
+      "lane": "reader",
+      "message": "hazards-watch.html does not load the shared language file",
+      "severity": "low"
     }
   ],
   "runs": 90,

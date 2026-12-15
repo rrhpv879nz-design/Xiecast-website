@@ -1,7 +1,7 @@
 name: Weather refresh
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,10 +19,10 @@ jobs:
           python-version: '3.12'
       - name: Install image reader
         run: python3 -m pip install --quiet pillow
-      - name: Refresh the named city forecasts
-        run: python3 scripts/refresh_weather_cities.py
       - name: Take alert-review camera snapshots
         run: python3 scripts/camera_alert_snapshot.py
+      - name: Refresh the named city forecasts
+        run: python3 scripts/refresh_weather_cities.py
       - name: Commit if changed
         timeout-minutes: 4
         env:
@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "XieCast weather bot"
           git config user.email "hello@xiecast.com"
-          git add data/weather/city-refresh.json data/camera-alert-snapshots.json data/camera-alert-state.json
+          git add data/weather/city-refresh.json data/camera-alert-snapshots.json data/camera-alert-state.json data/camera-alert-history.json
           if git diff --cached --quiet; then
             echo "No change"
           else

@@ -1,0 +1,1941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazards worldwide &middot; ภัยพิบัติทั่วโลก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px; background: #080d16; color: #e7eefb;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", Tahoma, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 34px 0 10px; color: #b9c9e3; }
+h3 { font-size: 15px; margin: 0 0 2px; }
+a { color: #8ab4ff; }
+small, .fineprint, .where, .basis, .licence, .terms, .attribution, .muted { color: #8fa0b8; }
+.status { margin: 0 0 4px; color: #a9b8cf; }
+.summary { margin: 10px 0 0; font-weight: 600; }
+.honest { border-left: 3px solid #3a6ea5; padding: 8px 12px; background: #0d1624; color: #b9c9e3; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+.card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 13px; }
+.card.level-alert { border-color: #ff5c5c; }
+.card.level-watch { border-color: #ffb020; }
+.card.level-unknown { border-color: #5c6678; }
+.card-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.badge.alert, .badge.red { background: #5a1717; color: #ff9b9b; }
+.badge.watch, .badge.orange { background: #4d3408; color: #ffc45c; }
+.badge.quiet, .badge.green { background: #12351f; color: #7fe0a3; }
+.badge.unknown { background: #2a3140; color: #b7c0d0; }
+.metrics { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 13px; }
+.metrics th { text-align: left; font-weight: 500; color: #a9b8cf; padding: 3px 6px 3px 0; }
+.metrics td { padding: 3px 6px; text-align: right; }
+.metrics td.threshold { text-align: right; color: #8fa0b8; font-size: 12px; }
+.metrics tr.muted td, .metrics tr.muted th { opacity: .62; }
+.reasons { margin: 6px 0; padding-left: 18px; color: #d7e2f3; }
+.reasons li { margin: 2px 0; }
+.partial, .feed-error { color: #ffb020; font-size: 13px; }
+.quiet-line { color: #7fe0a3; }
+.section-intro { color: #a9b8cf; margin: 0 0 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid #1e2c42; border-radius: 10px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th, .data-table td { padding: 7px 9px; border-bottom: 1px solid #172235; text-align: left; vertical-align: top; }
+.data-table th { background: #0d1624; color: #a9b8cf; font-weight: 600; position: sticky; top: 0; }
+.data-table tr:last-child td { border-bottom: 0; }
+.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cameras { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.camera-card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; overflow: hidden; }
+.camera-card img { display: block; width: 100%; height: auto; background: #05080e; }
+.camera-placeholder { min-height: 150px; display: grid; place-items: center; background: #05080e; color: #8fa0b8; }
+.camera-body { padding: 12px; }
+.camera-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.button { display: inline-block; padding: 7px 10px; border-radius: 7px; background: #1d4f8f; color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }
+.button.secondary { background: #24344d; }
+.enso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.enso-stat { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 11px; }
+.enso-stat strong { display: block; font-size: 20px; margin: 3px 0; }
+.enso-label { color: #8fa0b8; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.enso-note { color: #d7e2f3; }
+.cpc { margin: 10px 0; padding: 10px 14px; border-left: 3px solid #3a6ea5; background: #0d1624; color: #d7e2f3; }
+.cpc footer { color: #8fa0b8; font-size: 12px; margin-top: 6px; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.link-group { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 11px; }
+.link-group ul { margin: 6px 0 0; padding-left: 18px; }
+.link-group li { margin: 3px 0; }
+footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42; color: #8fa0b8; font-size: 13px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.brand { font-weight: 700; letter-spacing: .02em; color: #b9c9e3; }
+.lang { display: flex; align-items: center; gap: 7px; color: #a9b8cf; font-size: 13px; }
+.lang select { background: #0d1624; color: #e7eefb; border: 1px solid #2a3550;
+  border-radius: 7px; padding: 6px 8px; font: inherit; }
+@media (max-width: 560px) { .topbar { align-items: flex-start; flex-direction: column; } }
+[dir="rtl"] .metrics th, [dir="rtl"] .data-table th, [dir="rtl"] .data-table td { text-align: right; }
+[dir="rtl"] .metrics td { text-align: left; }
+
+</style>
+<style>
+.pager { display:flex; align-items:center; gap:10px; margin:14px 0 4px; flex-wrap:wrap; }
+.pager button { background:#1d4f8f; color:#fff; border:0; border-radius:7px; padding:7px 11px; font:inherit; font-weight:600; cursor:pointer; }
+.pager button[disabled] { opacity:.4; cursor:default; }
+.pager span { color:#a9b8cf; font-size:13px; }
+.subject-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:14px 0; }
+.subject-link { background:#0d1624; border:1px solid #1e2c42; border-radius:10px; padding:14px; }
+.subject-link h3 { margin:0 0 5px; }
+.subject-link p { margin:0 0 10px; color:#a9b8cf; }
+</style></head>
+<body><main>
+  <div class="topbar">
+    <div class="brand">XieCast</div>
+    <label class="lang" for="lang-select"><span data-i18n="language">Language</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">English</option><option value="th">ไทย</option><option value="es">Español</option>
+        <option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option>
+        <option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="zh">中文</option>
+        <option value="tr">Türkçe</option>
+      </select>
+    </label>
+  </div>
+  <p class="status"><a href="hazards.html">&larr; All hazards</a> &middot; camera stills and live links, 10 cards per page.</p>
+  <h1>Hazards cameras</h1>
+  <p class="honest">A still shows one direction at one moment. It is not a rainfall measurement and not a warning. Every external camera opens in the provider&rsquo;s own player.</p>
+  <h2 data-i18n="real_cameras">Real cameras</h2>
+  <p class="section-intro" data-i18n="cameras_intro">Stills are shown only where the licence allows re-use with attribution. Every other camera opens in the provider's own player. Nothing is hotlinked from a source that forbids it.</p>
+  <h3 data-i18n="stills">Stills we may show</h3>
+  <div class="cameras">
+    <article class="camera-card">
+      <img src="https://www.drivebc.ca/images/331.jpg" alt="DriveBC - Highway 1 at Prest Road, Chilliwack" loading="lazy" referrerpolicy="no-referrer">
+      <div class="camera-body">
+        <h3>DriveBC - Highway 1 at Prest Road, Chilliwack</h3>
+        <p class="where">British Columbia, Canada &middot; DriveBC</p>
+        <p class="licence">Open Government Licence - British Columbia</p>
+        <p class="attribution">Contains information licensed under the Open Government Licence - British Columbia.</p>
+        
+        <p class="terms"><a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <img src="https://www.drivebc.ca/images/370.jpg" alt="DriveBC - Highway 97C at Highway 5A junction, Aspen Grove" loading="lazy" referrerpolicy="no-referrer">
+      <div class="camera-body">
+        <h3>DriveBC - Highway 97C at Highway 5A junction, Aspen Grove</h3>
+        <p class="where">British Columbia, Canada &middot; DriveBC</p>
+        <p class="licence">Open Government Licence - British Columbia</p>
+        <p class="attribution">Contains information licensed under the Open Government Licence - British Columbia.</p>
+        
+        <p class="terms"><a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article></div>
+  <h3 data-i18n="live_links">Live camera links</h3>
+  <div class="cameras">
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Pattaya - Soi Buakhao</h3>
+        <p class="where">Pattaya, Thailand &middot; SkylineWebcams / YouTube live</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/thailand/eastern-thailand/pattaya/soi-buakhao.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a><a class="button secondary" href="https://www.youtube.com/watch?v=Mqe-8X70ZNU" target="_blank" rel="noopener" data-i18n="open_stream">Open live stream</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Bangkok - Sukhumvit</h3>
+        <p class="where">Bangkok, Thailand &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/thailand/central-thailand/bangkok/sukhumvit.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Phuket - Sainamyen Road</h3>
+        <p class="where">Phuket, Thailand &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/thailand/kathu-district/phuket/sainamyen-road.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Shanghai - skyline</h3>
+        <p class="where">Shanghai, China &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/china/shanghai/shanghai/skyline-of-shanghai.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Dublin - Temple Bar</h3>
+        <p class="where">Dublin, Ireland &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ireland/leinster/dublin/temple-bar.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Buenos Aires - Obelisco</h3>
+        <p class="where">Buenos Aires, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/buenos-aires/buenos-aires/obelisco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Santiago - panorama</h3>
+        <p class="where">Santiago, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/santiago/santiago/panorama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>London - Transport for London traffic cameras</h3>
+        <p class="where">London, United Kingdom &middot; Transport for London</p>
+        <p class="licence">TfL Transport Data Service terms; review before re-serving. This page links to TfL&#x27;s own camera pages.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.tfl.gov.uk/traffic/status" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>California - Caltrans highway cameras</h3>
+        <p class="where">California, United States &middot; Caltrans</p>
+        <p class="licence">Caltrans publishes traveller information; the exact image re-use terms need review. This page links out.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://dot.ca.gov/travel" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://dot.ca.gov/privacy-policy" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Las Tunas</h3>
+        <p class="where">Puerto Lopez, Manabi, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/manabi/puerto-lopez/las-tunas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa Ayampe</h3>
+        <p class="where">Puerto Lopez, Manabi, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/manabi/puerto-lopez/playa-ayampe.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Engabao</h3>
+        <p class="where">Playas, Provincia Del Guayas, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/provincia-del-guayas/playas/engabao.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Paco Illescas</h3>
+        <p class="where">Salinas, Santa Elena, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/santa-elena/salinas/paco-illescas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Ayangue Beach</h3>
+        <p class="where">Santa Elena, Santa Elena, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/santa-elena/santa-elena/ayangue-beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Montanita Santa Elena</h3>
+        <p class="where">Santa Elena, Santa Elena, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/santa-elena/santa-elena/montanita-santa-elena.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Montanita</h3>
+        <p class="where">Santa Elena, Santa Elena, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/santa-elena/santa-elena/montanita.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa De Ballenita Capaes</h3>
+        <p class="where">Santa Elena, Santa Elena, Ecuador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/ecuador/santa-elena/santa-elena/playa-de-ballenita-capaes.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cocachimba</h3>
+        <p class="where">Bongara, Amazonas, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/amazonas/bongara/cocachimba.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza Mayor</h3>
+        <p class="where">Chachapoyas, Amazonas, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/amazonas/chachapoyas/plaza-mayor.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Balneario De Tortugas</h3>
+        <p class="where">Casma, Ancash, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/ancash/casma/balneario-de-tortugas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza Mayor</h3>
+        <p class="where">Arequipa, Arequipa, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/arequipa/arequipa/plaza-mayor.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Laguna San Nicolas</h3>
+        <p class="where">Cajamarca, Cajamarca, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/cajamarca/cajamarca/laguna-san-nicolas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Aeropuerto Internacional Alejandro Velasco Astete</h3>
+        <p class="where">Cusco, Cusco, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/cusco/cusco/aeropuerto-internacional-alejandro-velasco-astete.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza Mayor</h3>
+        <p class="where">Cusco, Cusco, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/cusco/cusco/plaza-mayor.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Ascope Puerto Malabrigo Chicama</h3>
+        <p class="where">Ascope Province, Department Of La Libertad, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/department-of-la-libertad/ascope-province/ascope-puerto-malabrigo-chicama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa De Chicama</h3>
+        <p class="where">Ascope Province, Department Of La Libertad, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/department-of-la-libertad/ascope-province/playa-de-chicama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Balneario De Huanchaco</h3>
+        <p class="where">Trujillo, Department Of La Libertad, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/department-of-la-libertad/trujillo/balneario-de-huanchaco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa Huanchaco</h3>
+        <p class="where">Trujillo, Department Of La Libertad, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/department-of-la-libertad/trujillo/playa-huanchaco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Kitesurf</h3>
+        <p class="where">Paracas, Ica, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/ica/paracas/kitesurf.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Pimentel</h3>
+        <p class="where">Chiclayo, Lambayeque, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/lambayeque/chiclayo/pimentel.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Miraflores</h3>
+        <p class="where">Lima, Lima, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/lima/lima/miraflores.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panoramica De Miraflores</h3>
+        <p class="where">Lima, Lima, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/lima/lima/panoramica-de-miraflores.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa Senoritas Punta Hermosa</h3>
+        <p class="where">Lima, Lima, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/lima/lima/playa-senoritas-punta-hermosa.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>San Bartolo</h3>
+        <p class="where">Lima, Lima, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/lima/lima/san-bartolo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza De Armas</h3>
+        <p class="where">Oxapampa, Pasco, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/pasco/oxapampa/plaza-de-armas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Mancora</h3>
+        <p class="where">Talara, Piura, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/piura/talara/mancora.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza Mayor</h3>
+        <p class="where">Tacna, Tacna, Peru &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/peru/tacna/tacna/plaza-mayor.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Salinas Del Rey</h3>
+        <p class="where">Juan De Acosta, Atlantico, Colombia &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/colombia/atlantico/juan-de-acosta/salinas-del-rey.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza 14 De Septiembre</h3>
+        <p class="where">Cochabamba, Cercado, Bolivia &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/bolivia/cercado/cochabamba/plaza-14-de-septiembre.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Manaus Amazon Theatre</h3>
+        <p class="where">Manaus, Amazonas, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/amazonas/manaus/manaus-amazon-theatre.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Ponta Negra</h3>
+        <p class="where">Manaus, Amazonas, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/amazonas/manaus/ponta-negra.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Vieiralves</h3>
+        <p class="where">Manaus, Amazonas, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/amazonas/manaus/vieiralves.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Morro De Sao Paulo Beach</h3>
+        <p class="where">Cairu, Bahia, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/bahia/cairu/morro-de-sao-paulo-beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Morro De Sao Paulo Gamboa</h3>
+        <p class="where">Cairu, Bahia, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/bahia/cairu/morro-de-sao-paulo-gamboa.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Passarela Da Cultura</h3>
+        <p class="where">Porto Seguro, Bahia, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/bahia/porto-seguro/passarela-da-cultura.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Porto Seguro</h3>
+        <p class="where">Porto Seguro, Bahia, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/bahia/porto-seguro/porto-seguro.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia De Taperapuan</h3>
+        <p class="where">Porto Seguro, Bahia, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/bahia/porto-seguro/praia-de-taperapuan.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Brasilia</h3>
+        <p class="where">Brasilia, Distrito Federal, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/distrito-federal/brasilia/brasilia.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Bom Jesus Do Norte</h3>
+        <p class="where">Bom Jesus Do Norte, Espirito Santo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/espirito-santo/bom-jesus-do-norte/bom-jesus-do-norte.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Beach</h3>
+        <p class="where">Boqueirao, Paraiba, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/paraiba/boqueirao/beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Porto De Galinhas</h3>
+        <p class="where">Ipojuca, Pernambuco, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/pernambuco/ipojuca/porto-de-galinhas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia De Candeias</h3>
+        <p class="where">Jaboatao Dos Guararapes, Pernambuco, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/pernambuco/jaboatao-dos-guararapes/praia-de-candeias.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Arraial Do Cabo</h3>
+        <p class="where">Arraial Do Cabo, Rio De Janeiro, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-de-janeiro/arraial-do-cabo/arraial-do-cabo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praca Ary Parreiras</h3>
+        <p class="where">Miracema, Rio De Janeiro, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-de-janeiro/miracema/praca-ary-parreiras.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Copacabana Beach</h3>
+        <p class="where">Rio De Janeiro, Rio De Janeiro, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-de-janeiro/rio-de-janeiro/copacabana-beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Copacabana</h3>
+        <p class="where">Rio De Janeiro, Rio De Janeiro, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-de-janeiro/rio-de-janeiro/copacabana.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia Do Forte</h3>
+        <p class="where">Rio De Janeiro, Rio De Janeiro, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-de-janeiro/rio-de-janeiro/praia-do-forte.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Santo Antonio De Padua</h3>
+        <p class="where">Santo Antonio De Padua, Rio De Janeiro, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-de-janeiro/santo-antonio-de-padua/santo-antonio-de-padua.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Fortaleza Canyon Serra Geral National Park</h3>
+        <p class="where">Cambara Do Sul, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/cambara-do-sul/fortaleza-canyon-serra-geral-national-park.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Skyglass</h3>
+        <p class="where">Canela, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/canela/skyglass.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Gramado</h3>
+        <p class="where">Gramado, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/gramado/gramado.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Montenegro</h3>
+        <p class="where">Montenegro, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/montenegro/montenegro.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Porto Alegre</h3>
+        <p class="where">Porto Alegre, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/porto-alegre/porto-alegre.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cristo Acolhedor</h3>
+        <p class="where">Sobradinho, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/sobradinho/cristo-acolhedor.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Sobradinho</h3>
+        <p class="where">Sobradinho, Rio Grande Do Sul, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/rio-grande-do-sul/sobradinho/sobradinho.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Avenida Brasil</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/avenida-brasil.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Balneario Camboriu Fg Big Wheel</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/balneario-camboriu-fg-big-wheel.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Barra Norte</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/barra-norte.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Nova Praia Central</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/nova-praia-central.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia Brava Itajai</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/praia-brava-itajai.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia Central</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/praia-central.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia De Laranjeiras</h3>
+        <p class="where">Balneario Camboriu, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-camboriu/praia-de-laranjeiras.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Beach</h3>
+        <p class="where">Balneario Rincao, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/balneario-rincao/beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Prainha</h3>
+        <p class="where">Blumenau, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/blumenau/prainha.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Barra Da Lagoa</h3>
+        <p class="where">Florianopolis, Santa Catarina, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/santa-catarina/florianopolis/barra-da-lagoa.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Basilica Of National Shrine Of Our Lady Aperecida</h3>
+        <p class="where">Aparecida, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/aparecida/basilica-of-national-shrine-of-our-lady-aperecida.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Acapulco Beach</h3>
+        <p class="where">Guaruja, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/guaruja/acapulco-beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Beach</h3>
+        <p class="where">Guaruja, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/guaruja/beach.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Igreja Matriz</h3>
+        <p class="where">Santa Fe Do Sul, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/santa-fe-do-sul/igreja-matriz.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Santa Fe Do Sul</h3>
+        <p class="where">Santa Fe Do Sul, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/santa-fe-do-sul/santa-fe-do-sul.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Train Station</h3>
+        <p class="where">Santa Fe Do Sul, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/santa-fe-do-sul/train-station.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Canal Do Porto De Santos</h3>
+        <p class="where">Santos, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/santos/canal-do-porto-de-santos.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Praia Grande</h3>
+        <p class="where">Santos, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/santos/praia-grande.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Skyline</h3>
+        <p class="where">Sorocaba, Sao Paulo, Brasil &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/brasil/sao-paulo/sorocaba/skyline.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Claromeco</h3>
+        <p class="where">Claromeco, Buenos Aires, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/buenos-aires/claromeco/claromeco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Necochea</h3>
+        <p class="where">Necochea, Buenos Aires, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/buenos-aires/necochea/necochea.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Villa Maria</h3>
+        <p class="where">Provincia De Cordoba, Departamento General San Martin, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/departamento-general-san-martin/provincia-de-cordoba/villa-maria.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Canon Del Atuel</h3>
+        <p class="where">San Rafael, Provincia De Mendoza, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/provincia-de-mendoza/san-rafael/canon-del-atuel.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Valle Grande Rio Atuel</h3>
+        <p class="where">San Rafael, Provincia De Mendoza, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/provincia-de-mendoza/san-rafael/valle-grande-rio-atuel.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama</h3>
+        <p class="where">Cipolletti, Rio Negro Province, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/rio-negro-province/cipolletti/panorama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Tolhuin</h3>
+        <p class="where">Tolhuin, Tierra Del Fuego, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/tierra-del-fuego/tolhuin/tolhuin.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza Islas Malvinas</h3>
+        <p class="where">Ushuaia, Tierra Del Fuego, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/tierra-del-fuego/ushuaia/plaza-islas-malvinas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Tren Del Fin Del Mundo</h3>
+        <p class="where">Ushuaia, Tierra Del Fuego, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/tierra-del-fuego/ushuaia/tren-del-fin-del-mundo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Ushuaia</h3>
+        <p class="where">Ushuaia, Tierra Del Fuego, Argentina &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/argentina/tierra-del-fuego/ushuaia/ushuaia.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Atacama Large Millimeter Array</h3>
+        <p class="where">San Pedro De Atacama, Antofagasta, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/antofagasta/san-pedro-de-atacama/atacama-large-millimeter-array.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Plaza De Armas</h3>
+        <p class="where">Vallenar, Atacama, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/atacama/vallenar/plaza-de-armas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama</h3>
+        <p class="where">Concepcion, Bio Bio, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/bio-bio/concepcion/panorama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Puerto Williams</h3>
+        <p class="where">Puerto Williams, Magallanes Region, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/magallanes-region/puerto-williams/puerto-williams.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Punta Arenas</h3>
+        <p class="where">Punta Arenas, Magallanes Region, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/magallanes-region/punta-arenas/punta-arenas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Patagonia</h3>
+        <p class="where">Torres Del Paine, Magallanes Region, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/magallanes-region/torres-del-paine/patagonia.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Curepto</h3>
+        <p class="where">Curepto, Region Del Maule, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/region-del-maule/curepto/curepto.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Chicureo Colina Helipuerto</h3>
+        <p class="where">Provincia De Chacabuco, Santiago, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/santiago/provincia-de-chacabuco/chicureo-colina-helipuerto.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Algarrobo Chile</h3>
+        <p class="where">Algarrobo, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/algarrobo/algarrobo-chile.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Algarrobo</h3>
+        <p class="where">Algarrobo, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/algarrobo/algarrobo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Islote Pajaros Ninos</h3>
+        <p class="where">Algarrobo, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/algarrobo/islote-pajaros-ninos.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Avenida Llolleo</h3>
+        <p class="where">San Antonio, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/san-antonio/avenida-llolleo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cartagena</h3>
+        <p class="where">San Antonio, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/san-antonio/cartagena.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>El Quisco</h3>
+        <p class="where">San Antonio, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/san-antonio/el-quisco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>San Antonio</h3>
+        <p class="where">San Antonio, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/san-antonio/san-antonio.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama</h3>
+        <p class="where">Valparaiso, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/valparaiso/panorama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa Acapulco</h3>
+        <p class="where">Vina Del Mar, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/vina-del-mar/playa-acapulco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Vina Del Mar</h3>
+        <p class="where">Vina Del Mar, Valparaiso, Chile &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/chile/valparaiso/vina-del-mar/vina-del-mar.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Ponte Da Amizade</h3>
+        <p class="where">Ciudad Del Este, Alto Parana, Paraguay &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/paraguay/alto-parana/ciudad-del-este/ponte-da-amizade.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Punta Del Este Uruguay</h3>
+        <p class="where">Punta Del Este, Maldonado, Uruguay &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/uruguay/maldonado/punta-del-este/punta-del-este-uruguay.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cabo San Lucas</h3>
+        <p class="where">Cabo San Lucas, Baja California Sur, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/baja-california-sur/cabo-san-lucas/cabo-san-lucas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Loreto</h3>
+        <p class="where">Loreto, Baja California Sur, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/baja-california-sur/loreto/loreto.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Border</h3>
+        <p class="where">Zaragoza, Chihuahua, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/chihuahua/zaragoza/border.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Basilica De Guadalupe</h3>
+        <p class="where">Mexico City, Federal District, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/federal-district/mexico-city/basilica-de-guadalupe.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Mexico City</h3>
+        <p class="where">Mexico City, Federal District, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/federal-district/mexico-city/mexico-city.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama</h3>
+        <p class="where">Mexico City, Federal District, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/federal-district/mexico-city/panorama.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Zocalo</h3>
+        <p class="where">Mexico City, Federal District, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/federal-district/mexico-city/zocalo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa La Madera</h3>
+        <p class="where">Zihuatanejo, Guerrero, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/guerrero/zihuatanejo/playa-la-madera.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Puerto Escondido</h3>
+        <p class="where">San Pedro Mixtepec, Oaxaca, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/oaxaca/san-pedro-mixtepec/puerto-escondido.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Popocatepetl</h3>
+        <p class="where">San Pedro Benito Juarez, Puebla, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/puebla/san-pedro-benito-juarez/popocatepetl.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>San Joaquin</h3>
+        <p class="where">San Joaquin, Queretaro, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/queretaro/san-joaquin/san-joaquin.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cozumel</h3>
+        <p class="where">Cozumel, Quintana Roo, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/quintana-roo/cozumel/cozumel.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Puerto Morelos</h3>
+        <p class="where">Puerto Morelos, Quintana Roo, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/quintana-roo/puerto-morelos/puerto-morelos.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cancun Swimming Pools</h3>
+        <p class="where">Solidaridad, Quintana Roo, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/quintana-roo/solidaridad/cancun-swimming-pools.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cancun The Royal Sands</h3>
+        <p class="where">Solidaridad, Quintana Roo, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/quintana-roo/solidaridad/cancun-the-royal-sands.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama De Playa Del Carmen</h3>
+        <p class="where">Solidaridad, Quintana Roo, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/quintana-roo/solidaridad/panorama-de-playa-del-carmen.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa</h3>
+        <p class="where">Tulum, Quintana Roo, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/quintana-roo/tulum/playa.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Mazatlan</h3>
+        <p class="where">Mazatlan, Sinaloa, Mexico &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/mexico/sinaloa/mazatlan/mazatlan.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Volcan De Fuego</h3>
+        <p class="where">San Juan Alotenango, Sacatepequez Department, Guatemala &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/guatemala/sacatepequez-department/san-juan-alotenango/volcan-de-fuego.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>West Bay</h3>
+        <p class="where">Roatan, Bay Islands, Honduras &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/honduras/bay-islands/roatan/west-bay.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>West End</h3>
+        <p class="where">Roatan, Bay Islands, Honduras &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/honduras/bay-islands/roatan/west-end.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa Conchalio El Salvador</h3>
+        <p class="where">La Libertad, La Libertad, El Salvador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/el-salvador/la-libertad/la-libertad/playa-conchalio-el-salvador.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa El Tunco</h3>
+        <p class="where">Tamanique, La Libertad, El Salvador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/el-salvador/la-libertad/tamanique/playa-el-tunco.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Volcan Chaparrastique</h3>
+        <p class="where">San Miguel, San Miguel Department, El Salvador &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/el-salvador/san-miguel-department/san-miguel/volcan-chaparrastique.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>San Juan Del Sur Nicaragua</h3>
+        <p class="where">San Juan Del Sur, Rivas Department, Nicaragua &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/nicaragua/rivas-department/san-juan-del-sur/san-juan-del-sur-nicaragua.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Bahia Salinas</h3>
+        <p class="where">La Cruz, Guanacaste, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/guanacaste/la-cruz/bahia-salinas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Cobano</h3>
+        <p class="where">Puntarenas, Puntarenas, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/puntarenas/puntarenas/cobano.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Costa Rica Puntarenas</h3>
+        <p class="where">Puntarenas, Puntarenas, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/puntarenas/puntarenas/costa-rica-puntarenas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Heredia Braulio Carrillo</h3>
+        <p class="where">Moravia, San Jose Province, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/san-jose-province/moravia/heredia-braulio-carrillo.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Irazu</h3>
+        <p class="where">Moravia, San Jose Province, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/san-jose-province/moravia/irazu.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama San Jose Costa Rica</h3>
+        <p class="where">Moravia, San Jose Province, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/san-jose-province/moravia/panorama-san-jose-costa-rica.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panorama San Jose</h3>
+        <p class="where">Moravia, San Jose Province, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/san-jose-province/moravia/panorama-san-jose.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>San Vicente</h3>
+        <p class="where">Moravia, San Jose Province, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/san-jose-province/moravia/san-vicente.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>San Isidro</h3>
+        <p class="where">Perez Zeledon, San Jose Province, Costa Rica &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/costa-rica/san-jose-province/perez-zeledon/san-isidro.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa Las Lajas</h3>
+        <p class="where">Chiriqui, Chiriqui, Panama &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/panama/chiriqui/chiriqui/playa-las-lajas.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Panama Pedasi</h3>
+        <p class="where">Pedasi, Los Santos, Panama &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/panama/los-santos/pedasi/panama-pedasi.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Las Calderas Bay</h3>
+        <p class="where">Bani, Peravia, Dominican Republic &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/dominican-republic/peravia/bani/las-calderas-bay.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Playa De Cabarete</h3>
+        <p class="where">Cabarete, Puerto Plata, Dominican Republic &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/dominican-republic/puerto-plata/cabarete/playa-de-cabarete.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article>
+    <article class="camera-card">
+      <div class="camera-placeholder" data-i18n="external_camera">External live camera</div>
+      <div class="camera-body">
+        <h3>Venezuela Isla De Margarita</h3>
+        <p class="where">Margarita Island, Nueva Esparta, Venezuela &middot; SkylineWebcams</p>
+        <p class="licence">View or embed through the provider&#x27;s own player. No recording, re-serving or commercial use without written permission.</p>
+        
+        <div class="camera-actions"><a class="button" href="https://www.skylinewebcams.com/en/webcam/venezuela/nueva-esparta/margarita-island/venezuela-isla-de-margarita.html" target="_blank" rel="noopener" data-i18n="open_camera">Open camera page</a></div>
+        <p class="terms"><a href="https://www.skylinewebcams.com/en/terms-of-use.html" target="_blank" rel="noopener" data-i18n="terms">Terms</a></p>
+      </div>
+    </article></div>
+  
+</main>
+<script src="i18n/i18n-v2.js" defer></script>
+<script>
+(function () {
+  function paginate(grid, perPage) {
+    var items = Array.prototype.slice.call(grid.children);
+    if (items.length <= perPage) return;
+    var page = 1, pages = Math.ceil(items.length / perPage);
+    var nav = document.createElement("div");
+    nav.className = "pager";
+    var prev = document.createElement("button");
+    prev.type = "button"; prev.textContent = "Previous";
+    var info = document.createElement("span");
+    var next = document.createElement("button");
+    next.type = "button"; next.textContent = "Next";
+    nav.appendChild(prev); nav.appendChild(info); nav.appendChild(next);
+    function render() {
+      items.forEach(function (el, i) {
+        el.hidden = i < (page - 1) * perPage || i >= page * perPage;
+      });
+      info.textContent = "Page " + page + " of " + pages + " \u00b7 " + items.length + " cards, 10 per page";
+      prev.disabled = page === 1;
+      next.disabled = page === pages;
+    }
+    prev.addEventListener("click", function () { if (page > 1) { page--; render(); } });
+    next.addEventListener("click", function () { if (page < pages) { page++; render(); } });
+    grid.parentNode.insertBefore(nav, grid.nextSibling);
+    render();
+  }
+  document.querySelectorAll(".cards, .cameras").forEach(function (grid) { paginate(grid, 10); });
+})();
+</script>
+<script>
+(function () {
+  var LANGS = ["en", "th", "es", "fr", "de", "pt", "it", "ru", "ar", "hi", "ja", "zh", "tr"];
+  var STORE = "xie.hazards.lang";
+  var dict = null;
+  function choose() {
+    var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+    if (q && LANGS.indexOf(q) >= 0) return q;
+    try {
+      var saved = localStorage.getItem(STORE);
+      if (saved && LANGS.indexOf(saved) >= 0) return saved;
+    } catch (e) {}
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    var code = String(nav).slice(0, 2).toLowerCase();
+    return LANGS.indexOf(code) >= 0 ? code : "en";
+  }
+  function apply(code) {
+    if (!dict) return;
+    var t = dict[code] || dict.en || {};
+    var fallback = dict.en || {};
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    document.title = (t.title || fallback.title || "Hazards") + " · XieCast";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      var value = t[key] || fallback[key];
+      if (value) nodes[i].textContent = value;
+    }
+    var htmlNodes = document.querySelectorAll("[data-i18n-html]");
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hkey = htmlNodes[j].getAttribute("data-i18n-html");
+      var hvalue = t[hkey] || fallback[hkey];
+      if (hvalue) htmlNodes[j].innerHTML = hvalue;
+    }
+    var badges = document.querySelectorAll("[data-level]");
+    for (var k = 0; k < badges.length; k++) {
+      var lv = badges[k].getAttribute("data-level");
+      var lvText = t["level_" + lv] || fallback["level_" + lv];
+      if (lvText) badges[k].textContent = lvText;
+    }
+    var hazards = document.querySelectorAll("[data-hazard]");
+    for (var m = 0; m < hazards.length; m++) {
+      var hz = hazards[m].getAttribute("data-hazard");
+      var hzText = t["hazard_" + hz] || fallback["hazard_" + hz];
+      if (hzText) hazards[m].textContent = hzText;
+    }
+    var reasons = document.querySelectorAll("[data-reason-metric]");
+    for (var r = 0; r < reasons.length; r++) {
+      var metric = reasons[r].getAttribute("data-reason-metric");
+      var value = reasons[r].getAttribute("data-reason-value");
+      var level = reasons[r].getAttribute("data-reason-level");
+      var limit = reasons[r].getAttribute("data-reason-threshold");
+      var metricText = t[metric] || fallback[metric] || metric;
+      var levelText = t["level_" + level] || fallback["level_" + level] || level;
+      reasons[r].textContent = metricText + " " + value + " mm >= " + levelText + " " + limit + " mm";
+    }
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = code;
+  }
+  function load(code) {
+    fetch("i18n/hazards.json").then(function (r) { return r.json(); }).then(function (all) {
+      dict = all;
+      apply(code);
+    }).catch(function () { /* English stays; the page is still usable */ });
+  }
+  var current = choose();
+  var sel = document.getElementById("lang-select");
+  if (sel) {
+    sel.value = current;
+    sel.addEventListener("change", function () {
+      var next = sel.value;
+      current = next;
+      try { localStorage.setItem(STORE, next); } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set("lang", next);
+      history.replaceState(null, "", url);
+      apply(next);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { load(current); });
+  } else {
+    load(current);
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -38,9 +38,9 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Pricing is a plan, not a checkout. The founder £29 one-off and the monthly £29/£49/£129 tiers are separate. The agriculture tier is quoted separately. No card is charged by `pricing.html`.
 
 ## Weather refresh and alert camera snapshots
-- `.github/workflows/weather-refresh.yml` runs every 15 minutes. It refreshes a named city list and takes alert-review camera snapshots.
-- `scripts/refresh_weather_cities.py` writes `data/weather/city-refresh.json` from Open-Meteo for 87 named cities: UK and Ireland in winter, Thailand including Pattaya, China, South America and the main global cities. It is a separate Open-Meteo snapshot, not the ECMWF 0.25° board. A city with no forecast is written as `no forecast`; never substitute a number.
-- `scripts/camera_alert_snapshot.py` writes `data/camera-alert-snapshots.json` from a rotating sample of 8 cameras per network (London, California, British Columbia). It records brightness, contrast and edge detail against the camera's own history. A still cannot measure rainfall, wind, temperature or road state.
+- `.github/workflows/weather-refresh.yml` runs every 5 minutes. It takes alert-review camera snapshots first, then refreshes a named city list.
+- `scripts/refresh_weather_cities.py` writes `data/weather/city-refresh.json` from Open-Meteo for 87 named cities: UK and Ireland in winter, Thailand including Pattaya, China, South America and the main global cities. It is a separate Open-Meteo snapshot, not the ECMWF 0.25° board. It carries a live `now` reading, 15/60-minute rain, a camera check where a network covers the city, and nearby NASA EONET events as context. A city with no forecast is written as `no forecast`; never substitute a number.
+- `scripts/camera_alert_snapshot.py` writes `data/camera-alert-snapshots.json` from a rotating sample of 4 cameras per network (London, California, British Columbia) every 5 minutes. It keeps its own `data/camera-alert-history.json` baseline so a camera can be compared with its own recent frames. It records brightness, contrast and edge detail against the camera's own history. A still cannot measure rainfall, wind, temperature or road state.
 - `weather.html#city-refresh` shows the city table and the no-info count. `weather-alerts.html#camera-snapshots` shows the camera snapshots and the limits.
 - The AI queue has `job-weather-refresh` (check `weather_refresh`) and `job-camera-snapshot` (check `camera_alert_snapshot`). Both run after the existing weather and camera-alert jobs.
 

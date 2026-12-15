@@ -258,7 +258,7 @@
         "<span class=\"" + (fresh ? "good" : "bad") + "\">" + (fresh ? "fresh" : "stale") + "</span>"];
     });
     host.outerHTML = table(["Source", "Last generated", "Age", "Status"], rows) +
-      "<p class=\"note\">Automatic schedules: flight and space every 5 minutes, city weather and alert camera snapshots every 15 minutes, the full camera registry every 6 hours. The AI team runs 30 jobs after every successful flight refresh, plus a 30-minute fallback. A red row means the refresh has not run or has failed.</p>";
+      "<p class=\"note\">Automatic schedules: flight and space every 5 minutes, city weather and alert camera snapshots every 5 minutes, the full camera registry every 6 hours. The AI team runs 30 jobs after every successful flight refresh, plus a 30-minute fallback. A red row means the refresh has not run or has failed.</p>";
   });
 
   fetch("data/ai-test-report.json?t=" + Date.now(), {cache:"no-store"})

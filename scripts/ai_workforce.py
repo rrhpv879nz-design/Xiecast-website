@@ -207,9 +207,15 @@ def hazards_checks():
     checks += check(issues, page.exists(), "high", "hazards.html is missing")
     checks += check(issues, script_path.exists(), "high", "hazards.js is missing")
     text = page.read_text(errors="replace") if page.exists() else ""
+    watch_path = ROOT / "hazards-watch.html"
+    camera_path = ROOT / "hazards-cameras.html"
+    watch_text = watch_path.read_text(errors="replace") if watch_path.exists() else ""
     script = script_path.read_text(errors="replace") if script_path.exists() else ""
     checks += check(issues, "does not issue warnings" in text, "high", "the hazards page does not say it is a relay, not a warning service")
-    checks += check(issues, "data-reason-threshold" in text, "medium", "the hazards page has no threshold reasons")
+    checks += check(issues, watch_path.exists(), "high", "hazards-watch.html is missing")
+    checks += check(issues, camera_path.exists(), "high", "hazards-cameras.html is missing")
+    checks += check(issues, "hazards-watch.html" in text and "hazards-cameras.html" in text, "medium", "the hazards hub does not link its subject pages")
+    checks += check(issues, "data-reason-threshold" in watch_text, "medium", "the hazards watch page has no threshold reasons")
     checks += check(issues, "environment.data.gov.uk" in script, "medium", "the hazards app has no official flood feed")
     checks += check(issues, "earthquake.usgs.gov" in script, "medium", "the hazards app has no official earthquake feed")
     checks += check(issues, "eonet.gsfc.nasa.gov" in script, "medium", "the hazards app has no official NASA EONET feed")
@@ -325,11 +331,14 @@ def weather_refresh_checks():
     data = load("weather/city-refresh.json", {})
     coverage = data.get("coverage", {})
     checks += check(issues, data.get("status") == "ok", "high", "the city weather refresh is not ok")
-    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 7200, "medium", "the city weather refresh is older than two hours")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 1200, "medium", "the city weather refresh is older than 20 minutes")
     checks += check(issues, coverage.get("selected", 0) >= 50, "medium", "the city weather refresh covers fewer than 50 cities")
     checks += check(issues, coverage.get("with_forecast", 0) > 0, "high", "the city weather refresh has no forecasts")
     checks += check(issues, coverage.get("without_forecast") == coverage.get("selected", 0) - coverage.get("with_forecast", 0), "medium", "the city coverage counts do not add up")
     checks += check(issues, len(data.get("cities", [])) == coverage.get("selected", 0), "medium", "the city list does not match the coverage count")
+    checks += check(issues, coverage.get("with_now", 0) > 0, "high", "the city refresh has no live current reading")
+    checks += check(issues, coverage.get("with_camera", 0) > 0, "medium", "no city carries a camera check")
+    checks += check(issues, bool((data.get("nasa") or {}).get("source")), "medium", "the city refresh has no NASA context")
     text = _page_text("weather.html")
     checks += check(issues, "city refresh" in text.lower(), "medium", "the weather page has no city refresh panel")
     checks += check(issues, "no forecast" in text.lower(), "medium", "the weather page does not mark a missing city")
@@ -341,7 +350,7 @@ def camera_alert_snapshot_checks():
     checks = 0
     data = load("camera-alert-snapshots.json", {})
     checks += check(issues, data.get("status") == "ok", "high", "the alert camera snapshot is not ok")
-    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 7200, "medium", "the alert camera snapshot is older than two hours")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 1200, "medium", "the alert camera snapshot is older than 20 minutes")
     checks += check(issues, data.get("sampled", 0) > 0 and len(data.get("cameras", [])) > 0, "high", "the alert camera snapshot has no cameras")
     checks += check(issues, "cannot measure rainfall" in data.get("limits", ""), "medium", "the alert camera snapshot does not limit the rainfall claim")
     text = _page_text("weather-alerts.html")
