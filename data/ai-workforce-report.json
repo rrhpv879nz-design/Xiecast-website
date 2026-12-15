@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T12:38:47Z",
+  "generated_utc": "2026-12-15T12:44:30Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,15 +68,15 @@
     "active_concepts": 6,
     "active_workloads": 10,
     "assigned": 10,
-    "passing": 10,
-    "failing": 0,
-    "checks": 242,
-    "failed": 0,
+    "passing": 9,
+    "failing": 1,
+    "checks": 240,
+    "failed": 1,
     "schedule_jobs": 34,
-    "schedule_passed": 32,
-    "schedule_failed": 0,
+    "schedule_passed": 30,
+    "schedule_failed": 1,
     "picked_up": 22,
-    "challenges": 0,
+    "challenges": 1,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
   },
@@ -126,11 +126,16 @@
         {
           "id": "red-team",
           "name": "Challenge the result before the manager decides",
-          "status": "pass",
+          "status": "challenge",
           "assigned_to": "red-team-0",
-          "checks": 6,
+          "checks": 5,
           "failed": 0,
-          "issues": []
+          "issues": [
+            {
+              "severity": "challenge",
+              "message": "1 alerts have no official match; do not publish them as confirmed"
+            }
+          ]
         }
       ]
     },
@@ -203,11 +208,16 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 0,
-          "issues": []
+          "checks": 11,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the live hazard snapshot is older than 15 minutes"
+            }
+          ]
         },
         {
           "id": "threshold-check",
@@ -667,9 +677,9 @@
       ],
       "load": 15,
       "jobs_done": 14,
-      "checks": 142,
-      "failed": 0,
-      "status": "pass"
+      "checks": 141,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "memory-5",
@@ -717,8 +727,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "propose_publish",
-      "decision": "propose_publish"
+      "status": "review",
+      "decision": "review"
     },
     {
       "id": "red-team-0",
@@ -738,9 +748,9 @@
       ],
       "load": 1,
       "jobs_done": 1,
-      "checks": 6,
+      "checks": 5,
       "failed": 0,
-      "status": "pass"
+      "status": "challenge"
     }
   ],
   "schedule": [
@@ -855,10 +865,15 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 11,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the live hazard snapshot is older than 15 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-mobile-alert-relay"
     },
     {
@@ -1141,10 +1156,15 @@
       "workload": "red-team",
       "check": "red_team",
       "assigned_to": "red-team-0",
-      "checks": 6,
+      "checks": 5,
       "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "issues": [
+        {
+          "severity": "challenge",
+          "message": "1 alerts have no official match; do not publish them as confirmed"
+        }
+      ],
+      "status": "challenge",
       "next_job": "job-alert-writer"
     },
     {
@@ -1229,11 +1249,11 @@
     "result": "5-0",
     "rule": "strong",
     "official_board_pass": true,
-    "red_team": "pass",
+    "red_team": "challenge",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "propose_publish",
-    "reason": "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves.",
+    "decision": "review",
+    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },
