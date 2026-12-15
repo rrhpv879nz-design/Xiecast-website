@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "XieCast test bot"
           git config user.email "hello@xiecast.com"
-          git add data/ai-test-report.json data/ai-test-memory.json data/second-brain.json
+          git add data/ai-test-report.json data/ai-test-memory.json data/second-brain.json data/second-brain-brief.md
           if git diff --cached --quiet; then
             echo "No change"
           else

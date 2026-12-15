@@ -1,5 +1,29 @@
 # XieCast website — working notes
 
+## START HERE — XIE memory and plan (read before any change)
+
+This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:
+
+- **XieCast** — the public, evidence-first data site: weather, flight, hazards, crypto, NFTs, pedigrees.
+- **XieFlight** — flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.
+- **XieScan** — wallet and transaction reader across public chains, no account, no middleman.
+- **XieSea** — multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.
+- **XIE AI layer** — agents that read, test, verify and write. Three test lanes are active now; six agents are the target.
+- **Deception and security** — deception hardening and decoy cells. The owner's target is 100 decoy cells.
+- **Second brain** — the shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal.
+
+Rules that must not drift:
+
+- Do not invent data, cameras or thresholds. A camera needs a real source, a real view and a stated threshold.
+- Do not frame worldwide hazard work as Thailand-only. China, South America, the UK winter, Ireland and El Niño all matter. Pattaya drainage flooding is a real example.
+- Do not call ADS-B a cancellation. Official airport or airline status confirms that.
+- Three test lanes are real today: Reader, Consistency and Learner. Verifier, Writer and Auditor are planned, not running.
+- The second brain is not optional. Read `data/second-brain-brief.md` or run `python3 scripts/build_second_brain.py --brief` before changing the site.
+- Before finishing, add any new decision or correction to `data/second-brain-journal.json`, then rebuild the brain.
+- Do not say something is built unless it is in the repository or the second brain.
+
+The compact brief is regenerated on every build and is committed. The full searchable brain is `data/second-brain.json`; the human page is `second-brain.html`.
+
 ## Translation
 - Every page except `hazards.html` loads `i18n/i18n-v2.js`. Hazards uses its native `i18n/hazards.json` dictionary.
 - This host caches static files by path and ignores query strings. To change the language layer, copy it to the next version (`i18n-v3.js`), update every page, and leave the old file in place.

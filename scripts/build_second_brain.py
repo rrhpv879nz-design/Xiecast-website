@@ -21,7 +21,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "second-brain.json"
+BRIEF = DATA / "second-brain-brief.md"
 JOURNAL = DATA / "second-brain-journal.json"
+
+BRAND = [
+    ("XIE", "The parent brand. Evidence-first data products, not hype."),
+    ("XieCast", "The public website and data layer: weather, flight, hazards, crypto, NFTs and pedigrees."),
+    ("XieFlight", "Flight disruption alerts that try to warn a passenger before the airport or airline app. Official status confirms a cancellation."),
+    ("XieScan", "A wallet and transaction reader across chains, with no account and no middleman."),
+    ("XieSea", "A multi-chain NFT reader that reads the chains directly, with no key and no marketplace gatekeeper."),
+    ("XIE AI layer", "AI agents that read, test, verify and write. The three-lane test team is the first working slice."),
+    ("Deception and security", "Deception hardening and decoy cells. The owner's target is 100 decoy cells."),
+    ("Second brain", "Shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal."),
+]
 
 TEAM = [
     {"name": "Reader", "status": "active", "job": "Opens every local page and checks the title, language, assets and required data."},
@@ -274,6 +286,7 @@ def build():
         "generated_utc": iso(now_utc()),
         "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
         "counts": {
+            "brand": len(BRAND),
             "facts": len(facts_list),
             "pages": len(pages_list),
             "notes": len(docs_list),
@@ -283,6 +296,7 @@ def build():
             "journal": len(journal_list),
             "team": len(TEAM),
         },
+        "brand": [{"name": name, "meaning": meaning} for name, meaning in BRAND],
         "facts": facts_list,
         "pages": pages_list,
         "notes": docs_list,
@@ -293,7 +307,61 @@ def build():
         "team": TEAM,
     }
     OUT.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    write_brief(payload)
     print(f"wrote {OUT.relative_to(ROOT)}: {len(facts_list)} facts, {len(pages_list)} pages, {len(docs_list)} notes, {len(sources_list)} sources, {len(lessons_list)} lessons")
+
+
+def write_brief(payload):
+    active = [a for a in payload.get("team", []) if a.get("status") == "active"]
+    planned = [a for a in payload.get("team", []) if a.get("status") != "active"]
+    lines = [
+        "# XIE second-brain brief",
+        "",
+        f"Generated: {payload.get('generated_utc')}",
+        "",
+        "Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.",
+        "",
+        "## The plan",
+        "- XieCast is the public, evidence-first data site.",
+        "- XieFlight is the flight-disruption alert product: warn earlier, label the evidence, and let official status confirm a cancellation.",
+        "- XieScan and XieSea read wallets and NFTs directly from public chains.",
+        "- The XIE AI layer is being built in slices. Three test lanes are active now; six agents are the target.",
+        "- Deception and security hardening is a first-class product area. The owner's target is 100 decoy cells.",
+        "- The second brain is the shared memory. It is not optional and it is not a replacement for the source file.",
+        "",
+        "## Brand and concepts",
+    ]
+    for name, meaning in BRAND:
+        lines.append(f"- **{name}**: {meaning}")
+    lines += [
+        "",
+        "## Test team",
+        "- Active: " + ", ".join(a["name"] for a in active) + ".",
+        "- Planned: " + ", ".join(a["name"] for a in planned) + ".",
+        "- Do not claim the planned agents are running.",
+        "",
+        "## Today's journal",
+    ]
+    for entry in payload.get("journal", []):
+        lines.append(f"- **{entry.get('title')}** ({entry.get('date')}): {entry.get('text')}")
+    lines += [
+        "",
+        "## Open items",
+    ]
+    for entry in payload.get("journal", []):
+        if "open-items" in (entry.get("tags") or []):
+            lines.append(f"- {entry.get('text')}")
+    lines += [
+        "",
+        "## Where to look",
+        "- `AGENTS.md` — repository rules and working notes.",
+        "- `second-brain.html` — human search page.",
+        "- `ai-tests.html` — current test lanes and lessons.",
+        "- `data/second-brain.json` — generated facts, pages, sources, tools, lessons and team.",
+        "- `data/second-brain-journal.json` — owner context; edit this when the plan changes.",
+        "",
+    ]
+    BRIEF.write_text("\n".join(lines))
 
 
 def search(query):
@@ -304,7 +372,7 @@ def search(query):
         payload = json.loads(OUT.read_text())
     needle = query.lower()
     hits = []
-    for section in ("facts", "pages", "notes", "sources", "tools", "lessons", "journal"):
+    for section in ("brand", "facts", "pages", "notes", "sources", "tools", "lessons", "journal"):
         for item in payload.get(section, []):
             haystack = " ".join(str(v) for v in item.values()).lower()
             if needle in haystack:
@@ -319,8 +387,13 @@ def search(query):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query", "-q", help="search the second brain instead of rebuilding it")
+    parser.add_argument("--brief", action="store_true", help="print the compact memory brief")
     args = parser.parse_args()
-    if args.query:
+    if args.brief:
+        if not BRIEF.exists():
+            build()
+        print(BRIEF.read_text())
+    elif args.query:
         search(args.query)
     else:
         build()

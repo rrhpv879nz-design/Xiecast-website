@@ -193,6 +193,10 @@ def consistency(run):
         run.check("consistency", not bad_classes, "low", "board-unknown", "airport-status", f"{len(bad_classes)} board rows still have an unknown status class")
 
     brain = load_json("second-brain.json", {})
+    brief = ROOT / "data" / "second-brain-brief.md"
+    brief_text = brief.read_text(errors="replace") if brief.exists() else ""
+    run.check("consistency", len(brief_text) > 300 and "XIE second-brain brief" in brief_text, "high", "brain-brief", "second-brain", "the compact second-brain brief is missing or empty")
+    run.check("consistency", brief.exists() and (now_utc().timestamp() - brief.stat().st_mtime) <= STALE_SECONDS, "medium", "brain-brief-stale", "second-brain", "the compact second-brain brief is older than one hour")
     brain_pages = {page.get("path") for page in brain.get("pages", [])}
     local_pages = {page.name for page in ROOT.glob("*.html")}
     run.check("consistency", brain.get("counts", {}).get("facts", 0) > 0, "medium", "brain-facts", "second-brain", "the second brain has no facts")
@@ -267,6 +271,7 @@ def learner(run):
         "second_brain": {
             "generated_utc": brain.get("generated_utc"),
             "counts": brain.get("counts", {}),
+            "brief": "data/second-brain-brief.md",
         },
         "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
         "run": memory["runs"],

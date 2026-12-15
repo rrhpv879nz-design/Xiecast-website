@@ -1,0 +1,46 @@
+# XIE second-brain brief
+
+Generated: 2026-12-15T08:14:35Z
+
+Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
+
+## The plan
+- XieCast is the public, evidence-first data site.
+- XieFlight is the flight-disruption alert product: warn earlier, label the evidence, and let official status confirm a cancellation.
+- XieScan and XieSea read wallets and NFTs directly from public chains.
+- The XIE AI layer is being built in slices. Three test lanes are active now; six agents are the target.
+- Deception and security hardening is a first-class product area. The owner's target is 100 decoy cells.
+- The second brain is the shared memory. It is not optional and it is not a replacement for the source file.
+
+## Brand and concepts
+- **XIE**: The parent brand. Evidence-first data products, not hype.
+- **XieCast**: The public website and data layer: weather, flight, hazards, crypto, NFTs and pedigrees.
+- **XieFlight**: Flight disruption alerts that try to warn a passenger before the airport or airline app. Official status confirms a cancellation.
+- **XieScan**: A wallet and transaction reader across chains, with no account and no middleman.
+- **XieSea**: A multi-chain NFT reader that reads the chains directly, with no key and no marketplace gatekeeper.
+- **XIE AI layer**: AI agents that read, test, verify and write. The three-lane test team is the first working slice.
+- **Deception and security**: Deception hardening and decoy cells. The owner's target is 100 decoy cells.
+- **Second brain**: Shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal.
+
+## Test team
+- Active: Reader, Consistency, Learner.
+- Planned: Verifier, Writer, Auditor.
+- Do not claim the planned agents are running.
+
+## Today's journal
+- **Worldwide hazards, real cameras and real thresholds** (2026-12-15): The owner corrected a Thailand-only framing. The hazard work is worldwide: China, South America, the UK in winter, Ireland and other regions all matter. El Niño is part of the picture. Pattaya is a concrete example: when it rains hard the drains cannot cope and the streets flood. The owner wants real cameras and real thresholds, not placeholder cameras or made-up numbers. A camera must be tied to a real source, a real view and a stated threshold. Do not call the work Thailand-only.
+- **Missing airports and the airport/sky view** (2026-12-15): The owner asked for the missing airports and for a view of what is in the sky grouped with what is at the airports. Bristol, Liverpool and Shannon were added, taking the connected boards to twelve. The new airport view combines official board counts, inbound and outbound visible aircraft, and aircraft transmitting on the ground within ten nautical miles. Still missing: Edinburgh, Glasgow, Newcastle, Belfast International, Cardiff, Exeter, Bournemouth, Norwich and Belfast City. Edinburgh, Glasgow and Newcastle sit behind Cloudflare from this host. Belfast and Cardiff use JavaScript widgets. Do not pretend these are connected.
+- **Three test lanes now, six AI later** (2026-12-15): The owner wants three AI test lanes while the site is being tested and built, then six AI agents later. The three active lanes are Reader, Consistency and Learner. They read the pages and data, check that the numbers agree, and remember new, known and fixed issues. The planned six-agent team is Reader, Consistency, Learner, Verifier, Writer and Auditor. The second brain is the shared memory for all of them. The three lanes are deterministic today; do not claim they are six independent LLM agents.
+- **Second brain decision** (2026-12-15): The second brain is built as a generated, searchable index of facts, pages, data sources, tools, notes and lessons. It is not a replacement for the source file. Every entry names its source. The AI test workflow rebuilds it after every test run. The owner wants the second brain to remember today's conversation so the next session does not repeat the same work or the same mistakes.
+- **Open items to carry forward** (2026-12-15): Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.
+- **Memory failure and the fix** (2026-12-15): The assistant built the second brain and then worked as if it did not exist. That is the failure this entry fixes. From now on the session starts with AGENTS.md and data/second-brain-brief.md, or with python3 scripts/build_second_brain.py --brief. The brief carries the XIE brand plan, the active three-lane test team, the six-agent plan, today's journal and the open items. The AI test workflow builds the brain before the test and rebuilds it after, so new lessons are not lost. Do not say a thing is built unless it is in the second brain or in the repository.
+
+## Open items
+- Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.
+
+## Where to look
+- `AGENTS.md` — repository rules and working notes.
+- `second-brain.html` — human search page.
+- `ai-tests.html` — current test lanes and lessons.
+- `data/second-brain.json` — generated facts, pages, sources, tools, lessons and team.
+- `data/second-brain-journal.json` — owner context; edit this when the plan changes.

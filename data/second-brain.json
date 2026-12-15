@@ -1,9 +1,44 @@
 {
+  "brand": [
+    {
+      "meaning": "The parent brand. Evidence-first data products, not hype.",
+      "name": "XIE"
+    },
+    {
+      "meaning": "The public website and data layer: weather, flight, hazards, crypto, NFTs and pedigrees.",
+      "name": "XieCast"
+    },
+    {
+      "meaning": "Flight disruption alerts that try to warn a passenger before the airport or airline app. Official status confirms a cancellation.",
+      "name": "XieFlight"
+    },
+    {
+      "meaning": "A wallet and transaction reader across chains, with no account and no middleman.",
+      "name": "XieScan"
+    },
+    {
+      "meaning": "A multi-chain NFT reader that reads the chains directly, with no key and no marketplace gatekeeper.",
+      "name": "XieSea"
+    },
+    {
+      "meaning": "AI agents that read, test, verify and write. The three-lane test team is the first working slice.",
+      "name": "XIE AI layer"
+    },
+    {
+      "meaning": "Deception hardening and decoy cells. The owner's target is 100 decoy cells.",
+      "name": "Deception and security"
+    },
+    {
+      "meaning": "Shared memory for the owner and the AI team: facts, pages, sources, lessons and the owner's journal.",
+      "name": "Second brain"
+    }
+  ],
   "counts": {
-    "facts": 19,
-    "journal": 5,
+    "brand": 8,
+    "facts": 20,
+    "journal": 6,
     "lessons": 20,
-    "notes": 40,
+    "notes": 41,
     "pages": 27,
     "sources": 12,
     "team": 6,
@@ -101,6 +136,12 @@
       "topic": "Second brain"
     },
     {
+      "id": "fact:board-count",
+      "source": "data/airport-status.json",
+      "statement": "The official board has 893 departure rows across 12 airports.",
+      "topic": "Data"
+    },
+    {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
       "statement": "The airport view has 809 board rows, 274 airborne contacts and 76 aircraft on the ground.",
@@ -121,11 +162,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 611 of 611 checks with 0 open issues.",
+      "statement": "The last AI test run passed 616 of 616 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:11:14Z",
+  "generated_utc": "2026-12-15T08:14:35Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -208,6 +249,20 @@
       ],
       "text": "Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Ni\u00f1o; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.",
       "title": "Open items to carry forward"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-memory-failure",
+      "source": "owner correction, 2026-12-15",
+      "tags": [
+        "memory",
+        "second-brain",
+        "process",
+        "xie-plan",
+        "ai-team"
+      ],
+      "text": "The assistant built the second brain and then worked as if it did not exist. That is the failure this entry fixes. From now on the session starts with AGENTS.md and data/second-brain-brief.md, or with python3 scripts/build_second_brain.py --brief. The brief carries the XIE brand plan, the active three-lane test team, the six-agent plan, today's journal and the open items. The AI test workflow builds the brain before the test and rebuilds it after, so new lessons are not lost. Do not say a thing is built unless it is in the second brain or in the repository.",
+      "title": "Memory failure and the fix"
     }
   ],
   "lessons": [
@@ -395,7 +450,7 @@
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:3eb3652eca",
+      "id": "note:bcb55729ce",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -404,7 +459,16 @@
       "title": "Agents"
     },
     {
-      "id": "note:fb00b622d0",
+      "id": "note:ff67cb5ed5",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:\n\n- **XieCast** \u2014 the public, evidence-first data site: weather, flight, hazards, crypto, NFTs, pedigrees.\n- **XieFlight** \u2014 flight-disruption alerts that try to warn a passenger before the airport or airline app. ADS-B is evidence; official status confirms a cancellation.\n- **XieScan** \u2014 wallet and transaction reader across public chains, no account, no middleman.\n- **XieSea** \u2014 multi-chain NFT reader, straight from the chains, no key, no marketplace gatekeeper.\n- **XIE AI layer** \u2014 agents that read, test, verify and write. Three test lanes are active now; six agents are the target.\n- **Deception and security** \u2014 deception hardening and decoy cells. The owner's target is 100 decoy cells.\n- **Second brain** \u2014 the shared memory for the owner and the AI team: facts, pa",
+      "title": "START HERE \u2014 XIE memory and plan (read before any change)"
+    },
+    {
+      "id": "note:8a30ba4453",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -413,7 +477,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:0bb2450ef5",
+      "id": "note:eae7e10cd7",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -422,7 +486,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:33bf1a242e",
+      "id": "note:edf8a577ac",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -431,7 +495,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:b32007bfe7",
+      "id": "note:9ff2db03ab",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -440,7 +504,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:50abb64927",
+      "id": "note:6c70d3cdbe",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -449,7 +513,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:ea881912f2",
+      "id": "note:3f4655fcd0",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -458,7 +522,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3a9bcca9fb",
+      "id": "note:3fdcb7257c",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -467,7 +531,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:597459e797",
+      "id": "note:714b608037",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -476,7 +540,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:38cedfaf22",
+      "id": "note:b749b8a39f",
       "source": "README.md",
       "tags": [
         "README"
@@ -485,7 +549,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:ec0c8e074b",
+      "id": "note:aab3f7f774",
       "source": "README.md",
       "tags": [
         "README"
@@ -494,7 +558,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:2cddc628bb",
+      "id": "note:f9ca16fe5e",
       "source": "README.md",
       "tags": [
         "README"
@@ -503,7 +567,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:29dbce09da",
+      "id": "note:a44bd96a9d",
       "source": "README.md",
       "tags": [
         "README"
@@ -512,7 +576,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:65547da6ae",
+      "id": "note:c4f866d009",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -522,7 +586,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:a6e3841d06",
+      "id": "note:30595c855c",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -532,7 +596,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:66de1b88f0",
+      "id": "note:0d5affef0e",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -542,7 +606,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:ca866e6b18",
+      "id": "note:3a1aa7108d",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -552,7 +616,7 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:c5476d0823",
+      "id": "note:937db923c9",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -563,7 +627,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:b3af1879ae",
+      "id": "note:d5adcdfd98",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -574,7 +638,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:e32252f29e",
+      "id": "note:1f4be25f17",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -585,7 +649,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:333ed07759",
+      "id": "note:bd02058667",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -596,7 +660,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:9d62d226f3",
+      "id": "note:2d310cd229",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -607,7 +671,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:9830f4b5e6",
+      "id": "note:2afbee22b2",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -618,7 +682,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:a0dbcc2665",
+      "id": "note:82e0d6ebbe",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -629,7 +693,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1a32d14751",
+      "id": "note:1e490dc8db",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -640,7 +704,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:116001c089",
+      "id": "note:e95cfce989",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -651,7 +715,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:8725d5dd1a",
+      "id": "note:1b1c1a02b0",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -662,7 +726,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:a876e2e452",
+      "id": "note:69f2167f79",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -673,7 +737,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:573e27a865",
+      "id": "note:f032e61824",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -684,7 +748,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:5db6a92e7a",
+      "id": "note:de7b7dc985",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -695,7 +759,7 @@
       "title": "Output"
     },
     {
-      "id": "note:34550d306b",
+      "id": "note:10177e9b35",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -706,7 +770,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:c8c7e5c1f3",
+      "id": "note:85395e019e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -717,7 +781,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:6f0363f85c",
+      "id": "note:daf86b35c8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -728,7 +792,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:3c4e2d796f",
+      "id": "note:e4028d2edf",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -739,7 +803,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:719bec557b",
+      "id": "note:10a314253b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -750,7 +814,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:b66578b18c",
+      "id": "note:59d4cb029d",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -761,7 +825,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:de3fb0ad4f",
+      "id": "note:f453fe6e1f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -772,7 +836,7 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:7531abde64",
+      "id": "note:63f1c6c9ae",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -783,7 +847,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:b9273fb387",
+      "id": "note:987dc2bb7e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -794,7 +858,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:ed7e2df876",
+      "id": "note:8357ef908e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
