@@ -12,8 +12,10 @@
     "greyhounds.html": "nav_dogs", "join.html": "nav_join" };
 
   function chosen() {
+    var m = location.search.match(/[?&]lang=([a-z]{2})/);
+    if (m) return m[1];
     try { var v = localStorage.getItem(STORE); if (v) return v; } catch (e) {}
-    var m = location.search.match(/[?&]lang=([a-z]{2})/); return m ? m[1] : null;
+    return null;
   }
   function browser() {
     var list = navigator.languages || [navigator.language || "en"];
