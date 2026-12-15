@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:44:59Z",
+  "generated_utc": "2026-12-15T23:48:15Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -66,16 +66,16 @@
     "red_team": 1,
     "concepts": 23,
     "active_concepts": 7,
-    "active_workloads": 3,
+    "active_workloads": 14,
     "assigned": 14,
-    "passing": 3,
-    "failing": 0,
-    "checks": 26,
-    "failed": 0,
-    "schedule_jobs": 5,
-    "schedule_passed": 3,
-    "schedule_failed": 0,
-    "picked_up": 1,
+    "passing": 11,
+    "failing": 3,
+    "checks": 279,
+    "failed": 15,
+    "schedule_jobs": 42,
+    "schedule_passed": 35,
+    "schedule_failed": 3,
+    "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
@@ -133,7 +133,7 @@
           "issues": [
             {
               "severity": "challenge",
-              "message": "2 alerts have no official match; do not publish them as confirmed"
+              "message": "1 alerts have no official match; do not publish them as confirmed"
             }
           ]
         }
@@ -148,18 +148,18 @@
         {
           "id": "camera-registry",
           "name": "Keep the camera registry real and current",
-          "status": "paused",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 11,
           "failed": 0,
           "issues": []
         },
         {
           "id": "camera-sample",
           "name": "Measure a rotating camera sample",
-          "status": "paused",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 11,
           "failed": 0,
           "issues": []
         }
@@ -174,9 +174,9 @@
         {
           "id": "wallet-reader",
           "name": "Read wallets and transactions",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 7,
           "failed": 0,
           "issues": []
         }
@@ -191,9 +191,9 @@
         {
           "id": "nft-reader",
           "name": "Read NFT collections and wallets",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 6,
           "failed": 0,
           "issues": []
         }
@@ -208,25 +208,25 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 12,
           "failed": 0,
           "issues": []
         },
         {
           "id": "threshold-check",
           "name": "Check real thresholds and camera sources",
-          "status": "paused",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 11,
           "failed": 0,
           "issues": []
         },
         {
           "id": "mobile-alert-relay",
           "name": "Send browser notifications without an app",
-          "status": "planned",
+          "status": "manual",
           "assigned_to": "camera-4",
           "checks": 0,
           "failed": 0,
@@ -243,9 +243,9 @@
         {
           "id": "memory-keeper",
           "name": "Keep the brief, journal and lessons current",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -260,9 +260,9 @@
         {
           "id": "site-health",
           "name": "Check pages, assets and status panels",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -277,9 +277,9 @@
         {
           "id": "coin-board",
           "name": "Read the coin board and chain tools",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
+          "checks": 7,
           "failed": 0,
           "issues": []
         }
@@ -294,9 +294,9 @@
         {
           "id": "market-search",
           "name": "Search coins, pools and markets",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": []
         }
@@ -311,45 +311,45 @@
         {
           "id": "weather-refresh",
           "name": "Refresh the named city forecasts",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 13,
           "failed": 0,
           "issues": []
         },
         {
           "id": "weather-board",
           "name": "Read the weather boards",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 6,
           "failed": 0,
           "issues": []
         },
         {
           "id": "globe-towns",
           "name": "Fill the weather globe with towns and real weather",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": []
         },
         {
           "id": "europe-power",
           "name": "Add European power outages with sources",
-          "status": "queued",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         },
         {
           "id": "weather-symbols",
           "name": "Add condition symbols to the weather globe",
-          "status": "queued",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 9,
           "failed": 0,
           "issues": []
         }
@@ -364,9 +364,9 @@
         {
           "id": "alert-plan",
           "name": "Plan the mobile warning path",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 6,
           "failed": 0,
           "issues": []
         }
@@ -381,9 +381,9 @@
         {
           "id": "agri-weather",
           "name": "Read the agriculture weather view",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": []
         }
@@ -398,38 +398,97 @@
         {
           "id": "sports-results",
           "name": "Read results and score the analysis",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 6,
           "failed": 0,
           "issues": []
         },
         {
           "id": "pedigree-research",
           "name": "Build and check the horse and greyhound family trees",
-          "status": "active",
+          "status": "fail",
           "assigned_to": "memory-5",
-          "checks": 0,
-          "failed": 0,
-          "issues": []
+          "checks": 1,
+          "failed": 11,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "the race-winner file is missing or too small"
+            },
+            {
+              "severity": "medium",
+              "message": "the race-winner file covers too few races"
+            },
+            {
+              "severity": "high",
+              "message": "a race winner has no public source URL"
+            },
+            {
+              "severity": "high",
+              "message": "a race winner has no horse name"
+            },
+            {
+              "severity": "medium",
+              "message": "the race-winner file does not reach 1900"
+            },
+            {
+              "severity": "high",
+              "message": "the family tree is missing or too small"
+            },
+            {
+              "severity": "high",
+              "message": "the family tree has too few parent edges"
+            },
+            {
+              "severity": "high",
+              "message": "the family tree does not carry the race winners"
+            },
+            {
+              "severity": "medium",
+              "message": "the Wikipedia pedigree layer is missing"
+            },
+            {
+              "severity": "medium",
+              "message": "no winner-to-winner bloodline links were found"
+            },
+            {
+              "severity": "high",
+              "message": "the family tree does not carry the no-republication rule"
+            }
+          ]
         },
         {
           "id": "horse-bloodlines",
           "name": "Connect horse winners 1900-2026 by sire and dam",
-          "status": "active",
+          "status": "fail",
           "assigned_to": "memory-5",
-          "checks": 0,
-          "failed": 0,
-          "issues": []
+          "checks": 2,
+          "failed": 2,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "the horse bloodline file is missing"
+            },
+            {
+              "severity": "high",
+              "message": "fewer than five horse bloodline chains"
+            }
+          ]
         },
         {
           "id": "greyhound-bloodlines",
           "name": "Connect greyhound winners across generations",
-          "status": "active",
+          "status": "fail",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
-          "failed": 0,
-          "issues": []
+          "checks": 3,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the greyhound tree is shallower than three generations"
+            }
+          ]
         }
       ]
     },
@@ -442,9 +501,9 @@
         {
           "id": "brain-memory",
           "name": "Keep the brain current",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": []
         }
@@ -459,9 +518,9 @@
         {
           "id": "research-notes",
           "name": "Read sources and open questions",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -476,9 +535,9 @@
         {
           "id": "tier-page",
           "name": "Check the tier page",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
+          "checks": 7,
           "failed": 0,
           "issues": []
         }
@@ -493,9 +552,9 @@
         {
           "id": "data-register",
           "name": "Check the source register",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "official-board-2",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -510,9 +569,9 @@
         {
           "id": "team-page",
           "name": "Check the team page",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": []
         }
@@ -527,9 +586,9 @@
         {
           "id": "guide-pages",
           "name": "Check the guide pages",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "timeline-3",
-          "checks": 0,
+          "checks": 6,
           "failed": 0,
           "issues": []
         }
@@ -544,36 +603,36 @@
         {
           "id": "camera-snapshot",
           "name": "Take alert-review camera snapshots",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 9,
           "failed": 0,
           "issues": []
         },
         {
           "id": "camera-alert-plan",
           "name": "Check the camera alert plan",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         },
         {
           "id": "smoke-watch",
           "name": "Screen a fixed camera sample for possible smoke",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 14,
           "failed": 0,
           "issues": []
         },
         {
           "id": "smoke-live",
           "name": "Run the one-minute smoke pipeline with model and official gates",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 18,
           "failed": 0,
           "issues": []
         }
@@ -588,9 +647,9 @@
         {
           "id": "flight-alert-rules",
           "name": "Check the flight alert rules",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -605,18 +664,18 @@
         {
           "id": "space-data",
           "name": "Refresh the space boards",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 20,
           "failed": 0,
           "issues": []
         },
         {
           "id": "asteroid-watch",
           "name": "Watch public asteroid candidates",
-          "status": "planned",
+          "status": "pass",
           "assigned_to": "memory-5",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": []
         }
@@ -631,9 +690,9 @@
         {
           "id": "source-watch",
           "name": "Check every country flood source and its timestamp",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 10,
           "failed": 0,
           "issues": []
         }
@@ -662,10 +721,10 @@
         "xieflight-alerts/flight-alert-rules"
       ],
       "load": 6,
-      "jobs_done": 1,
-      "checks": 7,
-      "failed": 0,
-      "status": "pass"
+      "jobs_done": 6,
+      "checks": 32,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "official-board-2",
@@ -685,8 +744,8 @@
         "xiedata/data-register"
       ],
       "load": 2,
-      "jobs_done": 1,
-      "checks": 7,
+      "jobs_done": 2,
+      "checks": 11,
       "failed": 0,
       "status": "pass"
     },
@@ -708,8 +767,8 @@
         "xie-guide/guide-pages"
       ],
       "load": 2,
-      "jobs_done": 1,
-      "checks": 7,
+      "jobs_done": 2,
+      "checks": 13,
       "failed": 0,
       "status": "pass"
     },
@@ -747,10 +806,10 @@
         "floods/source-watch"
       ],
       "load": 19,
-      "jobs_done": 0,
-      "checks": 0,
+      "jobs_done": 18,
+      "checks": 174,
       "failed": 0,
-      "status": "idle"
+      "status": "pass"
     },
     {
       "id": "memory-5",
@@ -776,10 +835,10 @@
         "xiespace/asteroid-watch"
       ],
       "load": 10,
-      "jobs_done": 0,
-      "checks": 0,
-      "failed": 0,
-      "status": "idle"
+      "jobs_done": 10,
+      "checks": 44,
+      "failed": 13,
+      "status": "fail"
     },
     {
       "id": "manager-0",
@@ -867,6 +926,512 @@
       "next_job": "job-camera-registry"
     },
     {
+      "order": 4,
+      "id": "job-camera-registry",
+      "concept": "xiecamera",
+      "workload": "camera-registry",
+      "check": "camera",
+      "assigned_to": "camera-4",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-memory-keeper"
+    },
+    {
+      "order": 5,
+      "id": "job-memory-keeper",
+      "concept": "second-brain",
+      "workload": "memory-keeper",
+      "check": "memory",
+      "assigned_to": "memory-5",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-xiescan-wallet"
+    },
+    {
+      "order": 6,
+      "id": "job-xiescan-wallet",
+      "concept": "xiescan",
+      "workload": "wallet-reader",
+      "check": "xiescan",
+      "assigned_to": "memory-5",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-xiesea-nft"
+    },
+    {
+      "order": 7,
+      "id": "job-xiesea-nft",
+      "concept": "xiesea",
+      "workload": "nft-reader",
+      "check": "xiesea",
+      "assigned_to": "camera-4",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-hazards-threshold"
+    },
+    {
+      "order": 8,
+      "id": "job-hazards-threshold",
+      "concept": "hazards",
+      "workload": "threshold-check",
+      "check": "hazards",
+      "assigned_to": "camera-4",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-hazard-live"
+    },
+    {
+      "order": 9,
+      "id": "job-hazard-live",
+      "concept": "hazards",
+      "workload": "hazard-live",
+      "check": "hazard_live",
+      "assigned_to": "camera-4",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-mobile-alert-relay"
+    },
+    {
+      "order": 10,
+      "id": "job-mobile-alert-relay",
+      "concept": "hazards",
+      "workload": "mobile-alert-relay",
+      "check": "none",
+      "assigned_to": "camera-4",
+      "checks": 0,
+      "failed": 0,
+      "issues": [],
+      "status": "manual",
+      "next_job": "job-site-health"
+    },
+    {
+      "order": 11,
+      "id": "job-site-health",
+      "concept": "site",
+      "workload": "site-health",
+      "check": "site",
+      "assigned_to": "flight-evidence-1",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-space-data"
+    },
+    {
+      "order": 12,
+      "id": "job-space-data",
+      "concept": "xiespace",
+      "workload": "space-data",
+      "check": "space",
+      "assigned_to": "camera-4",
+      "checks": 20,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-asteroid-watch"
+    },
+    {
+      "order": 13,
+      "id": "job-asteroid-watch",
+      "concept": "xiespace",
+      "workload": "asteroid-watch",
+      "check": "space_candidates",
+      "assigned_to": "memory-5",
+      "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-crypto-board"
+    },
+    {
+      "order": 14,
+      "id": "job-crypto-board",
+      "concept": "xiecrypto",
+      "workload": "coin-board",
+      "check": "crypto",
+      "assigned_to": "flight-evidence-1",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-market-search"
+    },
+    {
+      "order": 15,
+      "id": "job-market-search",
+      "concept": "xiemarket",
+      "workload": "market-search",
+      "check": "market",
+      "assigned_to": "memory-5",
+      "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-weather-board"
+    },
+    {
+      "order": 16,
+      "id": "job-weather-board",
+      "concept": "xieweather",
+      "workload": "weather-board",
+      "check": "weather",
+      "assigned_to": "camera-4",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-weather-refresh"
+    },
+    {
+      "order": 17,
+      "id": "job-weather-refresh",
+      "concept": "xieweather",
+      "workload": "weather-refresh",
+      "check": "weather_refresh",
+      "assigned_to": "camera-4",
+      "checks": 13,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-weather-alerts"
+    },
+    {
+      "order": 18,
+      "id": "job-weather-alerts",
+      "concept": "weather-alerts",
+      "workload": "alert-plan",
+      "check": "weather_alerts",
+      "assigned_to": "camera-4",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-agriculture"
+    },
+    {
+      "order": 19,
+      "id": "job-agriculture",
+      "concept": "agriculture",
+      "workload": "agri-weather",
+      "check": "agriculture",
+      "assigned_to": "camera-4",
+      "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-sports-results"
+    },
+    {
+      "order": 20,
+      "id": "job-sports-results",
+      "concept": "xiesports",
+      "workload": "sports-results",
+      "check": "sports",
+      "assigned_to": "memory-5",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-brain-memory"
+    },
+    {
+      "order": 21,
+      "id": "job-brain-memory",
+      "concept": "xiebrain",
+      "workload": "brain-memory",
+      "check": "brain",
+      "assigned_to": "memory-5",
+      "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-research-notes"
+    },
+    {
+      "order": 22,
+      "id": "job-research-notes",
+      "concept": "xieresearch",
+      "workload": "research-notes",
+      "check": "research",
+      "assigned_to": "memory-5",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-pricing-tiers"
+    },
+    {
+      "order": 23,
+      "id": "job-pricing-tiers",
+      "concept": "pricing",
+      "workload": "tier-page",
+      "check": "pricing",
+      "assigned_to": "flight-evidence-1",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-data-register"
+    },
+    {
+      "order": 24,
+      "id": "job-data-register",
+      "concept": "xiedata",
+      "workload": "data-register",
+      "check": "data_register",
+      "assigned_to": "official-board-2",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-pedigree-research"
+    },
+    {
+      "order": 24,
+      "id": "job-pedigree-research",
+      "concept": "xiesports",
+      "workload": "pedigree-research",
+      "check": "pedigree",
+      "assigned_to": "memory-5",
+      "checks": 1,
+      "failed": 11,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "the race-winner file is missing or too small"
+        },
+        {
+          "severity": "medium",
+          "message": "the race-winner file covers too few races"
+        },
+        {
+          "severity": "high",
+          "message": "a race winner has no public source URL"
+        },
+        {
+          "severity": "high",
+          "message": "a race winner has no horse name"
+        },
+        {
+          "severity": "medium",
+          "message": "the race-winner file does not reach 1900"
+        },
+        {
+          "severity": "high",
+          "message": "the family tree is missing or too small"
+        },
+        {
+          "severity": "high",
+          "message": "the family tree has too few parent edges"
+        },
+        {
+          "severity": "high",
+          "message": "the family tree does not carry the race winners"
+        },
+        {
+          "severity": "medium",
+          "message": "the Wikipedia pedigree layer is missing"
+        },
+        {
+          "severity": "medium",
+          "message": "no winner-to-winner bloodline links were found"
+        },
+        {
+          "severity": "high",
+          "message": "the family tree does not carry the no-republication rule"
+        }
+      ],
+      "status": "fail",
+      "next_job": "job-horse-bloodlines"
+    },
+    {
+      "order": 24,
+      "id": "job-horse-bloodlines",
+      "concept": "xiesports",
+      "workload": "horse-bloodlines",
+      "check": "pedigree_horse",
+      "assigned_to": "memory-5",
+      "checks": 2,
+      "failed": 2,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "the horse bloodline file is missing"
+        },
+        {
+          "severity": "high",
+          "message": "fewer than five horse bloodline chains"
+        }
+      ],
+      "status": "fail",
+      "next_job": "job-team-page"
+    },
+    {
+      "order": 25,
+      "id": "job-team-page",
+      "concept": "xie-team",
+      "workload": "team-page",
+      "check": "team",
+      "assigned_to": "memory-5",
+      "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-greyhound-bloodlines"
+    },
+    {
+      "order": 25,
+      "id": "job-greyhound-bloodlines",
+      "concept": "xiesports",
+      "workload": "greyhound-bloodlines",
+      "check": "pedigree_greyhound",
+      "assigned_to": "flight-evidence-1",
+      "checks": 3,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the greyhound tree is shallower than three generations"
+        }
+      ],
+      "status": "fail",
+      "next_job": "job-guide-pages"
+    },
+    {
+      "order": 26,
+      "id": "job-guide-pages",
+      "concept": "xie-guide",
+      "workload": "guide-pages",
+      "check": "guide",
+      "assigned_to": "timeline-3",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-globe-towns"
+    },
+    {
+      "order": 26,
+      "id": "job-globe-towns",
+      "concept": "xieweather",
+      "workload": "globe-towns",
+      "check": "weather_towns",
+      "assigned_to": "camera-4",
+      "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-camera-alerts"
+    },
+    {
+      "order": 27,
+      "id": "job-camera-alerts",
+      "concept": "xiecamera-alerts",
+      "workload": "camera-alert-plan",
+      "check": "camera_alerts",
+      "assigned_to": "camera-4",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-europe-power"
+    },
+    {
+      "order": 27,
+      "id": "job-europe-power",
+      "concept": "xieweather",
+      "workload": "europe-power",
+      "check": "power_europe",
+      "assigned_to": "camera-4",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-camera-snapshot"
+    },
+    {
+      "order": 28,
+      "id": "job-camera-snapshot",
+      "concept": "xiecamera-alerts",
+      "workload": "camera-snapshot",
+      "check": "camera_alert_snapshot",
+      "assigned_to": "camera-4",
+      "checks": 9,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-weather-symbols"
+    },
+    {
+      "order": 28,
+      "id": "job-weather-symbols",
+      "concept": "xieweather",
+      "workload": "weather-symbols",
+      "check": "weather_symbols",
+      "assigned_to": "camera-4",
+      "checks": 9,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-flight-alert-rules"
+    },
+    {
+      "order": 29,
+      "id": "job-flight-alert-rules",
+      "concept": "xieflight-alerts",
+      "workload": "flight-alert-rules",
+      "check": "flight_alerts",
+      "assigned_to": "flight-evidence-1",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-multichain-wallets"
+    },
+    {
+      "order": 29,
+      "id": "job-multichain-wallets",
+      "concept": "xiescan",
+      "workload": "multichain-wallets",
+      "check": "multichain_wallets",
+      "assigned_to": null,
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "schedule job points at a missing workload"
+        }
+      ],
+      "status": "missing",
+      "next_job": "job-camera-sample"
+    },
+    {
+      "order": 30,
+      "id": "job-camera-sample",
+      "concept": "xiecamera",
+      "workload": "camera-sample",
+      "check": "camera",
+      "assigned_to": "camera-4",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-red-team"
+    },
+    {
       "order": 31,
       "id": "job-red-team",
       "concept": "xieflight",
@@ -878,7 +1443,7 @@
       "issues": [
         {
           "severity": "challenge",
-          "message": "2 alerts have no official match; do not publish them as confirmed"
+          "message": "1 alerts have no official match; do not publish them as confirmed"
         }
       ],
       "status": "challenge",
@@ -896,6 +1461,45 @@
       "issues": [],
       "status": "manual",
       "next_job": "job-smoke-watch"
+    },
+    {
+      "order": 33,
+      "id": "job-smoke-watch",
+      "concept": "xiecamera-alerts",
+      "workload": "smoke-watch",
+      "check": "smoke_watch",
+      "assigned_to": "camera-4",
+      "checks": 14,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-smoke-live"
+    },
+    {
+      "order": 34,
+      "id": "job-smoke-live",
+      "concept": "xiecamera-alerts",
+      "workload": "smoke-live",
+      "check": "smoke_live",
+      "assigned_to": "camera-4",
+      "checks": 18,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-flood-sources"
+    },
+    {
+      "order": 35,
+      "id": "job-flood-sources",
+      "concept": "floods",
+      "workload": "source-watch",
+      "check": "flood_sources",
+      "assigned_to": "camera-4",
+      "checks": 10,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": null
     }
   ],
   "vote": {
@@ -922,23 +1526,23 @@
       {
         "agent": "camera-4",
         "name": "Camera Watch",
-        "job": null,
-        "vote": "abstain"
+        "job": "job-camera-registry",
+        "vote": "yes"
       },
       {
         "agent": "memory-5",
         "name": "Memory Keeper",
-        "job": null,
-        "vote": "abstain"
+        "job": "job-memory-keeper",
+        "vote": "yes"
       }
     ],
     "counts": {
-      "yes": 3,
+      "yes": 5,
       "no": 0,
-      "abstain": 2
+      "abstain": 0
     },
-    "result": "3-0-2",
-    "rule": "blocked",
+    "result": "5-0",
+    "rule": "strong",
     "official_board_pass": true,
     "red_team": "challenge",
     "manager": "manager-0",
