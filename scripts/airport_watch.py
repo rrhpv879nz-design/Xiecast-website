@@ -737,6 +737,89 @@ def parse_cork():
     return records
 
 
+def parse_edinburgh():
+    url = "https://kabrudlev2.edinburghairport.com/api/flights/departures"
+    request = urllib.request.Request(url, headers={**HEADERS, "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=35) as response:
+        payload = json.load(response)
+    records = []
+    for item in payload if isinstance(payload, list) else []:
+        scheduled = parse_local((item.get("dateTime") or "").replace(" ", "T"))
+        if not scheduled:
+            continue
+        status = (item.get("Status") or "").strip() or "On time"
+        flight = re.sub(r"\s+", "", item.get("FlightNo") or "")
+        status_time = re.search(r"\b(\d{3,4})\b\s*$", status)
+        records.append({
+            "airport": "EDI",
+            "airport_name": "Edinburgh",
+            "direction": "D",
+            "flight_id": flight,
+            "icao": guess_callsign(flight),
+            "airline": item.get("Airline"),
+            "destination": None,
+            "destination_name": item.get("PortOfCallA"),
+            "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+            "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": classify(status),
+            "status_time_local": status_time.group(1).zfill(4)[:2] + ":" + status_time.group(1).zfill(4)[2:] if status_time else None,
+            "delay_minutes": None,
+            "terminal": None,
+            "gate": item.get("Gate") or None,
+            "source_url": url,
+        })
+    return records
+
+
+def parse_prestwick():
+    date = datetime.now(LONDON).date()
+    url = "https://www.glasgowprestwick.com/wp-admin/admin-ajax.php?action=pa_fids_flights&type=departures"
+    headers = {
+        **HEADERS,
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.glasgowprestwick.com/arrivals-and-departures/",
+        "Origin": "https://www.glasgowprestwick.com",
+    }
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=35) as response:
+        payload = json.load(response)
+    records = []
+    for item in (payload.get("data") or {}).get("flights", []):
+        time_text = (item.get("departure_time") or "").strip()
+        if not re.match(r"^\d{1,2}:\d{2}$", time_text):
+            continue
+        scheduled = parse_local(f"{date.isoformat()}T{time_text.zfill(5)}")
+        if not scheduled:
+            continue
+        flight = re.sub(r"\s+", "", item.get("flight_number") or "")
+        places = [str(item.get(f"destination_{i}") or "").strip() for i in range(1, 7)]
+        destination = " / ".join(dict.fromkeys(p for p in places if p))
+        status = " ".join(x for x in [item.get("remarks"), item.get("translation")] if x).strip() or "On time"
+        records.append({
+            "airport": "PIK",
+            "airport_name": "Glasgow Prestwick",
+            "direction": "D",
+            "flight_id": flight,
+            "icao": guess_callsign(flight),
+            "airline": item.get("operator_name") or item.get("flight_prefix"),
+            "destination": None,
+            "destination_name": destination or None,
+            "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+            "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": classify(status),
+            "status_time_local": None,
+            "delay_minutes": None,
+            "terminal": None,
+            "gate": None,
+            "source_url": url,
+        })
+    return records
+
+
 def main():
     now = now_utc()
     records = []
@@ -757,6 +840,8 @@ def main():
         ("BFS", parse_belfast_international),
         ("BHD", parse_belfast_city),
         ("ORK", parse_cork),
+        ("EDI", parse_edinburgh),
+        ("PIK", parse_prestwick),
     ):
         try:
             records.extend(reader())
