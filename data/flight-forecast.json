@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-15T22:36:54Z",
+  "generated_utc": "2026-12-15T22:39:44Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 4,
+    "future": 3,
     "high": 0,
-    "medium": 4,
+    "medium": 3,
     "low": 0,
-    "observed": 45,
+    "observed": 46,
     "tail_known": 0
   },
   "airline_stats": {
@@ -101,6 +101,11 @@
       "late": 0,
       "rate": 0
     },
+    "HiSky": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
     "Lufthansa": {
       "n": 1,
       "late": 1,
@@ -178,6 +183,11 @@
     }
   },
   "airport_stats": {
+    "DUB": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
     "LHR": {
       "n": 36,
       "late": 6,
@@ -201,33 +211,33 @@
   },
   "flights": [
     {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "H4252",
-      "airline": "HiSky",
-      "destination": "CLJ",
-      "destination_name": "Cluj",
-      "scheduled_local": "2026-12-15T22:50:00",
-      "scheduled_utc": "2026-12-15T22:50:00.000Z",
-      "minutes_until": 13,
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "EK070",
+      "airline": "EK",
+      "destination": "Dubai",
+      "destination_name": "Dubai",
+      "scheduled_local": "2026-12-15T23:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 75,
       "risk_score": 33,
       "risk_label": "medium",
       "expected_delay_min": 23,
       "confidence": "high",
       "factors": [
-        "airline 7/45 late",
-        "airport 7/45 late",
-        "network 7/45 late",
+        "airline 7/46 late",
+        "airport 7/46 late",
+        "network 7/46 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
       "cascade_minutes": 0,
       "cascade_kind": null,
       "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 45,
+      "route_sample": 46,
       "regular_route": true
     },
     {
@@ -239,15 +249,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-15T23:20:00",
       "scheduled_utc": "2026-12-15T23:20:00.000Z",
-      "minutes_until": 43,
-      "risk_score": 33,
+      "minutes_until": 40,
+      "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 23,
       "confidence": "high",
       "factors": [
-        "airline 7/45 late",
-        "airport 7/45 late",
-        "network 7/45 late",
+        "airline 7/46 late",
+        "airport 0/1 late",
+        "network 7/46 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -257,37 +267,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 45,
-      "regular_route": true
-    },
-    {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EK070",
-      "airline": "EK",
-      "destination": "Dubai",
-      "destination_name": "Dubai",
-      "scheduled_local": "2026-12-15T23:55:00",
-      "scheduled_utc": null,
-      "minutes_until": 78,
-      "risk_score": 33,
-      "risk_label": "medium",
-      "expected_delay_min": 23,
-      "confidence": "high",
-      "factors": [
-        "airline 7/45 late",
-        "airport 7/45 late",
-        "network 7/45 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet A6-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 45,
+      "route_sample": 46,
       "regular_route": true
     },
     {
@@ -299,7 +279,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-15T23:20:00",
       "scheduled_utc": "2026-12-15T23:20:00Z",
-      "minutes_until": 43,
+      "minutes_until": 40,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
