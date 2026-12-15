@@ -1724,8 +1724,6 @@
       astro: place.astro || null,
       isDefault: place.id === defaultId()
     };
-    renderLiveWeather(place);
-
     window.XieCastPlace = published;
     try {
       document.dispatchEvent(new CustomEvent("xiecast:place",
