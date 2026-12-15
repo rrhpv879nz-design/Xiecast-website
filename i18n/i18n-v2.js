@@ -88,6 +88,13 @@
   }
   function googleFallback(code) {
     if (code === "en") return;
+    if (!document.getElementById("xie-google-hide")) {
+      var st = document.createElement("style");
+      st.id = "xie-google-hide";
+      st.textContent = ".goog-te-banner-frame{display:none!important}body{top:0!important}" +
+        ".goog-te-gadget{display:none!important}#google_translate_element{display:none!important}";
+      document.head.appendChild(st);
+    }
     if (document.querySelectorAll("[data-i18n]").length) return;
     var id = "google_translate_element";
     var box = document.getElementById(id);
