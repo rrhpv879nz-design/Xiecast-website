@@ -38,7 +38,7 @@
     "facts": 24,
     "journal": 15,
     "lessons": 20,
-    "notes": 47,
+    "notes": 48,
     "pages": 52,
     "sources": 12,
     "team": 7,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 723 board rows, 378 airborne contacts and 68 aircraft on the ground.",
+      "statement": "The airport view has 723 board rows, 384 airborne contacts and 75 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 378 contacts and 220 with an arrival estimate.",
+      "statement": "The airborne list has 384 contacts and 211 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 652 future departures, 1 high risk and 21 medium risk.",
+      "statement": "The later-day forecast has 624 future departures, 0 high risk and 41 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1313 of 1313 checks with 0 open issues.",
+      "statement": "The last AI test run passed 1314 of 1314 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T12:01:24Z",
+  "generated_utc": "2026-12-15T12:06:15Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -635,16 +635,16 @@
       "title": "Page layout"
     },
     {
-      "id": "note:41930654c3",
+      "id": "note:7bf6b10399",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
       ],
-      "text": "- `.github/workflows/weather-refresh.yml` runs every 5 minutes. It takes alert-review camera snapshots first, then refreshes a named city list.\n- `scripts/refresh_weather_cities.py` writes `data/weather/city-refresh.json` from Open-Meteo for 87 named cities: UK and Ireland in winter, Thailand including Pattaya, China, South America and the main global cities. It is a separate Open-Meteo snapshot, not the ECMWF 0.25\u00b0 board. It carries a live `now` reading, 15/60-minute rain, a camera check where a network covers the city, and nearby NASA EONET events as context. A city with no forecast is written as `no forecast`; never substitute a number.\n- `scripts/camera_alert_snapshot.py` writes `data/camera-alert-snapshots.json` from a rotating sample of 4 cameras per network (London, California, British Columbia) every 5 minutes. It keeps its own `data/camera-alert-history.json` baseline so a camer",
+      "text": "- `.github/workflows/weather-refresh.yml` runs every 5 minutes, the fastest cadence GitHub Actions allows. It takes alert-review camera snapshots first, then refreshes a named city list. The city table itself is 10 rows per page.\n- `scripts/refresh_weather_cities.py` writes `data/weather/city-refresh.json` from Open-Meteo for 87 named cities: UK and Ireland in winter, Thailand including Pattaya, China, South America and the main global cities. It is a separate Open-Meteo snapshot, not the ECMWF 0.25\u00b0 board. It carries a live `now` reading, 15/60-minute rain, a camera check where a network covers the city, and nearby NASA EONET events as context. A city with no forecast is written as `no forecast`; never substitute a number.\n- `scripts/camera_alert_snapshot.py` writes `data/camera-alert-snapshots.json` from a rotating sample of 4 cameras per network (London, California, British Columbia) ",
       "title": "Weather refresh and alert camera snapshots"
     },
     {
-      "id": "note:8d214c1fa6",
+      "id": "note:f803f4655b",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -653,7 +653,7 @@
       "title": "Live hazard feed and mobile alerts"
     },
     {
-      "id": "note:5e050fcb43",
+      "id": "note:777dc315fd",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -662,7 +662,7 @@
       "title": "XieSpace"
     },
     {
-      "id": "note:6d481eafbd",
+      "id": "note:ae4a727a0b",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -671,7 +671,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:da9fb35e67",
+      "id": "note:5b9069b3f2",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
