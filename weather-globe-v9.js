@@ -287,17 +287,35 @@
     try {
       var height = map.getCanvas().clientHeight;
       var y = map.project(lngLat).y;
-      if (y >= height * 0.5) return [0, -Math.min(300, Math.max(120, y - 20))];
+      if (y >= height * 0.5) return [0, -Math.min(380, Math.max(120, y - 20))];
     } catch (error) {}
     return [0, 10];
   }
 
+  function wirePopupTabs() {
+    if (!popup) return;
+    var root = popup.getElement();
+    if (!root) return;
+    var tabs = root.querySelectorAll("[data-popup-tab]");
+    var panels = root.querySelectorAll("[data-popup-panel]");
+    if (!tabs.length) return;
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.onclick = function () {
+        Array.prototype.forEach.call(tabs, function (other) { other.className = "xie-popup-tab" + (other === tab ? " is-on" : ""); });
+        Array.prototype.forEach.call(panels, function (panel) {
+          panel.hidden = panel.getAttribute("data-popup-panel") !== tab.getAttribute("data-popup-tab");
+        });
+      };
+    });
+  }
+
   function showPopup(html, lngLat) {
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: popupOffset(lngLat), anchor: "top", maxWidth: "340px" })
+    popup = new maplibregl.Popup({ closeButton: true, offset: popupOffset(lngLat), anchor: "top", maxWidth: "380px" })
       .setLngLat(lngLat)
       .setHTML(html)
       .addTo(map);
+    wirePopupTabs();
   }
 
   function fetchCityLive(lat, lon) {
@@ -368,9 +386,11 @@
     fetchCityLive(lat, lon).then(function (live) {
       if (token !== cityPopupToken || !popup) return;
       popup.setHTML(cityPopupHtml(props, live));
+      wirePopupTabs();
     }).catch(function () {
       if (token !== cityPopupToken || !popup) return;
       popup.setHTML(cityPopupHtml(props, {}));
+      wirePopupTabs();
     });
   }
 
