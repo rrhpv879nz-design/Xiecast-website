@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-15T23:12:53Z",
+  "generated_utc": "2026-12-15T23:16:03Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 2,
-    "high": 1,
+    "future": 1,
+    "high": 0,
     "medium": 1,
     "low": 0,
-    "observed": 32,
-    "tail_known": 1
+    "observed": 31,
+    "tail_known": 0
   },
   "airline_stats": {
     "Aegean Airlines": {
@@ -92,7 +92,7 @@
       "rate": 100
     },
     "PEGASUS AIRLINES": {
-      "n": 2,
+      "n": 3,
       "late": 0,
       "rate": 0
     },
@@ -116,11 +116,6 @@
       "late": 0,
       "rate": 0
     },
-    "Singapore Airlines": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "TURKISH AIRLINES": {
       "n": 1,
       "late": 0,
@@ -135,11 +130,6 @@
       "n": 2,
       "late": 0,
       "rate": 0
-    },
-    "W4": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
     }
   },
   "airport_stats": {
@@ -149,14 +139,9 @@
       "rate": 0
     },
     "LHR": {
-      "n": 25,
+      "n": 24,
       "late": 6,
-      "rate": 24
-    },
-    "LTN": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
+      "rate": 25
     },
     "MAN": {
       "n": 2,
@@ -164,43 +149,12 @@
       "rate": 50
     },
     "STN": {
-      "n": 3,
+      "n": 4,
       "late": 0,
       "rate": 0
     }
   },
   "flights": [
-    {
-      "airport": "STN",
-      "airport_name": "STN",
-      "flight_id": "PC1174",
-      "airline": "PEGASUS AIRLINES",
-      "destination": "SAW",
-      "destination_name": "ISTANBUL",
-      "scheduled_local": "2026-12-15T23:20:00",
-      "scheduled_utc": "2026-12-15T23:20:00Z",
-      "minutes_until": 7,
-      "risk_score": 63,
-      "risk_label": "high",
-      "expected_delay_min": 39,
-      "confidence": "low",
-      "factors": [
-        "airline 0/2 late",
-        "airport 0/3 late",
-        "route 0/2 late",
-        "aircraft is on the ground",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": "TC-RBS",
-      "tail_label": "TC-RBS",
-      "tail_confidence": "known",
-      "live_callsign": "PGT1174",
-      "route_sample": 2,
-      "regular_route": true
-    },
     {
       "airport": "LGW",
       "airport_name": "Gatwick",
@@ -210,15 +164,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-15T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 42,
+      "minutes_until": 38,
       "risk_score": 36,
       "risk_label": "medium",
       "expected_delay_min": 25,
       "confidence": "high",
       "factors": [
-        "airline 7/32 late",
-        "airport 7/32 late",
-        "network 7/32 late",
+        "airline 7/31 late",
+        "airport 7/31 late",
+        "network 7/31 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -228,7 +182,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 32,
+      "route_sample": 31,
       "regular_route": true
     }
   ]
