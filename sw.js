@@ -34,12 +34,25 @@
  * any origin or path the site is served from.
  */
 
-var CACHE_NAME = "xiecast-shell-v14";
+var CACHE_NAME = "xiecast-shell-v15";
 
 var SHELL_FILES = [
   "./",
   "index.html",
   "weather.html",
+  "weather-globe.html",
+  "hazards.html",
+  "hazards-live.html",
+  "hazards-earthquakes.html",
+  "hazards-events.html",
+  "hazards-gdacs.html",
+  "hazards-england-floods.html",
+  "hazards-flood-watch.html",
+  "hazards-enso.html",
+  "hazards-services.html",
+  "table-pager.js",
+  "weather-board.css",
+  "hazards-page.css",
   "sectors.html",
   "pricing.html",
   "xieflight.html",
