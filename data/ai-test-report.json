@@ -1,8 +1,8 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-15T08:18:56Z",
-    "registry_generated_utc": "2026-12-15T08:16:59Z",
+    "observations_generated_utc": "2026-12-15T21:07:13Z",
+    "registry_generated_utc": "2026-12-15T21:06:48Z",
     "total": 5587
   },
   "flight_verifications": {
@@ -13,25 +13,10 @@
       "unverified": 1,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T16:23:52Z"
+    "generated_utc": "2026-12-15T21:07:09Z"
   },
-  "generated_utc": "2026-12-15T16:24:09Z",
+  "generated_utc": "2026-12-15T21:10:56Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1260
-      },
-      "failed": 4,
-      "known": 4,
-      "new": 0,
-      "passed": {
-        "consistency": 70,
-        "reader": 1260
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T14:47:02Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,91 +289,36 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1606
       },
       "failed": 23,
       "known": 18,
       "new": 5,
       "passed": {
-        "consistency": 76,
+        "consistency": 70,
         "reader": 1587
       },
       "resolved": 1,
       "run_utc": "2026-12-15T16:24:09Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1628
+      },
+      "failed": 10,
+      "known": 8,
+      "new": 2,
+      "passed": {
+        "consistency": 75,
+        "reader": 1623
+      },
+      "resolved": 3,
+      "run_utc": "2026-12-15T21:10:56Z"
     }
   ],
   "issues": [
-    {
-      "area": "hazards-board.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-board.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-earthquakes.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-earthquakes.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-england-floods.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-england-floods.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-enso.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-enso.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-events.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-events.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-flood-watch.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-flood-watch.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-gdacs.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-gdacs.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-live.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-live.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "hazards-services.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "hazards-services.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "weather-alerts.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "weather-alerts.html does not load the shared language file",
-      "severity": "low"
-    },
     {
       "area": "weather-alerts.html",
       "id": "reader:e8981650ae",
@@ -425,39 +355,18 @@
       "severity": "high"
     },
     {
-      "area": "weather-globe.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "weather-globe.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "weather.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "weather.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "xiepower.html",
-      "id": "reader:389454cfa5",
-      "lane": "reader",
-      "message": "xiepower.html points at missing file weather-list.html#grid-board",
-      "severity": "high"
-    },
-    {
-      "area": "xieweather.html",
-      "id": "reader:6704927a65",
-      "lane": "reader",
-      "message": "xieweather.html does not load the shared language file",
-      "severity": "low"
-    },
-    {
-      "area": "cameras",
-      "id": "consistency:425a5fa8a8",
+      "area": "airport-traffic",
+      "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "message": "camera observations are older than six hours or have no timestamp",
+      "message": "per-airport board totals do not add up",
       "severity": "medium"
+    },
+    {
+      "area": "flight-forecast",
+      "id": "consistency:f8bbd067df",
+      "lane": "consistency",
+      "message": "forecast observed count is larger than its rows",
+      "severity": "low"
     },
     {
       "area": "ai-workforce",
@@ -484,153 +393,25 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 4,
-      "passed": 70
+      "failed": 5,
+      "passed": 69
     },
     "learner": {
-      "checks": 24,
-      "failed": 5,
-      "known": 18,
-      "new": 5,
-      "passed": 1,
-      "resolved": 1
+      "checks": 13,
+      "failed": 2,
+      "known": 8,
+      "new": 2,
+      "passed": 3,
+      "resolved": 3
     },
     "reader": {
-      "checks": 1606,
-      "failed": 19,
-      "passed": 1587
+      "checks": 1628,
+      "failed": 5,
+      "passed": 1623
     }
   },
   "learning": {
     "known": [
-      {
-        "area": "hazards-board.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-board.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-earthquakes.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-earthquakes.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-england-floods.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-england-floods.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-enso.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-enso.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-events.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-events.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-flood-watch.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-flood-watch.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-gdacs.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-gdacs.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-live.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-live.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "hazards-services.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "hazards-services.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "weather-alerts.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "weather-alerts.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "weather-globe.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "weather-globe.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "weather.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "weather.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "xiepower.html",
-        "id": "reader:389454cfa5",
-        "lane": "reader",
-        "message": "xiepower.html points at missing file weather-list.html#grid-board",
-        "severity": "high"
-      },
-      {
-        "area": "xieweather.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "xieweather.html does not load the shared language file",
-        "severity": "low"
-      },
-      {
-        "area": "cameras",
-        "id": "consistency:425a5fa8a8",
-        "lane": "consistency",
-        "message": "camera observations are older than six hours or have no timestamp",
-        "severity": "medium"
-      },
-      {
-        "area": "ai-workforce",
-        "id": "consistency:633d1c5512",
-        "lane": "consistency",
-        "message": "one or more active worker jobs is failing",
-        "severity": "high"
-      },
-      {
-        "area": "ai-workforce",
-        "id": "consistency:eababa4b47",
-        "lane": "consistency",
-        "message": "a voting worker has no passing workload",
-        "severity": "high"
-      },
-      {
-        "area": "ai-workforce",
-        "id": "consistency:b5cba351e8",
-        "lane": "consistency",
-        "message": "a scheduled job failed",
-        "severity": "high"
-      }
-    ],
-    "new": [
       {
         "area": "weather-alerts.html",
         "id": "reader:e8981650ae",
@@ -665,44 +446,95 @@
         "lane": "reader",
         "message": "weather-alerts.html points at missing file weather-climate.html",
         "severity": "high"
+      },
+      {
+        "area": "ai-workforce",
+        "id": "consistency:633d1c5512",
+        "lane": "consistency",
+        "message": "one or more active worker jobs is failing",
+        "severity": "high"
+      },
+      {
+        "area": "ai-workforce",
+        "id": "consistency:eababa4b47",
+        "lane": "consistency",
+        "message": "a voting worker has no passing workload",
+        "severity": "high"
+      },
+      {
+        "area": "ai-workforce",
+        "id": "consistency:b5cba351e8",
+        "lane": "consistency",
+        "message": "a scheduled job failed",
+        "severity": "high"
+      }
+    ],
+    "new": [
+      {
+        "area": "airport-traffic",
+        "id": "consistency:e7c21a8835",
+        "lane": "consistency",
+        "message": "per-airport board totals do not add up",
+        "severity": "medium"
+      },
+      {
+        "area": "flight-forecast",
+        "id": "consistency:f8bbd067df",
+        "lane": "consistency",
+        "message": "forecast observed count is larger than its rows",
+        "severity": "low"
       }
     ],
     "resolved": [
       {
-        "area": "hazards.html",
-        "id": "reader:aeb1df7a64",
+        "area": "cameras",
+        "id": "consistency:425a5fa8a8",
+        "lane": "consistency",
+        "message": "camera observations are older than six hours or have no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "xiepower.html",
+        "id": "reader:389454cfa5",
         "lane": "reader",
-        "message": "hazards.html points at missing file hazards-services.html",
+        "message": "xiepower.html points at missing file weather-list.html#grid-board",
         "severity": "high"
+      },
+      {
+        "area": "xieweather.html",
+        "id": "reader:6704927a65",
+        "lane": "reader",
+        "message": "xieweather.html does not load the shared language file",
+        "severity": "low"
       }
     ]
   },
-  "run": 146,
+  "run": 147,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 27,
-      "notes": 51,
+      "lessons": 31,
+      "notes": 52,
       "pages": 67,
-      "sources": 12,
+      "sources": 21,
       "team": 7,
-      "tools": 38
+      "tools": 40
     },
-    "generated_utc": "2026-12-15T16:24:08Z"
+    "generated_utc": "2026-12-15T21:10:55Z"
   },
   "summary": {
-    "checks": 1686,
-    "failed": 23,
-    "high": 9,
-    "known": 18,
-    "low": 13,
+    "checks": 1708,
+    "failed": 10,
+    "high": 8,
+    "known": 8,
+    "low": 1,
     "medium": 1,
-    "new": 5,
-    "passed": 1663,
-    "resolved": 1
+    "new": 2,
+    "passed": 1698,
+    "resolved": 3
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -713,7 +545,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T16:24:09Z",
+    "generated_utc": "2026-12-15T21:10:56Z",
     "summary": {
       "active_concepts": 7,
       "active_workloads": 11,
@@ -722,17 +554,17 @@
       "ai_red_team": "rules_only",
       "assigned": 11,
       "challenges": 1,
-      "checks": 236,
+      "checks": 241,
       "concepts": 23,
-      "failed": 19,
-      "failing": 5,
+      "failed": 14,
+      "failing": 4,
       "manager": 1,
-      "passing": 6,
+      "passing": 7,
       "picked_up": 22,
       "red_team": 1,
-      "schedule_failed": 10,
+      "schedule_failed": 8,
       "schedule_jobs": 35,
-      "schedule_passed": 22,
+      "schedule_passed": 24,
       "workers": 5
     }
   }

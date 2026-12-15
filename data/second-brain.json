@@ -37,12 +37,12 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 31,
-    "notes": 51,
+    "lessons": 30,
+    "notes": 52,
     "pages": 67,
-    "sources": 12,
+    "sources": 21,
     "team": 7,
-    "tools": 38
+    "tools": 40
   },
   "facts": [
     {
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 558 board rows, 276 airborne contacts and 64 aircraft on the ground.",
+      "statement": "The airport view has 160 board rows, 182 airborne contacts and 51 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 276 contacts and 183 with an arrival estimate.",
+      "statement": "The airborne list has 182 contacts and 152 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 431 future departures, 20 high risk and 167 medium risk.",
+      "statement": "The later-day forecast has 46 future departures, 1 high risk and 43 medium risk.",
       "topic": "Data"
     },
     {
@@ -174,7 +174,7 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 23 concepts; 6 of 11 active workloads pass. The schedule has 35 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 23 concepts; 7 of 11 active workloads pass. The schedule has 35 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1663 of 1686 checks with 23 open issues.",
+      "statement": "The last AI test run passed 1698 of 1708 checks with 10 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T16:24:09Z",
+  "generated_utc": "2026-12-15T21:10:56Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -444,24 +444,12 @@
   ],
   "lessons": [
     {
-      "area": "cameras",
-      "first_seen": "2026-12-15T14:21:10Z",
-      "id": "lesson:consistency:425a5fa8a8",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 25,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "camera observations are older than six hours or have no timestamp"
-    },
-    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 31,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 32,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,68 +460,68 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 31,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 32,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a scheduled job failed"
     },
     {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-15T21:10:56Z",
+      "id": "lesson:consistency:e7c21a8835",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "per-airport board totals do not add up"
+    },
+    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 31,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 32,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
     },
     {
-      "area": "xiepower.html",
-      "first_seen": "2026-12-15T16:04:31Z",
-      "id": "lesson:reader:389454cfa5",
-      "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 5,
-      "severity": "high",
+      "area": "flight-forecast",
+      "first_seen": "2026-12-15T21:10:56Z",
+      "id": "lesson:consistency:f8bbd067df",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 1,
+      "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
-      "title": "xiepower.html points at missing file weather-list.html#grid-board"
+      "title": "forecast observed count is larger than its rows"
     },
     {
       "area": "weather-alerts.html",
       "first_seen": "2026-12-15T16:24:09Z",
       "id": "lesson:reader:4b4fd226bf",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "weather-alerts.html points at missing file weather-forecast.html"
     },
     {
-      "area": "xieweather.html",
-      "first_seen": "2026-12-15T16:14:29Z",
-      "id": "lesson:reader:6704927a65",
-      "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 3,
-      "severity": "low",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "xieweather.html does not load the shared language file"
-    },
-    {
       "area": "weather-alerts.html",
       "first_seen": "2026-12-15T16:24:09Z",
       "id": "lesson:reader:bca9b117ae",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -544,8 +532,8 @@
       "first_seen": "2026-12-15T16:24:09Z",
       "id": "lesson:reader:c0ac397c50",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -556,8 +544,8 @@
       "first_seen": "2026-12-15T16:24:09Z",
       "id": "lesson:reader:db78449ff5",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -568,39 +556,12 @@
       "first_seen": "2026-12-15T16:24:09Z",
       "id": "lesson:reader:e8981650ae",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:24:09Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T21:10:56Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "weather-alerts.html points at missing file weather-now.html"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
     },
     {
       "area": "ai-workforce",
@@ -754,6 +715,33 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "hazards.html points at missing file hazards-services.html"
+    },
+    {
+      "area": "cameras",
+      "id": "lesson:consistency:425a5fa8a8",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "camera observations are older than six hours or have no timestamp"
+    },
+    {
+      "area": "xiepower.html",
+      "id": "lesson:reader:389454cfa5",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xiepower.html points at missing file weather-list.html#grid-board"
+    },
+    {
+      "area": "xieweather.html",
+      "id": "lesson:reader:6704927a65",
+      "lane": "reader",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xieweather.html does not load the shared language file"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -836,7 +824,7 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:\"globe\"})`; the old\n 2D canvas globe is gone. The live script is `weather-globe-v7.js` with\n `weather-globe-extra-v4.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a\n change on hosts that cache by path).\n- Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS\n M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,\n and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.\n- The globe reads public feeds directly in the browser. If a feed fails, the status line\n says so; a blank layer is not a claim that nothing is happening.\n- `scripts/autosave.sh` commits and pushes immediately on start, then within about thirty seconds of any working-tree change. It\n includes untracked files, so a new page is protected b",
+      "text": "- `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:\"globe\"})`; the old\n 2D canvas globe is gone. The live script is `weather-globe-v18.js` with\n `weather-globe-extra-v6.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a\n change on hosts that cache by path).\n- Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS\n M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,\n and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.\n- The globe reads public feeds directly in the browser. If a feed fails, the status line\n says so; a blank layer is not a claim that nothing is happening.\n- `scripts/autosave.sh` commits and pushes immediately on start, then within about thirty seconds of any working-tree change. It\n includes untracked files, so a new page is protected ",
       "title": "3D globe (2026-12-15)"
     },
     {
@@ -845,7 +833,7 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- The globe is `weather-globe-v7.js` plus `weather-globe-extra-v4.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.\n- City lights are warm markers on the 129 named cities, lit only on the night side from the same solar terminator. The `lights` toggle controls them. This is not a satellite night-lights image.\n- The globe reads `data/power/outages.json` and draws red rings for unplanned outages and amber rings for planned outages. A confirmed outage within 30 km turns that city's light off. The `power` toggle controls the rings. Never infer a cut from carbon intensity or weather.\n- The globe search box reads `data/weather/mini.json` (10,193 GeoNames places). Choosing a result flies the globe to that place at zoom 6.2. Drag t",
+      "text": "- The globe is `weather-globe-v18.js` plus `weather-globe-extra-v6.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.\n- City lights are warm markers on the 129 named cities, lit only on the night side from the same solar terminator. The `lights` toggle controls them. This is not a satellite night-lights image.\n- The globe reads `data/power/outages.json` and draws red rings for unplanned outages and amber rings for planned outages. A confirmed outage within 30 km turns that city's light off. The `power` toggle controls the rings. Never infer a cut from carbon intensity or weather.\n- The globe search box reads `data/weather/mini.json` (10,193 GeoNames places). Choosing a result flies the globe to that place at zoom 6.2. Drag ",
       "title": "3D globe basics (2026-12-15)"
     },
     {
@@ -856,6 +844,15 @@
       ],
       "text": "- `xiepower.html` + `xiepower.js` read `data/power/outages.json`. It combines UK Power Networks live faults (London, South East and East of England) and ESB Networks PowerCheck (Republic of Ireland).\n- `scripts/refresh_power_outages.py` writes the snapshot. `.github/workflows/power-refresh.yml` runs it every five minutes; the page polls the committed file every 60 seconds.\n- Coverage is honest and limited: two utility feeds, not a global outage map. Planned outages are marked separately. ESB only publishes outages above ten properties.\n- If the page or feed disappears, recover the exact files from the conversation event history and commit them before doing anything else. Do not rebuild from memory when an exact copy exists.",
       "title": "XiePower live outage feed"
+    },
+    {
+      "id": "note:5c010a027e",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- City/town clicks call Open-Meteo live for that point: current temperature, feels-like,\n condition, wind/gust/direction, rain now and 24 h, humidity, UV index, US AQI,\n PM2.5/PM10, cloud, pressure. Cached `city-refresh.json` values are the fallback.\n- Flood clicks show the full official warning text, area, severity, source, expiry and\n source link. River-watch points also show model peak, 75th percentile and ratio.\n- City popups have Now / 24 hours / 7 days / Cameras tabs. The forecast tabs use\n Open-Meteo hourly temperature, rain (mm), wind (km/h), UV and weather code, and daily\n high/low, rain total, chance, wind max, UV max and weather code.\n- Popup CSS is white background with near-black text in `weather.html`; popups are\n capped at 500 px with internal scrolling and shifted upward when the point is in the\n lower half of the globe. City popups refresh every five minutes; flood and p",
+      "title": "Weather globe popups (2026-12-15)"
     },
     {
       "id": "note:33bf1a242e",
@@ -974,7 +971,7 @@
         "AIRPORT",
         "SOURCES"
       ],
-      "text": "| Airport | Code | Status |\n|---|---|---|\n| Edinburgh | EDI | Cloudflare challenge (403) from this host. |\n| Newcastle | NCL | Cloudflare challenge (403) from this host. |\n| Glasgow | GLA | Cloudflare challenge (403) from this host. |\n| Belfast International | BFS | Cloudflare challenge from this host; the visible page is a JavaScript widget. |\n| Cardiff | CWL | Page reachable; data loaded by a JavaScript widget. |\n| Exeter | EXT | Tested path 404; find the current route. |\n| Bournemouth | BOH | Tested path 404; find the current route. |\n| Norwich | NWI | Tested path 404; find the current route. |\n| Belfast City | BHD | Tested path 404; find the current route. |\n\nSmaller airports (Newquay, Teesside, Humberside, Inverness, Kirkwall, Sumburgh, Isle of Man, Jersey, Guernsey, Shannon, Cork, Kerry, Ireland West, Donegal, Derry, Waterford) need the same per-airport check.",
+      "text": "| Airport | Code | Status |\n|---|---|---|\n| Newcastle | NCL | Cloudflare Turnstile challenge (403) from this host; the board is server-rendered behind it. |\n| Glasgow | GLA | Cloudflare Turnstile challenge (403) from this host; the Umbraco API is also behind it. |\n| Birmingham | BHX | Cloudflare challenge (403) from this host. |\n| Cardiff | CWL | Page reachable; flight data comes from a FlightRadar widget, not an official board feed. |\n| London City | LCY | Cloudflare challenge (403) from this host. |\n| Leeds Bradford | LBA | Rate-limited (429) from this host. |\n\nSmaller airports (Newquay, Teesside, Humberside, Kirkwall, Sumburgh, Isle of Man, Jersey, Guernsey, Kerry, Ireland West, Donegal, Derry, Waterford) need the same per-airport check.",
       "title": "Next candidates"
     },
     {
@@ -1549,12 +1546,12 @@
     },
     {
       "data": [
-        "data/sports/book-pedigree-index.json"
+        "data/sports/horse-pedigree-index.json"
       ],
       "id": "page:cbdc813058",
       "path": "pedigrees.html",
-      "purpose": "Search 21,971 named dogs from 77 public-domain stud books. Each entry gives the sire and dam, and for a sire, the dogs the books record as his offspring.",
-      "title": "Pedigrees \u2014 stud books, sire and dam | XieCast"
+      "purpose": "Search 12,216 named horses from the public-domain General Stud Book. Each entry gives the sire and dam, and the offspring the books record.",
+      "title": "Pedigrees \u2014 General Stud Book, sire and dam | XieCast"
     },
     {
       "data": [],
@@ -1887,6 +1884,78 @@
       "name": "Shannon",
       "source": "docs/AIRPORT_SOURCES.md",
       "url": "snn.content.kmp.co.uk/api/liveflightsapi/retrieveliveflights?iataCode=snn"
+    },
+    {
+      "code": "EXT",
+      "id": "source:c744d0746b",
+      "method": "HTML table",
+      "name": "Exeter",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "exeter-airport.co.uk/arrivals-departures/"
+    },
+    {
+      "code": "NWI",
+      "id": "source:606c58a748",
+      "method": "HTML table",
+      "name": "Norwich",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "norwichairport.co.uk/arrivals-departures/"
+    },
+    {
+      "code": "BOH",
+      "id": "source:9ceabe31bb",
+      "method": "HTML table",
+      "name": "Bournemouth",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "bournemouthairport.com/arrivals-departures/"
+    },
+    {
+      "code": "BFS",
+      "id": "source:e1eb2ae4cb",
+      "method": "JSON",
+      "name": "Belfast International",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "belfastairport.com/act/flight-tracker/flights/departures"
+    },
+    {
+      "code": "BHD",
+      "id": "source:964f67e427",
+      "method": "HTML table",
+      "name": "Belfast City",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "belfastcityairport.com/flight-info/departures"
+    },
+    {
+      "code": "ORK",
+      "id": "source:a38a535681",
+      "method": "JSON",
+      "name": "Cork",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "corkairport.com/api/flight-listing/departures?date=..."
+    },
+    {
+      "code": "EDI",
+      "id": "source:07611a4652",
+      "method": "JSON",
+      "name": "Edinburgh",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "kabrudlev2.edinburghairport.com/api/flights/departures"
+    },
+    {
+      "code": "PIK",
+      "id": "source:c795651d5d",
+      "method": "JSON",
+      "name": "Glasgow Prestwick",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "glasgowprestwick.com/wp-admin/admin-ajax.php?action=pa_fids_flights&type=departures"
+    },
+    {
+      "code": "INV",
+      "id": "source:689bd05b1b",
+      "method": "HTML table",
+      "name": "Inverness",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "hial.co.uk/inverness-airport/"
     }
   ],
   "team": [
@@ -1983,6 +2052,12 @@
       "purpose": "Build the UK/Ireland aircraft snapshot from several ADS-B receiver points."
     },
     {
+      "id": "tool:027ffeca67",
+      "name": "build_horse_pedigrees.py",
+      "path": "scripts/build_horse_pedigrees.py",
+      "purpose": "Build a name index from the public-domain General Stud Book volumes."
+    },
+    {
       "id": "tool:15225edd74",
       "name": "build_second_brain.py",
       "path": "scripts/build_second_brain.py",
@@ -2035,6 +2110,12 @@
       "name": "detect_flight_disruptions.py",
       "path": "scripts/detect_flight_disruptions.py",
       "purpose": "Compare two ADS-B snapshots and emit possible disruption evidence."
+    },
+    {
+      "id": "tool:df6d9bbf17",
+      "name": "dispatch_due_refreshes.py",
+      "path": "scripts/dispatch_due_refreshes.py",
+      "purpose": "Queue the data refreshes whose committed output is older than its budget."
     },
     {
       "id": "tool:8dc035d94f",

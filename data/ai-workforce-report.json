@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T16:24:09Z",
+  "generated_utc": "2026-12-15T21:10:56Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 7,
     "active_workloads": 11,
     "assigned": 11,
-    "passing": 6,
-    "failing": 5,
-    "checks": 236,
-    "failed": 19,
+    "passing": 7,
+    "failing": 4,
+    "checks": 241,
+    "failed": 14,
     "schedule_jobs": 35,
-    "schedule_passed": 22,
-    "schedule_failed": 10,
+    "schedule_passed": 24,
+    "schedule_failed": 8,
     "picked_up": 22,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -148,30 +148,20 @@
         {
           "id": "camera-registry",
           "name": "Keep the camera registry real and current",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "camera observations are older than six hours"
-            }
-          ]
+          "checks": 11,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "camera-sample",
           "name": "Measure a rotating camera sample",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "camera observations are older than six hours"
-            }
-          ]
+          "checks": 11,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -220,13 +210,9 @@
           "name": "Poll the official hazard feeds every 60 seconds",
           "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 7,
-          "failed": 5,
+          "checks": 8,
+          "failed": 4,
           "issues": [
-            {
-              "severity": "medium",
-              "message": "the live hazard snapshot is older than 15 minutes"
-            },
             {
               "severity": "medium",
               "message": "the hazards page has no live hazard panel"
@@ -358,13 +344,9 @@
           "name": "Refresh the named city forecasts",
           "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 3,
+          "checks": 11,
+          "failed": 2,
           "issues": [
-            {
-              "severity": "medium",
-              "message": "the city weather refresh is older than 20 minutes"
-            },
             {
               "severity": "medium",
               "message": "the weather page has no city refresh panel"
@@ -560,13 +542,9 @@
           "name": "Take alert-review camera snapshots",
           "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 6,
-          "failed": 3,
+          "checks": 7,
+          "failed": 2,
           "issues": [
-            {
-              "severity": "medium",
-              "message": "the alert camera snapshot is older than 20 minutes"
-            },
             {
               "severity": "medium",
               "message": "the alert page has no camera snapshot panel"
@@ -589,16 +567,11 @@
         {
           "id": "smoke-watch",
           "name": "Screen a fixed camera sample for possible smoke",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 13,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the smoke screening is older than 20 minutes"
-            }
-          ]
+          "checks": 14,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "smoke-live",
@@ -663,11 +636,16 @@
         {
           "id": "source-watch",
           "name": "Check every country flood source and its timestamp",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 0,
-          "issues": []
+          "checks": 9,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "flood-watch.json is older than two hours"
+            }
+          ]
         }
       ]
     }
@@ -776,8 +754,8 @@
       ],
       "load": 16,
       "jobs_done": 15,
-      "checks": 138,
-      "failed": 18,
+      "checks": 143,
+      "failed": 13,
       "status": "fail"
     },
     {
@@ -899,15 +877,10 @@
       "workload": "camera-registry",
       "check": "camera",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "camera observations are older than six hours"
-        }
-      ],
-      "status": "fail",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-memory-keeper"
     },
     {
@@ -978,13 +951,9 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 7,
-      "failed": 5,
+      "checks": 8,
+      "failed": 4,
       "issues": [
-        {
-          "severity": "medium",
-          "message": "the live hazard snapshot is older than 15 minutes"
-        },
         {
           "severity": "medium",
           "message": "the hazards page has no live hazard panel"
@@ -1113,13 +1082,9 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 3,
+      "checks": 11,
+      "failed": 2,
       "issues": [
-        {
-          "severity": "medium",
-          "message": "the city weather refresh is older than 20 minutes"
-        },
         {
           "severity": "medium",
           "message": "the weather page has no city refresh panel"
@@ -1274,13 +1239,9 @@
       "workload": "camera-snapshot",
       "check": "camera_alert_snapshot",
       "assigned_to": "camera-4",
-      "checks": 6,
-      "failed": 3,
+      "checks": 7,
+      "failed": 2,
       "issues": [
-        {
-          "severity": "medium",
-          "message": "the alert camera snapshot is older than 20 minutes"
-        },
         {
           "severity": "medium",
           "message": "the alert page has no camera snapshot panel"
@@ -1313,15 +1274,10 @@
       "workload": "camera-sample",
       "check": "camera",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "camera observations are older than six hours"
-        }
-      ],
-      "status": "fail",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-red-team"
     },
     {
@@ -1362,15 +1318,10 @@
       "workload": "smoke-watch",
       "check": "smoke_watch",
       "assigned_to": "camera-4",
-      "checks": 13,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the smoke screening is older than 20 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 14,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-smoke-live"
     },
     {
@@ -1393,10 +1344,15 @@
       "workload": "source-watch",
       "check": "flood_sources",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 9,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "flood-watch.json is older than two hours"
+        }
+      ],
+      "status": "fail",
       "next_job": null
     }
   ],
@@ -1425,7 +1381,7 @@
         "agent": "camera-4",
         "name": "Camera Watch",
         "job": "job-camera-registry",
-        "vote": "no"
+        "vote": "yes"
       },
       {
         "agent": "memory-5",
@@ -1435,12 +1391,12 @@
       }
     ],
     "counts": {
-      "yes": 4,
-      "no": 1,
+      "yes": 5,
+      "no": 0,
       "abstain": 0
     },
-    "result": "4-1",
-    "rule": "review",
+    "result": "5-0",
+    "rule": "strong",
     "official_board_pass": true,
     "red_team": "challenge",
     "manager": "manager-0",
