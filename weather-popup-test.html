@@ -165,7 +165,7 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 (function () {
   var tries = 0;
   var timer = setInterval(function () {
-    if (window.XIE_GLOBE && window.XIE_GLOBE.map) {
+    if (window.XIE_GLOBE && window.XIE_GLOBE.map && window.XIE_GLOBE.map.loaded()) {
       clearInterval(timer);
       if (location.search.indexOf("flood") >= 0) {
         window.XIE_GLOBE.floodPopup({
