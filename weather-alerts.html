@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather and flood alerts — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="weather.html">Weather</a><a href="xiepower.html">XiePower</a><a href="pricing.html">Pricing</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieWeather · alerts</p>
+  <h1>Official alerts, ten rows at a time.</h1>
+  <p class="sector-lead">This board combines the live flood-watch feed and the official warning feed. Every row names the issuing agency and links to the source. It is not a complete world warning map: if an agency does not publish a free feed, the board cannot show its polygons.</p>
+  <div class="sector-badges"><span class="sector-badge">Official feeds</span><span class="sector-badge">10 rows per page</span><span class="sector-badge">Source linked</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="weather-now.html">Now</a><a href="weather-forecast.html">7-day</a><a href="weather-globe.html">3D globe</a><a href="weather-cities.html">Cities</a><a href="weather-radar.html">Radar</a><a href="weather-alerts.html" aria-current="page">Alerts</a><a href="weather-climate.html">Climate</a><a href="weather-board.html">Full board</a></div>
+  <div class="board-tools">
+    <label for="alert-filter">Show</label>
+    <select id="alert-filter"><option value="all">All alerts</option><option value="flood">Flood alerts</option><option value="warning">Official warnings</option></select>
+    <span id="board-status" class="board-status">Reading the alert feeds…</span>
+  </div>
+  <div id="board-body"></div>
+  <div id="pager" class="pager"></div>
+  <p class="board-note">A flood alert is not the same as a weather warning. A forecast is not an official warning. The board will show an empty state rather than invent an alert.</p>
+</section>
+<section class="sector-panel">
+  <h2>Mobile alert plan</h2>
+  <p class="board-note">The delivery path is still a plan. Official feeds come first, camera evidence second, and a human approves before the first sends. The camera registry covers London, California and British Columbia; it does not cover every country.</p>
+  <div class="sector-links"><a href="hazards.html">Hazards</a><a href="cameras.html">Cameras</a><a href="agriculture.html">Agriculture</a><a href="join.html">Join the test</a></div>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather</a> · <a href="legal.html">Terms</a></p></footer>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  var pager = document.getElementById("pager");
+  var filter = document.getElementById("alert-filter");
+  var all = [];
+  var shown = [];
+  var page = 1;
+  var perPage = 10;
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+  function getJSON(url) {
+    return fetch(url, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error(url + " HTTP " + response.status);
+      return response.json();
+    });
+  }
+  function pages() { return Math.max(1, Math.ceil(shown.length / perPage)); }
+
+  function render() {
+    page = Math.min(page, pages());
+    var start = (page - 1) * perPage;
+    var rows = shown.slice(start, start + perPage).map(function (alert) {
+      var link = alert.url ? '<a href="' + esc(alert.url) + '" target="_blank" rel="noopener">Source</a>' : "—";
+      return "<tr>" +
+        "<td>" + esc(alert.kind) + "</td>" +
+        "<td>" + esc(alert.source || "—") + "</td>" +
+        "<td>" + esc(alert.country || "—") + "</td>" +
+        "<td>" + esc(alert.event || "—") + "</td>" +
+        "<td>" + esc(alert.area || "—") + "</td>" +
+        "<td>" + esc(alert.severity || "—") + "</td>" +
+        "<td>" + esc(alert.when || "—") + "</td>" +
+        "<td>" + link + "</td>" +
+        "</tr>";
+    }).join("");
+    body.innerHTML = rows ? '<div class="board-scroll"><table class="board-table"><thead><tr><th>Type</th><th>Agency</th><th>Country</th><th>Event</th><th>Area</th><th>Severity</th><th>When</th><th>Source</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<div class="board-empty">No live alert matches this filter. That is not proof that nothing is happening; it means the free feeds have no matching row.</div>';
+    pager.innerHTML = "";
+    if (shown.length > perPage) {
+      var prev = document.createElement("button");
+      prev.textContent = "← Previous";
+      prev.disabled = page === 1;
+      prev.addEventListener("click", function () { page -= 1; render(); });
+      pager.appendChild(prev);
+      for (var i = 1; i <= pages(); i += 1) {
+        (function (number) {
+          var button = document.createElement("button");
+          button.textContent = String(number);
+          if (number === page) button.setAttribute("aria-current", "page");
+          button.addEventListener("click", function () { page = number; render(); });
+          pager.appendChild(button);
+        })(i);
+      }
+      var next = document.createElement("button");
+      next.textContent = "Next →";
+      next.disabled = page === pages();
+      next.addEventListener("click", function () { page += 1; render(); });
+      pager.appendChild(next);
+      var count = document.createElement("span");
+      count.className = "pager-count";
+      count.textContent = shown.length + " alerts · page " + page + " of " + pages();
+      pager.appendChild(count);
+    } else {
+      var only = document.createElement("span");
+      only.className = "pager-count";
+      only.textContent = shown.length + " alerts";
+      pager.appendChild(only);
+    }
+  }
+
+  function apply() {
+    var kind = filter.value;
+    shown = all.filter(function (alert) { return kind === "all" || alert.kind === kind; });
+    page = 1;
+    render();
+    status.textContent = shown.length + " matching alerts · 10 rows per page";
+    status.className = "board-status";
+  }
+
+  filter.addEventListener("change", apply);
+  Promise.all([getJSON("data/flood-watch.json"), getJSON("data/globe/warnings.json")]).then(function (parts) {
+    var flood = parts[0] || {};
+    var warnings = parts[1] || {};
+    (flood.alerts || []).forEach(function (alert) {
+      all.push({ kind:"flood", source:alert.source, country:alert.country, event:alert.event, area:alert.area, severity:alert.severity, when:alert.expires, url:alert.url });
+    });
+    (warnings.features || []).forEach(function (feature) {
+      var p = feature.properties || {};
+      all.push({ kind:"warning", source:p.source || "NOAA NWS", country:p.country || "United States", event:p.event, area:p.area, severity:p.severity, when:p.expires || p.onset, url:p.url });
+    });
+    all.sort(function (a, b) { return String(a.when || "").localeCompare(String(b.when || "")); });
+    apply();
+    status.textContent += " · sources: " + (flood.sources || []).filter(function (s) { return s.status === "working" && s.alerts > 0; }).map(function (s) { return s.country + " " + s.agency; }).join("; ");
+  }).catch(function (error) {
+    status.textContent = "The alert feeds failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No alert feed is available. The page will not invent an alert.</div>';
+  });
+})();
+</script>
+</body>
+</html>
