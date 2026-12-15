@@ -24,7 +24,7 @@
   var groups = {
     warnings: ["warn-fill", "warn-line"],
     rivers: ["river-gauge"],
-    cyclones: ["cyc-fill", "cyc-line", "cyc-point", "cyc-label"],
+    cyclones: ["cyc-fill", "cyc-line", "cyc-track", "cyc-point", "cyc-label"],
     air: ["air-circle"],
     heat: ["heat-circle"],
     rainacc: ["rainacc-circle"],
@@ -233,6 +233,11 @@
       paint: { "line-color": "#fdba74", "line-width": 1, "line-opacity": 0.7 }
     }, "flood-fill");
     addLayer({
+      id: "cyc-track", type: "line", source: "cyclones",
+      filter: ["==", "$type", "LineString"],
+      paint: { "line-color": "#fb923c", "line-width": 1.6, "line-opacity": 0.9, "line-dasharray": [2, 1.4] }
+    }, "cyc-point");
+    addLayer({
       id: "cyc-point", type: "circle", source: "cyclones",
       filter: ["==", "$type", "Point"],
       paint: { "circle-radius": 5, "circle-color": "#fb923c", "circle-stroke-color": "#fff7ed", "circle-stroke-width": 1 }
@@ -360,7 +365,31 @@
       var extra = all.filter(function (item) { return item.properties && item.properties.eventtype !== "TC"; });
       counts.cyclones = new Set(cyclones.map(function (item) { return item.properties.eventid; })).size;
       counts.extra = extra.length;
-      setData("cyclones", { type: "FeatureCollection", features: cyclones });
+      var tracks = [];
+      var byEvent = {};
+      cyclones.forEach(function (item) {
+        if (!item.geometry || item.geometry.type !== "Polygon") return;
+        var id = item.properties.eventid;
+        var ring = item.geometry.coordinates[0] || [];
+        var sx = 0, sy = 0;
+        ring.forEach(function (pt) { sx += pt[0]; sy += pt[1]; });
+        if (!ring.length) return;
+        (byEvent[id] = byEvent[id] || []).push({
+          when: item.properties.fromdate || item.properties.todate || "",
+          coord: [sx / ring.length, sy / ring.length]
+        });
+      });
+      Object.keys(byEvent).forEach(function (id) {
+        var points = byEvent[id].sort(function (a, b) { return a.when.localeCompare(b.when); });
+        var coords = [];
+        points.forEach(function (point) {
+          var last = coords[coords.length - 1];
+          if (!last || Math.abs(last[0] - point.coord[0]) + Math.abs(last[1] - point.coord[1]) > 0.05) coords.push(point.coord);
+        });
+        if (coords.length < 2) return;
+        tracks.push({ type: "Feature", geometry: { type: "LineString", coordinates: coords }, properties: { eventid: id, name: points[0].name || "" } });
+      });
+      setData("cyclones", { type: "FeatureCollection", features: cyclones.concat(tracks) });
       setData("extra", { type: "FeatureCollection", features: extra });
     }).catch(function () { counts.cyclones = -1; counts.extra = -1; });
   }

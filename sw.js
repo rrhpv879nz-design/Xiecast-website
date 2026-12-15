@@ -44,7 +44,7 @@ var SHELL_FILES = [
   "pricing.html",
   "xieflight.html",
   "xiepower.html",
-  "xiepower.js",
+  "xiepower-v2.js",
   "xiescan.html",
   "style.css",
   "app.js",

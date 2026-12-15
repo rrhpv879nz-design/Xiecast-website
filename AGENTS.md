@@ -104,7 +104,7 @@ The compact brief is regenerated on every build and is committed. The full searc
 ## 3D globe (2026-12-15)
 - `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:"globe"})`; the old
   2D canvas globe is gone. The live script is `weather-globe-v7.js` with
-  `weather-globe-extra-v3.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a
+  `weather-globe-extra-v4.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a
   change on hosts that cache by path).
 - Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS
   M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,
@@ -117,12 +117,12 @@ The compact brief is regenerated on every build and is committed. The full searc
   `/tmp`: this host has already lost an uncommitted `/tmp` tree once.
 
 ## 3D globe basics (2026-12-15)
-- The globe is `weather-globe-v7.js` plus `weather-globe-extra-v3.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.
+- The globe is `weather-globe-v7.js` plus `weather-globe-extra-v4.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.
 - City lights are warm markers on the 129 named cities, lit only on the night side from the same solar terminator. The `lights` toggle controls them. This is not a satellite night-lights image.
 - The globe reads `data/power/outages.json` and draws red rings for unplanned outages and amber rings for planned outages. A confirmed outage within 30 km turns that city's light off. The `power` toggle controls the rings. Never infer a cut from carbon intensity or weather.
 - The globe search box reads `data/weather/mini.json` (10,193 GeoNames places). Choosing a result flies the globe to that place at zoom 6.2. Drag turns the globe; scroll or pinch zooms; the navigation control also tilts and resets.
 - The page may use Google Translate for prose, but the globe controls use the built-in dictionary. Do not let Google translate the globe panel: the section is marked `notranslate`.
-- Ten basics are now in the extra module: official warning polygons (NOAA NWS), flood/river gauges, GDACS cyclone wind areas, air quality, apparent-temperature heat stress, 24-hour rain totals, model wind particles, METAR/buoy stations, population points with warning-area exposure, and tsunami/volcano/aurora. The radar layer and time slider use RainViewer.
+- Ten basics are now in the extra module: official warning polygons (NOAA NWS), flood/river gauges, GDACS cyclone wind areas with a dashed centroid track, air quality, apparent-temperature heat stress, 24-hour rain totals, model wind particles, METAR/buoy stations, population points with warning-area exposure, and tsunami/volcano/aurora. The radar layer and time slider use RainViewer.
 - `scripts/refresh_globe_layers.py` writes compact `data/globe/*.json` feeds. `.github/workflows/globe-layers.yml` refreshes them every 15 minutes. Every feed is optional; a failure leaves an empty layer and an error count, never invented data.
 - Flood focus must use flood alerts only, not the global river points, or the map zooms to the whole world.
 
