@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:32:30Z",
+  "generated_utc": "2026-12-15T23:35:48Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
@@ -7,16 +7,11 @@
     "high": 0,
     "medium": 1,
     "low": 1,
-    "observed": 25,
+    "observed": 21,
     "tail_known": 0
   },
   "airline_stats": {
     "Aegean Airlines": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
-    "Aer Lingus": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -31,20 +26,10 @@
       "late": 1,
       "rate": 100
     },
-    "Azerbaijan Airlines": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "British Airways": {
       "n": 5,
       "late": 3,
       "rate": 60
-    },
-    "Cathay Pacific Airways": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
     },
     "EASYJET": {
       "n": 1,
@@ -76,11 +61,6 @@
       "late": 0,
       "rate": 0
     },
-    "Saudia": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "Shenzhen Airlines": {
       "n": 1,
       "late": 0,
@@ -104,9 +84,9 @@
   },
   "airport_stats": {
     "LHR": {
-      "n": 19,
+      "n": 15,
       "late": 5,
-      "rate": 26
+      "rate": 33
     },
     "MAN": {
       "n": 2,
@@ -129,15 +109,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-15T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 22,
-      "risk_score": 36,
+      "minutes_until": 19,
+      "risk_score": 38,
       "risk_label": "medium",
-      "expected_delay_min": 25,
+      "expected_delay_min": 26,
       "confidence": "high",
       "factors": [
-        "airline 6/25 late",
-        "airport 6/25 late",
-        "network 6/25 late",
+        "airline 6/21 late",
+        "airport 6/21 late",
+        "network 6/21 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -147,7 +127,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 25,
+      "route_sample": 21,
       "regular_route": true
     },
     {
@@ -159,15 +139,15 @@
       "destination_name": "London Heathrow",
       "scheduled_local": "2026-12-16T05:30:00",
       "scheduled_utc": "2026-12-16T05:30:00Z",
-      "minutes_until": 357,
+      "minutes_until": 354,
       "risk_score": 22,
       "risk_label": "low",
       "expected_delay_min": 17,
       "confidence": "medium",
       "factors": [
         "airline 3/5 late",
-        "airport 6/25 late",
-        "network 6/25 late",
+        "airport 6/21 late",
+        "network 6/21 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -177,7 +157,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 25,
+      "route_sample": 21,
       "regular_route": true
     }
   ]
