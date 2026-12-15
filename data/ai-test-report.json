@@ -13,25 +13,10 @@
       "unverified": 1,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T15:59:26Z"
+    "generated_utc": "2026-12-15T16:04:14Z"
   },
-  "generated_utc": "2026-12-15T15:59:43Z",
+  "generated_utc": "2026-12-15T16:04:31Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1260
-      },
-      "failed": 4,
-      "known": 3,
-      "new": 1,
-      "passed": {
-        "consistency": 70,
-        "reader": 1260
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T14:21:10Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,21 +289,43 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1263
       },
       "failed": 4,
       "known": 4,
       "new": 0,
       "passed": {
-        "consistency": 76,
+        "consistency": 70,
         "reader": 1263
       },
       "resolved": 0,
       "run_utc": "2026-12-15T15:59:43Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1292
+      },
+      "failed": 5,
+      "known": 4,
+      "new": 1,
+      "passed": {
+        "consistency": 76,
+        "reader": 1291
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T16:04:31Z"
     }
   ],
   "issues": [
+    {
+      "area": "xiepower.html",
+      "id": "reader:389454cfa5",
+      "lane": "reader",
+      "message": "xiepower.html points at missing file weather-list.html#grid-board",
+      "severity": "high"
+    },
     {
       "area": "cameras",
       "id": "consistency:425a5fa8a8",
@@ -355,17 +362,17 @@
       "passed": 70
     },
     "learner": {
-      "checks": 4,
-      "failed": 0,
+      "checks": 5,
+      "failed": 1,
       "known": 4,
-      "new": 0,
+      "new": 1,
       "passed": 0,
       "resolved": 0
     },
     "reader": {
-      "checks": 1263,
-      "failed": 0,
-      "passed": 1263
+      "checks": 1292,
+      "failed": 1,
+      "passed": 1291
     }
   },
   "learning": {
@@ -399,10 +406,18 @@
         "severity": "high"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "xiepower.html",
+        "id": "reader:389454cfa5",
+        "lane": "reader",
+        "message": "xiepower.html points at missing file weather-list.html#grid-board",
+        "severity": "high"
+      }
+    ],
     "resolved": []
   },
-  "run": 141,
+  "run": 142,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -410,23 +425,23 @@
       "facts": 24,
       "journal": 16,
       "lessons": 24,
-      "notes": 50,
-      "pages": 54,
+      "notes": 51,
+      "pages": 55,
       "sources": 12,
       "team": 7,
-      "tools": 37
+      "tools": 38
     },
-    "generated_utc": "2026-12-15T15:59:43Z"
+    "generated_utc": "2026-12-15T16:04:31Z"
   },
   "summary": {
-    "checks": 1343,
-    "failed": 4,
-    "high": 3,
+    "checks": 1372,
+    "failed": 5,
+    "high": 4,
     "known": 4,
     "low": 0,
     "medium": 1,
-    "new": 0,
-    "passed": 1339,
+    "new": 1,
+    "passed": 1367,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -438,7 +453,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T15:59:43Z",
+    "generated_utc": "2026-12-15T16:04:31Z",
     "summary": {
       "active_concepts": 7,
       "active_workloads": 11,
