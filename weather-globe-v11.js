@@ -183,7 +183,7 @@
     return html + "</tbody></table>";
   }
 
-  function cityPopupHtml(props, live, camera) {
+  function cityPopupHtml(props, live, cameras) {
     live = live || {};
     var name = props.name || String(props.headline || "City").split(",")[0];
     var country = props.country || "";
@@ -241,10 +241,17 @@
     if (props.camera_network || props.camera_label) html += popupRow("Camera", [props.camera_network, props.camera_label].filter(Boolean).join(" · "));
     if (props.camera_checked) html += popupRow("Camera check", when(props.camera_checked));
     html += "</div>";
-    if (camera && camera.image_url) {
-      html += "<a class='xie-popup-camera-link' href='" + esc(camera.image_url) + "' target='_blank' rel='noopener'>";
-      html += "<img class='xie-popup-camera' src='" + esc(camera.image_url) + "' alt='Live camera still from " + esc(camera.network || "the city") + "' loading='lazy' onerror=\"this.style.display='none'\">";
-      html += "<span>Open live camera still · " + esc(camera.place || camera.network || "") + "</span></a>";
+    if (cameras && cameras.length) {
+      html += "<div class='xie-popup-camera-head'>Cameras · " + esc(cameras[0].place || cameras[0].network || "network") + "</div>";
+      html += "<div class='xie-popup-camera-grid'>";
+      cameras.slice(0, 4).forEach(function (cam) {
+        var caption = (cam.name || "Camera") + " · " + (cam.place || cam.network || "");
+        html += "<button type='button' class='xie-popup-camera-item' data-camera-url='" + esc(cam.image_url) + "' data-camera-caption='" + esc(caption) + "'>";
+        html += "<img src='" + esc(cam.image_url) + "' alt='" + esc(caption) + "' loading='lazy' onerror=\"this.style.display='none'\">";
+        html += "<span>" + esc(cam.name || "Camera") + "</span></button>";
+      });
+      html += "</div>";
+      html += "<div class='xie-popup-note'>Network cameras may not be this exact street. Click a still for full screen.</div>";
     } else if (props.camera_network) {
       html += "<a class='xie-popup-link' href='cameras.html' target='_blank' rel='noopener'>Open camera watch</a>";
     }
@@ -464,16 +471,14 @@
     });
   }
 
-  function fetchCameraStill(network) {
-    if (!network) return Promise.resolve(null);
-    return fetch("data/camera-observations.json", { cache: "no-store" }).then(function (response) {
-      if (!response.ok) throw new Error("camera " + response.status);
+  function fetchCityCameras(name, network) {
+    if (!network) return Promise.resolve([]);
+    return fetch("data/city-cameras.json", { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("cameras " + response.status);
       return response.json();
     }).then(function (data) {
-      var rows = data.cameras || [];
-      for (var i = 0; i < rows.length; i += 1) if (rows[i].network === network && rows[i].image_url) return rows[i];
-      return null;
-    }).catch(function () { return null; });
+      return ((data && data.cities) || {})[name] || [];
+    }).catch(function () { return []; });
   }
 
   function cityPopup(props, lngLat) {
@@ -483,13 +488,13 @@
     showPopup(cityPopupHtml(props, null), lngLat);
     if (lat === null || lon === null) return;
     function load(initial) {
-      Promise.all([fetchCityLive(lat, lon), fetchCameraStill(props.camera_network)]).then(function (rows) {
+      Promise.all([fetchCityLive(lat, lon), fetchCityCameras(props.name, props.camera_network)]).then(function (rows) {
         if (token !== cityPopupToken || !popup) return;
         popup.setHTML(cityPopupHtml(props, rows[0], rows[1]));
         wirePopupTabs();
       }).catch(function () {
         if (initial && token === cityPopupToken && popup) {
-          popup.setHTML(cityPopupHtml(props, {}, null));
+          popup.setHTML(cityPopupHtml(props, {}, []));
           wirePopupTabs();
         }
       });
