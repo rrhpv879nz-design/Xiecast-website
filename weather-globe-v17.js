@@ -1248,17 +1248,6 @@
   map.on("load", closeAttribution);
   map.on("idle", closeAttribution);
   window.addEventListener("resize", closeAttribution);
-  document.addEventListener("click", function (event) {
-    var btn = event.target && event.target.closest && event.target.closest(".maplibregl-ctrl-attrib-button");
-    if (!btn) return;
-    var box = btn.closest(".maplibregl-ctrl-attrib");
-    if (!box) return;
-    event.preventDefault();
-    event.stopPropagation();
-    var open = !box.classList.contains("xie-attrib-open");
-    box.classList.toggle("xie-attrib-open", open);
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  }, true);
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
 
   map.on("load", function () {

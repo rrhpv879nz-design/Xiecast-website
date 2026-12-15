@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="style-v2.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css">
 <style>
-.maplibregl-ctrl-attrib.maplibregl-compact:not(.xie-attrib-open) .maplibregl-ctrl-attrib-inner { display: none !important; }
-.maplibregl-ctrl-attrib.maplibregl-compact:not(.xie-attrib-open) { padding: 2px 24px 2px 0 !important; }
-.maplibregl-ctrl-attrib.maplibregl-compact.xie-attrib-open { padding: 2px 8px 2px 28px !important; }
+.maplibregl-ctrl-attrib.maplibregl-compact:not([open]) .maplibregl-ctrl-attrib-inner { display: none !important; }
+.maplibregl-ctrl-attrib.maplibregl-compact:not([open]) { padding: 2px 24px 2px 0 !important; }
+.maplibregl-ctrl-attrib.maplibregl-compact[open] .maplibregl-ctrl-attrib-inner { display: block !important; }
+.maplibregl-ctrl-attrib.maplibregl-compact[open] { padding: 2px 8px 2px 28px !important; }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
