@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CONCEPTS = DATA / "ai-concepts.json"
 WORKFORCE = DATA / "ai-workforce.json"
+SCHEDULE = DATA / "ai-schedule.json"
 OUT = DATA / "ai-workforce-report.json"
 STALE = 3600
 
@@ -142,13 +143,17 @@ def find_workload(concepts, target):
     return None, None
 
 
-def print_list(concepts, workforce):
+def print_list(concepts, workforce, schedule):
     agents = {a["id"]: a["name"] for a in workforce.get("agents", [])}
     for concept in concepts.get("concepts", []):
         print(f"{concept['name']} [{concept.get('status')}]")
         for workload in concept.get("workloads", []):
             owner = agents.get(workload.get("assigned_to"), "unassigned")
             print(f"  {workload['id']:20} {workload.get('status'):8} {owner:20} {workload.get('name')}")
+    print("\nSchedule")
+    for job in sorted(schedule.get("jobs", []), key=lambda j: j.get("order", 0)):
+        owner = agents.get(next((w.get("assigned_to") for c in concepts.get("concepts", []) if c.get("id") == job.get("concept") for w in c.get("workloads", []) if w.get("id") == job.get("workload")), None), "unassigned")
+        print(f"  {job.get('order', 0):>2} {job.get('id', ''):22} {job.get('concept', '')}/{job.get('workload', ''):18} {owner:20} {job.get('status')}")
 
 
 def assign(concepts, agent_id, target):
@@ -174,50 +179,132 @@ def auto_assign(concepts, workforce):
         for workload in concept.get("workloads", []):
             if workload.get("status") != "active" or workload.get("assigned_to"):
                 continue
-            skill = workload.get("check")
-            candidates = [a for a in agents if skill in a.get("skills", []) or (skill == "flight_reader" and "flight" in a.get("skills", [])) or (skill == "flight_consistency" and "consistency" in a.get("skills", []))]
-            if not candidates:
+            chosen = pick_agent(workforce, workload.get("check"), load_by_agent)
+            if not chosen:
                 continue
-            chosen = min(candidates, key=lambda a: (load_by_agent.get(a["id"], 0), a["id"]))
             workload["assigned_to"] = chosen["id"]
             load_by_agent[chosen["id"]] = load_by_agent.get(chosen["id"], 0) + 1
     concepts["updated_utc"] = iso(now())
     CONCEPTS.write_text(json.dumps(concepts, indent=2) + "\n")
 
 
-def run(concepts, workforce, only_concept=None):
-    agents = {a["id"]: a for a in workforce.get("agents", [])}
-    report_concepts = []
-    total_checks = total_failed = 0
-    active_workloads = assigned = passing = failing = 0
+def pick_agent(workforce, skill, load_by_agent):
+    candidates = []
+    for agent in workforce.get("agents", []):
+        skills = set(agent.get("skills", []))
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills):
+            candidates.append(agent)
+    if not candidates:
+        return None
+    return min(candidates, key=lambda a: (load_by_agent.get(a["id"], 0), a["id"]))
+
+
+def run(concepts, workforce, schedule, only_concept=None):
+    by_key = {}
     for concept in concepts.get("concepts", []):
-        if only_concept and concept.get("id") != only_concept:
+        for workload in concept.get("workloads", []):
+            by_key[f"{concept['id']}/{workload['id']}"] = (concept, workload)
+
+    jobs = []
+    active_total = active_passed = active_failed = 0
+    total_checks = total_issues = schedule_passed = schedule_failed = picked_up = 0
+    load_by_agent = {}
+    for concept in concepts.get("concepts", []):
+        for workload in concept.get("workloads", []):
+            if workload.get("assigned_to"):
+                load_by_agent[workload["assigned_to"]] = load_by_agent.get(workload["assigned_to"], 0) + 1
+
+    ordered = sorted(schedule.get("jobs", []), key=lambda j: j.get("order", 0))
+    for index, job in enumerate(ordered):
+        if only_concept and job.get("concept") != only_concept:
             continue
+        concept, workload = by_key.get(f"{job.get('concept')}/{job.get('workload')}", (None, None))
+        result = {
+            "order": job.get("order"),
+            "id": job.get("id"),
+            "concept": job.get("concept"),
+            "workload": job.get("workload"),
+            "check": job.get("check"),
+            "assigned_to": workload.get("assigned_to") if workload else None,
+            "checks": 0,
+            "failed": 0,
+            "issues": [],
+            "status": "pending",
+            "next_job": ordered[index + 1].get("id") if index + 1 < len(ordered) else None,
+        }
+        if concept is None or workload is None:
+            result["status"] = "missing"
+            result["issues"] = [{"severity": "high", "message": "schedule job points at a missing workload"}]
+            total_issues += 1
+            jobs.append(result)
+            continue
+        is_active = concept.get("status") == "active" and workload.get("status") == "active"
+        if is_active:
+            active_total += 1
+        if not result["assigned_to"]:
+            chosen = pick_agent(workforce, job.get("check"), load_by_agent)
+            if chosen:
+                workload["assigned_to"] = chosen["id"]
+                result["assigned_to"] = chosen["id"]
+                load_by_agent[chosen["id"]] = load_by_agent.get(chosen["id"], 0) + 1
+        if job.get("check") == "none":
+            result["status"] = "manual"
+        elif not result["assigned_to"]:
+            result["status"] = "unassigned"
+            result["issues"] = [{"severity": "high", "message": "no agent has the skill for this job"}]
+            total_issues += 1
+        else:
+            fn = CHECKS.get(job.get("check"))
+            if fn is None:
+                result["status"] = "missing"
+                result["issues"] = [{"severity": "high", "message": "unknown check " + str(job.get("check"))}]
+                total_issues += 1
+            else:
+                checks, issues = fn()
+                result.update({"checks": checks, "failed": len(issues), "issues": issues, "status": "pass" if not issues else "fail"})
+                total_checks += checks
+                total_issues += len(issues)
+                schedule_passed += 1 if not issues else 0
+                schedule_failed += 1 if issues else 0
+                if is_active:
+                    active_passed += 1 if not issues else 0
+                    active_failed += 1 if issues else 0
+                else:
+                    picked_up += 1
+        jobs.append(result)
+
+    CONCEPTS.write_text(json.dumps(concepts, indent=2) + "\n")
+
+    report_concepts = []
+    for concept in concepts.get("concepts", []):
         rows = []
         for workload in concept.get("workloads", []):
-            result = {"id": workload["id"], "name": workload.get("name"), "status": workload.get("status"), "assigned_to": workload.get("assigned_to"), "checks": 0, "failed": 0, "issues": []}
-            if workload.get("status") == "active":
-                active_workloads += 1
-                if workload.get("assigned_to"):
-                    assigned += 1
-            if concept.get("status") == "active" and workload.get("status") == "active" and workload.get("assigned_to"):
-                fn = CHECKS.get(workload.get("check"))
-                if fn:
-                    checks, issues = fn()
-                    result.update({"checks": checks, "failed": len(issues), "issues": issues, "status": "pass" if not issues else "fail"})
-                    total_checks += checks
-                    total_failed += len(issues)
-                    passing += 1 if not issues else 0
-                    failing += 1 if issues else 0
-            rows.append(result)
+            related = [j for j in jobs if j.get("concept") == concept["id"] and j.get("workload") == workload["id"]]
+            failed = sum(j.get("failed", 0) for j in related)
+            if any(j.get("status") == "fail" for j in related):
+                status = "fail"
+            elif any(j.get("status") == "pass" for j in related):
+                status = "pass"
+            elif any(j.get("status") == "manual" for j in related):
+                status = "manual"
+            else:
+                status = workload.get("status", "queued")
+            rows.append({
+                "id": workload["id"],
+                "name": workload.get("name"),
+                "status": status,
+                "assigned_to": workload.get("assigned_to"),
+                "checks": sum(j.get("checks", 0) for j in related),
+                "failed": failed,
+                "issues": [i for j in related for i in j.get("issues", [])],
+            })
         report_concepts.append({"id": concept["id"], "name": concept["name"], "status": concept.get("status"), "description": concept.get("description"), "workloads": rows})
-    by_key = {f"{c['id']}/{w['id']}": w for c in report_concepts for w in c.get("workloads", [])}
+
     report_agents = []
     for agent in workforce.get("agents", []):
         owned = [f"{c['id']}/{w['id']}" for c in concepts.get("concepts", []) for w in c.get("workloads", []) if w.get("assigned_to") == agent["id"]]
-        owned_rows = [by_key[k] for k in owned if k in by_key]
-        failed = sum(w.get("failed", 0) for w in owned_rows)
-        active = [w for w in owned_rows if w.get("status") in ("pass", "fail")]
+        done = [j for j in jobs if j.get("assigned_to") == agent["id"] and j.get("status") in ("pass", "fail")]
+        failed = sum(j.get("failed", 0) for j in done)
         report_agents.append({
             "id": agent["id"],
             "name": agent["name"],
@@ -226,15 +313,18 @@ def run(concepts, workforce, only_concept=None):
             "tier": workforce.get("autonomy", {}).get("current_tier", 1),
             "assigned": owned,
             "load": len(owned),
-            "checks": sum(w.get("checks", 0) for w in owned_rows),
+            "jobs_done": len(done),
+            "checks": sum(j.get("checks", 0) for j in done),
             "failed": failed,
-            "status": "fail" if failed else ("pass" if active else "idle"),
+            "status": "fail" if failed else ("pass" if done else "idle"),
         })
+
     payload = {
         "generated_utc": iso(now()),
         "mode": workforce.get("mode", "supervised"),
         "supervisor": workforce.get("supervisor"),
         "rule": workforce.get("rule"),
+        "schedule_rule": schedule.get("rule"),
         "autonomy": {
             "current_tier": workforce.get("autonomy", {}).get("current_tier", 1),
             "target_tier": workforce.get("autonomy", {}).get("target_tier", 3),
@@ -243,21 +333,26 @@ def run(concepts, workforce, only_concept=None):
             "reason": "Tier 1 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts.",
         },
         "summary": {
-            "agents": len(agents),
+            "agents": len(workforce.get("agents", [])),
             "concepts": len(report_concepts),
             "active_concepts": sum(1 for c in report_concepts if c["status"] == "active"),
-            "active_workloads": active_workloads,
-            "assigned": assigned,
-            "passing": passing,
-            "failing": failing,
+            "active_workloads": active_total,
+            "assigned": sum(1 for c in concepts.get("concepts", []) if c.get("status") == "active" for w in c.get("workloads", []) if w.get("status") == "active" and w.get("assigned_to")),
+            "passing": active_passed,
+            "failing": active_failed,
             "checks": total_checks,
-            "failed": total_failed,
+            "failed": total_issues,
+            "schedule_jobs": len(jobs),
+            "schedule_passed": schedule_passed,
+            "schedule_failed": schedule_failed,
+            "picked_up": picked_up,
         },
         "concepts": report_concepts,
         "agents": report_agents,
+        "schedule": jobs,
     }
     OUT.write_text(json.dumps(payload, indent=2) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {passing}/{active_workloads} active workloads passing, {total_failed} issues")
+    print(f"wrote {OUT.relative_to(ROOT)}: {active_passed}/{active_total} active workloads passing, {picked_up} next jobs picked up, {total_issues} issues")
     return 0
 
 
@@ -271,17 +366,18 @@ def main() -> int:
 
     concepts = json.loads(CONCEPTS.read_text())
     workforce = json.loads(WORKFORCE.read_text())
+    schedule = json.loads(SCHEDULE.read_text())
     if args.list:
-        print_list(concepts, workforce)
+        print_list(concepts, workforce, schedule)
         return 0
     if args.assign:
         assign(concepts, args.assign[0], args.assign[1])
         return 0
     if args.auto:
         auto_assign(concepts, workforce)
-        print_list(concepts, workforce)
+        print_list(concepts, workforce, schedule)
         return 0
-    return run(concepts, workforce, args.concept)
+    return run(concepts, workforce, schedule, args.concept)
 
 
 if __name__ == "__main__":

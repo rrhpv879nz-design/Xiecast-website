@@ -1,0 +1,54 @@
+{
+  "updated_utc": "2026-12-15T08:35:00Z",
+  "rule": "Run the list in order. After each job finishes, the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
+  "jobs": [
+    {
+      "order": 1,
+      "id": "job-flight-reader",
+      "concept": "xieflight",
+      "workload": "flight-reader",
+      "check": "flight_reader",
+      "status": "pending"
+    },
+    {
+      "order": 2,
+      "id": "job-official-check",
+      "concept": "xieflight",
+      "workload": "official-check",
+      "check": "flight_consistency",
+      "status": "pending"
+    },
+    {
+      "order": 3,
+      "id": "job-camera-registry",
+      "concept": "xiecamera",
+      "workload": "camera-registry",
+      "check": "camera",
+      "status": "pending"
+    },
+    {
+      "order": 4,
+      "id": "job-memory-keeper",
+      "concept": "second-brain",
+      "workload": "memory-keeper",
+      "check": "memory",
+      "status": "pending"
+    },
+    {
+      "order": 5,
+      "id": "job-camera-sample",
+      "concept": "xiecamera",
+      "workload": "camera-sample",
+      "check": "camera",
+      "status": "pending"
+    },
+    {
+      "order": 6,
+      "id": "job-alert-writer",
+      "concept": "xieflight",
+      "workload": "alert-writer",
+      "check": "none",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T08:31:00Z",
+  "updated_utc": "2026-12-15T08:37:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -138,6 +138,20 @@
         "workloads",
         "concepts",
         "switching",
+        "owner-instruction"
+      ],
+      "source": "owner instruction, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-auto-schedule",
+      "date": "2026-12-15",
+      "title": "After one job, check the schedule and do the next",
+      "text": "The owner added a scheduler rule: when an agent finishes a job in a workload, it must check the schedule automatically and do the next job in the list. data/ai-schedule.json is the ordered list. scripts/ai_workforce.py runs the list, assigns the next job to a free agent with the right skill, records the result and keeps going. In the latest run the team finished the flight reader, official check and camera registry jobs, then picked up the memory-keeper and camera-sample jobs without a new instruction. The alert-writer job stays manual until a human approves a passenger message.",
+      "tags": [
+        "ai-team",
+        "schedule",
+        "automation",
+        "workforce",
         "owner-instruction"
       ],
       "source": "owner instruction, 2026-12-15"

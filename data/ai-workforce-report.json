@@ -1,8 +1,9 @@
 {
-  "generated_utc": "2026-12-15T08:25:14Z",
+  "generated_utc": "2026-12-15T08:27:20Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
   "rule": "Every concept has its own workload list. Agents are a shared pool and can be switched between workloads. A human approves a deploy or a passenger alert until tier 3 is proven.",
+  "schedule_rule": "Run the list in order. After each job finishes, the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "autonomy": {
     "current_tier": 1,
     "target_tier": 3,
@@ -18,8 +19,12 @@
     "assigned": 3,
     "passing": 3,
     "failing": 0,
-    "checks": 25,
-    "failed": 0
+    "checks": 40,
+    "failed": 0,
+    "schedule_jobs": 6,
+    "schedule_passed": 5,
+    "schedule_failed": 0,
+    "picked_up": 2
   },
   "concepts": [
     {
@@ -49,7 +54,7 @@
         {
           "id": "alert-writer",
           "name": "Draft a passenger message after verification",
-          "status": "queued",
+          "status": "manual",
           "assigned_to": null,
           "checks": 0,
           "failed": 0,
@@ -75,9 +80,9 @@
         {
           "id": "camera-sample",
           "name": "Measure a rotating camera sample",
-          "status": "queued",
-          "assigned_to": null,
-          "checks": 0,
+          "status": "pass",
+          "assigned_to": "camera-1",
+          "checks": 11,
           "failed": 0,
           "issues": []
         }
@@ -143,9 +148,9 @@
         {
           "id": "memory-keeper",
           "name": "Keep the brief, journal and lessons current",
-          "status": "queued",
-          "assigned_to": null,
-          "checks": 0,
+          "status": "pass",
+          "assigned_to": "camera-1",
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -164,10 +169,13 @@
       "preferred": "xiecamera",
       "tier": 1,
       "assigned": [
-        "xiecamera/camera-registry"
+        "xiecamera/camera-registry",
+        "xiecamera/camera-sample",
+        "second-brain/memory-keeper"
       ],
-      "load": 1,
-      "checks": 11,
+      "load": 3,
+      "jobs_done": 3,
+      "checks": 26,
       "failed": 0,
       "status": "pass"
     },
@@ -185,6 +193,7 @@
         "xieflight/flight-reader"
       ],
       "load": 1,
+      "jobs_done": 1,
       "checks": 7,
       "failed": 0,
       "status": "pass"
@@ -203,9 +212,90 @@
         "xieflight/official-check"
       ],
       "load": 1,
+      "jobs_done": 1,
       "checks": 7,
       "failed": 0,
       "status": "pass"
+    }
+  ],
+  "schedule": [
+    {
+      "order": 1,
+      "id": "job-flight-reader",
+      "concept": "xieflight",
+      "workload": "flight-reader",
+      "check": "flight_reader",
+      "assigned_to": "flight-reader-1",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-official-check"
+    },
+    {
+      "order": 2,
+      "id": "job-official-check",
+      "concept": "xieflight",
+      "workload": "official-check",
+      "check": "flight_consistency",
+      "assigned_to": "flight-consistency-2",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-camera-registry"
+    },
+    {
+      "order": 3,
+      "id": "job-camera-registry",
+      "concept": "xiecamera",
+      "workload": "camera-registry",
+      "check": "camera",
+      "assigned_to": "camera-1",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-memory-keeper"
+    },
+    {
+      "order": 4,
+      "id": "job-memory-keeper",
+      "concept": "second-brain",
+      "workload": "memory-keeper",
+      "check": "memory",
+      "assigned_to": "camera-1",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-camera-sample"
+    },
+    {
+      "order": 5,
+      "id": "job-camera-sample",
+      "concept": "xiecamera",
+      "workload": "camera-sample",
+      "check": "camera",
+      "assigned_to": "camera-1",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-alert-writer"
+    },
+    {
+      "order": 6,
+      "id": "job-alert-writer",
+      "concept": "xieflight",
+      "workload": "alert-writer",
+      "check": "none",
+      "assigned_to": null,
+      "checks": 0,
+      "failed": 0,
+      "issues": [],
+      "status": "manual",
+      "next_job": null
     }
   ]
 }

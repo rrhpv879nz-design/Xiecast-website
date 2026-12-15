@@ -228,6 +228,10 @@ def consistency(run):
     run.check("consistency", all(a.get("status") == "pass" for a in workforce.get("agents", [])), "high", "workforce-agent-status", "ai-workforce", "an agent has no passing workload")
     active_concepts = {c.get("id") for c in workforce.get("concepts", []) if c.get("status") == "active"}
     run.check("consistency", {"xieflight", "xiecamera"} <= active_concepts, "high", "workforce-concept-scope", "ai-workforce", "XieFlight and XieCamera are not both active concepts")
+    run.check("consistency", workforce.get("summary", {}).get("schedule_jobs", 0) >= 3, "high", "workforce-schedule", "ai-workforce", "the schedule has fewer than three jobs")
+    run.check("consistency", workforce.get("summary", {}).get("schedule_passed", 0) >= 3, "high", "workforce-schedule-pass", "ai-workforce", "fewer than three scheduled jobs passed")
+    run.check("consistency", workforce.get("summary", {}).get("picked_up", 0) >= 1, "high", "workforce-pickup", "ai-workforce", "no agent picked up a job after finishing one")
+    run.check("consistency", workforce.get("summary", {}).get("schedule_failed", 0) == 0, "high", "workforce-schedule-fail", "ai-workforce", "a scheduled job failed")
     run.check("consistency", workforce.get("autonomy", {}).get("current_tier") == 1 and workforce.get("autonomy", {}).get("target_tier") == 3, "medium", "workforce-tier", "ai-workforce", "the autonomy tier is not 1 now and 3 target")
     run.check("consistency", workforce.get("autonomy", {}).get("tier_3_ready") is False, "medium", "workforce-ready", "ai-workforce", "tier 3 is claimed ready before it is proven")
     wstamp = parse_time(workforce.get("generated_utc"))

@@ -67,7 +67,7 @@ Each concept has its own workload list in `data/ai-concepts.json`. The three act
 - XieFlight Reader owns the flight reader workload.
 - XieFlight Consistency owns the official-check workload.
 
-`python3 scripts/ai_workforce.py --list` shows every concept and owner. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.
+`python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.
 
 ## AI agent design
 

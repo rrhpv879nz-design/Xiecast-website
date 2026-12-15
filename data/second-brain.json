@@ -36,7 +36,7 @@
   "counts": {
     "brand": 8,
     "facts": 24,
-    "journal": 9,
+    "journal": 10,
     "lessons": 20,
     "notes": 42,
     "pages": 27,
@@ -180,17 +180,17 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 3 agents across 6 concepts; 3 of 3 active workloads pass.",
+      "statement": "The workforce has 3 agents across 6 concepts; 3 of 3 active workloads pass. The schedule has 6 jobs and the team picked up 2 after finishing an earlier job.",
       "topic": "AI team"
     },
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 653 of 653 checks with 0 open issues.",
+      "statement": "The last AI test run passed 657 of 657 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:25:15Z",
+  "generated_utc": "2026-12-15T08:27:20Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -331,6 +331,20 @@
       ],
       "text": "The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.",
       "title": "Separate workloads for each concept"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-auto-schedule",
+      "source": "owner instruction, 2026-12-15",
+      "tags": [
+        "ai-team",
+        "schedule",
+        "automation",
+        "workforce",
+        "owner-instruction"
+      ],
+      "text": "The owner added a scheduler rule: when an agent finishes a job in a workload, it must check the schedule automatically and do the next job in the list. data/ai-schedule.json is the ordered list. scripts/ai_workforce.py runs the list, assigns the next job to a free agent with the right skill, records the result and keeps going. In the latest run the team finished the flight reader, official check and camera registry jobs, then picked up the memory-keeper and camera-sample jobs without a new instruction. The alert-writer job stays manual until a human approves a passenger message.",
+      "title": "After one job, check the schedule and do the next"
     }
   ],
   "lessons": [
@@ -911,7 +925,7 @@
         "DISRUPTION",
         "ALERTS"
       ],
-      "text": "Each concept has its own workload list in `data/ai-concepts.json`. The three active agents are a shared pool and can be switched between workloads:\n\n- Camera Watch owns the camera registry workload.\n- XieFlight Reader owns the flight reader workload.\n- XieFlight Consistency owns the official-check workload.\n\n`python3 scripts/ai_workforce.py --list` shows every concept and owner. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.",
+      "text": "Each concept has its own workload list in `data/ai-concepts.json`. The three active agents are a shared pool and can be switched between workloads:\n\n- Camera Watch owns the camera registry workload.\n- XieFlight Reader owns the flight reader workload.\n- XieFlight Consistency owns the official-check workload.\n\n`python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.",
       "title": "AI workload design"
     },
     {

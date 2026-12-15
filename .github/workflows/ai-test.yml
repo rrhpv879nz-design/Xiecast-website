@@ -22,17 +22,17 @@ jobs:
           python-version: '3.12'
       - name: Build the second brain from the current memory
         run: python3 scripts/build_second_brain.py
+      - name: Run the three supervised agents and the schedule
+        run: python3 scripts/ai_workforce.py
       - name: Read, check and learn
         run: python3 scripts/ai_test_team.py
-      - name: Run the three supervised agents
-        run: python3 scripts/ai_workforce.py
       - name: Rebuild the second brain with this run's lessons
         run: python3 scripts/build_second_brain.py
       - name: Commit the report and memory
         run: |
           git config user.name "XieCast test bot"
           git config user.email "hello@xiecast.com"
-          git add data/ai-test-report.json data/ai-test-memory.json data/second-brain.json data/second-brain-brief.md data/ai-workforce.json data/ai-concepts.json data/ai-workforce-report.json
+          git add data/ai-test-report.json data/ai-test-memory.json data/second-brain.json data/second-brain-brief.md data/ai-workforce.json data/ai-concepts.json data/ai-schedule.json data/ai-workforce-report.json
           if git diff --cached --quiet; then
             echo "No change"
           else

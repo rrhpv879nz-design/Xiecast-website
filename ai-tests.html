@@ -66,6 +66,9 @@
   <h2>Workloads by concept</h2>
   <div id="workloads" class="empty">Loading the workload board…</div>
 
+  <h2>Automatic schedule</h2>
+  <div id="schedule" class="empty">Loading the job list…</div>
+
   <h2>The shared test lanes</h2>
   <div id="lanes" class="empty">Loading the last run…</div>
 
@@ -135,6 +138,12 @@
       var wl = document.getElementById("workloads");
       if (wl) wl.outerHTML = table(["Concept", "Workload", "Owner", "Status", "Checks"], workRows) +
         "<p class=\"note\">Switch an owner with <code>python3 scripts/ai_workforce.py --assign AGENT CONCEPT/WORKLOAD</code>. The supervisor approves any deploy.</p>";
+      var scheduleRows = (data.schedule || []).map(function (job) {
+        return [esc(job.order), esc(job.id), esc(job.concept) + "/" + esc(job.workload), esc(names[job.assigned_to] || "unassigned"), "<span class=\"" + (job.status === "pass" ? "good" : job.status === "fail" ? "bad" : "muted") + "\">" + esc(job.status) + "</span>", "<span class=\"num\">" + esc(job.checks) + "</span>", esc(job.next_job || "end")];
+      });
+      var sch = document.getElementById("schedule");
+      if (sch) sch.outerHTML = table(["Order", "Job", "Concept/Workload", "Owner", "Status", "Checks", "Next job"], scheduleRows) +
+        "<p class=\"note\">" + esc(data.schedule_rule) + " Picked up " + esc((data.summary || {}).picked_up || 0) + " job(s) after an earlier job finished.</p>";
     })
     .catch(function (err) {
       var host = document.getElementById("workforce");

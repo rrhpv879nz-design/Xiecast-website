@@ -233,7 +233,7 @@ def facts():
         out.append({
             "id": "fact:workforce-count",
             "topic": "AI team",
-            "statement": f"The workforce has {wc.get('agents', 0)} agents across {wc.get('concepts', 0)} concepts; {wc.get('passing', 0)} of {wc.get('active_workloads', 0)} active workloads pass.",
+            "statement": f"The workforce has {wc.get('agents', 0)} agents across {wc.get('concepts', 0)} concepts; {wc.get('passing', 0)} of {wc.get('active_workloads', 0)} active workloads pass. The schedule has {wc.get('schedule_jobs', 0)} jobs and the team picked up {wc.get('picked_up', 0)} after finishing an earlier job.",
             "source": "data/ai-workforce-report.json",
         })
     if report.get("summary"):
@@ -373,6 +373,15 @@ def write_brief(payload):
         else:
             lines.append(f"- **{concept['name']}** ({concept.get('status')}): no active workload yet.")
     lines += [
+        "",
+        "## Schedule",
+    ]
+    schedule = load("ai-schedule.json", {})
+    for job in sorted(schedule.get("jobs", []), key=lambda j: j.get("order", 0)):
+        lines.append(f"- {job.get('order')}. `{job.get('id')}` → {job.get('concept')}/{job.get('workload')} ({job.get('check')}).")
+    lines += [
+        "",
+        "The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.",
         "",
         "## Today's journal",
     ]
