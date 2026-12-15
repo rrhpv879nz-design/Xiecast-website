@@ -27,7 +27,7 @@
     cyclones: ["cyc-fill", "cyc-line", "cyc-track", "cyc-point", "cyc-label"],
     air: ["air-circle"],
     heat: ["heat-circle"],
-    rainacc: ["rainacc-circle"],
+    rainacc: ["rainacc-cloud"],
     wind: ["wind-particles"],
     stations: ["station-circle", "station-label"],
     population: ["pop-circle"],
@@ -295,11 +295,14 @@
       }
     });
     addLayer({
-      id: "rainacc-circle", type: "circle", source: "city-basics",
-      layout: { visibility: "none" },
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "rain_24h"], 0], 0, 4, 5, 9, 20, 15, 50, 22],
-        "circle-color": "#38bdf8", "circle-opacity": 0.58, "circle-blur": 0.2, "circle-stroke-color": "#bae6fd", "circle-stroke-width": 0.8
+      id: "rainacc-cloud", type: "symbol", source: "city-basics",
+      filter: [">", ["coalesce", ["get", "rain_24h"], 0], 0],
+      layout: {
+        visibility: "none",
+        "icon-image": "rain-cloud",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 0.75, 9, 1.05],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
       }
     });
 
@@ -342,7 +345,7 @@
       paint: { "line-color": "#c084fc", "line-width": 1, "line-opacity": 0.55, "line-dasharray": [2, 2] }
     }, "flood-fill");
 
-    ["warn-fill", "cyc-point", "extra-point", "river-gauge", "air-circle", "heat-circle", "rainacc-circle", "station-circle", "pop-circle"].forEach(bindPopup);
+    ["warn-fill", "cyc-point", "extra-point", "river-gauge", "air-circle", "heat-circle", "rainacc-cloud", "station-circle", "pop-circle"].forEach(bindPopup);
     setGroup("air", false);
     setGroup("heat", false);
     setGroup("rainacc", false);
