@@ -13,25 +13,10 @@
       "unverified": 2,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T14:20:52Z"
+    "generated_utc": "2026-12-15T14:26:24Z"
   },
-  "generated_utc": "2026-12-15T14:21:10Z",
+  "generated_utc": "2026-12-15T14:26:48Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1260
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 74,
-        "reader": 1260
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T12:38:47Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1260
       },
       "failed": 4,
       "known": 3,
       "new": 1,
       "passed": {
-        "consistency": 76,
+        "consistency": 70,
         "reader": 1260
       },
       "resolved": 0,
       "run_utc": "2026-12-15T14:21:10Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1260
+      },
+      "failed": 4,
+      "known": 4,
+      "new": 0,
+      "passed": {
+        "consistency": 76,
+        "reader": 1260
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T14:26:48Z"
     }
   ],
   "issues": [
@@ -356,9 +356,9 @@
     },
     "learner": {
       "checks": 4,
-      "failed": 1,
-      "known": 3,
-      "new": 1,
+      "failed": 0,
+      "known": 4,
+      "new": 0,
       "passed": 0,
       "resolved": 0
     },
@@ -370,6 +370,13 @@
   },
   "learning": {
     "known": [
+      {
+        "area": "cameras",
+        "id": "consistency:425a5fa8a8",
+        "lane": "consistency",
+        "message": "camera observations are older than six hours or have no timestamp",
+        "severity": "medium"
+      },
       {
         "area": "ai-workforce",
         "id": "consistency:633d1c5512",
@@ -392,41 +399,33 @@
         "severity": "high"
       }
     ],
-    "new": [
-      {
-        "area": "cameras",
-        "id": "consistency:425a5fa8a8",
-        "lane": "consistency",
-        "message": "camera observations are older than six hours or have no timestamp",
-        "severity": "medium"
-      }
-    ],
+    "new": [],
     "resolved": []
   },
-  "run": 122,
+  "run": 123,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 15,
-      "lessons": 23,
+      "lessons": 24,
       "notes": 48,
       "pages": 54,
       "sources": 12,
       "team": 7,
       "tools": 35
     },
-    "generated_utc": "2026-12-15T14:21:10Z"
+    "generated_utc": "2026-12-15T14:26:47Z"
   },
   "summary": {
     "checks": 1340,
     "failed": 4,
     "high": 3,
-    "known": 3,
+    "known": 4,
     "low": 0,
     "medium": 1,
-    "new": 1,
+    "new": 0,
     "passed": 1336,
     "resolved": 0
   },
@@ -439,7 +438,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T14:21:10Z",
+    "generated_utc": "2026-12-15T14:26:48Z",
     "summary": {
       "active_concepts": 6,
       "active_workloads": 10,
