@@ -85,7 +85,7 @@ class LocalServer:
                     "-m", str(self.model),
                     "--host", "127.0.0.1",
                     "--port", str(self.port),
-                    "-c", "2048",
+                    "-c", "4096",
                     "-t", "4",
                     "--alias", self.spec["alias"],
                 ],
