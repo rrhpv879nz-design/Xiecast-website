@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T08:09:43Z",
+  "generated_utc": "2026-12-15T08:10:12Z",
   "history": [
     {
       "checks": {
@@ -240,35 +240,136 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T08:09:43Z"
+    },
+    {
+      "checks": {
+        "consistency": 23,
+        "reader": 592
+      },
+      "failed": 6,
+      "known": 0,
+      "new": 6,
+      "passed": {
+        "consistency": 19,
+        "reader": 590
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:10:12Z"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "area": "data",
+      "id": "reader:ea3b71babb",
+      "lane": "reader",
+      "message": "required data file airport-status.json is missing",
+      "severity": "high"
+    },
+    {
+      "area": "airport-status.json",
+      "id": "reader:44a47e9376",
+      "lane": "reader",
+      "message": "airport-status.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:8da736954a",
+      "lane": "consistency",
+      "message": "summary says 893 board rows but the board has 0",
+      "severity": "high"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:bb779c1d52",
+      "lane": "consistency",
+      "message": "traffic board count does not match the deduplicated board",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:4b8454b161",
+      "lane": "consistency",
+      "message": "traffic delayed count does not match the board",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:85151f443b",
+      "lane": "consistency",
+      "message": "traffic cancelled count does not match the board",
+      "severity": "medium"
+    }
+  ],
   "lanes": {
     "consistency": {
       "checks": 23,
-      "failed": 0,
-      "passed": 23
+      "failed": 4,
+      "passed": 19
     },
     "learner": {
-      "checks": 0,
-      "failed": 0,
+      "checks": 6,
+      "failed": 6,
       "known": 0,
-      "new": 0,
+      "new": 6,
       "passed": 0,
       "resolved": 0
     },
     "reader": {
-      "checks": 593,
-      "failed": 0,
-      "passed": 593
+      "checks": 592,
+      "failed": 2,
+      "passed": 590
     }
   },
   "learning": {
     "known": [],
-    "new": [],
+    "new": [
+      {
+        "area": "data",
+        "id": "reader:ea3b71babb",
+        "lane": "reader",
+        "message": "required data file airport-status.json is missing",
+        "severity": "high"
+      },
+      {
+        "area": "airport-status.json",
+        "id": "reader:44a47e9376",
+        "lane": "reader",
+        "message": "airport-status.json is older than one hour or has no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "airport-status-summary",
+        "id": "consistency:8da736954a",
+        "lane": "consistency",
+        "message": "summary says 893 board rows but the board has 0",
+        "severity": "high"
+      },
+      {
+        "area": "airport-traffic",
+        "id": "consistency:bb779c1d52",
+        "lane": "consistency",
+        "message": "traffic board count does not match the deduplicated board",
+        "severity": "medium"
+      },
+      {
+        "area": "airport-traffic",
+        "id": "consistency:4b8454b161",
+        "lane": "consistency",
+        "message": "traffic delayed count does not match the board",
+        "severity": "medium"
+      },
+      {
+        "area": "airport-traffic",
+        "id": "consistency:85151f443b",
+        "lane": "consistency",
+        "message": "traffic cancelled count does not match the board",
+        "severity": "medium"
+      }
+    ],
     "resolved": []
   },
-  "run": 16,
+  "run": 17,
   "second_brain": {
     "counts": {
       "facts": 20,
@@ -280,17 +381,17 @@
       "team": 6,
       "tools": 20
     },
-    "generated_utc": "2026-12-15T08:09:43Z"
+    "generated_utc": "2026-12-15T08:09:46Z"
   },
   "summary": {
-    "checks": 616,
-    "failed": 0,
-    "high": 0,
+    "checks": 615,
+    "failed": 6,
+    "high": 2,
     "known": 0,
     "low": 0,
-    "medium": 0,
-    "new": 0,
-    "passed": 616,
+    "medium": 4,
+    "new": 6,
+    "passed": 609,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used."
