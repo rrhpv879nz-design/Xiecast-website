@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T12:49:38Z",
+  "generated_utc": "2026-12-15T12:55:05Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 6,
     "active_workloads": 10,
     "assigned": 10,
-    "passing": 7,
-    "failing": 3,
-    "checks": 240,
-    "failed": 3,
+    "passing": 10,
+    "failing": 0,
+    "checks": 245,
+    "failed": 0,
     "schedule_jobs": 34,
-    "schedule_passed": 28,
-    "schedule_failed": 3,
+    "schedule_passed": 31,
+    "schedule_failed": 0,
     "picked_up": 22,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -311,16 +311,11 @@
         {
           "id": "weather-refresh",
           "name": "Refresh the named city forecasts",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the city weather refresh is older than 20 minutes"
-            }
-          ]
+          "checks": 13,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "weather-board",
@@ -495,16 +490,11 @@
         {
           "id": "camera-snapshot",
           "name": "Take alert-review camera snapshots",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 8,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the alert camera snapshot is older than 20 minutes"
-            }
-          ]
+          "checks": 9,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "camera-alert-plan",
@@ -518,16 +508,11 @@
         {
           "id": "smoke-watch",
           "name": "Screen a fixed camera sample for possible smoke",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 13,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the smoke screening is older than 20 minutes"
-            }
-          ]
+          "checks": 14,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "smoke-live",
@@ -687,9 +672,9 @@
       ],
       "load": 15,
       "jobs_done": 14,
-      "checks": 141,
-      "failed": 3,
-      "status": "fail"
+      "checks": 146,
+      "failed": 0,
+      "status": "pass"
     },
     {
       "id": "memory-5",
@@ -979,15 +964,10 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the city weather refresh is older than 20 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 13,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-weather-alerts"
     },
     {
@@ -1127,15 +1107,10 @@
       "workload": "camera-snapshot",
       "check": "camera_alert_snapshot",
       "assigned_to": "camera-4",
-      "checks": 8,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the alert camera snapshot is older than 20 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 9,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-flight-alert-rules"
     },
     {
@@ -1202,15 +1177,10 @@
       "workload": "smoke-watch",
       "check": "smoke_watch",
       "assigned_to": "camera-4",
-      "checks": 13,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the smoke screening is older than 20 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 14,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-smoke-live"
     },
     {
