@@ -17,6 +17,8 @@
   var radarIndex = 0;
   var radarSourceReady = false;
   var radarLoading = false;
+  var stationsLoaded = false;
+  var populationLoaded = false;
   var lang = "en";
   var counts = { warnings: 0, rivers: 0, cyclones: 0, extra: 0, cities: 0, stations: 0, population: 0, radar: 0 };
   var popup = null;
@@ -462,6 +464,7 @@
         });
       });
       counts.stations = features.length;
+      stationsLoaded = true;
       setData("stations", { type: "FeatureCollection", features: features });
     }).catch(function () { counts.stations = -1; });
   }
@@ -470,6 +473,7 @@
     return getJSON("data/globe/population.json").then(function (data) {
       population = (data.places || []).filter(function (place) { return place.lat != null && place.lon != null; });
       counts.population = population.length;
+      populationLoaded = true;
       setData("population", {
         type: "FeatureCollection",
         features: population.map(function (place) {
@@ -525,7 +529,7 @@
   }
 
   function loadAll() {
-    Promise.all([loadWarnings(), loadGdacs(), loadRivers(), loadCities(), loadStations(), loadPopulation(), auroraBands()]).then(updateStatus);
+    Promise.all([loadWarnings(), loadGdacs(), loadRivers(), loadCities(), auroraBands()]).then(updateStatus);
   }
 
   function updateStatus() {
@@ -597,6 +601,8 @@
         setGroup(name, input.checked);
         if (name === "radar" && !radarSourceReady) initRadar();
         if (name === "wind") startWind();
+        if (name === "stations" && !stationsLoaded) loadStations().then(updateStatus);
+        if (name === "population" && !populationLoaded) loadPopulation().then(updateStatus);
       });
     });
   }
@@ -610,8 +616,14 @@
     applyLanguage(initialLanguage());
     addLayers();
     bindControls();
-    loadAll();
-    setInterval(loadAll, 300000);
-    initRadar();
+    var feedsStarted = false;
+    function startFeeds() {
+      if (feedsStarted) return;
+      feedsStarted = true;
+      loadAll();
+    }
+    map.once("idle", startFeeds);
+    setTimeout(startFeeds, 3500);
+    setInterval(function () { if (feedsStarted) loadAll(); }, 300000);
   });
 })();
