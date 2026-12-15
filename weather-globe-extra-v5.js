@@ -539,8 +539,8 @@
     bits.push(counts.cyclones < 0 ? t("cyclones") + " " + t("failed") : counts.cyclones + " " + t("cyclones"));
     bits.push(counts.extra < 0 ? t("extra") + " " + t("failed") : counts.extra + " " + t("extra"));
     bits.push(counts.cities < 0 ? t("cities") + " " + t("failed") : counts.cities + " " + t("cities"));
-    bits.push(counts.stations < 0 ? t("stations") + " " + t("failed") : counts.stations + " " + t("stations"));
-    bits.push(counts.population < 0 ? t("population") + " " + t("failed") : counts.population + " " + t("population"));
+    if (stationsLoaded) bits.push(counts.stations < 0 ? t("stations") + " " + t("failed") : counts.stations + " " + t("stations"));
+    if (populationLoaded) bits.push(counts.population < 0 ? t("population") + " " + t("failed") : counts.population + " " + t("population"));
     setStatus(bits.join(" · "));
   }
 
