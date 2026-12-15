@@ -82,7 +82,8 @@ def parse(text):
                 line, re.I)
             if not match:
                 continue
-            match = re.match(r"(.+?)[,;]?\s+(?:by|hy)\s+(.+)$", match.group(1), re.I)
+            rest = match.group(2)
+            match = re.match(r"(.+?)[,;]?\s+(?:by|hy)\s+(.+)$", rest, re.I)
             if not match:
                 continue
             foal = clean_name(match.group(1))
