@@ -3,7 +3,8 @@
 
 Adapters cover Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen,
 Manchester, Stansted, East Midlands, Bristol, Liverpool, Shannon, Exeter,
-Norwich, Bournemouth, Belfast International, Belfast City and Cork. Every run
+Norwich, Bournemouth, Belfast International, Belfast City, Cork, Edinburgh,
+Glasgow Prestwick and Inverness. Every run
 stores the current board and appends only status changes to a history file, so
 announcement times can be measured later.
 """

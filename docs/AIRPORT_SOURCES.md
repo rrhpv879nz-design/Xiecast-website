@@ -29,8 +29,11 @@ There is no single free official feed for every UK and Ireland airport. Each air
 | Belfast International | BFS | `belfastairport.com/act/flight-tracker/flights/departures` | JSON |
 | Belfast City | BHD | `belfastcityairport.com/flight-info/departures` | HTML table |
 | Cork | ORK | `corkairport.com/api/flight-listing/departures?date=...` | JSON |
+| Edinburgh | EDI | `kabrudlev2.edinburghairport.com/api/flights/departures` | JSON |
+| Glasgow Prestwick | PIK | `glasgowprestwick.com/wp-admin/admin-ajax.php?action=pa_fids_flights&type=departures` | JSON |
+| Inverness | INV | `hial.co.uk/inverness-airport/` | HTML table |
 
-These eighteen write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+These twenty-one write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
 
 The Manchester, Stansted and East Midlands public pages use `/departures/`, not `/flights/departures/`. The earlier 404s came from guessing the wrong path. The boards are fed by the MAG GraphQL endpoint above; it accepts a plain POST with no API key from this host.
 
@@ -38,15 +41,14 @@ The Manchester, Stansted and East Midlands public pages use `/departures/`, not 
 
 | Airport | Code | Status |
 |---|---|---|
-| Edinburgh | EDI | Cloudflare challenge (403) from this host. |
-| Newcastle | NCL | Cloudflare challenge (403) from this host. |
-| Glasgow | GLA | Cloudflare challenge (403) from this host. |
+| Newcastle | NCL | Cloudflare Turnstile challenge (403) from this host; the board is server-rendered behind it. |
+| Glasgow | GLA | Cloudflare Turnstile challenge (403) from this host; the Umbraco API is also behind it. |
 | Birmingham | BHX | Cloudflare challenge (403) from this host. |
 | Cardiff | CWL | Page reachable; flight data comes from a FlightRadar widget, not an official board feed. |
 | London City | LCY | Cloudflare challenge (403) from this host. |
 | Leeds Bradford | LBA | Rate-limited (429) from this host. |
 
-Smaller airports (Newquay, Teesside, Humberside, Inverness, Kirkwall, Sumburgh, Isle of Man, Jersey, Guernsey, Kerry, Ireland West, Donegal, Derry, Waterford) need the same per-airport check.
+Smaller airports (Newquay, Teesside, Humberside, Kirkwall, Sumburgh, Isle of Man, Jersey, Guernsey, Kerry, Ireland West, Donegal, Derry, Waterford) need the same per-airport check.
 
 ## What "all flights" requires
 
