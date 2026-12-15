@@ -2,8 +2,10 @@
 """Read official airport departure pages and record status changes.
 
 Adapters cover Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen,
-Manchester, Stansted, East Midlands, Bristol, Liverpool and Shannon. Every run stores the current board and appends only status
-changes to a history file, so announcement times can be measured later.
+Manchester, Stansted, East Midlands, Bristol, Liverpool, Shannon, Exeter,
+Norwich, Bournemouth, Belfast International, Belfast City and Cork. Every run
+stores the current board and appends only status changes to a history file, so
+announcement times can be measured later.
 """
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
