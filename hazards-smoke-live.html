@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke live pipeline · XieHazards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px; background: #080d16; color: #e7eefb;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 30px 0 10px; color: #b9c9e3; }
+a { color: #8ab4ff; }
+small, .fineprint, .muted { color: #8fa0b8; }
+.status { margin: 0 0 4px; color: #a9b8cf; }
+.honest { border-left: 3px solid #3a6ea5; padding: 8px 12px; background: #0d1624; color: #b9c9e3; }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0; }
+.stage { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 13px; }
+.stage h3 { margin: 0 0 4px; font-size: 15px; color: #d7e2f3; }
+.stage p { margin: 0; color: #a9b8cf; font-size: 13px; }
+.stage .num { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center;
+  border-radius: 50%; background: #1d4f8f; color: #fff; font-size: 12px; font-weight: 700; margin-right: 6px; }
+.table-wrap { overflow-x: auto; border: 1px solid #1e2c42; border-radius: 10px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid #172235; text-align: left; vertical-align: top; }
+.data-table th { background: #0d1624; color: #a9b8cf; font-weight: 600; position: sticky; top: 0; }
+.data-table tr:last-child td { border-bottom: 0; }
+.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.brand { font-weight: 700; letter-spacing: .02em; color: #b9c9e3; }
+.lang { display: flex; align-items: center; gap: 7px; color: #a9b8cf; font-size: 13px; }
+.lang select { background: #0d1624; color: #e7eefb; border: 1px solid #2a3550;
+  border-radius: 7px; padding: 6px 8px; font: inherit; }
+@media (max-width: 560px) { .topbar { align-items: flex-start; flex-direction: column; } }
+</style>
+</head>
+<body><main>
+  <div class="topbar">
+    <div class="brand">XieCast</div>
+    <label class="lang" for="lang-select"><span data-i18n="language">Language</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">English</option><option value="th">ไทย</option><option value="es">Español</option>
+        <option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option>
+        <option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="zh">中文</option>
+        <option value="tr">Türkçe</option>
+      </select>
+    </label>
+  </div>
+  <p class="status"><a href="hazards.html#wildfire-cues">&larr; All hazards</a> &middot; <a href="hazards-smoke.html">Smoke watch</a></p>
+  <h1>Smoke live pipeline</h1>
+  <p class="honest">Four stages, each with a hard stop. The worker can look every minute. The model cannot score until it is trained and its false-positive rate is measured. A fire cannot be confirmed without an official agency report. No alert is sent from a camera cue or a model score.</p>
+
+  <div class="stages">
+    <div class="stage"><h3><span class="num">1</span>Live view</h3><p id="stage-live">Reading the worker heartbeat&hellip;</p></div>
+    <div class="stage"><h3><span class="num">2</span>1-minute worker</h3><p id="stage-worker">Reading the worker cadence&hellip;</p></div>
+    <div class="stage"><h3><span class="num">3</span>Model gate</h3><p id="stage-model">Reading the model card&hellip;</p></div>
+    <div class="stage"><h3><span class="num">4</span>Official confirmation</h3><p id="stage-official">Reading the confirmation gate&hellip;</p></div>
+  </div>
+
+  <p class="status" id="smoke-live-status">Reading the live smoke sample&hellip;</p>
+  <div id="smoke-live-body" class="table-wrap"></div>
+
+  <h2>The four rules</h2>
+  <div class="stage">
+    <p><strong>1. Live view:</strong> the browser checks for a new file every 60 seconds. A heartbeat older than 3 minutes means the worker is not connected, and the page says so instead of pretending it is live.</p>
+    <p><strong>2. One-minute worker:</strong> a persistent host runs <code>scripts/smoke_live_worker.py --interval 60</code>. GitHub Actions is not used for this because its fastest schedule is five minutes.</p>
+    <p><strong>3. Model gate:</strong> the worker will not publish a model score while <code>data/smoke-model.json</code> says <code>not validated</code>. A model needs labelled frames, a measured false-positive rate and a recall figure before it can score.</p>
+    <p><strong>4. Official confirmation:</strong> only an entry in <code>data/official-fire-confirmations.json</code> with a named agency and a public URL can mark a fire confirmed. A camera cue, a model score or a NASA thermal dot cannot do it.</p>
+    <p class="fineprint">This page is a screening aid. It does not replace an emergency service. If you see a fire, call the local emergency number.</p>
+  </div>
+  <p class="fineprint">Back to <a href="hazards-smoke.html">Smoke watch</a> · <a href="hazards.html">XieHazards</a> · <a href="hazards-cameras.html">camera pages</a>.</p>
+</main>
+<script src="i18n/i18n-v2.js" defer></script>
+<script src="smoke-live.js" defer></script>
+</body>
+</html>

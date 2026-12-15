@@ -66,9 +66,9 @@
     "red_team": 1,
     "concepts": 22,
     "active_concepts": 6,
-    "active_workloads": 9,
-    "assigned": 9,
-    "passing": 9,
+    "active_workloads": 10,
+    "assigned": 10,
+    "passing": 10,
     "failing": 0,
     "checks": 228,
     "failed": 0,
@@ -508,6 +508,15 @@
           "checks": 14,
           "failed": 0,
           "issues": []
+        },
+        {
+          "id": "smoke-live",
+          "name": "Run the one-minute smoke pipeline with model and official gates",
+          "status": "pass",
+          "assigned_to": "camera-4",
+          "checks": 14,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -653,11 +662,12 @@
         "xiecamera-alerts/camera-snapshot",
         "xiecamera-alerts/camera-alert-plan",
         "xiecamera-alerts/smoke-watch",
+        "xiecamera-alerts/smoke-live",
         "xiespace/space-data"
       ],
-      "load": 14,
-      "jobs_done": 13,
-      "checks": 128,
+      "load": 15,
+      "jobs_done": 14,
+      "checks": 142,
       "failed": 0,
       "status": "pass"
     },
@@ -1156,6 +1166,19 @@
       "concept": "xiecamera-alerts",
       "workload": "smoke-watch",
       "check": "smoke_watch",
+      "assigned_to": "camera-4",
+      "checks": 14,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-smoke-live"
+    },
+    {
+      "order": 34,
+      "id": "job-smoke-live",
+      "concept": "xiecamera-alerts",
+      "workload": "smoke-live",
+      "check": "smoke_live",
       "assigned_to": "camera-4",
       "checks": 14,
       "failed": 0,

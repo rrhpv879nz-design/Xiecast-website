@@ -410,6 +410,31 @@ def smoke_watch_checks():
     return checks, issues
 
 
+def smoke_live_checks():
+    issues = []
+    checks = 0
+    data = load("smoke-live.json", {})
+    checks += check(issues, data.get("status") == "ok", "high", "the live smoke pipeline is not ok")
+    checks += check(issues, data.get("sampled", 0) > 0 and data.get("answered", 0) > 0, "high", "the live smoke pipeline has no answered cameras")
+    checks += check(issues, (data.get("worker") or {}).get("interval_seconds") == 60, "high", "the live smoke worker is not set to 60 seconds")
+    model = data.get("model") or {}
+    checks += check(issues, model.get("status") in ("not validated", "validated"), "high", "the live smoke model card has no status")
+    checks += check(issues, model.get("status") != "validated" or (model.get("validation") or {}).get("false_positive_rate") is not None, "high", "a validated model has no false-positive rate")
+    checks += check(issues, "official agency" in (data.get("official_rule") or ""), "medium", "the live smoke pipeline has no official confirmation rule")
+    checks += check(issues, "No alert is sent" in data.get("limits", ""), "medium", "the live smoke pipeline does not state the no-send rule")
+    allowed = {"possible smoke", "flatter than usual", "about normal", "night", "snow?", "no history", "unavailable"}
+    checks += check(issues, all(c.get("state") in allowed and c.get("model", {}).get("status") in ("not scored", "scored") and "official" in c for c in data.get("cameras", [])), "medium", "a live smoke row is missing a state, model gate or official gate")
+    checks += check(issues, (ROOT / "hazards-smoke-live.html").exists(), "high", "hazards-smoke-live.html is missing")
+    text = _page_text("hazards-smoke-live.html")
+    checks += check(issues, "smoke live pipeline" in text.lower(), "medium", "the live pipeline page has no title")
+    checks += check(issues, "No alert is sent" in text, "medium", "the live pipeline page does not state the no-send rule")
+    checks += check(issues, "model gate" in text.lower(), "medium", "the live pipeline page has no model gate")
+    checks += check(issues, "official confirmation" in text.lower(), "medium", "the live pipeline page has no official confirmation gate")
+    script = (ROOT / "smoke-live.js").read_text(errors="replace") if (ROOT / "smoke-live.js").exists() else ""
+    checks += check(issues, "stage-live" in script and "stage-model" in script and "stage-official" in script, "medium", "the live pipeline page does not render the four stages")
+    return checks, issues
+
+
 def weather_alerts_checks():
     issues = []
     checks = 0
@@ -556,6 +581,7 @@ CHECKS = {
     "weather_alerts": weather_alerts_checks,
     "camera_alert_snapshot": camera_alert_snapshot_checks,
     "smoke_watch": smoke_watch_checks,
+    "smoke_live": smoke_live_checks,
     "agriculture": agriculture_checks,
     "sports": sports_checks,
     "brain": brain_checks,
@@ -638,7 +664,7 @@ def pick_agent(workforce, skill, load_by_agent):
         if agent.get("role") != "worker" and skill != "red_team":
             continue
         skills = set(agent.get("skills", []))
-        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "hazard_live", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates", "smoke_watch") and "site" in skills):
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "hazard_live", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates", "smoke_watch", "smoke_live") and "site" in skills):
             candidates.append(agent)
     if not candidates:
         return None

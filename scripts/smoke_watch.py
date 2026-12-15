@@ -91,12 +91,21 @@ def screen(m: dict, entries: list[dict]) -> tuple[str, str]:
     edge_ratio = m["edge_detail"] / max(base["edge_detail"], 0.01)
     contrast_ratio = m["contrast"] / max(base["contrast"], 0.01)
     flat = edge_ratio < 0.72 or contrast_ratio < 0.7
-    desaturated = m["colour"] <= max(base["colour"] * 0.9, 35)
     previous_flat = sum(1 for entry in entries[-2:] if is_flat(entry, base))
-    if flat and desaturated and previous_flat >= 1:
-        return ("possible smoke",
-                "Two consecutive frames are flatter and less colourful than this camera's normal. "
-                "Possible smoke, fog, spray or haze. Not a fire confirmation.")
+    monochrome = base["colour"] < 10 or m["colour"] < 5
+    if monochrome:
+        # A monochrome camera has no colour to lose, so demand a clear edge drop.
+        strong_flat = edge_ratio < 0.55 and contrast_ratio < 0.65
+        if strong_flat and previous_flat >= 1:
+            return ("possible smoke",
+                    "Two consecutive frames are much flatter than this monochrome camera's normal. "
+                    "Possible smoke, fog, spray or haze. Not a fire confirmation.")
+    else:
+        desaturated = m["colour"] <= max(base["colour"] * 0.75, 35)
+        if flat and desaturated and previous_flat >= 1:
+            return ("possible smoke",
+                    "Two consecutive frames are flatter and less colourful than this camera's normal. "
+                    "Possible smoke, fog, spray or haze. Not a fire confirmation.")
     if flat:
         return ("flatter than usual",
                 "Flatter than this camera's normal. Rain, spray, fog, smoke or low cloud can all look like this.")
