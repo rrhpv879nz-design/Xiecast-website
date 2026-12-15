@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security, deception and quantum readiness &middot; XieCast</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px; background: #080d16; color: #e7eefb;
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+h2 { font-size: 20px; margin: 32px 0 10px; color: #b9c9e3; }
+h3 { font-size: 16px; margin: 0 0 4px; }
+p { margin: 8px 0; }
+a { color: #8ab4ff; }
+small, .muted, .fineprint { color: #8fa0b8; }
+.lede { color: #c8d6ea; font-size: 17px; max-width: 760px; }
+.honest { border-left: 3px solid #3a6ea5; padding: 10px 14px; background: #0d1624; color: #c8d6ea; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 14px; }
+.card strong { color: #dce8f8; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #12351f; color: #7fe0a3; }
+.tag.plan { background: #2a3140; color: #b7c0d0; }
+.tag.later { background: #4d3408; color: #ffc45c; }
+ul { margin: 8px 0 0; padding-left: 20px; }
+li { margin: 4px 0; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li { counter-increment: step; margin: 8px 0; padding-left: 30px; position: relative; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0;
+  width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center;
+  background: #1d4f8f; color: #fff; font-size: 12px; font-weight: 700; }
+footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42; color: #8fa0b8; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="muted"><a href="./index.html">XieCast</a> &middot; Security and trust</p>
+  <h1>Security, deception and quantum readiness</h1>
+  <p class="lede">XieCast is built to be hard to enter, noisy to probe and
+  containable if something gets through. This page explains the design in plain
+  language. It does not publish canary values, decoy addresses, trap locations or
+  internal security details.</p>
+
+  <p class="honest"><strong>Honest limit:</strong> no system is 100% secure. We
+  do not claim to be unhackable, and we do not claim that post-quantum
+  cryptography is already deployed. The aim is layered defence, fast detection
+  and recovery.</p>
+
+  <h2>Five layers</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Prevent</h3><p>Few public entry points, strong
+    authentication, least privilege, short-lived task credentials and no secrets
+    in prompts, logs or pages.</p></div>
+    <div class="card"><h3>2. Contain</h3><p>Small, separately controlled cells.
+    A worker cannot reach another worker, core data, the control plane or the
+    recovery vault directly.</p></div>
+    <div class="card"><h3>3. Detect</h3><p>Watch for bursts, route probing,
+    authentication failures, unusual tool use and canary access. Alert on
+    behaviour, not only on signatures.</p></div>
+    <div class="card"><h3>4. Deceive</h3><p>Isolated decoys and synthetic
+    canaries make probing expensive and noisy. They never hold real credentials
+    and never route to production.</p></div>
+    <div class="card"><h3>5. Recover</h3><p>Out-of-band stop, credential
+    revocation, verified backups and a tested restore path. Recovery must not
+    trust the compromised layer.</p></div>
+  </div>
+
+  <h2>Deception Star</h2>
+  <p><strong>Deception Star</strong> is the shape of the defence: a central
+  security plane surrounded by many small, separately controlled cells. The
+  repository calls the same idea the <strong>star-cell containment model</strong>.
+  A cell can be replaced or shut down without opening a path to its neighbours,
+  the core data or the recovery vault.</p>
+  <p class="muted">Status: policy model exists. Network and runtime enforcement
+  still needs to be tested before this is described as deployed.</p>
+
+  <h2>Canary path</h2>
+  <p>A canary path is a trail of synthetic tripwires placed where legitimate
+  users, services and agents have no reason to go. Touching one is a
+  high-confidence alert. It is not proof of who the attacker is, and it is not a
+  substitute for access control.</p>
+  <p class="muted">Status: deterministic tripwire and alert-journal code exists.
+  Production canary placement and incident response are still being built.</p>
+
+  <h2>Honey pots</h2>
+  <p>We start with low-interaction decoys: fake services, fake records and fake
+  credentials in a sealed environment. They have no outbound route and no path
+  to production, identity, payment or customer data. High-interaction honeypots
+  and tarpits are deferred because they add escape, legal and operating risk.</p>
+  <p class="muted">Status: design and local components exist. No public honeybox
+  is deployed.</p>
+
+  <h2>100 bright stars</h2>
+  <p><strong>100 bright stars</strong> is a target, not a current deployment:
+  one hundred small, isolated decoy or canary cells, each independently
+  controlled and observable. Most would be low-interaction canaries, not public
+  honeypots. The roll-out is staged: a small set first, then twenty, then one
+  hundred, only after isolation and telemetry tests pass.</p>
+  <p class="muted">Status: planned. The first job is to measure detection,
+  false positives, containment time and cost on a small sealed set.</p>
+
+  <h2>Quantum readiness</h2>
+  <p>Quantum readiness means we can migrate cryptography before a
+  cryptographically relevant quantum computer arrives. It does not mean a
+  quantum computer is running XieCast, and it does not mean current signatures
+  are post-quantum.</p>
+  <ul>
+    <li>Keep SHA-256 for content integrity.</li>
+    <li>Use one cryptographic interface and algorithm registry.</li>
+    <li>Treat ML-KEM and ML-DSA as migration candidates, not deployed facts.</li>
+    <li>Record algorithm, version, key custody and verification evidence.</li>
+    <li>Plan for harvest-now-decrypt-later by data lifetime, not by buzzword.</li>
+  </ul>
+  <p class="muted">Status: architecture seed and inventory plan exist. No
+  post-quantum algorithm is active in production.</p>
+
+  <h2>AI-assisted attacks and the second brain</h2>
+  <p>Assume untrusted content can contain instructions. A model may propose, but
+  it cannot grant itself a tool, credential, permission or approval. A
+  deterministic broker authorises tools, and high-impact actions need
+  attributable approval.</p>
+  <p>The AI team also uses a <strong>second brain</strong>: the doer cannot
+  approve its own work. A separate reviewer checks intent, assumptions, risks,
+  reversibility, worst case and the smallest safe test. Routine work is
+  autonomous; significant work runs inside a bounded mandate; spending, secrets,
+  permissions, deletion, public launch, legal rights and production publish are
+  hard stops for the owner.</p>
+
+  <h2>What we do not claim</h2>
+  <ul>
+    <li>We are not unhackable.</li>
+    <li>We are not 100% secure.</li>
+    <li>We are not quantum-secure today.</li>
+    <li>We do not publish canary values, decoy addresses or trap details.</li>
+    <li>An alert is evidence of access, not proof of a named attacker.</li>
+  </ul>
+
+  <h2>Build order</h2>
+  <ol class="steps">
+    <li>Finish the second-brain record gate and use it for every material change.</li>
+    <li>Complete the cryptographic and service inventory before PQC work.</li>
+    <li>Prove the star-cell policy with isolation and escape tests.</li>
+    <li>Deploy one sealed low-interaction decoy and measure it.</li>
+    <li>Add canary paths in stages and measure false positives.</li>
+    <li>Expand toward 100 bright stars only after the small set is boring and measurable.</li>
+  </ol>
+
+  <footer class="page">
+    <p>This page is a high-level explanation, not a security certification.
+    Operational details are kept need-to-know.</p>
+  </footer>
+</main>
+</body>
+</html>
