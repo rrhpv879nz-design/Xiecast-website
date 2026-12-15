@@ -258,6 +258,8 @@
       var a = rows[1] || {};
       var current = f.current || {};
       var acurrent = a.current || {};
+      var daily = f.daily || {};
+      var dayIndex = Math.max(0, (daily.time || []).length - 1);
       var times = (f.hourly || {}).time || [];
       var values = (f.hourly || {}).precipitation || [];
       var hour = String(current.time || "").slice(0, 13);
@@ -272,10 +274,10 @@
         rain: current.precipitation, rain24: Math.round(rain24 * 10) / 10,
         snow: current.snowfall, cloud: current.cloud_cover, pressure: current.pressure_msl,
         uv: current.uv_index, aqi: acurrent.us_aqi, pm25: acurrent.pm2_5, pm10: acurrent.pm10,
-        dew: current.dew_point_2m, high: ((f.daily || {}).temperature_2m_max || [])[0],
-        low: ((f.daily || {}).temperature_2m_min || [])[0],
-        rainChance: ((f.daily || {}).precipitation_probability_max || [])[0],
-        sunrise: ((f.daily || {}).sunrise || [])[0], sunset: ((f.daily || {}).sunset || [])[0],
+        dew: current.dew_point_2m, high: (daily.temperature_2m_max || [])[dayIndex],
+        low: (daily.temperature_2m_min || [])[dayIndex],
+        rainChance: (daily.precipitation_probability_max || [])[dayIndex],
+        sunrise: (daily.sunrise || [])[dayIndex], sunset: (daily.sunset || [])[dayIndex],
         time: current.time
       };
     });
