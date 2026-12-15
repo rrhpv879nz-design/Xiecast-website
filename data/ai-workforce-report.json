@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:53:33Z",
+  "generated_utc": "2026-12-15T23:53:53Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,12 +70,12 @@
     "assigned": 15,
     "passing": 1,
     "failing": 0,
-    "checks": 13,
+    "checks": 10,
     "failed": 0,
-    "schedule_jobs": 2,
-    "schedule_passed": 2,
+    "schedule_jobs": 1,
+    "schedule_passed": 1,
     "schedule_failed": 0,
-    "picked_up": 1,
+    "picked_up": 0,
     "challenges": 0,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
@@ -169,18 +169,18 @@
         {
           "id": "wallet-reader",
           "name": "Read wallets and transactions",
-          "status": "pass",
+          "status": "planned",
           "assigned_to": "memory-5",
-          "checks": 7,
+          "checks": 0,
           "failed": 0,
           "issues": []
         },
         {
           "id": "multichain-wallets",
           "name": "Index known wallets across six EVM chains",
-          "status": "pass",
+          "status": "active",
           "assigned_to": "memory-5",
-          "checks": 6,
+          "checks": 0,
           "failed": 0,
           "issues": []
         }
@@ -635,9 +635,9 @@
         {
           "id": "source-watch",
           "name": "Check every country flood source and its timestamp",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 10,
           "failed": 0,
           "issues": []
         }
@@ -751,10 +751,10 @@
         "floods/source-watch"
       ],
       "load": 19,
-      "jobs_done": 0,
-      "checks": 0,
+      "jobs_done": 1,
+      "checks": 10,
       "failed": 0,
-      "status": "idle"
+      "status": "pass"
     },
     {
       "id": "memory-5",
@@ -783,10 +783,10 @@
         "xiespace/asteroid-watch"
       ],
       "load": 11,
-      "jobs_done": 2,
-      "checks": 13,
+      "jobs_done": 0,
+      "checks": 0,
       "failed": 0,
-      "status": "pass"
+      "status": "idle"
     },
     {
       "id": "manager-0",
@@ -835,30 +835,17 @@
   ],
   "schedule": [
     {
-      "order": 6,
-      "id": "job-xiescan-wallet",
-      "concept": "xiescan",
-      "workload": "wallet-reader",
-      "check": "xiescan",
-      "assigned_to": "memory-5",
-      "checks": 7,
+      "order": 35,
+      "id": "job-flood-sources",
+      "concept": "floods",
+      "workload": "source-watch",
+      "check": "flood_sources",
+      "assigned_to": "camera-4",
+      "checks": 10,
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-xiesea-nft"
-    },
-    {
-      "order": 29,
-      "id": "job-multichain-wallets",
-      "concept": "xiescan",
-      "workload": "multichain-wallets",
-      "check": "multichain_wallets",
-      "assigned_to": "memory-5",
-      "checks": 6,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
-      "next_job": "job-camera-sample"
+      "next_job": null
     }
   ],
   "vote": {
@@ -885,14 +872,14 @@
       {
         "agent": "camera-4",
         "name": "Camera Watch",
-        "job": null,
-        "vote": "abstain"
+        "job": "job-flood-sources",
+        "vote": "yes"
       },
       {
         "agent": "memory-5",
         "name": "Memory Keeper",
-        "job": "job-xiescan-wallet",
-        "vote": "yes"
+        "job": null,
+        "vote": "abstain"
       }
     ],
     "counts": {
