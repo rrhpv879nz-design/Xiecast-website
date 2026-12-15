@@ -180,6 +180,8 @@
     html += popupRow("PM2.5 / PM10", numberText(pm25, 1, " / ") + numberText(pm10, 1, " µg/m³"));
     html += popupRow("Cloud cover", numberText(cloud, 0, "%"));
     html += popupRow("Pressure", numberText(pressure, 0, " hPa"));
+    if (props.camera_network || props.camera_label) html += popupRow("Camera", [props.camera_network, props.camera_label].filter(Boolean).join(" · "));
+    if (props.camera_checked) html += popupRow("Camera check", when(props.camera_checked));
     html += "</div>";
     if (updated) html += "<div class='xie-popup-note'>Updated " + esc(when(updated)) + ".</div>";
     html += "<div class='xie-popup-note'>" + (live.temp != null ? "Live Open-Meteo reading for this point." : "Fetching live temperature, wind, UV and air quality…") + "</div>";
@@ -198,7 +200,10 @@
     if (props.country) html += popupRow("Country", props.country);
     if (props.severity) html += popupRow("Severity", props.severity);
     if (props.source) html += popupRow("Source", props.source);
-    if (props.expires) html += popupRow("Expires", when(props.expires));
+    if (props.expires || props.when) html += popupRow("Expires", when(props.expires || props.when));
+    if (props.peak_m3s != null) html += popupRow("Model peak", numberText(props.peak_m3s, 2, " m³/s"));
+    if (props.p75_m3s != null) html += popupRow("75th percentile", numberText(props.p75_m3s, 2, " m³/s"));
+    if (props.ratio != null) html += popupRow("Ratio to 75th", "×" + numberText(props.ratio, 1, ""));
     html += "</div>";
     if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description)) + "</div>";
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
@@ -711,12 +716,13 @@
         features.push(feature(geometry, {
           kind: "flood", headline: alert.headline || alert.event, event: alert.event, source: alert.source,
           country: alert.country, area: alert.area, description: alert.description, url: alert.url,
-          when: alert.expires, severity: alert.severity
+          expires: alert.expires, when: alert.expires, severity: alert.severity
         }));
       });
       (data.river_watch || []).forEach(function (river) {
         features.push(pointFeature(river.lat, river.lon, {
           kind: "river", headline: "River-flow watch", source: "Copernicus GloFAS via Open-Meteo",
+          peak_m3s: river.peak_m3s, p75_m3s: river.p75_m3s, ratio: river.ratio,
           description: "Model peak " + river.peak_m3s + " m³/s; 75th percentile " + river.p75_m3s + " m³/s; ratio ×" + river.ratio + ". Not a flood warning."
         }));
       });
@@ -775,6 +781,8 @@
           headline: city.name + ", " + city.country,
           name: city.name, country: city.country, temp: city.now.temperature_c,
           condition: city.now.condition, rain60: rain, weather_code: city.now.weather_code, gust_kmh: city.now.gust_kmh, when: city.now.time,
+          camera_network: city.camera && city.camera.network, camera_label: city.camera && city.camera.label,
+          camera_checked: city.camera && city.camera.checked_utc,
           lat: Number(city.lat), lon: Number(city.lon), night_alpha: 0, power_out: false
         }));
         if (rain > 0) counts.rain += 1;
