@@ -90,7 +90,7 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 .xie-popup-grid span { color: #475569; font-size: .76rem; }
 .xie-popup-grid b { color: #0b1220; font-size: .8rem; font-weight: 600; min-width: 0; overflow-wrap: anywhere; text-align: right; }
 .xie-popup-note { color: #475569; font-size: .72rem; margin-top: .4rem; }
-.xie-popup-tabs { display: flex; gap: .3rem; margin: .5rem 0 .4rem; }
+.xie-popup-tabs { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 .4rem; }
 .xie-popup-tab { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0b1220; border-radius: 999px; padding: .28rem .6rem; font-size: .72rem; font-weight: 700; cursor: pointer; }
 .xie-popup-tab.is-on { background: #0b63b6; border-color: #0b63b6; color: #ffffff; }
 .xie-popup-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: .7rem; }
@@ -105,8 +105,8 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 .xie-popup-table th:nth-child(6), .xie-popup-table td:nth-child(6) { width: 21%; }
 .xie-popup-table tr:nth-child(even) td { background: #f8fafc; }
 .xie-popup-camera-head { color: #475569; font-size: .72rem; font-weight: 700; margin-top: .45rem; }
-.xie-popup-camera-grid { display: grid; gap: .35rem; grid-template-columns: 1fr 1fr; margin: .3rem 0 .15rem; }
-.xie-popup-camera-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; color: #0b1220; cursor: zoom-in; font: inherit; overflow: hidden; padding: 0; text-align: left; }
+.xie-popup-camera-grid { display: grid; gap: .35rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: .3rem 0 .15rem; }
+.xie-popup-camera-item { background: #f8fafc; min-width: 0; border: 1px solid #cbd5e1; border-radius: 8px; color: #0b1220; cursor: zoom-in; font: inherit; overflow: hidden; padding: 0; text-align: left; }
 .xie-popup-camera-item img { background: #e2e8f0; display: block; height: 80px; object-fit: cover; width: 100%; }
 .xie-popup-camera-item span { color: #334155; display: block; font-size: .62rem; line-height: 1.2; overflow: hidden; padding: .2rem .25rem; text-overflow: ellipsis; white-space: nowrap; }
 .xie-popup [hidden] { display: none !important; }
@@ -176,7 +176,7 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 <footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather globe</a> · <a href="legal.html">Terms</a></p></footer>
 <script src="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
 <script src="weather-globe-i18n-v3.js" defer></script>
-<script src="weather-globe-v12.js" defer></script>
+<script src="weather-globe-v13.js" defer></script>
 <script src="weather-globe-extra-v5.js" defer></script>
 <script src="weather-chip.js" defer></script>
 <script src="i18n/i18n-v2.js" defer></script>
