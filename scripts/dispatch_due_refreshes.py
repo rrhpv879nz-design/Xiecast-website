@@ -20,12 +20,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
 TARGETS = (
-    ("weather-refresh", "data/weather/city-refresh.json", 600),
-    ("hazards-refresh", "data/hazard-live.json", 600),
-    ("power-refresh", "data/power/outages.json", 600),
-    ("flood-refresh", "data/flood-watch.json", 1200),
-    ("globe-layers", "data/globe/cities.json", 1200),
-    ("camera-refresh", "data/cameras.json", 21600),
+    ("weather-refresh.yml", "data/weather/city-refresh.json", 600),
+    ("hazards-refresh.yml", "data/hazard-live.json", 600),
+    ("power-refresh.yml", "data/power/outages.json", 600),
+    ("flood-refresh.yml", "data/flood-watch.json", 1200),
+    ("globe-layers.yml", "data/globe/cities.json", 1200),
+    ("camera-refresh.yml", "data/cameras.json", 21600),
 )
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
 
