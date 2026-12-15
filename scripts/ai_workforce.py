@@ -600,6 +600,21 @@ def power_europe_checks():
     return checks, issues
 
 
+def multichain_wallets_checks():
+    issues = []
+    checks = 0
+    path, data = _first_data("wallets/*multichain*.json")
+    checks += check(issues, path is not None, "high", "the multichain wallet index is missing")
+    chains = data.get("chains") or []
+    addresses = data.get("addresses") or []
+    checks += check(issues, len(chains) >= 6, "high", "fewer than six chains are indexed")
+    checks += check(issues, len(addresses) >= 100, "high", "fewer than 100 known wallets are indexed")
+    checks += check(issues, all(a.get("address") and a.get("chains") and a.get("source") for a in addresses), "high", "a wallet row has no address, chain list or source")
+    checks += check(issues, "not every wallet" in str(data.get("note", "")).lower() or "not complete" in str(data.get("note", "")).lower(), "high", "the wallet index does not state that it is not every wallet")
+    checks += check(issues, "alch_" not in str(data), "high", "the wallet index contains an API key")
+    return checks, issues
+
+
 def weather_symbols_checks():
     issues = []
     checks = 0
@@ -716,6 +731,7 @@ CHECKS = {
     "weather_towns": weather_towns_checks,
     "power_europe": power_europe_checks,
     "weather_symbols": weather_symbols_checks,
+    "multichain_wallets": multichain_wallets_checks,
     "brain": brain_checks,
     "research": research_checks,
     "pricing": pricing_checks,
