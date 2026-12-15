@@ -51,7 +51,8 @@ html[lang="ja"] body, html[lang="ja"] .xie-3d, html[lang="ja"] .xie-popup { font
 .xie-3d-key { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1rem; margin-top: .65rem; color: var(--muted); font-size: .74rem; }
 .xie-3d-key span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .35rem; border-radius: 50%; background: #ff5a6a; vertical-align: middle; }
 .xie-3d-key span.river::before { background: #5eead4; }
-.xie-3d-key span.power::before { background: #ff4d5e; }
+.xie-3d-key span.power-unplanned::before { background: #ff4d5e; }
+.xie-3d-key span.power-planned::before { background: #ffb24a; }
 .xie-popup-cond-icon { width: 1.35rem; height: 1.35rem; vertical-align: -0.28rem; margin-right: .3rem; border-radius: 50%; }
 .globe-search { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 6; width: min(400px, calc(100% - 130px)); }
 .globe-search input { width: 100%; padding: .5rem .7rem; border-radius: 10px; border: 1px solid rgba(125,211,252,.32); background: rgba(3,12,22,.92); color: #e7f5ff; font-size: .78rem; outline: none; }
@@ -114,9 +115,9 @@ html[lang="ja"] body, html[lang="ja"] .xie-3d, html[lang="ja"] .xie-popup { font
     <p id="globe-status" class="globe-status notranslate" translate="no">Loading the 3D globe…</p>
     <p id="globe-extra-status" class="globe-status notranslate" translate="no"></p>
     <p id="globe-error" class="globe-error" hidden></p>
-    <div class="xie-3d-key" aria-label="Globe layer key"><span data-globe-i18n="key_flood">Flood or rain alert</span><span class="river" data-globe-i18n="key_river">River-flow watch</span><span class="power" data-globe-i18n="key_power">Power outage ring</span><span id="daynight-clock" class="daynight-clock">UTC --:--:--</span></div>
+    <div class="xie-3d-key" aria-label="Globe layer key"><span data-globe-i18n="key_flood">Flood or rain alert</span><span class="river" data-globe-i18n="key_river">River-flow watch</span><span class="power-unplanned" data-globe-i18n="key_power_unplanned">Unplanned power outage</span><span class="power-planned" data-globe-i18n="key_power_planned">Planned power outage</span><span id="daynight-clock" class="daynight-clock">UTC --:--:--</span></div>
   </section>
-  <p class="board-note">Drag to turn the globe; scroll or pinch to zoom; use the search box to fly to a city. The day/night terminator is refreshed every 60 seconds. City lights and power rings are separate toggles. Power rings cover only the UK Power Networks and ESB feeds, not the whole world.</p>
+  <p class="board-note">Drag to turn the globe; scroll or pinch to zoom; use the search box to fly to a city. The day/night terminator is refreshed every 60 seconds. City lights and power rings are separate toggles. Power symbols show only outages with published coordinates: red for unplanned, amber for planned. Click a bolt for the country, network, customers and source. Countries without a public feed are listed on XiePower, not drawn here.</p>
 </section>
 </main>
 <footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather</a> · <a href="legal.html">Terms</a></p></footer>

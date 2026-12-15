@@ -528,8 +528,10 @@
     html += "<strong class='xie-popup-title'>" + esc(title) + "</strong>";
     html += "<div class='xie-popup-grid xie-popup-grid-one'>";
     if (props.type) html += popupRow("Type", props.type === "unplanned" ? "Unplanned" : "Planned");
+    if (props.country) html += popupRow("Country", props.country);
     if (props.customers != null) html += popupRow("Customers", numberText(props.customers, 0, ""));
     if (props.network) html += popupRow("Network", props.network);
+    if (props.source) html += popupRow("Source", props.source);
     if (props.status) html += popupRow("Status", props.status);
     if (props.started) html += popupRow("Started", props.started);
     if (props.restore) html += popupRow("Estimated restore", props.restore);
@@ -567,7 +569,7 @@
   }
 
   function refreshPowerPopup(props) {
-    fetch("data/power/outages.json", { cache: "no-store" }).then(function (response) {
+    fetch("data/power/outages-world.json", { cache: "no-store" }).then(function (response) {
       if (!response.ok) throw new Error("power " + response.status);
       return response.json();
     }).then(function (data) {
@@ -577,7 +579,8 @@
       for (var i = 0; i < rows.length; i += 1) if (rows[i].id === props.id) { found = rows[i]; break; }
       if (!found) return;
       popup.setHTML(powerPopupHtml({
-        id: found.id, network: found.network, type: found.type, customers: found.customers,
+        id: found.id, network: found.network, country: found.country_name || found.country, source: found.source,
+        type: found.type, customers: found.customers,
         location: found.location, source_url: found.source_url, status: found.status,
         started: found.started_local, restore: found.estimated_restore_local, postcodes: found.postcodes,
         headline: (found.location || "Power outage") + " — " + found.network,
@@ -1013,7 +1016,7 @@
     map.addLayer({
       id: "power-symbol", type: "symbol", source: "power",
       layout: {
-        "icon-image": ["case", [">", ["coalesce", ["get", "customers"], 0], 100], "power-bolt-large", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
+        "icon-image": ["case", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
         "icon-size": ["interpolate", ["linear"], ["zoom"], 1, ["*", 0.45, ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]], 5, ["*", 0.65, ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]], 9, ["*", 0.95, ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
@@ -1243,11 +1246,12 @@
   }
 
   function loadPowerOutages() {
-    return getJSON("data/power/outages-europe.json").then(function (data) {
+    return getJSON("data/power/outages-world.json").then(function (data) {
       powerOutages = (data && data.outages) || [];
       var features = powerOutages.filter(function (o) { return o.lat != null && o.lon != null; }).map(function (o) {
         return pointFeature(o.lat, o.lon, {
-          id: o.id, network: o.network, type: o.type, customers: o.customers,
+          id: o.id, network: o.network, country: o.country_name || o.country, source: o.source,
+          type: o.type, customers: o.customers,
           location: o.location, source_url: o.source_url, status: o.status,
           started: o.started_local, restore: o.estimated_restore_local, postcodes: o.postcodes,
           headline: (o.location || "Power outage") + " — " + o.network,
