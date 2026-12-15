@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T10:54:51Z",
+  "generated_utc": "2026-12-15T11:00:37Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -51,7 +51,7 @@
       "runtime": "tested with llama.cpp on this CPU; one model at a time"
     }
   },
-  "schedule_rule": "Run the five worker jobs, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
+  "schedule_rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "autonomy": {
     "current_tier": 2,
     "target_tier": 3,
@@ -64,18 +64,18 @@
     "workers": 5,
     "manager": 1,
     "red_team": 1,
-    "concepts": 6,
+    "concepts": 7,
     "active_concepts": 3,
     "active_workloads": 5,
     "assigned": 5,
     "passing": 5,
     "failing": 0,
-    "checks": 53,
+    "checks": 78,
     "failed": 0,
-    "schedule_jobs": 8,
-    "schedule_passed": 7,
+    "schedule_jobs": 12,
+    "schedule_passed": 11,
     "schedule_failed": 0,
-    "picked_up": 2,
+    "picked_up": 6,
     "challenges": 0,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
@@ -169,9 +169,9 @@
         {
           "id": "wallet-reader",
           "name": "Read wallets and transactions",
-          "status": "planned",
-          "assigned_to": null,
-          "checks": 0,
+          "status": "pass",
+          "assigned_to": "memory-5",
+          "checks": 7,
           "failed": 0,
           "issues": []
         }
@@ -186,9 +186,9 @@
         {
           "id": "nft-reader",
           "name": "Read NFT collections and wallets",
-          "status": "planned",
-          "assigned_to": null,
-          "checks": 0,
+          "status": "pass",
+          "assigned_to": "camera-4",
+          "checks": 6,
           "failed": 0,
           "issues": []
         }
@@ -203,9 +203,9 @@
         {
           "id": "threshold-check",
           "name": "Check real thresholds and camera sources",
-          "status": "planned",
-          "assigned_to": null,
-          "checks": 0,
+          "status": "pass",
+          "assigned_to": "camera-4",
+          "checks": 8,
           "failed": 0,
           "issues": []
         }
@@ -227,6 +227,23 @@
           "issues": []
         }
       ]
+    },
+    {
+      "id": "site",
+      "name": "Site health",
+      "status": "planned",
+      "description": "Page assets, honesty labels and the shared status panels.",
+      "workloads": [
+        {
+          "id": "site-health",
+          "name": "Check pages, assets and status panels",
+          "status": "pass",
+          "assigned_to": "flight-evidence-1",
+          "checks": 4,
+          "failed": 0,
+          "issues": []
+        }
+      ]
     }
   ],
   "agents": [
@@ -243,11 +260,12 @@
       "preferred": "xieflight",
       "tier": 2,
       "assigned": [
-        "xieflight/flight-reader"
+        "xieflight/flight-reader",
+        "site/site-health"
       ],
-      "load": 1,
-      "jobs_done": 1,
-      "checks": 7,
+      "load": 2,
+      "jobs_done": 2,
+      "checks": 11,
       "failed": 0,
       "status": "pass"
     },
@@ -307,11 +325,13 @@
       "tier": 2,
       "assigned": [
         "xiecamera/camera-registry",
-        "xiecamera/camera-sample"
+        "xiecamera/camera-sample",
+        "xiesea/nft-reader",
+        "hazards/threshold-check"
       ],
-      "load": 2,
-      "jobs_done": 2,
-      "checks": 22,
+      "load": 4,
+      "jobs_done": 4,
+      "checks": 36,
       "failed": 0,
       "status": "pass"
     },
@@ -327,11 +347,12 @@
       "preferred": "second-brain",
       "tier": 2,
       "assigned": [
+        "xiescan/wallet-reader",
         "second-brain/memory-keeper"
       ],
-      "load": 1,
-      "jobs_done": 1,
-      "checks": 4,
+      "load": 2,
+      "jobs_done": 2,
+      "checks": 11,
       "failed": 0,
       "status": "pass"
     },
@@ -444,10 +465,62 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-red-team"
+      "next_job": "job-xiescan-wallet"
     },
     {
       "order": 6,
+      "id": "job-xiescan-wallet",
+      "concept": "xiescan",
+      "workload": "wallet-reader",
+      "check": "xiescan",
+      "assigned_to": "memory-5",
+      "checks": 7,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-xiesea-nft"
+    },
+    {
+      "order": 7,
+      "id": "job-xiesea-nft",
+      "concept": "xiesea",
+      "workload": "nft-reader",
+      "check": "xiesea",
+      "assigned_to": "camera-4",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-hazards-threshold"
+    },
+    {
+      "order": 8,
+      "id": "job-hazards-threshold",
+      "concept": "hazards",
+      "workload": "threshold-check",
+      "check": "hazards",
+      "assigned_to": "camera-4",
+      "checks": 8,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-site-health"
+    },
+    {
+      "order": 9,
+      "id": "job-site-health",
+      "concept": "site",
+      "workload": "site-health",
+      "check": "site",
+      "assigned_to": "flight-evidence-1",
+      "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-red-team"
+    },
+    {
+      "order": 10,
       "id": "job-red-team",
       "concept": "xieflight",
       "workload": "red-team",
@@ -460,7 +533,7 @@
       "next_job": "job-camera-sample"
     },
     {
-      "order": 7,
+      "order": 11,
       "id": "job-camera-sample",
       "concept": "xiecamera",
       "workload": "camera-sample",
@@ -473,7 +546,7 @@
       "next_job": "job-alert-writer"
     },
     {
-      "order": 8,
+      "order": 12,
       "id": "job-alert-writer",
       "concept": "xieflight",
       "workload": "alert-writer",

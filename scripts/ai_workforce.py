@@ -164,8 +164,76 @@ def red_team_checks():
     checks += check(issues, bool(verifications.get("note")), "challenge", "the official check has no honesty note")
     return checks, issues
 
+
+def xiescan_checks():
+    issues = []
+    checks = 0
+    page = ROOT / "xiescan.html"
+    app = ROOT / "xiescan-app-v3.js"
+    checks += check(issues, page.exists(), "high", "xiescan.html is missing")
+    checks += check(issues, app.exists(), "high", "xiescan-app-v3.js is missing")
+    text = page.read_text(errors="replace") if page.exists() else ""
+    script = app.read_text(errors="replace") if app.exists() else ""
+    checks += check(issues, "XieScan" in text, "medium", "the XieScan page has no title")
+    checks += check(issues, "honest" in text.lower(), "medium", "the XieScan page has no honesty wording")
+    checks += check(issues, "xiescan-app-v3.js" in text, "high", "the XieScan page does not load its app")
+    checks += check(issues, "blockscout" in script.lower() or "rpc" in script.lower(), "medium", "the XieScan app has no chain reader")
+    checks += check(issues, "guaranteed" not in text.lower(), "medium", "the XieScan page makes a guarantee")
+    return checks, issues
+
+
+def xiesea_checks():
+    issues = []
+    checks = 0
+    page = ROOT / "xiesea.html"
+    app = ROOT / "xiesea-app-v3.js"
+    checks += check(issues, page.exists(), "high", "xiesea.html is missing")
+    checks += check(issues, app.exists(), "high", "xiesea-app-v3.js is missing")
+    text = page.read_text(errors="replace") if page.exists() else ""
+    script = app.read_text(errors="replace") if app.exists() else ""
+    checks += check(issues, "XieSea" in text, "medium", "the XieSea page has no title")
+    checks += check(issues, "xiesea-app-v3.js" in text, "high", "the XieSea page does not load its app")
+    chains = ("ethereum", "base", "optimism", "arbitrum", "polygon", "bsc")
+    checks += check(issues, all(chain in script.lower() for chain in chains), "medium", "the XieSea app does not list all six chains")
+    checks += check(issues, "honest" in text.lower() or "no middleman" in text.lower() or "limits" in text.lower(), "medium", "the XieSea page has no honesty wording")
+    return checks, issues
+
+
+def hazards_checks():
+    issues = []
+    checks = 0
+    page = ROOT / "hazards.html"
+    script_path = ROOT / "hazards.js"
+    checks += check(issues, page.exists(), "high", "hazards.html is missing")
+    checks += check(issues, script_path.exists(), "high", "hazards.js is missing")
+    text = page.read_text(errors="replace") if page.exists() else ""
+    script = script_path.read_text(errors="replace") if script_path.exists() else ""
+    checks += check(issues, "does not issue warnings" in text, "high", "the hazards page does not say it is a relay, not a warning service")
+    checks += check(issues, "data-reason-threshold" in text, "medium", "the hazards page has no threshold reasons")
+    checks += check(issues, "environment.data.gov.uk" in script, "medium", "the hazards app has no official flood feed")
+    checks += check(issues, "earthquake.usgs.gov" in script, "medium", "the hazards app has no official earthquake feed")
+    checks += check(issues, "eonet.gsfc.nasa.gov" in script, "medium", "the hazards app has no official NASA EONET feed")
+    checks += check(issues, "unknown" in text.lower(), "medium", "the hazards page does not explain missing data")
+    return checks, issues
+
+
+def site_checks():
+    issues = []
+    checks = 0
+    page = ROOT / "ai-tests.html"
+    text = page.read_text(errors="replace") if page.exists() else ""
+    checks += check(issues, page.exists(), "high", "ai-tests.html is missing")
+    checks += check(issues, "Automatic refresh health" in text, "medium", "the AI tests page has no refresh health panel")
+    checks += check(issues, "Model run history" in text, "medium", "the AI tests page has no model run history")
+    checks += check(issues, "data/ai-workforce-history.json" in text, "medium", "the AI tests page does not load the model history")
+    return checks, issues
+
 CHECKS = {
     "camera": camera_checks,
+    "xiescan": xiescan_checks,
+    "xiesea": xiesea_checks,
+    "hazards": hazards_checks,
+    "site": site_checks,
     "flight_reader": flight_reader_checks,
     "flight_consistency": flight_consistency_checks,
     "flight_timeline": flight_timeline_checks,
@@ -236,7 +304,7 @@ def pick_agent(workforce, skill, load_by_agent):
         if agent.get("role") != "worker" and skill != "red_team":
             continue
         skills = set(agent.get("skills", []))
-        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills):
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "site") and "site" in skills):
             candidates.append(agent)
     if not candidates:
         return None

@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T10:54:51Z
+Generated: 2026-12-15T11:00:38Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -39,6 +39,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieSea** (planned): no active workload yet.
 - **Hazards** (planned): no active workload yet.
 - **Second brain** (active): memory-keeper → memory-5.
+- **Site health** (planned): no active workload yet.
 
 ## Schedule
 - 1. `job-flight-reader` → xieflight/flight-reader (flight_reader).
@@ -46,9 +47,13 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 3. `job-flight-timeline` → xieflight/flight-timeline (flight_timeline).
 - 4. `job-camera-registry` → xiecamera/camera-registry (camera).
 - 5. `job-memory-keeper` → second-brain/memory-keeper (memory).
-- 6. `job-red-team` → xieflight/red-team (red_team).
-- 7. `job-camera-sample` → xiecamera/camera-sample (camera).
-- 8. `job-alert-writer` → xieflight/alert-writer (none).
+- 6. `job-xiescan-wallet` → xiescan/wallet-reader (xiescan).
+- 7. `job-xiesea-nft` → xiesea/nft-reader (xiesea).
+- 8. `job-hazards-threshold` → hazards/threshold-check (hazards).
+- 9. `job-site-health` → site/site-health (site).
+- 10. `job-red-team` → xieflight/red-team (red_team).
+- 11. `job-camera-sample` → xiecamera/camera-sample (camera).
+- 12. `job-alert-writer` → xieflight/alert-writer (none).
 
 The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.
 

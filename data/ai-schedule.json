@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-15T08:45:00Z",
-  "rule": "Run the five worker jobs, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
+  "updated_utc": "2026-12-15T10:56:28Z",
+  "rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "jobs": [
     {
       "order": 1,
@@ -44,6 +44,38 @@
     },
     {
       "order": 6,
+      "id": "job-xiescan-wallet",
+      "concept": "xiescan",
+      "workload": "wallet-reader",
+      "check": "xiescan",
+      "status": "pending"
+    },
+    {
+      "order": 7,
+      "id": "job-xiesea-nft",
+      "concept": "xiesea",
+      "workload": "nft-reader",
+      "check": "xiesea",
+      "status": "pending"
+    },
+    {
+      "order": 8,
+      "id": "job-hazards-threshold",
+      "concept": "hazards",
+      "workload": "threshold-check",
+      "check": "hazards",
+      "status": "pending"
+    },
+    {
+      "order": 9,
+      "id": "job-site-health",
+      "concept": "site",
+      "workload": "site-health",
+      "check": "site",
+      "status": "pending"
+    },
+    {
+      "order": 10,
       "id": "job-red-team",
       "concept": "xieflight",
       "workload": "red-team",
@@ -51,7 +83,7 @@
       "status": "pending"
     },
     {
-      "order": 7,
+      "order": 11,
       "id": "job-camera-sample",
       "concept": "xiecamera",
       "workload": "camera-sample",
@@ -59,7 +91,7 @@
       "status": "pending"
     },
     {
-      "order": 8,
+      "order": 12,
       "id": "job-alert-writer",
       "concept": "xieflight",
       "workload": "alert-writer",
