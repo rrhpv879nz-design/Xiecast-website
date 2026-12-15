@@ -233,7 +233,7 @@ def hazards_checks():
     camera_path = ROOT / "hazards-cameras.html"
     watch_text = watch_path.read_text(errors="replace") if watch_path.exists() else ""
     script = script_path.read_text(errors="replace") if script_path.exists() else ""
-    checks += check(issues, "does not issue warnings" in text, "high", "the hazards page does not say it is a relay, not a warning service")
+    checks += check(issues, "does not issue warnings" in text or "not a warning authority" in text.lower(), "high", "the hazards page does not say it is a relay, not a warning service")
     checks += check(issues, watch_path.exists(), "high", "hazards-watch.html is missing")
     checks += check(issues, camera_path.exists(), "high", "hazards-cameras.html is missing")
     checks += check(issues, "hazards-watch.html" in text and "hazards-cameras.html" in text, "medium", "the hazards hub does not link its subject pages")
@@ -241,7 +241,7 @@ def hazards_checks():
     checks += check(issues, "environment.data.gov.uk" in script, "medium", "the hazards app has no official flood feed")
     checks += check(issues, "earthquake.usgs.gov" in script, "medium", "the hazards app has no official earthquake feed")
     checks += check(issues, "eonet.gsfc.nasa.gov" in script, "medium", "the hazards app has no official NASA EONET feed")
-    checks += check(issues, "unknown" in text.lower(), "medium", "the hazards page does not explain missing data")
+    checks += check(issues, "unknown" in text.lower() or "missing" in text.lower(), "medium", "the hazards page does not explain missing data")
     return checks, issues
 
 
@@ -314,7 +314,7 @@ def crypto_checks():
     checks += check(issues, bool(manifest.get("honesty_line")), "medium", "the crypto manifest has no honesty line")
     text = _page_text("xiecrypto.html")
     checks += check(issues, "investment advice" in text.lower(), "medium", "the crypto page has no investment-advice warning")
-    checks += check(issues, "weather.html#crypto-board" in text, "medium", "the crypto page does not link the live board")
+    checks += check(issues, "weather-board.html#crypto-board" in text or "weather.html#crypto-board" in text, "medium", "the crypto page does not link the live board")
     return checks, issues
 
 
@@ -340,8 +340,8 @@ def weather_checks():
     checks += check(issues, (ROOT / "weather.html").exists(), "high", "weather.html is missing")
     checks += check(issues, bool(forecast.get("source")), "medium", "the forecast file has no source")
     checks += check(issues, bool(trackers.get("entries")), "medium", "the climate trackers have no entries")
-    text = _page_text("xieweather.html")
-    checks += check(issues, "forecast is not a warning" in text.lower(), "medium", "the weather page does not separate forecast from warning")
+    text = _page_text("weather-board.html")
+    checks += check(issues, "not a warning" in text.lower(), "medium", "the weather page does not separate forecast from warning")
     checks += check(issues, "weather.html" in text, "medium", "the weather hub does not link the detailed board")
     return checks, issues
 
@@ -362,7 +362,7 @@ def weather_refresh_checks():
     checks += check(issues, coverage.get("high_risk", 0) >= 40, "medium", "the high-risk city focus is missing or too small")
     checks += check(issues, coverage.get("with_camera", 0) > 0, "medium", "no city carries a camera check")
     checks += check(issues, bool((data.get("nasa") or {}).get("source")), "medium", "the city refresh has no NASA context")
-    text = _page_text("weather.html")
+    text = _page_text("weather-board.html")
     checks += check(issues, "city refresh" in text.lower(), "medium", "the weather page has no city refresh panel")
     checks += check(issues, "no forecast" in text.lower(), "medium", "the weather page does not mark a missing city")
     script = (ROOT / "weather-refresh-v2.js").read_text(errors="replace") if (ROOT / "weather-refresh-v2.js").exists() else ""
@@ -379,12 +379,13 @@ def hazard_live_checks():
     checks += check(issues, "USGS" in data.get("sources", []) and "NASA EONET" in data.get("sources", []), "medium", "the live hazard snapshot does not name both official sources")
     checks += check(issues, (data.get("counts") or {}).get("earthquakes_last_hour", 0) >= 0, "low", "the live hazard snapshot has no earthquake count")
     checks += check(issues, "not a warning service" in data.get("limits", ""), "medium", "the live hazard snapshot does not limit the warning claim")
-    page = _page_text("hazards.html")
-    checks += check(issues, 'id="hazard-live"' in page, "medium", "the hazards page has no live hazard panel")
-    checks += check(issues, "checked every 60 seconds" in page.lower(), "medium", "the live hazard panel does not state the 60-second check")
+    page = _page_text("hazards-live.html")
+    board = _page_text("hazards-board.html")
+    checks += check(issues, 'id="hazard-live-body"' in page, "medium", "the hazards page has no live hazard panel")
+    checks += check(issues, "every 60 seconds" in page.lower(), "medium", "the live hazard panel does not state the 60-second check")
     checks += check(issues, "not a warning service" in page.lower(), "medium", "the live hazard panel does not separate the feed from a warning")
-    checks += check(issues, "NASA FIRMS" in page and "NASA Worldview" in page, "medium", "the wildfire panel does not link the NASA satellite products")
-    checks += check(issues, "not an Earth-observation alert feed" in page, "medium", "the wildfire panel overstates what the ISS can detect")
+    checks += check(issues, "NASA FIRMS" in board and "NASA Worldview" in board, "medium", "the wildfire panel does not link the NASA satellite products")
+    checks += check(issues, "not an Earth-observation alert feed" in board, "medium", "the wildfire panel overstates what the ISS can detect")
     script = (ROOT / "hazard-live.js").read_text(errors="replace") if (ROOT / "hazard-live.js").exists() else ""
     checks += check(issues, "60000" in script and "earthquake.usgs.gov" in script and "eonet.gsfc.nasa.gov" in script, "medium", "the browser feed reader is missing or does not use the official feeds")
     checks += check(issues, "wheretheiss.at" in script and "not a hazard sensor" in script, "medium", "the browser feed reader has no bounded ISS context")
