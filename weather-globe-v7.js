@@ -208,7 +208,7 @@
 
   function showPopup(html, lngLat) {
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: 10, maxWidth: "340px" })
+    popup = new maplibregl.Popup({ closeButton: true, offset: 10, anchor: "bottom", maxWidth: "340px" })
       .setLngLat(lngLat)
       .setHTML(html)
       .addTo(map);
