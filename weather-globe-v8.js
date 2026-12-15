@@ -352,23 +352,32 @@
   }
 
   function addMapIcons() {
-    addMapIcon("flood-square", 48, function (ctx) {
-      ctx.fillStyle = "#0b63b6";
-      roundedRect(ctx, 2, 2, 44, 44, 9);
-      ctx.fill();
-      ctx.strokeStyle = "#bae6fd";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
-      ctx.lineCap = "round";
-      [18, 27, 36].forEach(function (y) {
-        ctx.beginPath();
-        ctx.moveTo(8, y);
-        ctx.quadraticCurveTo(14, y - 6, 20, y);
-        ctx.quadraticCurveTo(26, y + 6, 32, y);
-        ctx.quadraticCurveTo(38, y - 6, 44, y);
+    var floodStyles = {
+      extreme: { fill: "#7f1d1d", border: "#fecaca", wave: "#fee2e2" },
+      severe: { fill: "#c2410c", border: "#fed7aa", wave: "#fff7ed" },
+      moderate: { fill: "#a16207", border: "#fef08a", wave: "#fffbeb" },
+      minor: { fill: "#0b63b6", border: "#bae6fd", wave: "#ffffff" }
+    };
+    Object.keys(floodStyles).forEach(function (level) {
+      var style = floodStyles[level];
+      addMapIcon("flood-" + level, 48, function (ctx) {
+        ctx.fillStyle = style.fill;
+        roundedRect(ctx, 2, 2, 44, 44, 9);
+        ctx.fill();
+        ctx.strokeStyle = style.border;
+        ctx.lineWidth = 3;
         ctx.stroke();
+        ctx.strokeStyle = style.wave;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        [18, 27, 36].forEach(function (y) {
+          ctx.beginPath();
+          ctx.moveTo(8, y);
+          ctx.quadraticCurveTo(14, y - 6, 20, y);
+          ctx.quadraticCurveTo(26, y + 6, 32, y);
+          ctx.quadraticCurveTo(38, y - 6, 44, y);
+          ctx.stroke();
+        });
       });
     });
     addMapIcon("rain-cloud", 48, function (ctx) {
@@ -395,15 +404,22 @@
         ctx.stroke();
       });
     });
-    ["unplanned", "planned"].forEach(function (type) {
+    ["unplanned", "planned", "large"].forEach(function (type) {
       addMapIcon("power-bolt-" + type, 48, function (ctx) {
-        ctx.fillStyle = type === "unplanned" ? "#dc2626" : "#d97706";
+        ctx.fillStyle = type === "unplanned" ? "#dc2626" : type === "planned" ? "#d97706" : "#7f1d1d";
         ctx.beginPath();
-        ctx.arc(24, 24, 21, 0, Math.PI * 2);
+        ctx.arc(24, 24, type === "large" ? 23 : 21, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = "#fff7ed";
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = type === "large" ? "#fecaca" : "#fff7ed";
+        ctx.lineWidth = type === "large" ? 4 : 3;
         ctx.stroke();
+        if (type === "large") {
+          ctx.strokeStyle = "rgba(255,255,255,.55)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(24, 24, 18, 0, Math.PI * 2);
+          ctx.stroke();
+        }
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.moveTo(27, 8);
@@ -468,8 +484,8 @@
     map.addLayer({
       id: "power-symbol", type: "symbol", source: "power",
       layout: {
-        "icon-image": ["case", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95],
+        "icon-image": ["case", [">", ["coalesce", ["get", "customers"], 0], 500], "power-bolt-large", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
+        "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95], ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -486,19 +502,19 @@
     map.addLayer({
       id: "flood-fill", type: "fill", source: "flood",
       filter: ["==", "$type", "Polygon"],
-      paint: { "fill-color": "#ff3b4d", "fill-opacity": 0.20 }
+      paint: { "fill-color": ["match", ["get", "severity"], "Extreme", "#ef4444", "Severe", "#fb923c", "Moderate", "#facc15", "Minor", "#38bdf8", "#38bdf8"], "fill-opacity": 0.20 }
     });
     map.addLayer({
       id: "flood-line", type: "line", source: "flood",
       filter: ["==", "$type", "Polygon"],
-      paint: { "line-color": "#38bdf8", "line-width": 1.8, "line-opacity": 0.95 }
+      paint: { "line-color": ["match", ["get", "severity"], "Extreme", "#fecaca", "Severe", "#fed7aa", "Moderate", "#fef08a", "Minor", "#bae6fd", "#bae6fd"], "line-width": 1.8, "line-opacity": 0.95 }
     });
     map.addLayer({
       id: "flood-symbol", type: "symbol", source: "flood",
       filter: ["==", "kind", "flood"],
       layout: {
-        "icon-image": "flood-square",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95],
+        "icon-image": ["match", ["get", "severity"], "Extreme", "flood-extreme", "Severe", "flood-severe", "Moderate", "flood-moderate", "flood-minor"],
+        "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95], ["match", ["get", "severity"], "Extreme", 1.25, "Severe", 1.12, "Moderate", 1.0, 0.9]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
