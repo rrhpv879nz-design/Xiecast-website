@@ -86,6 +86,16 @@
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(v)); } catch (e) {}
   }
 
+  function clockText() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function paintClock() {
+    var nodes = document.querySelectorAll(".wc-clock");
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = clockText();
+  }
+
   function paint(v) {
     var header = document.querySelector(".site-header");
     if (!header || header.querySelector(".wc")) return;
@@ -98,9 +108,11 @@
     a.innerHTML =
       icon(v.code, v.day) +
       (v.temp == null ? "" : '<span class="wc-temp">' + v.temp + "°</span>") +
-      '<span class="wc-meta"><span class="wc-place"></span><span class="wc-sky"></span></span>';
+      '<span class="wc-meta"><span class="wc-place"></span><span class="wc-sky"></span></span>' +
+      '<span class="wc-clock" aria-label="Local time"></span>';
     a.querySelector(".wc-place").textContent = v.place;
     a.querySelector(".wc-sky").textContent = v.sky;
+    a.querySelector(".wc-clock").textContent = clockText();
     header.appendChild(a);
   }
 
@@ -129,6 +141,7 @@
   }
 
   function start() {
+    setInterval(paintClock, 1000);
     var cached = readCache();
     if (cached) { paint(cached); return; }
     fetchWeather().then(function (v) {
