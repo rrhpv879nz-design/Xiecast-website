@@ -468,7 +468,6 @@
         if (!hit.length) { $("detail").classList.remove("open"); selectedHex = null; if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], ""]); }
       });
       loadData().then(function () {
-        updateStats(null);
         $("loading").classList.add("hidden");
         setTimeout(function () { map.resize(); }, 100);
       }).catch(function (err) {
@@ -481,7 +480,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         airportData = (d.airports || []).filter(function (a) { return a.country === "United Kingdom" || a.country === "Ireland"; });
-        if (map && map.isStyleLoaded()) { addAirports(); updateStats(null); }
+        if (map && map.isStyleLoaded()) { addAirports(); }
       })
       .catch(function () {});
 
