@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Read official airport departure pages and record status changes.
 
-Adapters cover Heathrow, Gatwick, Luton, Dublin, Southampton and Aberdeen. Every run stores the current board and appends only status
+Adapters cover Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen,
+Manchester, Stansted and East Midlands. Every run stores the current board and appends only status
 changes to a history file, so announcement times can be measured later.
 """
 from datetime import datetime, timedelta, timezone
@@ -23,7 +24,7 @@ AIRLINE_ICAO = {
     "AA": "AAL", "AC": "ACA", "AF": "AFR", "AI": "AIC", "AS": "ASA", "AY": "FIN",
     "BA": "BAW", "BY": "TOM", "DL": "DAL", "EI": "EIN", "FR": "RYR", "IB": "IBE",
     "KL": "KLM", "LH": "DLH", "LO": "LOT", "LS": "EXS", "MH": "MAS", "PC": "PGT",
-    "QR": "QTR", "SK": "SAS", "SQ": "SIA", "SV": "SVA", "TK": "THY", "U2": "EZY",
+    "QR": "QTR", "RK": "RYR", "SK": "SAS", "SQ": "SIA", "SV": "SVA", "TK": "THY", "U2": "EZY",
     "UA": "UAL", "VS": "VIR", "W6": "WZZ", "W9": "WZZ",
 }
 NOTE = (
@@ -57,6 +58,17 @@ def fetch_text(url):
         if response.headers.get("Content-Encoding") == "gzip":
             body = gzip.decompress(body)
         return body.decode("utf-8", "replace")
+
+
+def post_json(url, payload):
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={**HEADERS, "Content-Type": "application/json", "Accept": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=35) as response:
+        return json.load(response)
 
 
 def parse_clock(value):
@@ -261,6 +273,82 @@ def parse_dublin():
     return records
 
 
+MAG_QUERY = """
+query($airportCode: String!, $startDate: AWSDateTime, $endDate: AWSDateTime, $size: Int, $from: Int) {
+  allDeparturesWithinMonth(tenant: $airportCode, startDate: $startDate, endDate: $endDate, size: $size, from: $from) {
+    scheduledDepartureDateTime
+    estimatedDepartureDateTime
+    actualDepartureDateTime
+    arrivalAirport { name cityName countryName code }
+    departureAirport { name cityName countryName code }
+    flightNumber
+    airline { name code }
+    departureGate { name number action }
+    departureTerminal
+    status
+  }
+}
+"""
+
+
+def parse_mag(code, name):
+    url = "https://d3ebfrkw2baepa.cloudfront.net"
+    date = datetime.now(LONDON).date()
+    payload = {
+        "query": MAG_QUERY,
+        "variables": {
+            "airportCode": code,
+            "startDate": f"{date.isoformat()}T00:00:00Z",
+            "endDate": f"{(date + timedelta(days=1)).isoformat()}T00:00:00Z",
+            "size": 1000,
+            "from": 0,
+        },
+    }
+    rows = (post_json(url, payload).get("data") or {}).get("allDeparturesWithinMonth") or []
+    records = []
+    for item in rows:
+        scheduled = parse_local(item.get("scheduledDepartureDateTime"))
+        estimated = parse_local(item.get("estimatedDepartureDateTime"))
+        actual = parse_local(item.get("actualDepartureDateTime"))
+        if scheduled:
+            scheduled = scheduled.astimezone(LONDON)
+        if estimated:
+            estimated = estimated.astimezone(LONDON)
+        if actual:
+            actual = actual.astimezone(LONDON)
+        status = (item.get("status") or "").strip()
+        status_class = classify(status)
+        if actual:
+            status_class = "departed"
+        elif status_class not in ("cancelled", "delayed") and estimated and scheduled and (estimated - scheduled).total_seconds() >= 600:
+            status_class = "delayed"
+        shown = actual or estimated
+        delay = int(round((shown - scheduled).total_seconds() / 60)) if status_class == "delayed" and shown and scheduled else None
+        destination = item.get("arrivalAirport") or {}
+        records.append({
+            "airport": code,
+            "airport_name": name,
+            "direction": "D",
+            "flight_id": item.get("flightNumber"),
+            "icao": guess_callsign(item.get("flightNumber")),
+            "airline": (item.get("airline") or {}).get("name"),
+            "destination": destination.get("code") or destination.get("cityName"),
+            "destination_name": destination.get("name") or destination.get("cityName"),
+            "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S") if scheduled else None,
+            "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if scheduled else None,
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": status,
+            "status_time_local": shown.strftime("%H:%M") if shown and status_class in ("delayed", "departed") else None,
+            "delay_minutes": delay,
+            "terminal": item.get("departureTerminal"),
+            "gate": (item.get("departureGate") or {}).get("number"),
+            "source_url": url,
+        })
+    return records
+
+
 def parse_umbraco(base, code, name):
     url = base.rstrip("/") + "/Umbraco/api/FlightsApi/RetrieveFlights"
     payload = json.loads(fetch_text(url))
@@ -373,6 +461,9 @@ def main():
         ("LHR", parse_heathrow), ("LGW", parse_gatwick), ("LTN", parse_luton), ("DUB", parse_dublin),
         ("SOU", lambda: parse_umbraco("https://www.southamptonairport.com", "SOU", "Southampton")),
         ("ABZ", lambda: parse_umbraco("https://www.aberdeenairport.com", "ABZ", "Aberdeen")),
+        ("MAN", lambda: parse_mag("MAN", "Manchester")),
+        ("STN", lambda: parse_mag("STN", "Stansted")),
+        ("EMA", lambda: parse_mag("EMA", "East Midlands")),
     ):
         try:
             records.extend(reader())

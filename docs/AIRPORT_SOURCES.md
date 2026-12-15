@@ -17,15 +17,18 @@ There is no single free official feed for every UK and Ireland airport. Each air
 | Dublin | DUB | `dublinairport.com/api/flight-listing/departures?date=...&limit=100` | JSON |
 | Southampton | SOU | `southamptonairport.com/Umbraco/api/FlightsApi/RetrieveFlights` | JSON |
 | Aberdeen | ABZ | `aberdeenairport.com/Umbraco/api/FlightsApi/RetrieveFlights` | JSON |
+| Manchester | MAN | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |
+| Stansted | STN | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |
+| East Midlands | EMA | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |
 
-These six write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+These nine write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+
+The Manchester, Stansted and East Midlands public pages use `/departures/`, not `/flights/departures/`. The earlier 404s came from guessing the wrong path. The boards are fed by the MAG GraphQL endpoint above; it accepts a plain POST with no API key from this host.
 
 ## Next candidates
 
 | Airport | Code | Status |
 |---|---|---|
-| Manchester | MAN | Tested `/flights/departures` returns 404; find the current route. |
-| Stansted | STN | Tested `/flights/departures` returns 404; find the current route. |
 | Edinburgh | EDI | Cloudflare challenge (403) from this host. |
 | Newcastle | NCL | Cloudflare challenge (403) from this host. |
 | Glasgow | GLA | Cloudflare challenge (403) from this host. |
