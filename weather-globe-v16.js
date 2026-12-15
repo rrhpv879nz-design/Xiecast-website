@@ -1254,6 +1254,11 @@
   map.on("load", closeAttribution);
   map.on("idle", closeAttribution);
   window.addEventListener("resize", closeAttribution);
+  if (window.MutationObserver) {
+    new MutationObserver(closeAttribution).observe(document.getElementById("xie-globe") || document.body, {
+      attributes: true, attributeFilter: ["class"], subtree: true
+    });
+  }
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
 
   map.on("load", function () {
