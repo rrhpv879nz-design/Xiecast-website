@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:53:53Z",
+  "generated_utc": "2026-12-15T23:57:36Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -64,17 +64,17 @@
     "workers": 5,
     "manager": 1,
     "red_team": 1,
-    "concepts": 23,
-    "active_concepts": 8,
-    "active_workloads": 1,
-    "assigned": 15,
+    "concepts": 24,
+    "active_concepts": 9,
+    "active_workloads": 2,
+    "assigned": 17,
     "passing": 1,
-    "failing": 0,
-    "checks": 10,
-    "failed": 0,
-    "schedule_jobs": 1,
+    "failing": 1,
+    "checks": 9,
+    "failed": 1,
+    "schedule_jobs": 2,
     "schedule_passed": 1,
-    "schedule_failed": 0,
+    "schedule_failed": 1,
     "picked_up": 0,
     "challenges": 0,
     "ai_manager": "rules_only",
@@ -635,9 +635,40 @@
         {
           "id": "source-watch",
           "name": "Check every country flood source and its timestamp",
+          "status": "active",
+          "assigned_to": "camera-4",
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "xiepower",
+      "name": "XiePower",
+      "status": "active",
+      "description": "Worldwide power outage records, country by country, with honest coverage.",
+      "workloads": [
+        {
+          "id": "world-outages",
+          "name": "Build separate country blocks for worldwide power outages",
+          "status": "fail",
+          "assigned_to": "camera-4",
+          "checks": 5,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "the world outage file has no honest coverage note"
+            }
+          ]
+        },
+        {
+          "id": "globe-power-layer",
+          "name": "Add power outage symbols and locations to the 3D globe",
           "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 10,
+          "checks": 4,
           "failed": 0,
           "issues": []
         }
@@ -748,13 +779,15 @@
         "xiecamera-alerts/smoke-watch",
         "xiecamera-alerts/smoke-live",
         "xiespace/space-data",
-        "floods/source-watch"
+        "floods/source-watch",
+        "xiepower/world-outages",
+        "xiepower/globe-power-layer"
       ],
-      "load": 19,
-      "jobs_done": 1,
-      "checks": 10,
-      "failed": 0,
-      "status": "pass"
+      "load": 21,
+      "jobs_done": 2,
+      "checks": 9,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "memory-5",
@@ -835,17 +868,35 @@
   ],
   "schedule": [
     {
-      "order": 35,
-      "id": "job-flood-sources",
-      "concept": "floods",
-      "workload": "source-watch",
-      "check": "flood_sources",
+      "order": 30,
+      "id": "job-world-power-outages",
+      "concept": "xiepower",
+      "workload": "world-outages",
+      "check": "power_world",
       "assigned_to": "camera-4",
-      "checks": 10,
+      "checks": 5,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "the world outage file has no honest coverage note"
+        }
+      ],
+      "status": "fail",
+      "next_job": "job-red-team"
+    },
+    {
+      "order": 31,
+      "id": "job-globe-power-layer",
+      "concept": "xiepower",
+      "workload": "globe-power-layer",
+      "check": "power_globe",
+      "assigned_to": "camera-4",
+      "checks": 4,
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": null
+      "next_job": "job-alert-writer"
     }
   ],
   "vote": {
@@ -872,8 +923,8 @@
       {
         "agent": "camera-4",
         "name": "Camera Watch",
-        "job": "job-flood-sources",
-        "vote": "yes"
+        "job": "job-world-power-outages",
+        "vote": "no"
       },
       {
         "agent": "memory-5",
@@ -883,11 +934,11 @@
       }
     ],
     "counts": {
-      "yes": 1,
-      "no": 0,
+      "yes": 0,
+      "no": 1,
       "abstain": 4
     },
-    "result": "1-0-4",
+    "result": "0-1-4",
     "rule": "blocked",
     "official_board_pass": false,
     "red_team": "missing",
