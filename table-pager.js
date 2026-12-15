@@ -68,12 +68,10 @@
   }
 
   function scan() {
-    document.querySelectorAll("table").forEach(enhance);
+    document.querySelectorAll("table[data-paginate]").forEach(enhance);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
   else scan();
-  var bodyObserver = new MutationObserver(function () { scan(); });
-  bodyObserver.observe(document.documentElement, { childList: true, subtree: true });
   window.XIE_TABLE_PAGER = { scan: scan };
 })();
