@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T12:44:30Z",
+  "generated_utc": "2026-12-15T12:49:38Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 6,
     "active_workloads": 10,
     "assigned": 10,
-    "passing": 9,
-    "failing": 1,
+    "passing": 7,
+    "failing": 3,
     "checks": 240,
-    "failed": 1,
+    "failed": 3,
     "schedule_jobs": 34,
-    "schedule_passed": 30,
-    "schedule_failed": 1,
+    "schedule_passed": 28,
+    "schedule_failed": 3,
     "picked_up": 22,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -208,16 +208,11 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the live hazard snapshot is older than 15 minutes"
-            }
-          ]
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "threshold-check",
@@ -316,11 +311,16 @@
         {
           "id": "weather-refresh",
           "name": "Refresh the named city forecasts",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 13,
-          "failed": 0,
-          "issues": []
+          "checks": 12,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the city weather refresh is older than 20 minutes"
+            }
+          ]
         },
         {
           "id": "weather-board",
@@ -495,11 +495,16 @@
         {
           "id": "camera-snapshot",
           "name": "Take alert-review camera snapshots",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 9,
-          "failed": 0,
-          "issues": []
+          "checks": 8,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the alert camera snapshot is older than 20 minutes"
+            }
+          ]
         },
         {
           "id": "camera-alert-plan",
@@ -513,11 +518,16 @@
         {
           "id": "smoke-watch",
           "name": "Screen a fixed camera sample for possible smoke",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 14,
-          "failed": 0,
-          "issues": []
+          "checks": 13,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the smoke screening is older than 20 minutes"
+            }
+          ]
         },
         {
           "id": "smoke-live",
@@ -678,7 +688,7 @@
       "load": 15,
       "jobs_done": 14,
       "checks": 141,
-      "failed": 1,
+      "failed": 3,
       "status": "fail"
     },
     {
@@ -865,15 +875,10 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the live hazard snapshot is older than 15 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-mobile-alert-relay"
     },
     {
@@ -974,10 +979,15 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 13,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 12,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the city weather refresh is older than 20 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-weather-alerts"
     },
     {
@@ -1117,10 +1127,15 @@
       "workload": "camera-snapshot",
       "check": "camera_alert_snapshot",
       "assigned_to": "camera-4",
-      "checks": 9,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 8,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the alert camera snapshot is older than 20 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-flight-alert-rules"
     },
     {
@@ -1187,10 +1202,15 @@
       "workload": "smoke-watch",
       "check": "smoke_watch",
       "assigned_to": "camera-4",
-      "checks": 14,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 13,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the smoke screening is older than 20 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-smoke-live"
     },
     {
