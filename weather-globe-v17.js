@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var STYLE = "https://tiles.openfreemap.org/styles/fiord";
+  var STYLE = "globe-style.json";
   var EMPTY = { type: "FeatureCollection", features: [] };
   var map;
   var container = document.getElementById("xie-globe");
