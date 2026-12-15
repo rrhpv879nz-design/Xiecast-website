@@ -1,40 +1,38 @@
 {
   "name": "smoke-mobilenet-v3-small",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "not validated",
   "trained": true,
-  "training_frames": 2700,
+  "training_frames": 2760,
   "validation": {
-    "labelled_frames": 300,
     "threshold": 0.5,
-    "smoke_recall": 0.8,
+    "smoke_recall": 0.94,
     "neutral_false_positive_rate": 0.03,
-    "fire_false_positive_rate": 0.03,
-    "precision": 0.93
+    "fire_false_positive_rate": 0.04,
+    "precision": 0.931
   },
   "dataset": "DeepQuestAI Fire-Smoke-Dataset (fire, smoke, neutral)",
-  "decision": "Camera test: 103 clear frames, 0 smoke frames, false-positive rate 0.233, recall not measured. The camera gate did not pass, so no score is published.",
-  "updated_utc": "2026-12-15T13:04:03Z",
+  "decision": "Dataset test: recall 0.94, neutral FPR 0.03. Held-out camera FPR: 0.0. No smoke camera frames, so camera recall is not measured. No score is published.",
+  "updated_utc": "2026-12-15T13:29:51Z",
   "limits": "Trained and measured on a public fire/smoke/neutral image dataset, not on these highway cameras. The score is a screening cue, not a fire confirmation, and the camera and official gates still apply.",
   "dataset_note": "The dataset licence is not stated by its publisher. Retrain on licensed, geolocated frames before production use.",
   "dataset_validation": {
-    "labelled_frames": 300,
     "threshold": 0.5,
-    "smoke_recall": 0.8,
+    "smoke_recall": 0.94,
     "neutral_false_positive_rate": 0.03,
-    "fire_false_positive_rate": 0.03,
-    "precision": 0.93
+    "fire_false_positive_rate": 0.04,
+    "precision": 0.931
   },
   "camera_validation": {
-    "labelled_frames": 103,
-    "clear_frames": 103,
+    "labelled_frames": 43,
+    "clear_frames": 43,
     "smoke_frames": 0,
     "threshold": 0.5,
-    "false_positive_rate": 0.233,
+    "false_positive_rate": 0.0,
     "recall": null,
-    "unavailable": 17,
-    "reviewed_utc": "2026-12-15T12:55:00Z",
-    "method": "visual review of a 120-camera TfL contact sheet; unavailable placeholders excluded",
-    "note": "Camera gate not passed. No score is published."
+    "train_frames": 60,
+    "held_out_frames": 43,
+    "method": "60 reviewed clear TfL frames for hard-negative fine-tuning; 43 disjoint held-out frames for testing",
+    "note": "Held-out camera FPR measured; no smoke camera frames, so recall is not measured."
   }
 }
