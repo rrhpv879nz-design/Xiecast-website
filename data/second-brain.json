@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 15,
-    "lessons": 23,
+    "lessons": 24,
     "notes": 48,
     "pages": 54,
     "sources": 12,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 685 board rows, 396 airborne contacts and 54 aircraft on the ground.",
+      "statement": "The airport view has 673 board rows, 386 airborne contacts and 65 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 396 contacts and 228 with an arrival estimate.",
+      "statement": "The airborne list has 386 contacts and 221 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 564 future departures, 0 high risk and 70 medium risk.",
+      "statement": "The later-day forecast has 554 future departures, 0 high risk and 73 medium risk.",
       "topic": "Data"
     },
     {
@@ -174,7 +174,7 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 22 concepts; 6 of 10 active workloads pass. The schedule has 34 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 22 concepts; 5 of 10 active workloads pass. The schedule has 34 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1337 of 1340 checks with 3 open issues.",
+      "statement": "The last AI test run passed 1336 of 1340 checks with 4 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T14:15:50Z",
+  "generated_utc": "2026-12-15T14:21:11Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -425,12 +425,24 @@
   ],
   "lessons": [
     {
+      "area": "cameras",
+      "first_seen": "2026-12-15T14:21:10Z",
+      "id": "lesson:consistency:425a5fa8a8",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T14:21:10Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "camera observations are older than six hours or have no timestamp"
+    },
+    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T14:15:50Z",
-      "seen_count": 6,
+      "last_seen": "2026-12-15T14:21:10Z",
+      "seen_count": 7,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -441,8 +453,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T14:15:50Z",
-      "seen_count": 6,
+      "last_seen": "2026-12-15T14:21:10Z",
+      "seen_count": 7,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -453,8 +465,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T14:15:50Z",
-      "seen_count": 6,
+      "last_seen": "2026-12-15T14:21:10Z",
+      "seen_count": 7,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
