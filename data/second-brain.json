@@ -1,0 +1,1126 @@
+{
+  "counts": {
+    "facts": 20,
+    "lessons": 16,
+    "notes": 40,
+    "pages": 27,
+    "sources": 12,
+    "tools": 20
+  },
+  "facts": [
+    {
+      "id": "fact:04e11b1cac",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "XieFlight warns passengers about flight disruption before the airport or airline app updates.",
+      "topic": "Product"
+    },
+    {
+      "id": "fact:9c280a6dac",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The honest promise is faster evidence, clearly labelled, with an official check before a cancellation claim.",
+      "topic": "Product"
+    },
+    {
+      "id": "fact:26bd8c761a",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "ADS-B can show a return to stand or a diversion. It cannot prove an airline cancellation.",
+      "topic": "Evidence"
+    },
+    {
+      "id": "fact:8231ff07b9",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "Official airport and airline status must confirm a cancellation before it is sent as a cancellation.",
+      "topic": "Evidence"
+    },
+    {
+      "id": "fact:b25d97c86a",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The later-day delay forecast is a transparent score, not a promise. It uses airline, airport, route, time and live aircraft state.",
+      "topic": "Model"
+    },
+    {
+      "id": "fact:72ba108b6a",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "Twelve official departure boards are connected: Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen, Manchester, Stansted, East Midlands, Bristol, Liverpool and Shannon.",
+      "topic": "Airports"
+    },
+    {
+      "id": "fact:f2615120f6",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The Manchester, Stansted and East Midlands boards use the MAG GraphQL endpoint, not a guessed HTML path.",
+      "topic": "Airports"
+    },
+    {
+      "id": "fact:d1004c491d",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "Bristol is a server-rendered HTML table. Liverpool and Shannon use the KMP live-flights JSON API.",
+      "topic": "Airports"
+    },
+    {
+      "id": "fact:126d85e3b0",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The airport view groups the official board with inbound and outbound ADS-B traffic and aircraft transmitting on the ground.",
+      "topic": "Sky"
+    },
+    {
+      "id": "fact:a011b104cb",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "Ground counts only include aircraft transmitting a ground position within 10 nautical miles of the airport.",
+      "topic": "Sky"
+    },
+    {
+      "id": "fact:9676d0e216",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The AI test team has three deterministic lanes: Reader, Consistency and Learner.",
+      "topic": "Tests"
+    },
+    {
+      "id": "fact:3f0b4b4193",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The Learner compares each run with the previous run and records new, known and fixed issues.",
+      "topic": "Tests"
+    },
+    {
+      "id": "fact:ee8ab18789",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "A green test run means the checks passed, not that the product is perfect.",
+      "topic": "Tests"
+    },
+    {
+      "id": "fact:b3e26e267d",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The second brain is generated from the repository, the flight data and the AI test memory.",
+      "topic": "Second brain"
+    },
+    {
+      "id": "fact:d098ace4a7",
+      "source": "scripts/build_second_brain.py (curated)",
+      "statement": "The second brain is a map, not a source of truth. The source file is always named next to the fact.",
+      "topic": "Second brain"
+    },
+    {
+      "id": "fact:board-count",
+      "source": "data/airport-status.json",
+      "statement": "The official board has 876 departure rows across 12 airports.",
+      "topic": "Data"
+    },
+    {
+      "id": "fact:traffic-count",
+      "source": "data/airport-traffic.json",
+      "statement": "The airport view has 809 board rows, 279 airborne contacts and 64 aircraft on the ground.",
+      "topic": "Data"
+    },
+    {
+      "id": "fact:eta-count",
+      "source": "data/flight-eta-list.json",
+      "statement": "The airborne list has 279 contacts and 234 with an arrival estimate.",
+      "topic": "Data"
+    },
+    {
+      "id": "fact:forecast-count",
+      "source": "data/flight-forecast.json",
+      "statement": "The later-day forecast has 647 future departures, 0 high risk and 46 medium risk.",
+      "topic": "Data"
+    },
+    {
+      "id": "fact:test-count",
+      "source": "data/ai-test-report.json",
+      "statement": "The last AI test run passed 615 of 615 checks with 0 open issues.",
+      "topic": "Tests"
+    }
+  ],
+  "generated_utc": "2026-12-15T08:07:55Z",
+  "lessons": [
+    {
+      "area": null,
+      "id": "lesson:consistency:50dc8946eb",
+      "lane": "consistency",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "6 board rows still have an unknown status class"
+    },
+    {
+      "area": null,
+      "id": "lesson:consistency:ae45bdf99b",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "board has 878 rows but summary has 24"
+    },
+    {
+      "area": null,
+      "id": "lesson:consistency:faad3d60c5",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "summary flight count does not match its rows"
+    },
+    {
+      "area": null,
+      "id": "lesson:reader:2a50119377",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xieflight-uk-hd.html points at missing file ' + esc(a.verify_url || "
+    },
+    {
+      "area": null,
+      "id": "lesson:reader:6704927a65",
+      "lane": "reader",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "hazards.html does not load the shared language file"
+    },
+    {
+      "area": null,
+      "id": "lesson:reader:409baff057",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xieflight-uk-hd.html points at missing file flight-airports-test.html"
+    },
+    {
+      "area": null,
+      "id": "lesson:reader:9d08851e5f",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xieflight-uk-hd.html points at missing file xieflight-uk.html"
+    },
+    {
+      "area": null,
+      "id": "lesson:reader:c69b299a5b",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xieflight-uk-hd.html points at missing file flight-delay-test.html"
+    },
+    {
+      "area": null,
+      "id": "lesson:reader:fec822af90",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "xieflight-uk-hd.html points at missing file flight-all-test.html"
+    },
+    {
+      "area": null,
+      "id": "lesson:consistency:1378c1f7fe",
+      "lane": "consistency",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "forecast has no known tails although the airborne list has registrations"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:4b8454b161",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic delayed count does not match the board"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:85151f443b",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic cancelled count does not match the board"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:8da736954a",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "summary says 876 board rows but the board has 0"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:bb779c1d52",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic board count does not match the deduplicated board"
+    },
+    {
+      "area": "airport-status.json",
+      "id": "lesson:reader:44a47e9376",
+      "lane": "reader",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "airport-status.json is older than one hour or has no timestamp"
+    },
+    {
+      "area": "data",
+      "id": "lesson:reader:ea3b71babb",
+      "lane": "reader",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "required data file airport-status.json is missing"
+    }
+  ],
+  "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
+  "notes": [
+    {
+      "id": "note:bcb55729ce",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "# XieCast website \u2014 working notes",
+      "title": "Agents"
+    },
+    {
+      "id": "note:a1e115b65a",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Every page except `hazards.html` loads `i18n/i18n-v2.js`. Hazards uses its native `i18n/hazards.json` dictionary.\n- This host caches static files by path and ignores query strings. To change the language layer, copy it to the next version (`i18n-v3.js`), update every page, and leave the old file in place.\n- Never force `xie.lang` to English on load. A language in `?lang=` must win over saved storage.\n- Run `python3 scripts/check_translation.py` after any page or language change. The `Translation guard` workflow runs it on every push and daily.",
+      "title": "Translation"
+    },
+    {
+      "id": "note:de922248cf",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `data/flights-uk.json` is built by `scripts/build_flights_uk.py` from six ADS-B receiver points. The `Flight refresh` workflow runs every five minutes and commits the snapshot.\n- Route details use the `adsbdb.com` callsign database. Arrival and departure times are estimates from the aircraft's current position and ground speed, not an airline timetable.\n- The board shows visible ADS-B contacts only; it is not a complete list of every aircraft over the UK and Ireland.\n- `scripts/detect_flight_disruptions.py` compares snapshots and writes `data/flight-alerts.json`. It is evidence, not an official delay or cancellation.\n- The paid alert product, official schedule/status feeds and SMS/payment path are specified in `docs/FLIGHT_DISRUPTION_ALERTS.md` and tracked in GitHub issue #3. Do not claim live delivery or cancellation confirmation before those exist.\n- `scripts/airport_watch.py` reads ",
+      "title": "XieFlight"
+    },
+    {
+      "id": "note:edf8a577ac",
+      "source": "LAUNCH.md",
+      "tags": [
+        "LAUNCH"
+      ],
+      "text": "# Launch checklist \u2014 xiecast.com\n\n**Status 2026-12-13:** the GitHub Pages preview is live at\nhttps://rrhpv879nz-design.github.io/Xiecast-website/. The domain `xiecast.com`\nis owned but still on registrar parking. The switch happens when the site is\nlaunch-ready.",
+      "title": "Launch"
+    },
+    {
+      "id": "note:9ff2db03ab",
+      "source": "LAUNCH.md",
+      "tags": [
+        "LAUNCH"
+      ],
+      "text": "- [ ] Content freeze on `main`.\n- [ ] Confirm which panels must be correct on day one (UV/Air, crypto coin list,\n city data, racing, languages).\n- [ ] Run `python3 scripts/verify_launch.py --preview` \u2014 expect 0 failed.\n- [ ] Pick the switch window. Recommended: after the 06:00 UTC pilot run, not\n during it.",
+      "title": "Before the switch"
+    },
+    {
+      "id": "note:6c70d3cdbe",
+      "source": "LAUNCH.md",
+      "tags": [
+        "LAUNCH"
+      ],
+      "text": "1. GitHub \u2192 repository Settings \u2192 Pages \u2192 Custom domain: `xiecast.com` \u2192 Save.\n2. At the registrar, delete the parking records and add:\n\n | Type | Host | Value |\n |---|---|---|\n | A | @ | 185.199.108.153 |\n | A | @ | 185.199.109.153 |\n | A | @ | 185.199.110.153 |\n | A | @ | 185.199.111.153 |\n | CNAME | www | rrhpv879nz-design.github.io |\n\n3. Wait for DNS to settle (minutes to a few hours).\n4. GitHub \u2192 Settings \u2192 Pages \u2192 enable **Enforce HTTPS** once the certificate is\n issued.\n5. Run `python3 scripts/verify_launch.py` \u2014 expect 0 failed.\n6. Open https://xiecast.com on a phone and check the service worker, a hard\n refresh, the crypto board and XieScan.",
+      "title": "Switch \u2014 owner actions, in this order"
+    },
+    {
+      "id": "note:3f4655fcd0",
+      "source": "LAUNCH.md",
+      "tags": [
+        "LAUNCH"
+      ],
+      "text": "- Apex A records are GitHub Pages addresses, not registrar parking.\n- `www` resolves.\n- TLS certificate is valid and reports its expiry.\n- `http` redirects to `https`, and `www` redirects consistently.\n- Page title, `en-GB`, manifest link, and the crypto, forecast and XieScan\n markers are present.\n- `manifest.webmanifest`, `sw.js`, `app.js`, `style.css` and `xiescan.html`\n return 200.",
+      "title": "What the verifier checks"
+    },
+    {
+      "id": "note:3fdcb7257c",
+      "source": "LAUNCH.md",
+      "tags": [
+        "LAUNCH"
+      ],
+      "text": "- Restore the registrar parking records (or the previous A/CNAME values).\n- Remove the custom domain in Pages if the certificate is stuck.\n- The `github.io` preview keeps serving throughout; the switch never removes it.",
+      "title": "Rollback"
+    },
+    {
+      "id": "note:714b608037",
+      "source": "LAUNCH.md",
+      "tags": [
+        "LAUNCH"
+      ],
+      "text": "- Do not switch during the first pilot run.\n- Do not collect push subscriptions before the domain is on HTTPS.\n- Bump the service worker version on every deploy so stale shells are replaced.",
+      "title": "Notes"
+    },
+    {
+      "id": "note:b749b8a39f",
+      "source": "README.md",
+      "tags": [
+        "README"
+      ],
+      "text": "# XieCast website\n\nStatic public site for XieCast \u2014 the weekly UK heavy-rainfall probability\npublished by XIE. No build step, no dependencies, no external assets:\n`index.html` + `style.css` + `app.js` + `data/forecast.json` can be served\nby any static host as-is.",
+      "title": "Readme"
+    },
+    {
+      "id": "note:aab3f7f774",
+      "source": "README.md",
+      "tags": [
+        "README"
+      ],
+      "text": "The page renders everything from **`data/forecast.json`**. Publishing a\nforecast is a file replacement \u2014 there is no CMS and no build:\n\n1. The weather pilot engine issues the week's forecast (Mondays 06:00 UTC)\n and writes an issued-state `forecast.json` with this shape:\n\n ```json\n {\n \"status\": \"issued\",\n \"issue_date\": \"2026-12-14\",\n \"week_start\": \"2026-12-14\",\n \"week_end\": \"2026-12-20\",\n \"sites\": [\n { \"site_id\": \"heathrow\", \"name\": \"Heathrow, London\",\n \"probability\": 0.0, \"baseline_probability\": 0.0,\n \"reasons\": [\"Both models bring a front across the site midweek\",\n \"The week's rain clusters on two days instead of spreading out\"] }\n ],\n \"scores\": []\n }\n ```\n\n (`probability` and `baseline_probability` are the field names the pilot\n engine's issue output uses. The `scores` array is optional; when scored\n weeks exist, append entries such as\n `{ \"week_start\": \"2026-12-14\", \"brier_score\": 0.",
+      "title": "How Monday's issue publishes"
+    },
+    {
+      "id": "note:f9ca16fe5e",
+      "source": "README.md",
+      "tags": [
+        "README"
+      ],
+      "text": "Each of these is **NOT DONE**:\n\n- [ ] **Choose static hosting** \u2014 NOT DONE. Any static host works\n (the pilot's VPS, Netlify, Cloudflare Pages, GitHub Pages, S3, \u2026);\n pick one and upload these files unchanged.\n- [ ] **Point xiecast.com DNS at the host** \u2014 NOT DONE. The domain is\n registered at Namecheap (order 222009102, registered 11 Dec 2026,\n expires 11 Dec 2027). Add the host's DNS records in the Namecheap\n control panel and wait for propagation.\n- [ ] **Replace email signups with a real list** \u2014 NOT DONE. For now the\n signup form has no backend and stores nothing: on submit it opens the\n visitor's own email app with a message pre-addressed to\n xieproton@proton.me (subject \"Join XieCast\", asking for their name and\n the sections that interest them), and signups are handled personally\n by email. Connect `app.js`'s signup handler to a real mailing-list\n endpoint before the list grows be",
+      "title": "Deployment steps still to do"
+    },
+    {
+      "id": "note:a44bd96a9d",
+      "source": "README.md",
+      "tags": [
+        "README"
+      ],
+      "text": "- Never publish a probability that did not come from the pilot engine's\n issue output. No filler numbers in cards, mock screenshots, or copy.\n- The scoring rule in \"The Proof\" is frozen (Brier score; BSS \u2265 0.10 over\n \u2265 12 weekly cycles / 120 forecasts, plus the calibration check). Do not\n soften it after results arrive.\n- Keep the Met Office attribution \"Powered by Met Office data\" and the\n ECMWF / Copernicus attributions in the footer.\n- The five greyed rail sections (Racing, Greyhounds, Markets, Research,\n My Brain) stay marked \"coming later\" until those products actually\n exist.",
+      "title": "Content rules (do not break these when editing)"
+    },
+    {
+      "id": "note:c4f866d009",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "tags": [
+        "AIRPORT",
+        "SOURCES"
+      ],
+      "text": "# UK and Ireland airport sources\n\nThe board needs two things from every airport:\n\n1. the scheduled time, and\n2. the first time the airport changes a flight to delayed or cancelled.\n\nThere is no single free official feed for every UK and Ireland airport. Each airport publishes a different page, widget or API. The watcher therefore uses one adapter per source and stores the same fields for all of them.",
+      "title": "Airport_Sources"
+    },
+    {
+      "id": "note:30595c855c",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "tags": [
+        "AIRPORT",
+        "SOURCES"
+      ],
+      "text": "| Airport | Code | Source | Method |\n|---|---|---|---|\n| Heathrow | LHR | `api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=...` | JSON |\n| Gatwick | LGW | `gatwickairport.com/.../LiveFlights-FetchFlights` | HTML table |\n| Luton | LTN | `london-luton.co.uk/flights/departures` | HTML data attributes |\n| Dublin | DUB | `dublinairport.com/api/flight-listing/departures?date=...&limit=100` | JSON |\n| Southampton | SOU | `southamptonairport.com/Umbraco/api/FlightsApi/RetrieveFlights` | JSON |\n| Aberdeen | ABZ | `aberdeenairport.com/Umbraco/api/FlightsApi/RetrieveFlights` | JSON |\n| Manchester | MAN | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |\n| Stansted | STN | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |\n| East Midlands | EMA | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON Grap",
+      "title": "Connected now"
+    },
+    {
+      "id": "note:0d5affef0e",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "tags": [
+        "AIRPORT",
+        "SOURCES"
+      ],
+      "text": "| Airport | Code | Status |\n|---|---|---|\n| Edinburgh | EDI | Cloudflare challenge (403) from this host. |\n| Newcastle | NCL | Cloudflare challenge (403) from this host. |\n| Glasgow | GLA | Cloudflare challenge (403) from this host. |\n| Belfast International | BFS | Cloudflare challenge from this host; the visible page is a JavaScript widget. |\n| Cardiff | CWL | Page reachable; data loaded by a JavaScript widget. |\n| Exeter | EXT | Tested path 404; find the current route. |\n| Bournemouth | BOH | Tested path 404; find the current route. |\n| Norwich | NWI | Tested path 404; find the current route. |\n| Belfast City | BHD | Tested path 404; find the current route. |\n\nSmaller airports (Newquay, Teesside, Humberside, Inverness, Kirkwall, Sumburgh, Isle of Man, Jersey, Guernsey, Shannon, Cork, Kerry, Ireland West, Donegal, Derry, Waterford) need the same per-airport check.",
+      "title": "Next candidates"
+    },
+    {
+      "id": "note:3a1aa7108d",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "tags": [
+        "AIRPORT",
+        "SOURCES"
+      ],
+      "text": "- One adapter per airport, not one universal scraper. The pages use different HTML, JSON and JavaScript widgets.\n- A five-minute poll gives five-minute announcement resolution. A faster poll costs more requests and may be blocked.\n- Official status must stay the source of truth. ADS-B can see an aircraft return to stand, but it cannot see an airline's cancellation decision.\n- Every record keeps the original scheduled time, the official status time, the airport's first-seen timestamp and our first-seen timestamp. That is the comparison the product needs.",
+      "title": "What \"all flights\" requires"
+    },
+    {
+      "id": "note:937db923c9",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "# Flight alert competitors\n\nResearch date: 2026-12-15. This is a market scan, not a legal or investment review.",
+      "title": "Flight_Alert_Competitors"
+    },
+    {
+      "id": "note:d5adcdfd98",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "Yes. The idea is already being done in the UK and worldwide, at consumer and data-provider level. The crowded part is \"flight status and alerts\". The less crowded part is a **UK regional airport first-warning service with published lead-time evidence**.",
+      "title": "Short answer"
+    },
+    {
+      "id": "note:1f4be25f17",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "| Product | Home | What it does | Relevance |\n|---|---|---|---|\n| Flighty | US | iOS flight tracker, delay predictions, alerts; markets itself as faster than airlines | Closest direct consumer competitor |\n| FlightAware | US | Live tracking, flight status, airport delays, alerts; also sells data feeds | Strong data and brand |\n| Flightradar24 | Sweden | Live tracking and flight alerts | Strong global tracking |\n| FlightStats | US | Flight status, airport delays, developer API | Data and white-label competitor |\n| TripIt Pro | US | Itinerary organiser with flight alerts | Adjacent, weaker on live evidence |\n| Google Flights | US | Flight search, delay predictions and alerts | Massive distribution |\n| AirHelp | Germany/UK | Delay compensation claims, not early warning | Different job, same passenger |",
+      "title": "Consumer apps"
+    },
+    {
+      "id": "note:bd02058667",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "| Product | Home | What it sells |\n|---|---|---|\n| Cirium | UK | Aviation analytics, flight status and schedules to businesses |\n| OAG | UK | Flight data, schedules and status to airports, airlines and travel tech |\n| FlightAware Firehose | US | ADS-B and flight data feed |\n| FlightStats API | US | Flight status API |",
+      "title": "Data providers"
+    },
+    {
+      "id": "note:2d310cd229",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "Heathrow, Gatwick, Dublin and the airlines already publish official departure status. Their data is the source of truth. A new service cannot know an airline cancellation before the airline decides it.",
+      "title": "Airport and airline apps"
+    },
+    {
+      "id": "note:2afbee22b2",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "1. **Lead time on observable events.** A return to stand, a long ground hold or a diversion can be visible on ADS-B before a public page changes. This is measurable.\n2. **UK regional coverage.** Heathrow and Gatwick are well covered. Southampton, Exeter, Norwich, Bournemouth and similar airports are less well served by consumer alert apps.\n3. **Honest evidence.** Show the aircraft state, the first-seen time and the official status side by side. Do not call an ADS-B guess a cancellation.\n4. **Price and simplicity.** A low monthly email/SMS plan for one home airport can beat a complex global tracker for a leisure traveller.",
+      "title": "What is genuinely different"
+    },
+    {
+      "id": "note:82e0d6ebbe",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "- A raw map of aircraft. Flightradar24 and FlightAware already own that.\n- A generic \"flight delayed\" push. Airlines and airports already send it.\n- A promise to beat the airline on a cancellation. The airline makes the decision; ADS-B only sees the result.",
+      "title": "What is not different"
+    },
+    {
+      "id": "note:1e490dc8db",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "The code now stores:\n\n- first time the airport shows a flight as delayed or cancelled\n- first time our ADS-B evidence flags the same flight\n- first time our ground-state prediction flags the same flight\n\n`flight-timings.html` displays the difference. Positive means we were earlier. A useful product needs a positive median over a meaningful sample, not one good example.",
+      "title": "Measurement plan"
+    },
+    {
+      "id": "note:e95cfce989",
+      "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
+      "tags": [
+        "FLIGHT",
+        "ALERT",
+        "COMPETITORS"
+      ],
+      "text": "- Flighty: https://flighty.com\n- FlightAware: https://www.flightaware.com\n- Flightradar24: https://www.flightradar24.com\n- FlightStats: https://www.flightstats.com\n- Cirium: https://www.cirium.com\n- OAG: https://www.oag.com\n- TripIt: https://www.tripit.com\n- AirHelp: https://www.airhelp.com",
+      "title": "Sources"
+    },
+    {
+      "id": "note:1b1c1a02b0",
+      "source": "docs/FLIGHT_DELAY_MODEL.md",
+      "tags": [
+        "FLIGHT",
+        "DELAY",
+        "MODEL"
+      ],
+      "text": "# Later-day flight delay risk\n\nThe forecast is deliberately transparent. It does not ask a language model to invent a delay.",
+      "title": "Flight_Delay_Model"
+    },
+    {
+      "id": "note:69f2167f79",
+      "source": "docs/FLIGHT_DELAY_MODEL.md",
+      "tags": [
+        "FLIGHT",
+        "DELAY",
+        "MODEL"
+      ],
+      "text": "- Official airport departure boards: scheduled time, current status and the first time a status changed.\n- ADS-B snapshot: callsign, registration, position, altitude and ground speed.\n- `adsbdb.com` route lookup: origin, destination and airport coordinates.",
+      "title": "Inputs"
+    },
+    {
+      "id": "note:f032e61824",
+      "source": "docs/FLIGHT_DELAY_MODEL.md",
+      "tags": [
+        "FLIGHT",
+        "DELAY",
+        "MODEL"
+      ],
+      "text": "1. **Airline pressure** \u2014 share of that airline's already-observed flights that were delayed or cancelled. Small samples are smoothed.\n2. **Airport pressure** \u2014 share of already-observed flights at that airport that were late.\n3. **Route pressure** \u2014 share of the same airline and destination, or the same destination when the airline route sample is too small.\n4. **Cascade** \u2014 an earlier delay by the same airline carries forward with a two-hour decay. This is the knock-on effect when an aircraft or crew is late and the airline does not recover quickly.\n5. **Time of day** \u2014 later flights have more chance to inherit earlier disruption.\n6. **Live aircraft** \u2014 if the callsign is visible on the ground close to departure, or still airborne after the scheduled time, the risk rises. When a registration is visible, a delay on that tail is stronger evidence than an airline-level cascade.",
+      "title": "Factors"
+    },
+    {
+      "id": "note:de7b7dc985",
+      "source": "docs/FLIGHT_DELAY_MODEL.md",
+      "tags": [
+        "FLIGHT",
+        "DELAY",
+        "MODEL"
+      ],
+      "text": "`risk_score` is 0\u2013100. `expected_delay_min` is an illustrative delay, not a promise. `confidence` reflects sample size. The page shows the reasons behind each score.",
+      "title": "Output"
+    },
+    {
+      "id": "note:10177e9b35",
+      "source": "docs/FLIGHT_DELAY_MODEL.md",
+      "tags": [
+        "FLIGHT",
+        "DELAY",
+        "MODEL"
+      ],
+      "text": "- The airport boards do not publish the aircraft tail. The watcher attaches a registration only when the callsign is currently visible on ADS-B. Future flights that are not yet airborne show a fleet prefix, not an exact tail. The cascade uses the airline as a proxy when the tail is unknown.\n- Twelve airports are connected now: Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen, Manchester, Stansted, East Midlands, Bristol, Liverpool and Shannon.\n- The model sees only flights that are already on the board. It cannot score a flight that has not been published.\n- Official airport status remains the source of truth.",
+      "title": "Limits"
+    },
+    {
+      "id": "note:85395e019e",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "# Flight disruption alerts",
+      "title": "Flight_Disruption_Alerts"
+    },
+    {
+      "id": "note:daf86b35c8",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "Warn a passenger about a possible delay, ground hold, diversion or cancellation before the airport or airline app does, then let them subscribe to alerts by email or SMS.",
+      "title": "Goal"
+    },
+    {
+      "id": "note:e4028d2edf",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "- `scripts/build_flights_uk.py` builds a UK and Ireland ADS-B snapshot from six receiver points.\n- `.github/workflows/flight-refresh.yml` refreshes it every five minutes.\n- `scripts/detect_flight_disruptions.py` compares the new snapshot with the previous state.\n- `data/flight-alerts.json` holds possible disruption evidence.\n- `xieflight-uk-hd.html` shows a **Possible disruptions** panel and links each alert to the aircraft and a flight-status search.\n- `flight-alerts.html` is the alert signup and pricing page.\n- `scripts/airport_watch.py` reads the official Heathrow JSON API and Gatwick live-flights feed every five minutes.\n- `scripts/predict_flight_delays.py` flags a departure when the aircraft is still on the ground after the official scheduled time.\n- `scripts/compare_flight_times.py` records the airport's first delayed/cancelled time and our first evidence time.\n- `flight-timings.ht",
+      "title": "What is shipped now"
+    },
+    {
+      "id": "note:10a314253b",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "These are evidence rules, not official status.\n\n| Rule | Evidence | Confidence |\n|---|---|---|\n| Grounded after flight | Aircraft was airborne, then stayed on the ground at the same point for 20+ minutes | Medium |\n| Returned to takeoff airport | Aircraft was airborne, then landed within 5 km of its takeoff point | Low |\n| Low and slow | Airborne below 6,000 ft and under 180 kt for 8+ minutes | Low |\n\nThe first run only creates the baseline. A rule can fire on the second run, after a state change.",
+      "title": "Detection rules"
+    },
+    {
+      "id": "note:59d4cb029d",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "ADS-B does not carry the airline schedule, the gate, the official delay code or a cancellation. A parked aircraft can be normal turnaround. A low aircraft can be a normal approach. A missing aircraft can be a receiver gap.\n\nTherefore:\n\n- no alert may say \"cancelled\" from ADS-B alone\n- every alert must carry the evidence and a verification link\n- official airline or airport data must confirm a cancellation before it is sent as a cancellation",
+      "title": "What ADS-B cannot prove"
+    },
+    {
+      "id": "note:f453fe6e1f",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "Planned product:\n\n- free board with the possible-disruption panel\n- monthly alert plan for email and SMS\n- choose home airports and watch specific flights\n- alert only when the evidence crosses the chosen confidence level\n\nThe paid path needs, in this order:\n\n1. a real schedule and status feed\n2. an SMS or email provider with delivery receipts\n3. consent, opt-out and quiet hours\n4. a payment provider and cancellation terms\n5. a delivery log so a missed alert can be investigated\n\nUntil those exist, the signup page stores the request on the device and says delivery is not live. It must not pretend to be a paid live service.",
+      "title": "Product and subscription"
+    },
+    {
+      "id": "note:63f1c6c9ae",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "The agents are workers around a deterministic evidence store, not a replacement for it.\n\n1. **Collector** pulls ADS-B, airport status and airline status on a schedule.\n2. **Evidence** compares snapshots and writes structured facts with timestamps.\n3. **Verifier** checks the fact against an official source and assigns a confidence.\n4. **Writer** turns verified facts into a short passenger message.\n5. **Notifier** sends only after consent, rate limit and confidence checks.\n6. **Auditor** records what was sent, when, and from which source.\n\nThe first three can run without an LLM. The writer can use one. The notifier must be deterministic and human-gated for cancellation claims.",
+      "title": "AI agent design"
+    },
+    {
+      "id": "note:987dc2bb7e",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "An ADS-B receiver can see a return to stand or a diversion before a public status page updates. That is a real speed advantage for observable events. It cannot know an airline decision before the airline makes it. The honest promise is:\n\n> faster evidence, clearly labelled, with an official check before a cancellation claim.",
+      "title": "Why \"beat the airport\" is not guaranteed"
+    },
+    {
+      "id": "note:8357ef908e",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "- [x] Full UK and Ireland ADS-B snapshot, refreshed every five minutes\n- [x] State comparison and possible-disruption JSON\n- [x] Alert panel on the flight board\n- [x] Persistent architecture note in GitHub\n- [ ] Official schedule and status feed\n- [ ] SMS and email delivery with consent\n- [ ] Payment and monthly plan\n- [ ] Alert delivery log and audit page\n- [x] Read official Heathrow and Gatwick departure boards\n- [x] Record airport first-seen times and our first-seen times\n- [x] Predict departure delay from ground state\n- [ ] Backtest against a week of snapshots\n- [ ] Human review queue for cancellation claims",
+      "title": "Build checklist"
+    }
+  ],
+  "pages": [
+    {
+      "data": [
+        "data/ai-test-report.json"
+      ],
+      "id": "page:60b1937947",
+      "path": "ai-tests.html",
+      "purpose": "The team reads every local page and the flight data, checks that the numbers agree, then compares the result with the previous run. New problems are separated from known problems and fixed problems. The checks are deterministic and do not invent facts.",
+      "title": "AI test team \u00b7 XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:da1c4fd750",
+      "path": "cameras.html",
+      "purpose": "A registry of the public traffic cameras whose stills are published openly, with the licence recorded, and a measurement of each frame against that camera's own normal. What a camera can and cannot tell you about the weather, stated plainly.",
+      "title": "Camera watch \u2014 5,500 public cameras, and what they can prove | XieCast"
+    },
+    {
+      "data": [
+        "data/crypto/coins-1.json",
+        "data/crypto/exclude.json",
+        "data/crypto/manifest.json"
+      ],
+      "id": "page:146d0956a4",
+      "path": "dashboard.html",
+      "purpose": "One page for every XieCast lane: the weather where you are, live crypto prices, XieScan and XieSea, and the founders list.",
+      "title": "XieCast \u2014 Dashboard"
+    },
+    {
+      "data": [
+        "data/airport-traffic.json"
+      ],
+      "id": "page:a866fe05ed",
+      "path": "flight-airports.html",
+      "purpose": "Official departure boards grouped beside the visible aircraft. \u201cInbound\u201d means a visible aircraft is heading to that airport. \u201cOutbound\u201d means it left that airport. \u201cOn ground\u201d means an aircraft is transmitting on the ground within 10 nautical miles.",
+      "title": "Airport and sky groups \u00b7 XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:2fa93ab86e",
+      "path": "flight-alerts.html",
+      "purpose": "Possible delays, ground holds, diversions and cancellation risk \u2014 built from live aircraft evidence, then checked against official status before a cancellation claim.",
+      "title": "Flight disruption alerts \u00b7 XieCast"
+    },
+    {
+      "data": [
+        "data/flight-eta-list.json"
+      ],
+      "id": "page:1b9cae50e1",
+      "path": "flight-eta.html",
+      "purpose": "Every visible ADS-B contact over the UK and Ireland, with its route and a straight-line arrival estimate. This is not the airline timetable, and not every aircraft is visible.",
+      "title": "Flights in the air \u00b7 XieCast"
+    },
+    {
+      "data": [
+        "data/flight-forecast.json"
+      ],
+      "id": "page:6aaddc8fae",
+      "path": "flight-forecast.html",
+      "purpose": "Upcoming departures scored from what is already happening: airline and airport delay rates, earlier-flight cascade, regular-route history, time of day and live aircraft state.",
+      "title": "Later-day delay risk \u00b7 XieCast"
+    },
+    {
+      "data": [
+        "data/flight-time-comparison.json"
+      ],
+      "id": "page:72dc505a17",
+      "path": "flight-timings.html",
+      "purpose": "We record the first time an airport shows a flight as delayed or cancelled, then compare it with the first time our ADS-B evidence or prediction flagged the same flight.",
+      "title": "Flight timing comparison \u00b7 XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:77b2a2e994",
+      "path": "founders-crests.html",
+      "purpose": "One hundred founders crests, drawn once and never repeated: a brain for every place on the founders list.",
+      "title": "The founders crests \u2014 one brain per place | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:707594e967",
+      "path": "founders-nft.html",
+      "purpose": "One hundred founders crests, drawn once and never repeated: a brain for every place on the founders list.",
+      "title": "The founders crests \u2014 one brain per place | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:bf2c114f55",
+      "path": "greyhounds.html",
+      "purpose": "Greyhound results with the numbers measured at the track: 50 metre split, position at the split, rail distance and top speed. Queensland sectionals and Victorian weights, from open data.",
+      "title": "Greyhounds \u2014 measured race results | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:cf2f5a5318",
+      "path": "hazards.html",
+      "purpose": "Built 2026-12-14 07:28:22 UTC. Worldwide rainfall screen, official event feeds and real cameras.",
+      "title": "Hazards worldwide \u00b7 \u0e20\u0e31\u0e22\u0e1e\u0e34\u0e1a\u0e31\u0e15\u0e34\u0e17\u0e31\u0e48\u0e27\u0e42\u0e25\u0e01"
+    },
+    {
+      "data": [],
+      "id": "page:f6013a00b3",
+      "path": "index.html",
+      "purpose": "XieCast publishes a free weekly probability that at least one day in the next 7 days brings 10 mm or more of rain, for 10 UK sites. Issued every Monday at 06:00 UTC, scored in public, misses included.",
+      "title": "XieCast \u2014 Heavy rain this week? Know the odds."
+    },
+    {
+      "data": [],
+      "id": "page:c55a89343d",
+      "path": "join.html",
+      "purpose": "Founder membership of XieCast: \u00a329 paid once, never renewing, with a collectible crest from a fixed run of one hundred. What you get, how to cancel within 14 days, and how the payment works.",
+      "title": "Founder membership \u2014 \u00a329, once | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:a19859206f",
+      "path": "legal.html",
+      "purpose": "The plain-English terms for using XieCast: what the forecasts are, what they are not, how membership works, how to cancel, how refunds work, what data we hold and how to reach us.",
+      "title": "Terms, privacy and refunds | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:295ce5c211",
+      "path": "models.html",
+      "purpose": "Three honest scorecards: a horse speed model, a greyhound win model, and both measured against the market. Time-split tests, published whatever the answer.",
+      "title": "What the models say \u2014 and what they don't | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:5b35dc5ae1",
+      "path": "nft-archive.html",
+      "purpose": "A multi-chain NFT archive read from the chains themselves: contract, standard, supply and date of birth, with no marketplace gatekeeper.",
+      "title": "NFT Archive \u2014 multi-chain, from 2017 | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:c7b1001000",
+      "path": "nft-market.html",
+      "purpose": "The top NFT collections across chains in one table: floor price, volume, holders, the day the contract was born, and a week of floor prices.",
+      "title": "The market \u2014 the biggest collections on every chain | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:256c0f1443",
+      "path": "nft-record.html",
+      "purpose": "One hundred founders crests, counted honestly: artwork, metadata and on-chain ownership, each stated separately.",
+      "title": "The founders record \u2014 what is held, and what the chain holds | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:cf9d9eda83",
+      "path": "nft-wallet.html",
+      "purpose": "Paste a wallet address and see every NFT it holds across Ethereum, Base, Polygon, Optimism and Arbitrum \u2014 including the old ones the marketplaces hide.",
+      "title": "The wallet finder \u2014 everything an address holds, on every chain | XieCast"
+    },
+    {
+      "data": [
+        "data/sports/book-pedigree-index.json"
+      ],
+      "id": "page:cbdc813058",
+      "path": "pedigrees.html",
+      "purpose": "Search 21,971 named dogs from 77 public-domain stud books. Each entry gives the sire and dam, and for a sire, the dogs the books record as his offspring.",
+      "title": "Pedigrees \u2014 stud books, sire and dam | XieCast"
+    },
+    {
+      "data": [
+        "data/second-brain.json"
+      ],
+      "id": "page:d175b00445",
+      "path": "second-brain.html",
+      "purpose": "It indexes product facts, pages, data sources, tools, notes and lessons from the AI test team. Every entry names the file it came from. Search it to find the source, not to replace the source.",
+      "title": "Second brain \u00b7 XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:a9d8ece010",
+      "path": "space.html",
+      "purpose": "The Sun as the observatories see it, the solar wind on its way in, tonight's geomagnetic picture, every asteroid passing near Earth in the next 30 days, and the latest Webb and Hubble release pictures.",
+      "title": "Space \u2014 the Sun, the rocks, the deep sky | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:950d321950",
+      "path": "uk-ireland.html",
+      "purpose": "British and Irish greyhound results with sire and dam, the GBGB race-level record, and 906,000 British horse runs. Every number sourced and credited.",
+      "title": "UK & Ireland \u2014 dogs and horses | XieCast"
+    },
+    {
+      "data": [
+        "data/airport-status-summary.json",
+        "data/airports.json",
+        "data/flight-alerts.json",
+        "data/flights-uk.json"
+      ],
+      "id": "page:69523b04be",
+      "path": "xieflight-uk-hd.html",
+      "purpose": "UK & Ireland \u00b7 all visible ADS-B contacts \u00b7 vector map",
+      "title": "XieFlight HD \u2014 UK & Ireland live map | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:e116fa09c6",
+      "path": "xiescan.html",
+      "purpose": "XieScan is XieCast's wallet finder: paste any wallet address or transaction hash and read it across Ethereum, Base, Optimism, Arbitrum, Polygon, BNB Chain and Avalanche through public RPC endpoints, with a direct explorer link for every chain. No account, no middleman.",
+      "title": "XieScan \u2014 every wallet, every chain | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:ddf47c8188",
+      "path": "xiesea.html",
+      "purpose": "XieSea reads NFT collections and wallets across Ethereum, Base, Optimism, Arbitrum, Polygon and BNB Chain, straight from the public chains \u2014 no key, no middleman.",
+      "title": "XieSea \u2014 multi-chain NFT reader | XieCast"
+    }
+  ],
+  "sources": [
+    {
+      "code": "LHR",
+      "id": "source:e1fd782418",
+      "method": "JSON",
+      "name": "Heathrow",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=..."
+    },
+    {
+      "code": "LGW",
+      "id": "source:e069cf288b",
+      "method": "HTML table",
+      "name": "Gatwick",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "gatwickairport.com/.../LiveFlights-FetchFlights"
+    },
+    {
+      "code": "LTN",
+      "id": "source:1815ae33eb",
+      "method": "HTML data attributes",
+      "name": "Luton",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "london-luton.co.uk/flights/departures"
+    },
+    {
+      "code": "DUB",
+      "id": "source:b4f6b76c47",
+      "method": "JSON",
+      "name": "Dublin",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "dublinairport.com/api/flight-listing/departures?date=...&limit=100"
+    },
+    {
+      "code": "SOU",
+      "id": "source:9611564d01",
+      "method": "JSON",
+      "name": "Southampton",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "southamptonairport.com/Umbraco/api/FlightsApi/RetrieveFlights"
+    },
+    {
+      "code": "ABZ",
+      "id": "source:e8a0954faa",
+      "method": "JSON",
+      "name": "Aberdeen",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "aberdeenairport.com/Umbraco/api/FlightsApi/RetrieveFlights"
+    },
+    {
+      "code": "MAN",
+      "id": "source:7eb63baf49",
+      "method": "JSON GraphQL",
+      "name": "Manchester",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth"
+    },
+    {
+      "code": "STN",
+      "id": "source:d7b973ba6a",
+      "method": "JSON GraphQL",
+      "name": "Stansted",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth"
+    },
+    {
+      "code": "EMA",
+      "id": "source:53a0048732",
+      "method": "JSON GraphQL",
+      "name": "East Midlands",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth"
+    },
+    {
+      "code": "BRS",
+      "id": "source:1e73e6bf92",
+      "method": "HTML table",
+      "name": "Bristol",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "bristolairport.co.uk/arrivals-and-departures/departures/?view=next24hours"
+    },
+    {
+      "code": "LPL",
+      "id": "source:61c38baa8d",
+      "method": "JSON",
+      "name": "Liverpool",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "lpl.content.kmp.co.uk/api/liveflightsapi/retrieveliveflights?iataCode=lpl"
+    },
+    {
+      "code": "SNN",
+      "id": "source:3afb7ed666",
+      "method": "JSON",
+      "name": "Shannon",
+      "source": "docs/AIRPORT_SOURCES.md",
+      "url": "snn.content.kmp.co.uk/api/liveflightsapi/retrieveliveflights?iataCode=snn"
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool:e51602cf37",
+      "name": "ai_test_team.py",
+      "path": "scripts/ai_test_team.py",
+      "purpose": "Three test lanes that read the site, check the data and learn from each run."
+    },
+    {
+      "id": "tool:0792e24535",
+      "name": "airport_watch.py",
+      "path": "scripts/airport_watch.py",
+      "purpose": "Read official airport departure pages and record status changes."
+    },
+    {
+      "id": "tool:55e0e61031",
+      "name": "build_airport_traffic.py",
+      "path": "scripts/build_airport_traffic.py",
+      "purpose": "Group the live sky and the airport boards into one airport view."
+    },
+    {
+      "id": "tool:c4e8e823a7",
+      "name": "build_camera_registry.py",
+      "path": "scripts/build_camera_registry.py",
+      "purpose": "Build the camera registry: who publishes stills openly, and on what terms."
+    },
+    {
+      "id": "tool:a3a3496e0e",
+      "name": "build_flight_eta.py",
+      "path": "scripts/build_flight_eta.py",
+      "purpose": "Build a list of airborne aircraft over the UK/Ireland with destination ETAs."
+    },
+    {
+      "id": "tool:3d6ec2a1ee",
+      "name": "build_flights_uk.py",
+      "path": "scripts/build_flights_uk.py",
+      "purpose": "Build the UK/Ireland aircraft snapshot from several ADS-B receiver points."
+    },
+    {
+      "id": "tool:15225edd74",
+      "name": "build_second_brain.py",
+      "path": "scripts/build_second_brain.py",
+      "purpose": "Build and query the XieCast second brain."
+    },
+    {
+      "id": "tool:0677ace1a7",
+      "name": "camera_watch.py",
+      "path": "scripts/camera_watch.py",
+      "purpose": "Read the registered cameras and measure what a still can actually show."
+    },
+    {
+      "id": "tool:c13363a491",
+      "name": "capture_space_extra.py",
+      "path": "scripts/capture_space_extra.py",
+      "purpose": "Capture comets, fireballs and orbital-debris counts for the Space page."
+    },
+    {
+      "id": "tool:06046df812",
+      "name": "check_translation.py",
+      "path": "scripts/check_translation.py",
+      "purpose": "Fail if a page loses the language layer or the forced-English flag returns."
+    },
+    {
+      "id": "tool:ab4cb8c7f3",
+      "name": "compare_flight_times.py",
+      "path": "scripts/compare_flight_times.py",
+      "purpose": "Measure our evidence timestamp against the airport's first status timestamp."
+    },
+    {
+      "id": "tool:d3319daa77",
+      "name": "detect_flight_disruptions.py",
+      "path": "scripts/detect_flight_disruptions.py",
+      "purpose": "Compare two ADS-B snapshots and emit possible disruption evidence."
+    },
+    {
+      "id": "tool:8dc035d94f",
+      "name": "fetch_webb_skies.py",
+      "path": "scripts/fetch_webb_skies.py",
+      "purpose": "Fetch public Webb photographs to stand behind the founders crests."
+    },
+    {
+      "id": "tool:a698ee28e7",
+      "name": "forecast_flight_delays.py",
+      "path": "scripts/forecast_flight_delays.py",
+      "purpose": "Score upcoming departures for delay risk."
+    },
+    {
+      "id": "tool:7d7f922232",
+      "name": "i18n_review.py",
+      "path": "scripts/i18n_review.py",
+      "purpose": "Machine review of every translated string: no human, four checks."
+    },
+    {
+      "id": "tool:f59713c8b9",
+      "name": "make_founders_gallery.py",
+      "path": "scripts/make_founders_gallery.py",
+      "purpose": "Build founders-nft.html from nft/manifest.json, so the captions always"
+    },
+    {
+      "id": "tool:d027277b9a",
+      "name": "make_founders_nft.py",
+      "path": "scripts/make_founders_nft.py",
+      "purpose": "Draw the founders set: one crest per founder place, 1 to 100."
+    },
+    {
+      "id": "tool:c3cf602361",
+      "name": "make_mint_metadata.py",
+      "path": "scripts/make_mint_metadata.py",
+      "purpose": "Write ERC-721 metadata for the hundred founder crests."
+    },
+    {
+      "id": "tool:70396c22e3",
+      "name": "predict_flight_delays.py",
+      "path": "scripts/predict_flight_delays.py",
+      "purpose": "Flag departures whose aircraft is still on the ground after scheduled time."
+    },
+    {
+      "id": "tool:5231c35b6e",
+      "name": "verify_launch.py",
+      "path": "scripts/verify_launch.py",
+      "purpose": "Read-only launch verification for the XieCast site."
+    }
+  ]
+}

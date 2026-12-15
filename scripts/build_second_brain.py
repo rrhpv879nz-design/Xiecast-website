@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Build and query the XieCast second brain.
+
+The second brain is a searchable index of the repository: product facts, pages,
+data sources, tools, notes and lessons from the AI test team. It is generated,
+so it cannot drift away from the files it reads.
+
+    python3 scripts/build_second_brain.py
+    python3 scripts/build_second_brain.py --query "airport"
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT = DATA / "second-brain.json"
+
+CURATED_FACTS = [
+    ("Product", "XieFlight warns passengers about flight disruption before the airport or airline app updates."),
+    ("Product", "The honest promise is faster evidence, clearly labelled, with an official check before a cancellation claim."),
+    ("Evidence", "ADS-B can show a return to stand or a diversion. It cannot prove an airline cancellation."),
+    ("Evidence", "Official airport and airline status must confirm a cancellation before it is sent as a cancellation."),
+    ("Model", "The later-day delay forecast is a transparent score, not a promise. It uses airline, airport, route, time and live aircraft state."),
+    ("Airports", "Twelve official departure boards are connected: Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen, Manchester, Stansted, East Midlands, Bristol, Liverpool and Shannon."),
+    ("Airports", "The Manchester, Stansted and East Midlands boards use the MAG GraphQL endpoint, not a guessed HTML path."),
+    ("Airports", "Bristol is a server-rendered HTML table. Liverpool and Shannon use the KMP live-flights JSON API."),
+    ("Sky", "The airport view groups the official board with inbound and outbound ADS-B traffic and aircraft transmitting on the ground."),
+    ("Sky", "Ground counts only include aircraft transmitting a ground position within 10 nautical miles of the airport."),
+    ("Tests", "The AI test team has three deterministic lanes: Reader, Consistency and Learner."),
+    ("Tests", "The Learner compares each run with the previous run and records new, known and fixed issues."),
+    ("Tests", "A green test run means the checks passed, not that the product is perfect."),
+    ("Second brain", "The second brain is generated from the repository, the flight data and the AI test memory."),
+    ("Second brain", "The second brain is a map, not a source of truth. The source file is always named next to the fact."),
+]
+
+
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def iso(value: datetime) -> str:
+    return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def digest(value: str) -> str:
+    return hashlib.sha1(value.encode("utf-8")).hexdigest()[:10]
+
+
+def clean(value: str, limit: int = 1200) -> str:
+    value = re.sub(r"<script.*?</script>", " ", value, flags=re.S | re.I)
+    value = re.sub(r"<style.*?</style>", " ", value, flags=re.S | re.I)
+    value = re.sub(r"<[^>]+>", " ", value)
+    value = html.unescape(value)
+    value = re.sub(r"[ \t]+", " ", value)
+    value = re.sub(r"\n{3,}", "\n\n", value).strip()
+    return value[:limit]
+
+
+def load(name, default):
+    try:
+        return json.loads((DATA / name).read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def pages():
+    out = []
+    for path in sorted(ROOT.glob("*.html")):
+        text = path.read_text(errors="replace")
+        title = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
+        description = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', text, re.I)
+        body = re.sub(r"<script.*?</script>", " ", text, flags=re.S | re.I)
+        body = re.sub(r"<style.*?</style>", " ", body, flags=re.S | re.I)
+        paragraph = re.search(r"<p[^>]*>(.*?)</p>", body, re.S | re.I)
+        data_files = sorted(set(re.findall(r'["\'](data/[A-Za-z0-9_./-]+\.json)', text)))
+        out.append({
+            "id": "page:" + digest(path.name),
+            "title": clean(title.group(1), 160) if title else path.stem,
+            "path": path.name,
+            "purpose": clean(description.group(1), 400) if description else (clean(paragraph.group(1), 300) if paragraph else ""),
+            "data": data_files,
+        })
+    return out
+
+
+def docs():
+    out = []
+    for path in sorted(list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md"))):
+        text = path.read_text(errors="replace")
+        sections = re.split(r"(?m)^##\s+", text)
+        for index, section in enumerate(sections):
+            lines = section.splitlines()
+            if not lines:
+                continue
+            title = lines[0].strip() if index else path.stem.replace("-", " ").title()
+            body = clean("\n".join(lines[1:]) if index else section, 900)
+            if not body:
+                continue
+            out.append({
+                "id": "note:" + digest(f"{path}:{title}:{index}"),
+                "title": title,
+                "source": str(path.relative_to(ROOT)),
+                "text": body,
+                "tags": [part for part in re.split(r"[-_/ ]+", path.stem) if part],
+            })
+    return out
+
+
+def sources():
+    path = ROOT / "docs" / "AIRPORT_SOURCES.md"
+    out = []
+    if not path.exists():
+        return out
+    for line in path.read_text(errors="replace").splitlines():
+        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or cells[0] in ("Airport", "---") or set(cells[0]) <= {"-"}:
+            continue
+        out.append({
+            "id": "source:" + digest(cells[0] + cells[1]),
+            "name": cells[0],
+            "code": cells[1],
+            "url": cells[2],
+            "method": cells[3],
+            "source": "docs/AIRPORT_SOURCES.md",
+        })
+    return out
+
+
+def tools():
+    out = []
+    for path in sorted((ROOT / "scripts").glob("*.py")):
+        text = path.read_text(errors="replace")
+        match = re.search(r'"""(.*?)"""', text, re.S)
+        first = clean(match.group(1), 300).splitlines()[0] if match else ""
+        out.append({
+            "id": "tool:" + digest(path.name),
+            "name": path.name,
+            "purpose": first,
+            "path": str(path.relative_to(ROOT)),
+        })
+    return out
+
+
+def facts():
+    out = []
+    for topic, statement in CURATED_FACTS:
+        out.append({
+            "id": "fact:" + digest(topic + statement),
+            "topic": topic,
+            "statement": statement,
+            "source": "scripts/build_second_brain.py (curated)",
+        })
+
+    status = load("airport-status.json", {})
+    traffic = load("airport-traffic.json", {})
+    eta = load("flight-eta-list.json", {})
+    forecast = load("flight-forecast.json", {})
+    report = load("ai-test-report.json", {})
+
+    board = status.get("flights", [])
+    counts = traffic.get("counts", {})
+    if board:
+        out.append({
+            "id": "fact:board-count",
+            "topic": "Data",
+            "statement": f"The official board has {len(board)} departure rows across {len({r.get('airport') for r in board if r.get('airport')})} airports.",
+            "source": "data/airport-status.json",
+        })
+    if counts:
+        out.append({
+            "id": "fact:traffic-count",
+            "topic": "Data",
+            "statement": f"The airport view has {counts.get('board_departures', 0)} board rows, {counts.get('airborne', 0)} airborne contacts and {counts.get('ground', 0)} aircraft on the ground.",
+            "source": "data/airport-traffic.json",
+        })
+    if eta.get("counts"):
+        out.append({
+            "id": "fact:eta-count",
+            "topic": "Data",
+            "statement": f"The airborne list has {eta['counts'].get('airborne', 0)} contacts and {eta['counts'].get('with_eta', 0)} with an arrival estimate.",
+            "source": "data/flight-eta-list.json",
+        })
+    if forecast.get("counts"):
+        out.append({
+            "id": "fact:forecast-count",
+            "topic": "Data",
+            "statement": f"The later-day forecast has {forecast['counts'].get('future', 0)} future departures, {forecast['counts'].get('high', 0)} high risk and {forecast['counts'].get('medium', 0)} medium risk.",
+            "source": "data/flight-forecast.json",
+        })
+    if report.get("summary"):
+        s = report["summary"]
+        out.append({
+            "id": "fact:test-count",
+            "topic": "Tests",
+            "statement": f"The last AI test run passed {s.get('passed', 0)} of {s.get('checks', 0)} checks with {s.get('failed', 0)} open issues.",
+            "source": "data/ai-test-report.json",
+        })
+    return out
+
+
+def lessons():
+    memory = load("ai-test-memory.json", {})
+    out = []
+    for issue_id, issue in memory.get("issues", {}).items():
+        out.append({
+            "id": "lesson:" + issue_id,
+            "title": issue.get("message") or issue_id,
+            "status": "open",
+            "severity": issue.get("severity"),
+            "lane": issue.get("lane"),
+            "area": issue.get("area"),
+            "first_seen": issue.get("first_seen"),
+            "last_seen": issue.get("last_seen"),
+            "seen_count": issue.get("seen_count", 1),
+            "source": "data/ai-test-memory.json",
+        })
+    for issue in memory.get("resolved", []):
+        out.append({
+            "id": "lesson:" + issue.get("id", digest(str(issue))),
+            "title": issue.get("message") or issue.get("id"),
+            "status": "fixed",
+            "severity": issue.get("severity"),
+            "lane": issue.get("lane"),
+            "area": issue.get("area"),
+            "source": "data/ai-test-memory.json",
+        })
+    return out
+
+
+def build():
+    facts_list = facts()
+    pages_list = pages()
+    docs_list = docs()
+    sources_list = sources()
+    tools_list = tools()
+    lessons_list = lessons()
+    payload = {
+        "generated_utc": iso(now_utc()),
+        "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
+        "counts": {
+            "facts": len(facts_list),
+            "pages": len(pages_list),
+            "notes": len(docs_list),
+            "sources": len(sources_list),
+            "tools": len(tools_list),
+            "lessons": len(lessons_list),
+        },
+        "facts": facts_list,
+        "pages": pages_list,
+        "notes": docs_list,
+        "sources": sources_list,
+        "tools": tools_list,
+        "lessons": lessons_list,
+    }
+    OUT.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(facts_list)} facts, {len(pages_list)} pages, {len(docs_list)} notes, {len(sources_list)} sources, {len(lessons_list)} lessons")
+
+
+def search(query):
+    try:
+        payload = json.loads(OUT.read_text())
+    except (OSError, ValueError):
+        build()
+        payload = json.loads(OUT.read_text())
+    needle = query.lower()
+    hits = []
+    for section in ("facts", "pages", "notes", "sources", "tools", "lessons"):
+        for item in payload.get(section, []):
+            haystack = " ".join(str(v) for v in item.values()).lower()
+            if needle in haystack:
+                hits.append((section, item))
+    for section, item in hits[:40]:
+        title = item.get("title") or item.get("name") or item.get("statement") or item.get("id")
+        detail = item.get("statement") or item.get("purpose") or item.get("text") or item.get("url") or item.get("title")
+        print(f"[{section}] {title}\n  {str(detail)[:260]}\n  source: {item.get('source') or item.get('path') or ''}\n")
+    print(f"{len(hits)} matches")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--query", "-q", help="search the second brain instead of rebuilding it")
+    args = parser.parse_args()
+    if args.query:
+        search(args.query)
+    else:
+        build()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

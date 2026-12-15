@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second brain · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --warn:#ffb070; --good:#8ef0b0; --bad:#ff8f8f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .wrap { max-width:1250px; margin:0 auto; padding:22px 16px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:28px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.4rem .68rem; color:var(--text); text-decoration:none; font-size:.78rem; }
+  nav a.active { border-color:var(--warn); color:var(--warn); }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; }
+  h1 { margin:.25rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.03em; }
+  h2 { margin:28px 0 10px; font-size:1.1rem; }
+  p { color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card span { display:block; color:var(--muted); font-size:.62rem; text-transform:uppercase; letter-spacing:.08em; }
+  .card strong { font-size:1.4rem; font-variant-numeric:tabular-nums; }
+  .search { display:flex; gap:8px; margin:20px 0; }
+  .search input { flex:1; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:.7rem 1rem; font:inherit; outline:none; }
+  .search input:focus { border-color:var(--warn); }
+  .search button { background:var(--warn); color:#1b1205; border:0; border-radius:999px; padding:.7rem 1rem; font:inherit; font-weight:700; cursor:pointer; }
+  .item { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:9px; }
+  .item .type { color:var(--warn); text-transform:uppercase; letter-spacing:.08em; font-size:.6rem; }
+  .item h3 { margin:.1rem 0 .3rem; font-size:.95rem; }
+  .item p { margin:.2rem 0; color:var(--text); font-size:.8rem; }
+  .item .src { color:var(--muted); font-size:.68rem; }
+  .status-open { color:var(--bad); }
+  .status-fixed { color:var(--good); }
+  .empty { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--muted); }
+  .note { font-size:.75rem; margin-top:14px; }
+  @media (max-width:900px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a href="flight-airports.html">Airports</a>
+    <a href="ai-tests.html">AI tests</a>
+    <a class="active" href="second-brain.html">Second brain</a>
+    <a href="hazards.html">Hazards</a>
+  </nav>
+  <div class="eyebrow">XieCast memory</div>
+  <h1>The second brain is the map of the site</h1>
+  <p>It indexes product facts, pages, data sources, tools, notes and lessons from the AI test team. Every entry names the file it came from. Search it to find the source, not to replace the source.</p>
+
+  <div class="cards">
+    <div class="card"><span>Facts</span><strong id="facts">—</strong></div>
+    <div class="card"><span>Pages</span><strong id="pages">—</strong></div>
+    <div class="card"><span>Notes</span><strong id="notes">—</strong></div>
+    <div class="card"><span>Sources</span><strong id="sources">—</strong></div>
+    <div class="card"><span>Tools</span><strong id="tools">—</strong></div>
+    <div class="card"><span>Lessons</span><strong id="lessons">—</strong></div>
+  </div>
+
+  <div class="search">
+    <input id="query" type="search" placeholder="Search airports, ADS-B, second brain, forecast…" autocomplete="off">
+    <button id="clear" type="button">Clear</button>
+  </div>
+
+  <div id="results" class="empty">Loading the second brain…</div>
+  <p class="note" id="note">The second brain is generated from the repository. It cannot know more than the files it reads.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var all = [];
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function add(type, items, titleKey, detailKey, sourceKey) {
+    (items || []).forEach(function (item) {
+      all.push({
+        type: type,
+        title: item[titleKey] || item.statement || item.name || item.id,
+        detail: item[detailKey] || item.statement || item.purpose || item.text || item.url || "",
+        source: item[sourceKey] || item.path || "",
+        status: item.status || ""
+      });
+    });
+  }
+  function render() {
+    var needle = (document.getElementById("query").value || "").toLowerCase().trim();
+    var hits = all.filter(function (item) {
+      return !needle || (item.type + " " + item.title + " " + item.detail + " " + item.source).toLowerCase().indexOf(needle) !== -1;
+    }).slice(0, 80);
+    if (!hits.length) {
+      document.getElementById("results").innerHTML = "<div class=\"empty\">No match. Try a shorter word.</div>";
+      return;
+    }
+    document.getElementById("results").innerHTML = hits.map(function (item) {
+      var status = item.status ? " <span class=\"status-" + esc(item.status) + "\">" + esc(item.status) + "</span>" : "";
+      return "<div class=\"item\"><div class=\"type\">" + esc(item.type) + status + "</div><h3>" + esc(item.title) + "</h3><p>" + esc(item.detail).slice(0, 700) + "</p><div class=\"src\">" + esc(item.source) + "</div></div>";
+    }).join("");
+  }
+  fetch("data/second-brain.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var c = data.counts || {};
+      ["facts","pages","notes","sources","tools","lessons"].forEach(function (key) {
+        document.getElementById(key).textContent = c[key] == null ? "—" : c[key];
+      });
+      add("fact", data.facts, "topic", "statement", "source");
+      add("page", data.pages, "title", "purpose", "path");
+      add("note", data.notes, "title", "text", "source");
+      add("source", data.sources, "name", "url", "source");
+      add("tool", data.tools, "name", "purpose", "path");
+      add("lesson", data.lessons, "title", "title", "source");
+      document.getElementById("query").addEventListener("input", render);
+      document.getElementById("clear").addEventListener("click", function () {
+        document.getElementById("query").value = "";
+        render();
+      });
+      if (data.generated_utc) document.getElementById("note").textContent = "Built " + data.generated_utc + ". " + (data.note || "");
+      render();
+    })
+    .catch(function (err) {
+      document.getElementById("results").textContent = "Could not load the second brain: " + err.message;
+    });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>

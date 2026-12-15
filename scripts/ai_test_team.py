@@ -191,6 +191,15 @@ def consistency(run):
     bad_classes = [r for r in board if r.get("status_class") in (None, "", "unknown")]
     run.check("consistency", not bad_classes, "low", "board-unknown", "airport-status", f"{len(bad_classes)} board rows still have an unknown status class")
 
+    brain = load_json("second-brain.json", {})
+    brain_pages = {page.get("path") for page in brain.get("pages", [])}
+    local_pages = {page.name for page in ROOT.glob("*.html")}
+    run.check("consistency", brain.get("counts", {}).get("facts", 0) > 0, "medium", "brain-facts", "second-brain", "the second brain has no facts")
+    run.check("consistency", brain_pages == local_pages, "medium", "brain-pages", "second-brain", f"the second brain page map is out of date: {sorted(local_pages - brain_pages)} missing, {sorted(brain_pages - local_pages)} extra")
+    brain_stamp = parse_time(brain.get("generated_utc"))
+    brain_age = (now_utc() - brain_stamp).total_seconds() if brain_stamp else None
+    run.check("consistency", brain_age is not None and brain_age <= STALE_SECONDS, "medium", "brain-stale", "second-brain", "the second brain is older than one hour or has no timestamp")
+
 
 def learner(run):
     previous = load_json("ai-test-memory.json", {})
@@ -252,8 +261,13 @@ def learner(run):
         "resolved": len(resolved),
     }
     severity = {level: sum(1 for i in run.issues if i["severity"] == level) for level in ("high", "medium", "low")}
+    brain = load_json("second-brain.json", {})
     report = {
         "generated_utc": now,
+        "second_brain": {
+            "generated_utc": brain.get("generated_utc"),
+            "counts": brain.get("counts", {}),
+        },
         "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
         "run": memory["runs"],
         "lanes": lanes,
