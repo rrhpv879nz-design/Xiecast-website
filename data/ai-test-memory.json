@@ -12,21 +12,6 @@
         "consistency": 72,
         "reader": 1636
       },
-      "resolved": 3,
-      "run_utc": "2026-12-15T21:34:00Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 2,
-      "known": 2,
-      "new": 0,
-      "passed": {
-        "consistency": 72,
-        "reader": 1636
-      },
       "resolved": 0,
       "run_utc": "2026-12-15T21:37:12Z"
     },
@@ -299,17 +284,42 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T22:35:51Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 2,
+      "known": 1,
+      "new": 1,
+      "passed": {
+        "consistency": 72,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T22:39:13Z"
     }
   ],
   "issues": {
+    "consistency:64f41c714d": {
+      "area": "airport-status-summary",
+      "first_seen": "2026-12-15T22:39:13Z",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T22:39:13Z",
+      "message": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]",
+      "seen_count": 1,
+      "severity": "medium"
+    },
     "consistency:f8bbd067df": {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T22:35:51Z",
+      "last_seen": "2026-12-15T22:39:13Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 28,
+      "seen_count": 29,
       "severity": "low"
     }
   },
@@ -455,6 +465,6 @@
       "severity": "medium"
     }
   ],
-  "runs": 174,
-  "updated_utc": "2026-12-15T22:35:51Z"
+  "runs": 175,
+  "updated_utc": "2026-12-15T22:39:13Z"
 }

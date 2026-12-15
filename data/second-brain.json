@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 21,
+    "lessons": 22,
     "notes": 52,
     "pages": 68,
     "sources": 21,
@@ -150,13 +150,13 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 57 board rows, 94 airborne contacts and 44 aircraft on the ground.",
+      "statement": "The airport view has 54 board rows, 90 airborne contacts and 47 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 94 contacts and 76 with an arrival estimate.",
+      "statement": "The airborne list has 90 contacts and 74 with an arrival estimate.",
       "topic": "Data"
     },
     {
@@ -168,7 +168,7 @@
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
+      "statement": "The official check covers 0 ADS-B alerts: 0 official cancellations, 0 official delays and 0 unverified.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1715 of 1716 checks with 1 open issues.",
+      "statement": "The last AI test run passed 1714 of 1716 checks with 2 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T22:35:51Z",
+  "generated_utc": "2026-12-15T22:39:13Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -444,12 +444,24 @@
   ],
   "lessons": [
     {
+      "area": "airport-status-summary",
+      "first_seen": "2026-12-15T22:39:13Z",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T22:39:13Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]"
+    },
+    {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "lesson:consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T22:35:51Z",
-      "seen_count": 28,
+      "last_seen": "2026-12-15T22:39:13Z",
+      "seen_count": 29,
       "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
