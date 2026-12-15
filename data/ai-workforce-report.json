@@ -90,34 +90,34 @@
         {
           "id": "flight-reader",
           "name": "Read flight pages and alerts",
-          "status": "pass",
+          "status": "active",
           "assigned_to": "flight-evidence-1",
-          "checks": 7,
+          "checks": 0,
           "failed": 0,
           "issues": []
         },
         {
           "id": "official-check",
           "name": "Match every alert to the official board",
-          "status": "pass",
+          "status": "active",
           "assigned_to": "official-board-2",
-          "checks": 7,
+          "checks": 0,
           "failed": 0,
           "issues": []
         },
         {
           "id": "flight-timeline",
           "name": "Compare first-seen times with the official board",
-          "status": "pass",
+          "status": "active",
           "assigned_to": "timeline-3",
-          "checks": 7,
+          "checks": 0,
           "failed": 0,
           "issues": []
         },
         {
           "id": "alert-writer",
           "name": "Draft a passenger message after verification",
-          "status": "manual",
+          "status": "queued",
           "assigned_to": null,
           "checks": 0,
           "failed": 0,
@@ -128,7 +128,7 @@
           "name": "Challenge the result before the manager decides",
           "status": "challenge",
           "assigned_to": "red-team-0",
-          "checks": 5,
+          "checks": 0,
           "failed": 0,
           "issues": [
             {
@@ -747,7 +747,7 @@
       "jobs_done": 2,
       "checks": 11,
       "failed": 0,
-      "status": "pass"
+      "status": "idle"
     },
     {
       "id": "timeline-3",
@@ -770,7 +770,7 @@
       "jobs_done": 2,
       "checks": 13,
       "failed": 0,
-      "status": "pass"
+      "status": "idle"
     },
     {
       "id": "camera-4",
@@ -859,8 +859,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "review",
-      "decision": "review"
+      "status": "block",
+      "decision": "block"
     },
     {
       "id": "red-team-0",
@@ -879,38 +879,38 @@
         "xieflight/red-team"
       ],
       "load": 1,
-      "jobs_done": 1,
-      "checks": 5,
+      "jobs_done": 0,
+      "checks": 0,
       "failed": 0,
-      "status": "challenge"
+      "status": "idle"
     }
   ],
   "schedule": [
     {
-      "order": 1,
-      "id": "job-flight-reader",
-      "concept": "xieflight",
-      "workload": "flight-reader",
-      "check": "flight_reader",
-      "assigned_to": "flight-evidence-1",
-      "checks": 7,
+      "order": 16,
+      "id": "job-weather-board",
+      "concept": "xieweather",
+      "workload": "weather-board",
+      "check": "weather",
+      "assigned_to": "camera-4",
+      "checks": 6,
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-official-check"
+      "next_job": "job-weather-refresh"
     },
     {
-      "order": 2,
-      "id": "job-official-check",
-      "concept": "xieflight",
-      "workload": "official-check",
-      "check": "flight_consistency",
-      "assigned_to": "official-board-2",
-      "checks": 7,
+      "order": 17,
+      "id": "job-weather-refresh",
+      "concept": "xieweather",
+      "workload": "weather-refresh",
+      "check": "weather_refresh",
+      "assigned_to": "camera-4",
+      "checks": 13,
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-flight-timeline"
+      "next_job": "job-weather-alerts"
     },
     {
       "order": 3,
@@ -1450,13 +1450,13 @@
       "next_job": "job-alert-writer"
     },
     {
-      "order": 32,
-      "id": "job-alert-writer",
-      "concept": "xieflight",
-      "workload": "alert-writer",
-      "check": "none",
-      "assigned_to": null,
-      "checks": 0,
+      "order": 27,
+      "id": "job-europe-power",
+      "concept": "xieweather",
+      "workload": "europe-power",
+      "check": "power_europe",
+      "assigned_to": "camera-4",
+      "checks": 4,
       "failed": 0,
       "issues": [],
       "status": "manual",
@@ -1508,20 +1508,20 @@
       {
         "agent": "flight-evidence-1",
         "name": "Flight Evidence",
-        "job": "job-flight-reader",
-        "vote": "yes"
+        "job": null,
+        "vote": "abstain"
       },
       {
         "agent": "official-board-2",
         "name": "Official Board",
-        "job": "job-official-check",
-        "vote": "yes"
+        "job": null,
+        "vote": "abstain"
       },
       {
         "agent": "timeline-3",
         "name": "Timeline",
-        "job": "job-flight-timeline",
-        "vote": "yes"
+        "job": null,
+        "vote": "abstain"
       },
       {
         "agent": "camera-4",
@@ -1547,8 +1547,8 @@
     "red_team": "challenge",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "review",
-    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
+    "decision": "block",
+    "reason": "The official board job did not pass. No claim can be published.",
     "manager_review_required": true,
     "autonomous_send": false
   },
