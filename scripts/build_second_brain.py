@@ -21,6 +21,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "second-brain.json"
+JOURNAL = DATA / "second-brain-journal.json"
+
+TEAM = [
+    {"name": "Reader", "status": "active", "job": "Opens every local page and checks the title, language, assets and required data."},
+    {"name": "Consistency", "status": "active", "job": "Checks that the board, airborne list, forecast and airport view agree."},
+    {"name": "Learner", "status": "active", "job": "Compares each run with the previous run and records new, known and fixed issues."},
+    {"name": "Verifier", "status": "planned", "job": "Checks a claim against the official airport or airline source before it is published."},
+    {"name": "Writer", "status": "planned", "job": "Turns a verified fact into a short passenger message."},
+    {"name": "Auditor", "status": "planned", "job": "Records what was sent, when, and from which source."},
+]
 
 CURATED_FACTS = [
     ("Product", "XieFlight warns passengers about flight disruption before the airport or airline app updates."),
@@ -205,6 +215,24 @@ def facts():
     return out
 
 
+def journal():
+    try:
+        payload = json.loads(JOURNAL.read_text())
+    except (OSError, ValueError):
+        return []
+    out = []
+    for entry in payload.get("entries", []):
+        out.append({
+            "id": entry.get("id") or "journal:" + digest(str(entry)),
+            "date": entry.get("date"),
+            "title": entry.get("title") or "Journal entry",
+            "text": entry.get("text") or "",
+            "tags": entry.get("tags") or [],
+            "source": entry.get("source") or "data/second-brain-journal.json",
+        })
+    return out
+
+
 def lessons():
     memory = load("ai-test-memory.json", {})
     out = []
@@ -241,6 +269,7 @@ def build():
     sources_list = sources()
     tools_list = tools()
     lessons_list = lessons()
+    journal_list = journal()
     payload = {
         "generated_utc": iso(now_utc()),
         "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -251,6 +280,8 @@ def build():
             "sources": len(sources_list),
             "tools": len(tools_list),
             "lessons": len(lessons_list),
+            "journal": len(journal_list),
+            "team": len(TEAM),
         },
         "facts": facts_list,
         "pages": pages_list,
@@ -258,6 +289,8 @@ def build():
         "sources": sources_list,
         "tools": tools_list,
         "lessons": lessons_list,
+        "journal": journal_list,
+        "team": TEAM,
     }
     OUT.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(facts_list)} facts, {len(pages_list)} pages, {len(docs_list)} notes, {len(sources_list)} sources, {len(lessons_list)} lessons")
@@ -271,7 +304,7 @@ def search(query):
         payload = json.loads(OUT.read_text())
     needle = query.lower()
     hits = []
-    for section in ("facts", "pages", "notes", "sources", "tools", "lessons"):
+    for section in ("facts", "pages", "notes", "sources", "tools", "lessons", "journal"):
         for item in payload.get(section, []):
             haystack = " ".join(str(v) for v in item.values()).lower()
             if needle in haystack:

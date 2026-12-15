@@ -194,83 +194,55 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T08:08:12Z"
+    },
+    {
+      "checks": {
+        "consistency": 23,
+        "reader": 592
+      },
+      "failed": 1,
+      "known": 1,
+      "new": 0,
+      "passed": {
+        "consistency": 22,
+        "reader": 592
+      },
+      "resolved": 5,
+      "run_utc": "2026-12-15T08:08:58Z"
+    },
+    {
+      "checks": {
+        "consistency": 23,
+        "reader": 592
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 23,
+        "reader": 592
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-15T08:09:11Z"
+    },
+    {
+      "checks": {
+        "consistency": 23,
+        "reader": 593
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 23,
+        "reader": 593
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:09:43Z"
     }
   ],
-  "issues": {
-    "consistency:4b8454b161": {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-15T08:08:12Z",
-      "id": "consistency:4b8454b161",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T08:08:12Z",
-      "message": "traffic delayed count does not match the board",
-      "seen_count": 1,
-      "severity": "medium"
-    },
-    "consistency:85151f443b": {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-15T08:08:12Z",
-      "id": "consistency:85151f443b",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T08:08:12Z",
-      "message": "traffic cancelled count does not match the board",
-      "seen_count": 1,
-      "severity": "medium"
-    },
-    "consistency:8da736954a": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-15T08:08:12Z",
-      "id": "consistency:8da736954a",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T08:08:12Z",
-      "message": "summary says 877 board rows but the board has 0",
-      "seen_count": 1,
-      "severity": "high"
-    },
-    "consistency:bb779c1d52": {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-15T08:08:12Z",
-      "id": "consistency:bb779c1d52",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T08:08:12Z",
-      "message": "traffic board count does not match the deduplicated board",
-      "seen_count": 1,
-      "severity": "medium"
-    },
-    "reader:44a47e9376": {
-      "area": "airport-status.json",
-      "first_seen": "2026-12-15T08:08:12Z",
-      "id": "reader:44a47e9376",
-      "lane": "reader",
-      "last_seen": "2026-12-15T08:08:12Z",
-      "message": "airport-status.json is older than one hour or has no timestamp",
-      "seen_count": 1,
-      "severity": "medium"
-    },
-    "reader:ea3b71babb": {
-      "area": "data",
-      "first_seen": "2026-12-15T08:08:12Z",
-      "id": "reader:ea3b71babb",
-      "lane": "reader",
-      "last_seen": "2026-12-15T08:08:12Z",
-      "message": "required data file airport-status.json is missing",
-      "seen_count": 1,
-      "severity": "high"
-    }
-  },
+  "issues": {},
   "resolved": [
-    {
-      "id": "consistency:50dc8946eb",
-      "lane": "consistency",
-      "message": "6 board rows still have an unknown status class",
-      "severity": "low"
-    },
-    {
-      "id": "consistency:ae45bdf99b",
-      "lane": "consistency",
-      "message": "board has 878 rows but summary has 24",
-      "severity": "high"
-    },
     {
       "id": "consistency:faad3d60c5",
       "lane": "consistency",
@@ -360,8 +332,50 @@
       "lane": "reader",
       "message": "required data file airport-status.json is missing",
       "severity": "high"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:4b8454b161",
+      "lane": "consistency",
+      "message": "traffic delayed count does not match the board",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:85151f443b",
+      "lane": "consistency",
+      "message": "traffic cancelled count does not match the board",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:bb779c1d52",
+      "lane": "consistency",
+      "message": "traffic board count does not match the deduplicated board",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-status.json",
+      "id": "reader:44a47e9376",
+      "lane": "reader",
+      "message": "airport-status.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
+    {
+      "area": "data",
+      "id": "reader:ea3b71babb",
+      "lane": "reader",
+      "message": "required data file airport-status.json is missing",
+      "severity": "high"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:8da736954a",
+      "lane": "consistency",
+      "message": "summary says 877 board rows but the board has 876",
+      "severity": "high"
     }
   ],
-  "runs": 13,
-  "updated_utc": "2026-12-15T08:08:12Z"
+  "runs": 16,
+  "updated_utc": "2026-12-15T08:09:43Z"
 }
