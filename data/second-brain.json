@@ -38,7 +38,7 @@
     "facts": 24,
     "journal": 15,
     "lessons": 20,
-    "notes": 46,
+    "notes": 47,
     "pages": 50,
     "sources": 12,
     "team": 7,
@@ -150,25 +150,25 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 725 board rows, 377 airborne contacts and 59 aircraft on the ground.",
+      "statement": "The airport view has 720 board rows, 376 airborne contacts and 53 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 377 contacts and 220 with an arrival estimate.",
+      "statement": "The airborne list has 376 contacts and 213 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 623 future departures, 0 high risk and 41 medium risk.",
+      "statement": "The later-day forecast has 624 future departures, 0 high risk and 35 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
+      "statement": "The official check covers 0 ADS-B alerts: 0 official cancellations, 0 official delays and 0 unverified.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T11:50:59Z",
+  "generated_utc": "2026-12-15T11:55:59Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -635,7 +635,16 @@
       "title": "Page layout"
     },
     {
-      "id": "note:a18828457e",
+      "id": "note:7bf6b10399",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `.github/workflows/weather-refresh.yml` runs every 15 minutes. It refreshes a named city list and takes alert-review camera snapshots.\n- `scripts/refresh_weather_cities.py` writes `data/weather/city-refresh.json` from Open-Meteo for 87 named cities: UK and Ireland in winter, Thailand including Pattaya, China, South America and the main global cities. It is a separate Open-Meteo snapshot, not the ECMWF 0.25\u00b0 board. A city with no forecast is written as `no forecast`; never substitute a number.\n- `scripts/camera_alert_snapshot.py` writes `data/camera-alert-snapshots.json` from a rotating sample of 8 cameras per network (London, California, British Columbia). It records brightness, contrast and edge detail against the camera's own history. A still cannot measure rainfall, wind, temperature or road state.\n- `weather.html#city-refresh` shows the city table and the no-info count. `weather-al",
+      "title": "Weather refresh and alert camera snapshots"
+    },
+    {
+      "id": "note:1b4384fa50",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -644,7 +653,7 @@
       "title": "XieSpace"
     },
     {
-      "id": "note:0a25b3073d",
+      "id": "note:55c15e89cb",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -653,7 +662,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:81b61639a1",
+      "id": "note:a1d4814683",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
