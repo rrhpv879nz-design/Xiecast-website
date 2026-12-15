@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>XieFlight HD — UK &amp; Ireland live map | XieCast</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css">
+<style>
+  :root {
+    --bg:#040b12; --panel:rgba(6,18,28,.88); --panel-2:rgba(12,31,45,.86);
+    --line:rgba(125,211,252,.22); --text:#eaf7ff; --muted:#8fb0c4;
+    --accent:#7dd3fc; --gold:#ffd166; --good:#5ee0a0; --bad:#ff7b72;
+  }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; overflow:hidden; }
+  a { color:var(--accent); text-decoration:none; }
+  #map { position:absolute; inset:0; background:#040b12; }
+  .map-shade { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(2,8,14,.45) 100%); }
+  .hud { position:absolute; z-index:5; }
+  .topbar { top:14px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; pointer-events:none; }
+  .brand { pointer-events:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 13px; backdrop-filter:blur(12px); box-shadow:0 12px 35px rgba(0,0,0,.32); }
+  .brand h1 { margin:0; font-size:1.05rem; letter-spacing:.02em; }
+  .brand h1 span { color:var(--accent); }
+  .brand p { margin:.2rem 0 0; color:var(--muted); font-size:.76rem; }
+  .nav { pointer-events:auto; display:flex; flex-wrap:wrap; gap:.35rem; justify-content:flex-end; }
+  .nav a, .chip { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:.38rem .62rem; font-size:.75rem; backdrop-filter:blur(10px); }
+  .nav a:hover, .chip:hover { border-color:var(--accent); }
+  .stats { left:14px; top:92px; display:grid; grid-template-columns:repeat(4,minmax(74px,1fr)); gap:.4rem; max-width:min(520px,calc(100vw - 28px)); }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.45rem .55rem; backdrop-filter:blur(10px); }
+  .stat span { display:block; color:var(--muted); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; }
+  .stat strong { display:block; font-size:1rem; font-variant-numeric:tabular-nums; margin-top:.05rem; }
+  .searchbar { left:14px; top:176px; display:flex; gap:.35rem; align-items:center; max-width:calc(100vw - 28px); }
+  .searchbar input { width:210px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:.48rem .7rem; font:inherit; outline:none; backdrop-filter:blur(10px); }
+  .searchbar input:focus { border-color:var(--accent); }
+  .searchbar button { border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:999px; padding:.46rem .65rem; cursor:pointer; font:inherit; }
+  .filters { left:14px; top:222px; display:flex; gap:.35rem; }
+  .filters button { border:1px solid var(--line); background:var(--panel); color:var(--muted); border-radius:999px; padding:.32rem .58rem; font:inherit; font-size:.72rem; cursor:pointer; backdrop-filter:blur(10px); }
+  .filters button.active { color:#041018; background:var(--accent); border-color:var(--accent); font-weight:700; }
+  .legend { left:14px; bottom:30px; display:flex; flex-wrap:wrap; gap:.55rem .8rem; max-width:calc(100vw - 28px); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.45rem .6rem; color:var(--muted); font-size:.67rem; backdrop-filter:blur(10px); }
+  .legend span { display:inline-flex; align-items:center; gap:.28rem; white-space:nowrap; }
+  .dot { width:.58rem; height:.58rem; border-radius:50%; display:inline-block; }
+  .detail { right:14px; top:92px; bottom:30px; width:min(330px,calc(100vw - 28px)); background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:.8rem .85rem; overflow:auto; backdrop-filter:blur(14px); box-shadow:0 12px 40px rgba(0,0,0,.35); display:none; }
+  .detail.open { display:block; }
+  .detail h2 { margin:0 0 .2rem; font-size:1.1rem; }
+  .detail .sub { color:var(--muted); font-size:.76rem; margin-bottom:.6rem; }
+  .detail .grid { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
+  .detail .cell { background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:.38rem .45rem; }
+  .detail .cell span { display:block; color:var(--muted); font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; }
+  .detail .cell strong { font-size:.86rem; font-variant-numeric:tabular-nums; }
+  .detail .note { color:var(--muted); font-size:.72rem; margin-top:.55rem; }
+  .detail .close { float:right; background:none; border:0; color:var(--muted); font-size:1.1rem; cursor:pointer; }
+  .detail .route { margin-top:.55rem; border-top:1px solid var(--line); padding-top:.5rem; font-size:.78rem; color:var(--muted); }
+  .detail .route strong { color:var(--text); }
+  .maplibregl-popup-content { background:#081926; color:var(--text); border:1px solid var(--line); border-radius:9px; font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .maplibregl-popup-tip { border-top-color:#081926; }
+  .maplibregl-ctrl-group { background:var(--panel) !important; border:1px solid var(--line) !important; }
+  .maplibregl-ctrl button { filter:invert(1) hue-rotate(180deg); }
+  .maplibregl-ctrl-attrib { background:rgba(4,12,20,.72) !important; color:#9db4c4 !important; font-size:10px !important; }
+  .maplibregl-ctrl-attrib a { color:#9db4c4 !important; }
+  .loading { position:absolute; inset:0; display:grid; place-items:center; z-index:20; background:#040b12; color:var(--muted); font-size:.85rem; transition:opacity .35s; }
+  .loading.hidden { opacity:0; pointer-events:none; }
+  .hint { right:14px; bottom:30px; color:var(--muted); font-size:.68rem; background:rgba(4,12,20,.6); border:1px solid var(--line); border-radius:8px; padding:.3rem .5rem; }
+  @media (max-width:760px) {
+    .stats { top:84px; grid-template-columns:repeat(2,minmax(74px,1fr)); }
+    .searchbar { top:165px; }
+    .filters { top:210px; }
+    .detail { top:auto; bottom:0; right:0; left:0; width:100%; max-height:46vh; border-radius:14px 14px 0 0; }
+    .legend { bottom:14px; font-size:.62rem; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="map-shade"></div>
+
+<div class="loading" id="loading">Loading HD map…</div>
+
+<div class="hud topbar">
+  <div class="brand">
+    <h1>XieFlight <span>HD</span></h1>
+    <p>UK &amp; Ireland · all visible ADS-B contacts · vector map</p>
+  </div>
+  <nav class="nav">
+    <a href="xieflight-uk.html">Classic map</a>
+    <a href="flight-airports-test.html">Major airports</a>
+    <a href="flight-all-test.html">All contacts</a>
+    <a href="flight-delay-test.html">Delay test</a>
+  </nav>
+</div>
+
+<div class="hud stats" id="stats">
+  <div class="stat"><span>Contacts</span><strong id="s-total">—</strong></div>
+  <div class="stat"><span>Callsigns</span><strong id="s-calls">—</strong></div>
+  <div class="stat"><span>Airborne</span><strong id="s-air">—</strong></div>
+  <div class="stat"><span>Airports</span><strong id="s-apts">—</strong></div>
+</div>
+
+<div class="hud searchbar">
+  <input id="search" type="search" placeholder="Find callsign / hex" aria-label="Find callsign or hex">
+  <button id="find" type="button">Locate</button>
+</div>
+
+<div class="hud filters" id="filters">
+  <button type="button" class="active" data-filter="all">All</button>
+  <button type="button" data-filter="air">Airborne</button>
+  <button type="button" data-filter="ground">Ground</button>
+</div>
+
+<div class="hud legend">
+  <span><i class="dot" style="background:#6b7d92"></i>Ground</span>
+  <span><i class="dot" style="background:#ff9040"></i>&lt;10k ft</span>
+  <span><i class="dot" style="background:#ffd166"></i>10–25k</span>
+  <span><i class="dot" style="background:#6fd2ff"></i>25–35k</span>
+  <span><i class="dot" style="background:#eaf7ff;border:1px solid #7dd3fc"></i>&gt;35k</span>
+  <span id="stamp" style="margin-left:auto"></span>
+</div>
+
+<div class="hud detail" id="detail">
+  <button class="close" id="close-detail" type="button" aria-label="Close">×</button>
+  <h2 id="d-title">—</h2>
+  <div class="sub" id="d-sub">—</div>
+  <div class="grid">
+    <div class="cell"><span>Type</span><strong id="d-type">—</strong></div>
+    <div class="cell"><span>Registration</span><strong id="d-reg">—</strong></div>
+    <div class="cell"><span>Altitude</span><strong id="d-alt">—</strong></div>
+    <div class="cell"><span>Ground speed</span><strong id="d-gs">—</strong></div>
+    <div class="cell"><span>Track</span><strong id="d-track">—</strong></div>
+    <div class="cell"><span>Squawk</span><strong id="d-squawk">—</strong></div>
+    <div class="cell"><span>Region</span><strong id="d-region">—</strong></div>
+    <div class="cell"><span>Seen</span><strong id="d-seen">—</strong></div>
+  </div>
+  <div class="route" id="d-route">Route lookup not loaded.</div>
+  <p class="note">Positions are the latest ADS-B snapshot. Not an official flight status or delay board.</p>
+</div>
+
+<div class="hud hint">Drag to pan · scroll to zoom · right-drag / ctrl-drag to tilt</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
+<script>
+(function () {
+  var MAP_STYLE = "https://tiles.openfreemap.org/styles/fiord";
+  var DATA_URL = "data/flights-uk.json";
+  var AIRPORTS_URL = "data/airports.json";
+  var selectedHex = null;
+  var aircraftData = null;
+  var airportData = null;
+  var map;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function isGround(a) { return a.alt_ft === "ground" || a.alt_ft === 0; }
+  function band(a) {
+    if (isGround(a)) return "ground";
+    if (a.alt_ft == null) return "unknown";
+    if (a.alt_ft < 10000) return "low";
+    if (a.alt_ft < 25000) return "mid";
+    if (a.alt_ft < 35000) return "high";
+    return "cruise";
+  }
+  function colour(b) {
+    return b === "ground" ? "#6b7d92" : b === "low" ? "#ff9040" : b === "mid" ? "#ffd166" : b === "high" ? "#6fd2ff" : b === "cruise" ? "#eaf7ff" : "#9db4c4";
+  }
+  function planeImage() {
+    var c = document.createElement("canvas");
+    c.width = 64; c.height = 64;
+    var x = c.getContext("2d");
+    x.translate(32, 32);
+    x.fillStyle = "#fff";
+    x.beginPath();
+    x.moveTo(0, -28); x.lineTo(3.6, -7); x.lineTo(24, 8); x.lineTo(24, 12); x.lineTo(4, 5); x.lineTo(4, 18); x.lineTo(12, 24); x.lineTo(12, 27); x.lineTo(0, 23); x.lineTo(-12, 27); x.lineTo(-12, 24); x.lineTo(-4, 18); x.lineTo(-4, 5); x.lineTo(-24, 12); x.lineTo(-24, 8); x.lineTo(-3.6, -7); x.closePath(); x.fill();
+    return x.getImageData(0, 0, 64, 64);
+  }
+
+  function toGeoJSON(data) {
+    var features = (data.aircraft || []).filter(function (a) { return a.lat != null && a.lon != null; }).map(function (a) {
+      var b = band(a);
+      return {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [a.lon, a.lat] },
+        properties: {
+          hex: a.hex || "", callsign: (a.callsign || "").trim(), registration: a.registration || "",
+          type: a.type || "", description: a.description || "", alt_ft: a.alt_ft,
+          alt_label: a.alt_ft === "ground" ? "ground" : (a.alt_ft == null ? "—" : a.alt_ft + " ft"),
+          ground_speed_kts: a.ground_speed_kts, track_deg: a.track_deg,
+          squawk: a.squawk || "", region: a.region || "", seen_pos_s: a.seen_pos_s,
+          band: b, ground: b === "ground", colour: colour(b)
+        }
+      };
+    });
+    return { type: "FeatureCollection", features: features };
+  }
+
+  function updateStats(data) {
+    var ac = (data && data.aircraft) || [];
+    $("s-total").textContent = ac.length;
+    $("s-calls").textContent = ac.filter(function (a) { return a.callsign && a.callsign.trim(); }).length;
+    $("s-air").textContent = ac.filter(function (a) { return !isGround(a); }).length;
+    $("s-apts").textContent = airportData ? airportData.length : "—";
+    $("stamp").textContent = data && data.generated_utc ? "Snapshot " + data.generated_utc.replace("T", " ").replace("Z", " UTC") : "";
+  }
+
+  function setFilter(mode) {
+    if (!map || !map.getLayer("aircraft")) return;
+    var filter = mode === "air" ? ["==", ["get", "ground"], false] : mode === "ground" ? ["==", ["get", "ground"], true] : null;
+    map.setFilter("aircraft", filter);
+    map.setFilter("aircraft-halo", filter);
+    map.setFilter("aircraft-label", filter);
+  }
+
+  function showDetail(p) {
+    if (!p) return;
+    selectedHex = p.hex;
+    $("d-title").textContent = p.callsign || p.hex || "Unknown aircraft";
+    $("d-sub").textContent = [p.type, p.registration].filter(Boolean).join(" · ") || "ADS-B contact";
+    $("d-type").textContent = p.type || "—";
+    $("d-reg").textContent = p.registration || "—";
+    $("d-alt").textContent = p.alt_label || "—";
+    $("d-gs").textContent = p.ground_speed_kts == null ? "—" : p.ground_speed_kts + " kt";
+    $("d-track").textContent = p.track_deg == null ? "—" : Math.round(p.track_deg) + "°";
+    $("d-squawk").textContent = p.squawk || "—";
+    $("d-region").textContent = p.region || "—";
+    $("d-seen").textContent = p.seen_pos_s == null ? "—" : p.seen_pos_s + " s";
+    $("d-route").textContent = "Route lookup not loaded.";
+    $("detail").classList.add("open");
+    if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], selectedHex]);
+    if (p.callsign) lookupRoute(p.callsign);
+  }
+
+  function lookupRoute(callsign) {
+    var box = $("d-route");
+    box.textContent = "Looking up route…";
+    fetch("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(callsign.trim()), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        var f = d && d.response && d.response.flightroute;
+        if (!f) { box.textContent = "No route found for this callsign."; return; }
+        var from = f.origin && (f.origin.iata || f.origin.icao) || "?";
+        var to = f.destination && (f.destination.iata || f.destination.icao) || "?";
+        box.innerHTML = "Route: <strong>" + esc(from) + " → " + esc(to) + "</strong>" + (f.callsign_iata ? " · " + esc(f.callsign_iata) : "");
+      })
+      .catch(function () { box.textContent = "Route lookup unavailable."; });
+  }
+
+  function selectAircraft(hex, fly) {
+    var f = aircraftData && aircraftData.features.filter(function (x) { return x.properties.hex === hex; })[0];
+    if (!f) return;
+    showDetail(f.properties);
+    if (fly && map) {
+      map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(8, map.getZoom()), pitch: 35, duration: 900 });
+    }
+  }
+
+  function findAircraft() {
+    var q = ($("search").value || "").trim().toUpperCase();
+    if (!q || !aircraftData) return;
+    var f = aircraftData.features.filter(function (x) {
+      var p = x.properties;
+      return (p.callsign || "").toUpperCase() === q || (p.hex || "").toUpperCase() === q;
+    })[0];
+    if (!f) { $("search").value = ""; $("search").placeholder = "Not found — try callsign or hex"; return; }
+    selectAircraft(f.properties.hex, true);
+  }
+
+  function loadData() {
+    return fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        aircraftData = toGeoJSON(data);
+        if (map && map.getSource("aircraft")) map.getSource("aircraft").setData(aircraftData);
+        updateStats(data);
+      });
+  }
+
+  function addAircraftLayers() {
+    map.addSource("aircraft", { type: "geojson", data: aircraftData });
+    map.addLayer({
+      id: "aircraft-halo",
+      type: "circle",
+      source: "aircraft",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2, 9, 6, 14, 13],
+        "circle-color": ["get", "colour"],
+        "circle-opacity": 0.12,
+        "circle-blur": 1
+      }
+    });
+    map.addLayer({
+      id: "aircraft",
+      type: "symbol",
+      source: "aircraft",
+      layout: {
+        "icon-image": "plane",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.36, 7, 0.55, 10, 0.8, 14, 1.1],
+        "icon-rotate": ["coalesce", ["get", "track_deg"], 0],
+        "icon-rotation-alignment": "map",
+        "icon-pitch-alignment": "map",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      },
+      paint: {
+        "icon-color": ["get", "colour"],
+        "icon-halo-color": "rgba(0,0,0,.75)",
+        "icon-halo-width": 0.8
+      }
+    });
+    map.addLayer({
+      id: "aircraft-label",
+      type: "symbol",
+      source: "aircraft",
+      minzoom: 7.2,
+      layout: {
+        "text-field": ["get", "callsign"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 7.2, 9, 12, 11],
+        "text-offset": [0, 1.5],
+        "text-anchor": "top",
+        "text-allow-overlap": false,
+        "text-optional": true
+      },
+      paint: {
+        "text-color": "#dff6ff",
+        "text-halo-color": "rgba(2,8,14,.9)",
+        "text-halo-width": 1.3
+      }
+    });
+    map.addLayer({
+      id: "selected",
+      type: "circle",
+      source: "aircraft",
+      filter: ["==", ["get", "hex"], ""],
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 9, 9, 18, 14, 30],
+        "circle-color": "rgba(255,209,102,0)",
+        "circle-stroke-color": "#ffd166",
+        "circle-stroke-width": 2
+      }
+    });
+  }
+
+  function addAirports() {
+    if (!airportData) return;
+    var features = airportData.map(function (a) {
+      return { type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: { iata: a.iata, icao: a.icao, name: a.name, city: a.city, routes: a.routes || 0 } };
+    });
+    map.addSource("airports", { type: "geojson", data: { type: "FeatureCollection", features: features } });
+    map.addLayer({
+      id: "airport-dots",
+      type: "circle",
+      source: "airports",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 8, 3.2, 12, 4.5],
+        "circle-color": "rgba(125,211,252,.55)",
+        "circle-stroke-color": "rgba(125,211,252,.35)",
+        "circle-stroke-width": 0.6
+      }
+    });
+    map.addLayer({
+      id: "airport-labels",
+      type: "symbol",
+      source: "airports",
+      minzoom: 5.6,
+      layout: {
+        "text-field": ["get", "iata"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5.6, 9, 10, 12],
+        "text-offset": [0, 1.2],
+        "text-anchor": "top",
+        "text-allow-overlap": false,
+        "text-optional": true
+      },
+      paint: { "text-color": "#9ed8f5", "text-halo-color": "rgba(2,8,14,.9)", "text-halo-width": 1.2 }
+    });
+  }
+
+  function init() {
+    map = new maplibregl.Map({
+      container: "map",
+      style: MAP_STYLE,
+      center: [-4.0, 54.0],
+      zoom: 5.2,
+      pitch: 22,
+      bearing: -6,
+      maxPitch: 70,
+      attributionControl: true,
+      antialias: true
+    });
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: "metric" }), "bottom-right");
+    map.addControl(new maplibregl.FullscreenControl(), "top-right");
+
+    map.on("load", function () {
+      map.addImage("plane", planeImage(), { sdf: true });
+      addAircraftLayers();
+      addAirports();
+      map.on("click", "aircraft", function (e) {
+        if (!e.features || !e.features.length) return;
+        showDetail(e.features[0].properties);
+      });
+      map.on("click", "airport-dots", function (e) {
+        if (!e.features || !e.features.length) return;
+        var p = e.features[0].properties;
+        new maplibregl.Popup({ closeButton: true, offset: 8 })
+          .setLngLat(e.lngLat)
+          .setHTML("<strong>" + esc(p.iata || p.icao) + "</strong><br>" + esc(p.name || "") + "<br><span style='color:#8fb0c4'>" + esc(p.city || "") + " · " + esc(p.routes || 0) + " routes</span>")
+          .addTo(map);
+      });
+      map.on("mouseenter", "aircraft", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "aircraft", function () { map.getCanvas().style.cursor = ""; });
+      map.on("click", function (e) {
+        var hit = map.queryRenderedFeatures(e.point, { layers: ["aircraft"] });
+        if (!hit.length) { $("detail").classList.remove("open"); selectedHex = null; if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], ""]); }
+      });
+      loadData().then(function () {
+        updateStats(null);
+        $("loading").classList.add("hidden");
+        setTimeout(function () { map.resize(); }, 100);
+      }).catch(function (err) {
+        $("loading").textContent = "Could not load aircraft snapshot: " + err.message;
+      });
+      setTimeout(function () { map.fitBounds([[-11.5, 49.4], [2.5, 59.9]], { padding: 30, maxZoom: 6.4, duration: 0 }); }, 300);
+    });
+
+    fetch(AIRPORTS_URL, { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        airportData = (d.airports || []).filter(function (a) { return a.country === "United Kingdom" || a.country === "Ireland"; });
+        if (map && map.isStyleLoaded()) { addAirports(); updateStats(null); }
+      })
+      .catch(function () {});
+
+    $("find").addEventListener("click", findAircraft);
+    $("search").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); findAircraft(); } });
+    $("close-detail").addEventListener("click", function () { $("detail").classList.remove("open"); });
+    document.querySelectorAll("#filters button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("#filters button").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        setFilter(b.getAttribute("data-filter"));
+      });
+    });
+    setInterval(function () { loadData().catch(function () {}); }, 60000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
