@@ -12,8 +12,8 @@
     earth: ["earth-raster"],
     daynight: ["daynight-fill", "sun-glow", "sun-core"],
     lights: ["city-light-glow", "city-light"],
-    power: ["power-ring", "power-dot"],
-    flood: ["flood-fill", "flood-line", "flood-point", "river-point"],
+    power: ["power-ring", "power-symbol"],
+    flood: ["flood-fill", "flood-line", "flood-symbol", "river-point"],
     quakes: ["quakes"],
     events: ["events", "event-labels"],
     cities: ["city-temp", "city-labels"],
@@ -123,7 +123,70 @@
     map.addSource("iss", { type: "geojson", data: EMPTY });
   }
 
+  function roundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + width, y, x + width, y + height, radius);
+    ctx.arcTo(x + width, y + height, x, y + height, radius);
+    ctx.arcTo(x, y + height, x, y, radius);
+    ctx.arcTo(x, y, x + width, y, radius);
+    ctx.closePath();
+  }
+
+  function addMapIcon(id, size, draw) {
+    var canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    draw(ctx, size);
+    map.addImage(id, ctx.getImageData(0, 0, size, size));
+  }
+
+  function addMapIcons() {
+    addMapIcon("flood-square", 48, function (ctx) {
+      ctx.fillStyle = "#0b63b6";
+      roundedRect(ctx, 2, 2, 44, 44, 9);
+      ctx.fill();
+      ctx.strokeStyle = "#bae6fd";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      [18, 27, 36].forEach(function (y) {
+        ctx.beginPath();
+        ctx.moveTo(8, y);
+        ctx.quadraticCurveTo(14, y - 6, 20, y);
+        ctx.quadraticCurveTo(26, y + 6, 32, y);
+        ctx.quadraticCurveTo(38, y - 6, 44, y);
+        ctx.stroke();
+      });
+    });
+    ["unplanned", "planned"].forEach(function (type) {
+      addMapIcon("power-bolt-" + type, 48, function (ctx) {
+        ctx.fillStyle = type === "unplanned" ? "#dc2626" : "#d97706";
+        ctx.beginPath();
+        ctx.arc(24, 24, 21, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fff7ed";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(27, 8);
+        ctx.lineTo(13, 27);
+        ctx.lineTo(22, 27);
+        ctx.lineTo(18, 41);
+        ctx.lineTo(35, 20);
+        ctx.lineTo(25, 20);
+        ctx.closePath();
+        ctx.fill();
+      });
+    });
+  }
+
   function addLayers() {
+    addMapIcons();
     var style = map.getStyle();
     var firstLabel = (style && style.layers || []).filter(function (layer) { return layer.type === "symbol"; })[0];
     map.addLayer({
@@ -170,12 +233,12 @@
       }
     });
     map.addLayer({
-      id: "power-dot", type: "circle", source: "power",
-      paint: {
-        "circle-radius": 3.2,
-        "circle-color": ["case", ["==", ["get", "type"], "unplanned"], "#ff4d5e", "#ffb24a"],
-        "circle-stroke-color": "#03101f",
-        "circle-stroke-width": 1
+      id: "power-symbol", type: "symbol", source: "power",
+      layout: {
+        "icon-image": ["case", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.55, 5, 0.75, 9, 1.05],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
       }
     });
     map.addLayer({
@@ -198,12 +261,13 @@
       paint: { "line-color": "#ff5a6a", "line-width": 1.8, "line-opacity": 0.9 }
     });
     map.addLayer({
-      id: "flood-point", type: "circle", source: "flood",
+      id: "flood-symbol", type: "symbol", source: "flood",
       filter: ["==", "kind", "flood"],
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 6, 8],
-        "circle-color": "#ff3b4d", "circle-stroke-color": "#ffd1d6", "circle-stroke-width": 0.8,
-        "circle-opacity": 0.9
+      layout: {
+        "icon-image": "flood-square",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 0.72, 9, 1.05],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
       }
     });
     map.addLayer({
@@ -289,7 +353,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-point", "flood-fill", "flood-line", "quakes", "events", "city-temp", "iss", "power-ring", "power-dot"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "iss", "power-ring", "power-symbol"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
@@ -628,11 +692,12 @@
     bearing: 0,
     maxPitch: 40,
     antialias: true,
-    attributionControl: true
+    attributionControl: false
   });
   window.XIE_GLOBE.map = map;
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.FullscreenControl(), "top-right");
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
 
   map.on("load", function () {
