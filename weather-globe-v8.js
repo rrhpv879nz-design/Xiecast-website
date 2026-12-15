@@ -501,7 +501,7 @@
       id: "power-symbol", type: "symbol", source: "power",
       layout: {
         "icon-image": ["case", [">", ["coalesce", ["get", "customers"], 0], 100], "power-bolt-large", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
-        "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95], ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, ["*", 0.45, ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]], 5, ["*", 0.65, ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]], 9, ["*", 0.95, ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -530,7 +530,7 @@
       filter: ["==", "kind", "flood"],
       layout: {
         "icon-image": ["match", ["get", "severity"], "Extreme", "flood-extreme", "Severe", "flood-severe", "Moderate", "flood-moderate", "yellow", "flood-moderate", "flood-minor"],
-        "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95], ["match", ["get", "severity"], "Extreme", 1.25, "Severe", 1.12, "Moderate", 1.0, 0.9]],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, ["*", 0.45, ["match", ["get", "severity"], "Extreme", 1.25, "Severe", 1.12, "Moderate", 1.0, 0.9]], 5, ["*", 0.65, ["match", ["get", "severity"], "Extreme", 1.25, "Severe", 1.12, "Moderate", 1.0, 0.9]], 9, ["*", 0.95, ["match", ["get", "severity"], "Extreme", 1.25, "Severe", 1.12, "Moderate", 1.0, 0.9]]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
