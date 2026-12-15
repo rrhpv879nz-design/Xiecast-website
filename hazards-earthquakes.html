@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquakes — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · earthquakes</p>
+  <h1>Earthquakes, ten rows at a time.</h1>
+  <p class="sector-lead">The table reads the USGS snapshot in the XieCast hazard feed. Magnitude, place, depth and the USGS event link are kept together. It is a relay, not a prediction.</p>
+  <div class="sector-badges"><span class="sector-badge">USGS</span><span class="sector-badge">10 rows per page</span><span class="sector-badge">Source linked</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html" aria-current="page">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-england-floods.html">England floods</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-enso.html">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="board-status" class="board-status">Reading the USGS snapshot…</p>
+  <div id="board-body"></div>
+  <p class="board-note">Source: USGS. A quiet table means the snapshot returned no row above its threshold; it is not a claim that the ground is quiet everywhere.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function when(value) { if (!value) return "—"; var d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
+  fetch("data/hazard-live.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var rows = (data.earthquakes || []).slice(0, 100);
+    body.innerHTML = rows.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Time</th><th>Magnitude</th><th>Place</th><th>Depth</th><th>Source</th></tr></thead><tbody>' + rows.map(function (q) {
+      return "<tr><td class=\"num\">" + esc(when(q.time_utc)) + "</td><td class=\"num\">M" + esc(q.magnitude) + "</td><td>" + esc(q.place) + "</td><td class=\"num\">" + esc(q.depth_km) + " km</td><td><a href=\"" + esc(q.url) + "\" target=\"_blank\" rel=\"noopener\">USGS</a></td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">The USGS snapshot has no earthquake rows. That is not a quiet claim.</div>';
+    status.textContent = rows.length + " earthquake rows · snapshot " + (data.generated_utc || "unknown time");
+    status.className = "board-status";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function (error) {
+    status.textContent = "The USGS snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No earthquake feed is available. The page will not invent events.</div>';
+  });
+})();
+</script>
+</body>
+</html>
