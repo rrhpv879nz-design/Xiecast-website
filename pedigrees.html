@@ -93,7 +93,7 @@
   var INDEX = null, BY_SIRE = null, BY_DAM = null, MAX = 40;
 
   function load() {
-    return fetch("data/sports/horse-pedigree-index.json", { cache: "force-cache" })
+    return fetch("data/sports/horse-pedigree-index.json?v=20261215", { cache: "force-cache" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         INDEX = d;
