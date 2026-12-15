@@ -347,6 +347,24 @@ def parse_luton():
     return records
 
 
+def enrich_live(records):
+    live = {}
+    snapshot = ROOT / "data" / "flights-uk.json"
+    if snapshot.exists():
+        try:
+            for contact in json.loads(snapshot.read_text()).get("aircraft", []):
+                callsign = (contact.get("callsign") or "").strip().upper()
+                if callsign:
+                    live[callsign] = contact
+        except (OSError, ValueError):
+            live = {}
+    for record in records:
+        callsign = (record.get("icao") or guess_callsign(record.get("flight_id")) or "").strip().upper()
+        contact = live.get(callsign)
+        record["registration"] = contact.get("registration") if contact else None
+        record["aircraft_type"] = (contact.get("type") or contact.get("description")) if contact else None
+
+
 def main():
     now = now_utc()
     records = []
@@ -371,6 +389,7 @@ def main():
         return now_local - timedelta(minutes=90) <= scheduled <= now_local + timedelta(hours=6)
 
     records = [r for r in records if relevant(r)]
+    enrich_live(records)
     state = json.loads(STATE.read_text()) if STATE.exists() else {"flights": {}}
     previous = state.get("flights", {})
     current = {}

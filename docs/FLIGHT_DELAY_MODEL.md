@@ -15,7 +15,7 @@ The forecast is deliberately transparent. It does not ask a language model to in
 3. **Route pressure** — share of the same airline and destination, or the same destination when the airline route sample is too small.
 4. **Cascade** — an earlier delay by the same airline carries forward with a two-hour decay. This is the knock-on effect when an aircraft or crew is late and the airline does not recover quickly.
 5. **Time of day** — later flights have more chance to inherit earlier disruption.
-6. **Live aircraft** — if the callsign is visible on the ground close to departure, or still airborne after the scheduled time, the risk rises.
+6. **Live aircraft** — if the callsign is visible on the ground close to departure, or still airborne after the scheduled time, the risk rises. When a registration is visible, a delay on that tail is stronger evidence than an airline-level cascade.
 
 ## Output
 
@@ -23,7 +23,7 @@ The forecast is deliberately transparent. It does not ask a language model to in
 
 ## Limits
 
-- The airport boards do not publish the aircraft tail. The cascade uses the airline as a proxy, not a confirmed same-aircraft rotation.
+- The airport boards do not publish the aircraft tail. The watcher attaches a registration only when the callsign is currently visible on ADS-B. Future flights that are not yet airborne show a fleet prefix, not an exact tail. The cascade uses the airline as a proxy when the tail is unknown.
 - Six airports are connected now: Heathrow, Gatwick, Luton, Dublin, Southampton and Aberdeen.
 - The model sees only flights that are already on the board. It cannot score a flight that has not been published.
 - Official airport status remains the source of truth.

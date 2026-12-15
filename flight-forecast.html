@@ -60,7 +60,7 @@
   </div>
 
   <div id="content" class="empty">Loading the latest forecast…</div>
-  <p class="note">This is a risk estimate, not an official delay. A morning delay can follow the same airline and crew into later flights, but the airport board remains the official source. The model uses only current public data.</p>
+  <p class="note">This is a risk estimate, not an official delay. A morning delay can follow the same airline and crew into later flights, but the airport board remains the official source. Tail is exact only when ADS-B can see the aircraft; otherwise the table shows the airline fleet prefix (for example G-EZ/G-UZ for easyJet), not a guessed registration.</p>
 </div>
 <script>
 (function () {
@@ -87,9 +87,11 @@
       box.textContent = "No flights match this filter.";
       return;
     }
-    var html = "<table><thead><tr><th>Risk</th><th>Flight</th><th>Airline</th><th>Airport</th><th>To</th><th>Scheduled</th><th>Expected delay</th><th>Confidence</th><th>Why</th></tr></thead><tbody>";
+    var html = "<table><thead><tr><th>Risk</th><th>Flight</th><th>Tail</th><th>Airline</th><th>Airport</th><th>To</th><th>Scheduled</th><th>Expected delay</th><th>Confidence</th><th>Why</th></tr></thead><tbody>";
     rows.forEach(function (r) {
-      html += "<tr><td class=\"" + esc(r.risk_label) + "\">" + r.risk_score + "%</td><td>" + esc(r.flight_id) + "</td><td>" + esc(r.airline) + "</td><td>" + esc(r.airport) + "</td><td>" + esc(r.destination) + (r.destination_name ? " · " + esc(r.destination_name) : "") + "</td><td>" + esc(time(r.scheduled_local)) + "</td><td>" + (r.expected_delay_min == null ? "—" : "~" + r.expected_delay_min + " min") + "</td><td>" + esc(r.confidence) + "</td><td class=\"why\">" + esc((r.factors || []).join(" · ")) + "</td></tr>";
+      var tail = r.tail_label || "not visible";
+      if (r.tail_confidence === "fleet") tail += " (fleet)";
+      html += "<tr><td class=\"" + esc(r.risk_label) + "\">" + r.risk_score + "%</td><td>" + esc(r.flight_id) + "</td><td>" + esc(tail) + "</td><td>" + esc(r.airline) + "</td><td>" + esc(r.airport) + "</td><td>" + esc(r.destination) + (r.destination_name ? " · " + esc(r.destination_name) : "") + "</td><td>" + esc(time(r.scheduled_local)) + "</td><td>" + (r.expected_delay_min == null ? "—" : "~" + r.expected_delay_min + " min") + "</td><td>" + esc(r.confidence) + "</td><td class=\"why\">" + esc((r.factors || []).join(" · ")) + "</td></tr>";
     });
     html += "</tbody></table>";
     box.className = "";

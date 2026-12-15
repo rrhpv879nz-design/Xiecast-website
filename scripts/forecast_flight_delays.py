@@ -35,7 +35,15 @@ AIRLINES = {
     "U2": "easyJet", "UA": "United Airlines", "UX": "Air Europa", "VS": "Virgin Atlantic",
     "VY": "Vueling", "W4": "Wizz Air Malta", "W6": "Wizz Air", "W9": "Wizz Air UK",
 }
-AIRPORT_NAMES = {"LHR": "Heathrow", "LGW": "Gatwick", "LTN": "Luton", "DUB": "Dublin"}
+AIRPORT_NAMES = {"LHR": "Heathrow", "LGW": "Gatwick", "LTN": "Luton", "DUB": "Dublin", "SOU": "Southampton", "ABZ": "Aberdeen"}
+FLEET_PREFIX = {
+    "EZY": ("G-EZ", "G-UZ"), "EJU": ("OE-", "G-EZ"), "BAW": ("G-",), "EIN": ("EI-",),
+    "RYR": ("EI-", "SP-", "9H-"), "W9": ("G-WU",), "W6": ("HA-", "9H-"), "W4": ("9H-",),
+    "TOM": ("G-TU",), "VIR": ("G-V",), "DLH": ("D-A",), "AFR": ("F-",), "KLM": ("PH-",),
+    "UAL": ("N",), "AAL": ("N",), "DAL": ("N",), "SWR": ("HB-",), "THY": ("TC-",),
+    "QTR": ("A7-",), "UAE": ("A6-",), "SIA": ("9V-",), "CPA": ("B-",), "QFA": ("VH-",),
+    "ACA": ("C-",), "JBU": ("N",), "EXS": ("G-", "G-JZ"), "LOG": ("G-",),
+}
 
 
 def clamp(value, low, high):
@@ -75,6 +83,16 @@ def airline_key(flight):
     if flight.get("airline"):
         return flight["airline"]
     return prefix(flight)
+
+
+def tail_label(flight):
+    registration = (flight.get("registration") or "").strip().upper()
+    if registration:
+        return registration, "known"
+    prefixes = FLEET_PREFIX.get(prefix(flight))
+    if prefixes:
+        return "fleet " + "/".join(prefixes), "fleet"
+    return "not visible", "unknown"
 
 
 def observed_late(flight, now):
@@ -144,6 +162,7 @@ def main() -> int:
                 "airline": airline_key(flight),
                 "airport": flight.get("airport"),
                 "route": flight.get("destination"),
+                "registration": (flight.get("registration") or "").strip().upper(),
             })
 
     by_airline = defaultdict(list)
@@ -163,9 +182,12 @@ def main() -> int:
 
     # Earlier delayed flights by airline, used for the cascade score.
     delayed_by_airline = defaultdict(list)
+    delayed_by_tail = defaultdict(list)
     for row in observed:
         if row["late"] and row["delay"] and row["delay"] > 0:
             delayed_by_airline[row["airline"]].append(row)
+            if row["registration"]:
+                delayed_by_tail[row["registration"]].append(row)
 
     future = []
     for flight in status.get("flights", []):
@@ -188,10 +210,21 @@ def main() -> int:
                 route_stat = global_stats
                 route_label = "network"
 
-        # Cascade: an earlier delay by the same airline decays over two hours.
+        # Cascade: a known tail is stronger evidence; otherwise use the airline.
         cascade = 0.0
         cascade_from = None
         cascade_minutes = 0
+        cascade_kind = None
+        registration = (flight.get("registration") or "").strip().upper()
+        for row in delayed_by_tail.get(registration, []) if registration else []:
+            gap = (scheduled - row["scheduled"]).total_seconds() / 60
+            if 0 < gap <= 240:
+                contribution = (row["delay"] / 60.0) * math.exp(-gap / 120.0) * 1.25
+                if contribution > cascade:
+                    cascade = contribution
+                    cascade_from = row["flight"].get("flight_id")
+                    cascade_minutes = row["delay"]
+                    cascade_kind = "tail"
         for row in delayed_by_airline.get(key, []):
             gap = (scheduled - row["scheduled"]).total_seconds() / 60
             if 0 < gap <= 240:
@@ -200,6 +233,7 @@ def main() -> int:
                     cascade = contribution
                     cascade_from = row["flight"].get("flight_id")
                     cascade_minutes = row["delay"]
+                    cascade_kind = "airline"
 
         # Live aircraft pressure. The callsign must already be in the snapshot.
         callsign = (flight.get("icao") or flight.get("flight_id") or "").upper()
@@ -252,7 +286,7 @@ def main() -> int:
         if route_stat["n"]:
             factors.append(f"{route_label} {route_stat['late']}/{route_stat['n']} late")
         if cascade_from:
-            factors.append(f"cascade from {cascade_from} ({cascade_minutes} min)")
+            factors.append(f"{cascade_kind} cascade from {cascade_from} ({cascade_minutes} min)")
         if live_note:
             factors.append(live_note)
         factors.append(f"time pressure {int(time_pressure * 100)}%")
@@ -273,6 +307,10 @@ def main() -> int:
             "factors": factors,
             "cascade_from": cascade_from,
             "cascade_minutes": cascade_minutes,
+            "cascade_kind": cascade_kind,
+            "registration": registration or None,
+            "tail_label": tail_label(flight)[0],
+            "tail_confidence": tail_label(flight)[1],
             "live_callsign": callsign if live_contact else None,
             "route_sample": route_stat["n"],
             "regular_route": route_stat["n"] >= 2,
@@ -285,6 +323,7 @@ def main() -> int:
         "medium": sum(1 for x in future if x["risk_label"] == "medium"),
         "low": sum(1 for x in future if x["risk_label"] == "low"),
         "observed": len(observed),
+        "tail_known": sum(1 for x in future if x["tail_confidence"] == "known"),
     }
     OUT.write_text(json.dumps({
         "generated_utc": now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"),
