@@ -80,9 +80,207 @@
     });
   }
 
+  var cityPopupToken = 0;
+
+  function pick() {
+    for (var i = 0; i < arguments.length; i += 1) {
+      var value = arguments[i];
+      if (value !== null && value !== undefined && value !== "" && !(typeof value === "number" && isNaN(value))) return value;
+    }
+    return null;
+  }
+
+  function numberText(value, digits, suffix) {
+    if (value === null || value === undefined || value === "") return "—";
+    var number = Number(value);
+    if (isNaN(number)) return "—";
+    return (digits == null ? Math.round(number) : number.toFixed(digits)) + (suffix || "");
+  }
+
+  function weatherText(code) {
+    if (code === null || code === undefined) return "";
+    var value = Number(code);
+    if (value === 0) return "Clear sky";
+    if (value === 1) return "Mainly clear";
+    if (value === 2) return "Partly cloudy";
+    if (value === 3) return "Overcast";
+    if (value === 45 || value === 48) return "Fog";
+    if (value >= 51 && value <= 57) return "Drizzle";
+    if (value >= 61 && value <= 67) return "Rain";
+    if (value >= 71 && value <= 77) return "Snow";
+    if (value >= 80 && value <= 82) return "Rain showers";
+    if (value === 85 || value === 86) return "Snow showers";
+    if (value >= 95) return "Thunderstorm";
+    return "";
+  }
+
+  function compass(degrees) {
+    if (degrees === null || degrees === undefined || isNaN(Number(degrees))) return "";
+    var names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    return names[Math.round(Number(degrees) / 45) % 8];
+  }
+
+  function uvText(value) {
+    if (value === null || value === undefined || isNaN(Number(value))) return "—";
+    var uv = Number(value);
+    var label = uv < 3 ? "Low" : uv < 6 ? "Moderate" : uv < 8 ? "High" : uv < 11 ? "Very high" : "Extreme";
+    return uv.toFixed(1) + " · " + label;
+  }
+
+  function aqiText(value) {
+    if (value === null || value === undefined || isNaN(Number(value))) return "—";
+    var aqi = Number(value);
+    var label = aqi <= 50 ? "Good" : aqi <= 100 ? "Moderate" : aqi <= 150 ? "Sensitive groups" : aqi <= 200 ? "Unhealthy" : aqi <= 300 ? "Very unhealthy" : "Hazardous";
+    return Math.round(aqi) + " US AQI · " + label;
+  }
+
+  function popupRow(label, value) {
+    return "<div><span>" + esc(label) + "</span><b>" + esc(value) + "</b></div>";
+  }
+
+  function cityPopupHtml(props, live) {
+    live = live || {};
+    var name = props.name || String(props.headline || "City").split(",")[0];
+    var country = props.country || "";
+    var temp = pick(live.temp, props.temp, props.temp_c);
+    var feels = pick(live.feels, props.apparent_c);
+    var code = pick(live.code, props.weather_code);
+    var condition = pick(weatherText(code), props.condition, props.description);
+    var wind = pick(live.wind, props.wind_kmh);
+    var gust = pick(live.gust, props.gust_kmh);
+    var dir = pick(live.dir, props.wind_dir);
+    var humidity = pick(live.humidity, props.humidity_pct);
+    var rainNow = pick(live.rain, props.rain_1h, props.rain60);
+    var rain24 = pick(live.rain24, props.rain_24h);
+    var uv = live.uv;
+    var aqi = pick(live.aqi, props.us_aqi);
+    var pm25 = pick(live.pm25, props.pm2_5);
+    var pm10 = pick(live.pm10, props.pm10);
+    var cloud = live.cloud;
+    var pressure = live.pressure;
+    var snow = live.snow;
+    var updated = pick(live.time, props.when);
+    var windText = numberText(wind, 0, " km/h");
+    if (dir !== null) windText += " " + compass(dir);
+    if (gust !== null) windText += " · gust " + numberText(gust, 0, " km/h");
+    var rainText = numberText(rainNow, 1, " mm");
+    if (snow !== null && Number(snow) > 0) rainText += " · snow " + numberText(snow, 1, " cm");
+    var html = "<div class='xie-popup'>";
+    html += "<div class='xie-popup-kicker'>City weather</div>";
+    html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
+    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + esc(condition || "Conditions unavailable") + "</span></div>";
+    html += "<div class='xie-popup-grid'>";
+    html += popupRow("Feels like", numberText(feels, 0, "°C"));
+    html += popupRow("Wind", windText);
+    html += popupRow("Rain now", rainText);
+    html += popupRow("Rain 24 h", numberText(rain24, 1, " mm"));
+    html += popupRow("Humidity", numberText(humidity, 0, "%"));
+    html += popupRow("UV index", uvText(uv));
+    html += popupRow("Air quality", aqiText(aqi));
+    html += popupRow("PM2.5 / PM10", numberText(pm25, 1, " / ") + numberText(pm10, 1, " µg/m³"));
+    html += popupRow("Cloud cover", numberText(cloud, 0, "%"));
+    html += popupRow("Pressure", numberText(pressure, 0, " hPa"));
+    html += "</div>";
+    if (updated) html += "<div class='xie-popup-note'>Updated " + esc(when(updated)) + ".</div>";
+    html += "<div class='xie-popup-note'>" + (live.temp != null ? "Live Open-Meteo reading for this point." : "Fetching live temperature, wind, UV and air quality…") + "</div>";
+    html += "</div>";
+    return html;
+  }
+
+  function floodPopupHtml(props) {
+    var title = props.event || props.headline || props.title || "Flood alert";
+    var html = "<div class='xie-popup'>";
+    html += "<div class='xie-popup-kicker'>Flood detail</div>";
+    html += "<strong class='xie-popup-title'>" + esc(title) + "</strong>";
+    if (props.headline && props.headline !== title) html += "<div class='xie-popup-sub'>" + esc(props.headline) + "</div>";
+    html += "<div class='xie-popup-grid xie-popup-grid-one'>";
+    if (props.area) html += popupRow("Area", props.area);
+    if (props.country) html += popupRow("Country", props.country);
+    if (props.severity) html += popupRow("Severity", props.severity);
+    if (props.source) html += popupRow("Source", props.source);
+    if (props.expires) html += popupRow("Expires", when(props.expires));
+    html += "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description)) + "</div>";
+    if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
+    html += "</div>";
+    return html;
+  }
+
+  function showPopup(html, lngLat) {
+    if (popup) popup.remove();
+    popup = new maplibregl.Popup({ closeButton: true, offset: 10, maxWidth: "340px" })
+      .setLngLat(lngLat)
+      .setHTML(html)
+      .addTo(map);
+  }
+
+  function fetchCityLive(lat, lon) {
+    var forecastUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lat) +
+      "&longitude=" + encodeURIComponent(lon) +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day" +
+      "&hourly=precipitation&past_days=1&forecast_days=1&timezone=UTC";
+    var airUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + encodeURIComponent(lat) +
+      "&longitude=" + encodeURIComponent(lon) + "&current=pm2_5,pm10,us_aqi,european_aqi&timezone=UTC";
+    var forecast = fetch(forecastUrl, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("weather " + response.status);
+      return response.json();
+    });
+    var air = fetch(airUrl, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("air " + response.status);
+      return response.json();
+    }).catch(function () { return {}; });
+    return Promise.all([forecast, air]).then(function (rows) {
+      var f = rows[0] || {};
+      var a = rows[1] || {};
+      var current = f.current || {};
+      var acurrent = a.current || {};
+      var times = (f.hourly || {}).time || [];
+      var values = (f.hourly || {}).precipitation || [];
+      var hour = String(current.time || "").slice(0, 13);
+      var end = times.length - 1;
+      for (var i = 0; i < times.length; i += 1) if (String(times[i]).slice(0, 13) === hour) { end = i; break; }
+      var rain24 = 0;
+      for (var j = Math.max(0, end - 23); j <= end; j += 1) if (typeof values[j] === "number") rain24 += values[j];
+      return {
+        temp: current.temperature_2m, feels: current.apparent_temperature,
+        code: current.weather_code, wind: current.wind_speed_10m, gust: current.wind_gusts_10m,
+        dir: current.wind_direction_10m, humidity: current.relative_humidity_2m,
+        rain: current.precipitation, rain24: Math.round(rain24 * 10) / 10,
+        snow: current.snowfall, cloud: current.cloud_cover, pressure: current.pressure_msl,
+        uv: current.uv_index, aqi: acurrent.us_aqi, pm25: acurrent.pm2_5, pm10: acurrent.pm10,
+        time: current.time
+      };
+    });
+  }
+
+  function cityPopup(props, lngLat) {
+    var token = ++cityPopupToken;
+    var lat = pick(props.lat, props.latitude);
+    var lon = pick(props.lon, props.longitude);
+    showPopup(cityPopupHtml(props, null), lngLat);
+    if (lat === null || lon === null) return;
+    fetchCityLive(lat, lon).then(function (live) {
+      if (token !== cityPopupToken || !popup) return;
+      popup.setHTML(cityPopupHtml(props, live));
+    }).catch(function () {
+      if (token !== cityPopupToken || !popup) return;
+      popup.setHTML(cityPopupHtml(props, {}));
+    });
+  }
+
   function popupFor(event) {
     if (!event.features || !event.features.length) return;
-    var props = event.features[0].properties || {};
+    var feature = event.features[0];
+    var props = feature.properties || {};
+    var layerId = feature.layer && feature.layer.id;
+    if (layerId === "city-temp" || layerId === "city-snow" || layerId === "city-rain") {
+      cityPopup(props, event.lngLat);
+      return;
+    }
+    if (layerId === "flood-symbol" || layerId === "flood-fill" || layerId === "flood-line" || layerId === "river-point") {
+      showPopup(floodPopupHtml(props), event.lngLat);
+      return;
+    }
     var title = props.headline || props.title || props.name || props.event || "Map feature";
     var detail = [];
     if (props.source) detail.push(props.source);
@@ -94,15 +292,12 @@
     if (props.condition) detail.push(props.condition);
     if (props.rain60 != null && Number(props.rain60) > 0) detail.push(Number(props.rain60).toFixed(1) + " mm next hour");
     if (props.when) detail.push(when(props.when));
-    var html = "<strong>" + esc(title) + "</strong>";
-    if (detail.length) html += "<br><span style='color:#9db4c4'>" + esc(detail.join(" · ")) + "</span>";
-    if (props.description) html += "<br><span style='color:#c7d6e2'>" + esc(String(props.description).slice(0, 240)) + "</span>";
-    if (props.url) html += "<br><a href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
-    if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: 9, maxWidth: "300px" })
-      .setLngLat(event.lngLat)
-      .setHTML(html)
-      .addTo(map);
+    var html = "<div class='xie-popup'><strong class='xie-popup-title'>" + esc(title) + "</strong>";
+    if (detail.length) html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 700)) + "</div>";
+    if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
+    html += "</div>";
+    showPopup(html, event.lngLat);
   }
 
   function addSources() {
@@ -570,7 +765,7 @@
         features.push(pointFeature(city.lat, city.lon, {
           headline: city.name + ", " + city.country,
           name: city.name, country: city.country, temp: city.now.temperature_c,
-          condition: city.now.condition, rain60: rain, weather_code: city.now.weather_code, when: city.now.time,
+          condition: city.now.condition, rain60: rain, weather_code: city.now.weather_code, gust_kmh: city.now.gust_kmh, when: city.now.time,
           lat: Number(city.lat), lon: Number(city.lon), night_alpha: 0, power_out: false
         }));
         if (rain > 0) counts.rain += 1;
@@ -704,6 +899,7 @@
 
   window.XIE_GLOBE = {
     map: null,
+    cityPopup: cityPopup,
     onReady: function (fn) { if (ready) fn(); else readyQueue.push(fn); },
     setStatus: setStatus,
     refreshStatus: refreshStatus
