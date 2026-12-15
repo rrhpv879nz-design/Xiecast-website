@@ -690,6 +690,51 @@ def parse_belfast_city():
     return records
 
 
+def parse_cork():
+    date = datetime.now(DUBLIN).date().isoformat()
+    url = f"https://www.corkairport.com/api/flight-listing/departures?date={date}&limit=200"
+    request = urllib.request.Request(url, headers={**HEADERS, "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=35) as response:
+        payload = json.load(response)
+    records = []
+    for item in payload.get("content", []):
+        scheduled = parse_local((item.get("scheduledDateTime") or "").replace("Z", "+00:00"))
+        estimated = parse_local((item.get("estimatedDateTime") or "").replace("Z", "+00:00"))
+        if not scheduled:
+            continue
+        scheduled = scheduled.astimezone(DUBLIN)
+        estimated = estimated.astimezone(DUBLIN) if estimated else None
+        status = (item.get("statusMessage") or "").strip() or "On schedule"
+        status_class = classify(status)
+        if item.get("isDelayed"):
+            status_class = "delayed"
+        if status_class not in ("delayed", "cancelled") and estimated and (estimated - scheduled).total_seconds() >= 600:
+            status_class = "delayed"
+        flight = re.sub(r"\s+", "", item.get("flightIdentity") or "")
+        records.append({
+            "airport": "ORK",
+            "airport_name": "Cork",
+            "direction": "D",
+            "flight_id": flight,
+            "icao": guess_callsign(flight),
+            "airline": item.get("carrierName"),
+            "destination": item.get("airportCode"),
+            "destination_name": item.get("destinationAirportName"),
+            "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+            "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": item.get("status"),
+            "status_time_local": estimated.strftime("%H:%M") if estimated and status_class == "delayed" else None,
+            "delay_minutes": int(round((estimated - scheduled).total_seconds() / 60)) if status_class == "delayed" and estimated else None,
+            "terminal": item.get("terminalName"),
+            "gate": item.get("gate"),
+            "source_url": url,
+        })
+    return records
+
+
 def main():
     now = now_utc()
     records = []
@@ -709,6 +754,7 @@ def main():
         ("BOH", lambda: parse_html_departures("https://www.bournemouthairport.com/arrivals-departures/", "BOH", "Bournemouth")),
         ("BFS", parse_belfast_international),
         ("BHD", parse_belfast_city),
+        ("ORK", parse_cork),
     ):
         try:
             records.extend(reader())
