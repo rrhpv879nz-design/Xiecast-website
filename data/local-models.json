@@ -67,6 +67,29 @@
         "status": "verified"
       }
     ],
-    "runtime": "not started; this host has no GPU and 4 CPU cores. Start llama.cpp only when compute is available."
+    "runtime": "tested with llama.cpp on this CPU; one model at a time"
+  },
+  "live_test": {
+    "tested_utc": "2026-12-15T09:40:00Z",
+    "host": "AMD EPYC 9B14, 4 vCPU, 15 GiB RAM, no GPU",
+    "runtime": "llama.cpp b1-fdbe493",
+    "mode": "one model at a time",
+    "workers_passing": 5,
+    "workers_total": 5,
+    "manager": {
+      "status": "ok",
+      "run_seconds": 55.1,
+      "total_seconds": 82.5,
+      "generation_tokens_per_second": 6.4,
+      "decision": "review"
+    },
+    "red_team": {
+      "status": "ok",
+      "run_seconds": 49.7,
+      "total_seconds": 76.6,
+      "generation_tokens_per_second": 5.8,
+      "challenge": true
+    },
+    "note": "Both models answered through the OpenAI-compatible endpoint. Running both at once would exceed the 15 GiB RAM."
   }
 }

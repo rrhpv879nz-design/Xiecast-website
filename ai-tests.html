@@ -95,7 +95,7 @@
   <h2>Run history</h2>
   <div id="history" class="empty">Loading history…</div>
 
-  <p class="note" id="note">The lanes read the site and data. They do not call an external model, so the same input gives the same result. A green run means the checks passed, not that the product is perfect.</p>
+  <p class="note" id="note">The test lanes read the site and data. They do not call an external model, so the same input gives the same result. The manager and red team can call a model. A green run means the checks passed, not that the product is perfect.</p>
 </div>
 <script>
 (function () {
@@ -179,10 +179,17 @@
       var rows = (data.models || []).map(function (m) {
         return [esc(m.role), esc(m.name), (m.bytes / 1073741824).toFixed(2) + " GiB", esc(m.license), "<span class=\"good\">verified</span>"];
       });
+      var live = data.live_test || {};
+      var liveText = "";
+      if (live.manager && live.red_team) {
+        liveText = " Live CPU test: manager " + esc(live.manager.status) + " in " + esc(live.manager.run_seconds) + " s; " +
+          "red team " + esc(live.red_team.status) + " in " + esc(live.red_team.run_seconds) + " s; " +
+          esc(live.workers_passing) + "/" + esc(live.workers_total) + " workers pass. " + esc(live.mode) + ".";
+      }
       host.outerHTML = table(["Role", "Model", "Size", "License", "Status"], rows) +
         "<p class=\"note\">Downloaded to " + esc((data.download || {}).directory || "—") + " and checked against the published SHA-256. " +
         "Total " + esc((data.total_gib || "—")) + " GiB. " + esc((data.download || {}).runtime || "") + " " +
-        "The 14B manager is not downloaded: it needs a GPU to be useful.</p>";
+        "The 14B manager is not downloaded: it needs a GPU to be useful." + liveText + "</p>";
     })
     .catch(function (err) {
       var host = document.getElementById("local-models");

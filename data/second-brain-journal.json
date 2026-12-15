@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T09:02:00Z",
+  "updated_utc": "2026-12-15T09:41:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -201,6 +201,21 @@
         "no-gpu"
       ],
       "source": "owner instruction, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-local-live-test",
+      "date": "2026-12-15",
+      "title": "Both local models ran on the free CPU",
+      "text": "Built llama.cpp on this host and ran the two verified 8B models through the workforce. The Qwen3-8B manager answered in 55.1 seconds and chose review. The Llama 3.1 8B red team answered in 49.7 seconds and raised a challenge. Workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. The models run one at a time because 15 GiB RAM cannot hold both. The wrapper is scripts/run_local_check.sh.",
+      "tags": [
+        "local-models",
+        "cpu",
+        "llama.cpp",
+        "live-test",
+        "manager",
+        "red-team"
+      ],
+      "source": "local test, 2026-12-15"
     }
   ]
 }

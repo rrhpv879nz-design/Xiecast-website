@@ -99,12 +99,21 @@ Total: 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Fac
 
 This host has 4 CPU cores, 15 GB RAM and no GPU. Load one model at a time, not both. The 14B manager is not downloaded: it is 9.0 GB and too slow without a GPU.
 
+Tested on this host on 2026-12-15 with llama.cpp. The manager answered in 55 seconds and the red team in 50 seconds. The workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. This is fine for a scheduled check every 30 minutes, not for live chat.
+
 When compute is available, build llama.cpp and start one endpoint:
 
 ```bash
 scripts/serve_local_model.sh manager
 # or
 scripts/serve_local_model.sh red_team
+```
+
+For a complete check that starts one model, runs the workforce, and stops the model:
+
+```bash
+scripts/run_local_check.sh manager
+scripts/run_local_check.sh red_team
 ```
 
 Then point the model policy at it:

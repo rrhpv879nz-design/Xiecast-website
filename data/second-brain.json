@@ -35,8 +35,8 @@
   ],
   "counts": {
     "brand": 8,
-    "facts": 24,
-    "journal": 13,
+    "facts": 25,
+    "journal": 14,
     "lessons": 20,
     "notes": 44,
     "pages": 27,
@@ -148,33 +148,39 @@
       "topic": "Second brain"
     },
     {
+      "id": "fact:board-count",
+      "source": "data/airport-status.json",
+      "statement": "The official board has 893 departure rows across 12 airports.",
+      "topic": "Data"
+    },
+    {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 811 board rows, 277 airborne contacts and 70 aircraft on the ground.",
+      "statement": "The airport view has 804 board rows, 348 airborne contacts and 64 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 277 contacts and 233 with an arrival estimate.",
+      "statement": "The airborne list has 348 contacts and 253 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 626 future departures, 1 high risk and 68 medium risk.",
+      "statement": "The later-day forecast has 632 future departures, 0 high risk and 45 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 3 ADS-B alerts: 0 official cancellations, 0 official delays and 3 unverified.",
+      "statement": "The official check covers 4 ADS-B alerts: 0 official cancellations, 0 official delays and 4 unverified.",
       "topic": "Data"
     },
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 6 concepts; 5 of 5 active workloads pass. The schedule has 8 jobs and the team picked up 2 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 6 concepts; 5 of 5 active workloads pass. The schedule has 8 jobs and the team picked up 2 after finishing an earlier job. Manager model: rules_only; red-team model: ok.",
       "topic": "AI team"
     },
     {
@@ -190,7 +196,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T09:03:24Z",
+  "generated_utc": "2026-12-15T09:40:12Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -391,6 +397,21 @@
       ],
       "text": "Downloaded two GGUF weights to /workspace/models: Qwen3-8B Q4_K_M (5,027,784,224 bytes, 4.68 GiB) for the manager and Llama 3.1 8B Instruct Q4_K_M (4,920,739,232 bytes, 4.58 GiB) for the red team. Total 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata and both files start with the GGUF magic bytes. The host has 4 CPU cores, 15 GB RAM and no GPU, so the models are downloaded but not loaded. The 14B manager was deliberately not downloaded: 9.0 GB and too slow without a GPU. Run one model at a time; scripts/serve_local_model.sh starts either endpoint.",
       "title": "Two local models downloaded and hash-checked"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-local-live-test",
+      "source": "local test, 2026-12-15",
+      "tags": [
+        "local-models",
+        "cpu",
+        "llama.cpp",
+        "live-test",
+        "manager",
+        "red-team"
+      ],
+      "text": "Built llama.cpp on this host and ran the two verified 8B models through the workforce. The Qwen3-8B manager answered in 55.1 seconds and chose review. The Llama 3.1 8B red team answered in 49.7 seconds and raised a challenge. Workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. The models run one at a time because 15 GiB RAM cannot hold both. The wrapper is scripts/run_local_check.sh.",
+      "title": "Both local models ran on the free CPU"
     }
   ],
   "lessons": [
@@ -578,7 +599,7 @@
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:3eb3652eca",
+      "id": "note:bcb55729ce",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -587,7 +608,7 @@
       "title": "Agents"
     },
     {
-      "id": "note:e5810125ec",
+      "id": "note:ff67cb5ed5",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -596,7 +617,7 @@
       "title": "START HERE \u2014 XIE memory and plan (read before any change)"
     },
     {
-      "id": "note:0fed7c5914",
+      "id": "note:8a30ba4453",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -605,7 +626,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:b3a455bfb2",
+      "id": "note:eae7e10cd7",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -614,7 +635,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:33bf1a242e",
+      "id": "note:edf8a577ac",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -623,7 +644,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:b32007bfe7",
+      "id": "note:9ff2db03ab",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -632,7 +653,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:50abb64927",
+      "id": "note:6c70d3cdbe",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -641,7 +662,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:ea881912f2",
+      "id": "note:3f4655fcd0",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -650,7 +671,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3a9bcca9fb",
+      "id": "note:3fdcb7257c",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -659,7 +680,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:597459e797",
+      "id": "note:714b608037",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -668,7 +689,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:38cedfaf22",
+      "id": "note:b749b8a39f",
       "source": "README.md",
       "tags": [
         "README"
@@ -677,7 +698,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:ec0c8e074b",
+      "id": "note:aab3f7f774",
       "source": "README.md",
       "tags": [
         "README"
@@ -686,7 +707,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:2cddc628bb",
+      "id": "note:f9ca16fe5e",
       "source": "README.md",
       "tags": [
         "README"
@@ -695,7 +716,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:29dbce09da",
+      "id": "note:a44bd96a9d",
       "source": "README.md",
       "tags": [
         "README"
@@ -704,7 +725,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:65547da6ae",
+      "id": "note:c4f866d009",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -714,7 +735,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:a6e3841d06",
+      "id": "note:30595c855c",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -724,7 +745,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:66de1b88f0",
+      "id": "note:0d5affef0e",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -734,7 +755,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:ca866e6b18",
+      "id": "note:3a1aa7108d",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -744,7 +765,7 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:c5476d0823",
+      "id": "note:937db923c9",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -755,7 +776,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:b3af1879ae",
+      "id": "note:d5adcdfd98",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -766,7 +787,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:e32252f29e",
+      "id": "note:1f4be25f17",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -777,7 +798,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:333ed07759",
+      "id": "note:bd02058667",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -788,7 +809,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:9d62d226f3",
+      "id": "note:2d310cd229",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -799,7 +820,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:9830f4b5e6",
+      "id": "note:2afbee22b2",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -810,7 +831,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:a0dbcc2665",
+      "id": "note:82e0d6ebbe",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -821,7 +842,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1a32d14751",
+      "id": "note:1e490dc8db",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -832,7 +853,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:116001c089",
+      "id": "note:e95cfce989",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -843,7 +864,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:8725d5dd1a",
+      "id": "note:1b1c1a02b0",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -854,7 +875,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:a876e2e452",
+      "id": "note:69f2167f79",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -865,7 +886,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:573e27a865",
+      "id": "note:f032e61824",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -876,7 +897,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:5db6a92e7a",
+      "id": "note:de7b7dc985",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -887,7 +908,7 @@
       "title": "Output"
     },
     {
-      "id": "note:34550d306b",
+      "id": "note:10177e9b35",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -898,7 +919,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:c8c7e5c1f3",
+      "id": "note:85395e019e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -909,7 +930,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:6f0363f85c",
+      "id": "note:daf86b35c8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -920,7 +941,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:3c4e2d796f",
+      "id": "note:e4028d2edf",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -931,7 +952,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:719bec557b",
+      "id": "note:10a314253b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -942,7 +963,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:b66578b18c",
+      "id": "note:59d4cb029d",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -953,7 +974,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:de3fb0ad4f",
+      "id": "note:f453fe6e1f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -964,7 +985,7 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:3459dadef8",
+      "id": "note:2b5b127dd8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -975,7 +996,7 @@
       "title": "AI workload design"
     },
     {
-      "id": "note:ec2d6ec8fe",
+      "id": "note:87a66d0d25",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -986,18 +1007,18 @@
       "title": "Manager and red-team models"
     },
     {
-      "id": "note:346f63c460",
+      "id": "note:cfe0330872",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
         "DISRUPTION",
         "ALERTS"
       ],
-      "text": "Two verified GGUF files are downloaded to `/workspace/models`:\n\n| Role | Model | File size | License |\n|---|---|---|---|\n| Manager | Qwen3-8B Q4_K_M | 5,027,784,224 bytes (4.68 GiB) | Apache-2.0 |\n| Red team | Llama 3.1 8B Instruct Q4_K_M | 4,920,739,232 bytes (4.58 GiB) | Llama 3.1 Community |\n\nTotal: 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata. The download script is `scripts/download_local_models.sh`.\n\nThis host has 4 CPU cores, 15 GB RAM and no GPU. Load one model at a time, not both. The 14B manager is not downloaded: it is 9.0 GB and too slow without a GPU.\n\nWhen compute is available, build llama.cpp and start one endpoint:\n\n```bash\nscripts/serve_local_model.sh manager\n# or\nscripts/serve_local_model.sh red_team\n```\n\nThen point the model policy at it:\n\n```text\nXIE_MANAGER_PROVIDER=openai\nXIE_MANAGER_MODEL=qwen3-8b-manager\nXIE_MANAGER_API_U",
+      "text": "Two verified GGUF files are downloaded to `/workspace/models`:\n\n| Role | Model | File size | License |\n|---|---|---|---|\n| Manager | Qwen3-8B Q4_K_M | 5,027,784,224 bytes (4.68 GiB) | Apache-2.0 |\n| Red team | Llama 3.1 8B Instruct Q4_K_M | 4,920,739,232 bytes (4.58 GiB) | Llama 3.1 Community |\n\nTotal: 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata. The download script is `scripts/download_local_models.sh`.\n\nThis host has 4 CPU cores, 15 GB RAM and no GPU. Load one model at a time, not both. The 14B manager is not downloaded: it is 9.0 GB and too slow without a GPU.\n\nTested on this host on 2026-12-15 with llama.cpp. The manager answered in 55 seconds and the red team in 50 seconds. The workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. This is fine for a scheduled check every 30 minutes, not for live chat.\n\nWhen compute ",
       "title": "Local model weights"
     },
     {
-      "id": "note:7d1b3ba585",
+      "id": "note:59f972e091",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1008,7 +1029,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:0ba1408f7b",
+      "id": "note:dcbd0eb86b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1019,7 +1040,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:e5463c5a4f",
+      "id": "note:08c27efd44",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",

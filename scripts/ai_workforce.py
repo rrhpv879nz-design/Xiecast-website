@@ -295,7 +295,8 @@ def manager_ai_review(vote, jobs, workforce):
     system = (
         "You are the tier-2 manager for XieFlight. You do not vote and you cannot send or publish. "
         "Return only JSON with keys: decision (propose_publish, review, escalate or block), note (short string), risks (array of short strings), questions (array of short strings). "
-        "Never choose less caution than the rule result. An official-board failure means block. A red-team challenge means review or block."
+        "Never choose less caution than the rule result. An official-board failure means block. A red-team challenge means review or block. "
+        "Do not think out loud. Return the JSON directly. /no_think"
     )
     user = json.dumps(_model_brief(jobs, vote), indent=2)
     result = call_model(policy, system, user, temperature=policy.get("temperature", 0))

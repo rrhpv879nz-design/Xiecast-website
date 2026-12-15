@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T09:03:24Z",
+  "generated_utc": "2026-12-15T09:39:42Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
@@ -18,7 +18,9 @@
       "api_key_env": "XIE_MANAGER_API_KEY",
       "model_env": "XIE_MANAGER_MODEL",
       "api_url_env": "XIE_MANAGER_API_URL",
-      "default_provider": "openai"
+      "default_provider": "openai",
+      "timeout_seconds": 180,
+      "max_tokens": 600
     },
     "red_team": {
       "job": "attack the result independently and report a challenge; never vote",
@@ -33,7 +35,9 @@
       "api_key_env": "XIE_RED_TEAM_API_KEY",
       "model_env": "XIE_RED_TEAM_MODEL",
       "api_url_env": "XIE_RED_TEAM_API_URL",
-      "default_provider": "openai"
+      "default_provider": "openai",
+      "timeout_seconds": 180,
+      "max_tokens": 400
     },
     "local": {
       "manager_model": "qwen3-8b-manager",
@@ -73,7 +77,7 @@
     "picked_up": 2,
     "challenges": 1,
     "ai_manager": "rules_only",
-    "ai_red_team": "rules_only"
+    "ai_red_team": "ok"
   },
   "concepts": [
     {
@@ -128,7 +132,7 @@
           "issues": [
             {
               "severity": "challenge",
-              "message": "3 alerts have no official match; do not publish them as confirmed"
+              "message": "4 alerts have no official match; do not publish them as confirmed"
             }
           ]
         }
@@ -458,7 +462,7 @@
       "issues": [
         {
           "severity": "challenge",
-          "message": "3 alerts have no official match; do not publish them as confirmed"
+          "message": "4 alerts have no official match; do not publish them as confirmed"
         }
       ],
       "status": "challenge",
@@ -547,8 +551,16 @@
       "message": "No manager model configured; the deterministic manager rules ran."
     },
     "red_team": {
-      "status": "rules_only",
-      "message": "No red-team model configured; the deterministic red-team checks ran."
+      "status": "ok",
+      "provider": "openai",
+      "model": "llama-3.1-8b-red-team",
+      "challenge": true,
+      "summary": "Lack of official matches in alert data",
+      "questions": [
+        "Why do 4 alerts lack official matches?",
+        "What measures are in place to ensure accurate data matching?"
+      ],
+      "guardrail": ""
     }
   }
 }
