@@ -29,7 +29,7 @@
     if (city.focus === "high") return "High risk";
     var c = city.country || "";
     if (c === "United Kingdom" || c === "Ireland") return "UK & Ireland";
-    if (["Thailand", "Vietnam", "Malaysia", "Indonesia", "Philippines", "Singapore"].indexOf(c) >= 0) return "Thailand & nearby";
+    if (["Thailand", "Vietnam", "Malaysia", "Indonesia", "Philippines", "Singapore"].indexOf(c) >= 0) return "Southeast Asia";
     if (["China", "Hong Kong", "Macau", "Taiwan"].indexOf(c) >= 0) return "China & Hong Kong";
     if (["Brazil", "Argentina", "Chile", "Peru", "Ecuador", "Colombia", "Bolivia", "Uruguay", "Paraguay", "Venezuela"].indexOf(c) >= 0) return "South America";
     return "Global";
@@ -115,7 +115,7 @@
   function controls() {
     var box = document.getElementById("city-refresh-controls");
     if (!box || !data) return;
-    var regions = ["High risk", "UK & Ireland", "Thailand & nearby", "China & Hong Kong", "South America", "Global"];
+    var regions = ["High risk", "UK & Ireland", "Southeast Asia", "China & Hong Kong", "South America", "Global"];
     box.innerHTML = "";
     regions.forEach(function (name) {
       var b = el("button", "city-tab" + (name === region ? " active" : ""), name);
