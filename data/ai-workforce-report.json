@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:53:09Z",
+  "generated_utc": "2026-12-15T23:53:33Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -65,15 +65,15 @@
     "manager": 1,
     "red_team": 1,
     "concepts": 23,
-    "active_concepts": 7,
-    "active_workloads": 0,
-    "assigned": 14,
-    "passing": 0,
+    "active_concepts": 8,
+    "active_workloads": 1,
+    "assigned": 15,
+    "passing": 1,
     "failing": 0,
-    "checks": 7,
-    "failed": 1,
+    "checks": 13,
+    "failed": 0,
     "schedule_jobs": 2,
-    "schedule_passed": 1,
+    "schedule_passed": 2,
     "schedule_failed": 0,
     "picked_up": 1,
     "challenges": 0,
@@ -163,7 +163,7 @@
     {
       "id": "xiescan",
       "name": "XieScan",
-      "status": "planned",
+      "status": "active",
       "description": "Wallet and transaction reader across chains.",
       "workloads": [
         {
@@ -172,6 +172,15 @@
           "status": "pass",
           "assigned_to": "memory-5",
           "checks": 7,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "multichain-wallets",
+          "name": "Index known wallets across six EVM chains",
+          "status": "pass",
+          "assigned_to": "memory-5",
+          "checks": 6,
           "failed": 0,
           "issues": []
         }
@@ -754,12 +763,15 @@
       "votes": true,
       "skills": [
         "memory",
-        "site"
+        "site",
+        "multichain_wallets",
+        "xiescan"
       ],
       "preferred": "second-brain",
       "tier": 2,
       "assigned": [
         "xiescan/wallet-reader",
+        "xiescan/multichain-wallets",
         "second-brain/memory-keeper",
         "xiemarket/market-search",
         "xiesports/sports-results",
@@ -770,9 +782,9 @@
         "xie-team/team-page",
         "xiespace/asteroid-watch"
       ],
-      "load": 10,
-      "jobs_done": 1,
-      "checks": 7,
+      "load": 11,
+      "jobs_done": 2,
+      "checks": 13,
       "failed": 0,
       "status": "pass"
     },
@@ -841,16 +853,11 @@
       "concept": "xiescan",
       "workload": "multichain-wallets",
       "check": "multichain_wallets",
-      "assigned_to": null,
-      "checks": 0,
+      "assigned_to": "memory-5",
+      "checks": 6,
       "failed": 0,
-      "issues": [
-        {
-          "severity": "high",
-          "message": "schedule job points at a missing workload"
-        }
-      ],
-      "status": "missing",
+      "issues": [],
+      "status": "pass",
       "next_job": "job-camera-sample"
     }
   ],

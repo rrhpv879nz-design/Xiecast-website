@@ -1,168 +1,170 @@
 {
- "updated_utc": "2026-12-15T08:45:00Z",
- "mode": "supervised",
- "supervisor": "human owner + assistant",
- "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
- "voting": {
-  "voters": 5,
-  "rules": {
-   "5-0": "strong",
-   "4-1": "review",
-   "3-2": "escalate",
-   "2-2-1": "escalate",
-   "other": "blocked"
+  "updated_utc": "2026-12-15T08:45:00Z",
+  "mode": "supervised",
+  "supervisor": "human owner + assistant",
+  "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
+  "voting": {
+    "voters": 5,
+    "rules": {
+      "5-0": "strong",
+      "4-1": "review",
+      "3-2": "escalate",
+      "2-2-1": "escalate",
+      "other": "blocked"
+    },
+    "official_contradiction": "block",
+    "red_team": "challenge_only"
   },
-  "official_contradiction": "block",
-  "red_team": "challenge_only"
- },
- "autonomy": {
-  "current_tier": 2,
-  "target_tier": 3,
-  "target_reliability": 0.999,
-  "tiers": {
-   "1": "read and report only",
-   "2": "coordinate and propose; a human approves the send",
-   "3": "fix and deploy inside guardrails; 99.9% reliability target"
+  "autonomy": {
+    "current_tier": 2,
+    "target_tier": 3,
+    "target_reliability": 0.999,
+    "tiers": {
+      "1": "read and report only",
+      "2": "coordinate and propose; a human approves the send",
+      "3": "fix and deploy inside guardrails; 99.9% reliability target"
+    }
+  },
+  "agents": [
+    {
+      "id": "flight-evidence-1",
+      "name": "Flight Evidence",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "site",
+        "memory"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "official-board-2",
+      "name": "Official Board",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "consistency",
+        "memory",
+        "site"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "timeline-3",
+      "name": "Timeline",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "flight",
+        "timeline",
+        "memory",
+        "site"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "camera-4",
+      "name": "Camera Watch",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "camera",
+        "site",
+        "memory"
+      ],
+      "preferred": "xiecamera"
+    },
+    {
+      "id": "memory-5",
+      "name": "Memory Keeper",
+      "role": "worker",
+      "votes": true,
+      "skills": [
+        "memory",
+        "site",
+        "multichain_wallets",
+        "xiescan"
+      ],
+      "preferred": "second-brain"
+    },
+    {
+      "id": "manager-0",
+      "name": "Manager",
+      "role": "manager",
+      "votes": false,
+      "tier": 2,
+      "skills": [
+        "manager",
+        "vote",
+        "flight",
+        "camera",
+        "memory"
+      ],
+      "preferred": "xieflight"
+    },
+    {
+      "id": "red-team-0",
+      "name": "Red Team",
+      "role": "red_team",
+      "votes": false,
+      "challenge": true,
+      "tier": 2,
+      "skills": [
+        "red_team",
+        "flight",
+        "consistency",
+        "memory"
+      ],
+      "preferred": "xieflight"
+    }
+  ],
+  "model_policy": {
+    "manager": {
+      "job": "run the schedule, collect the five votes, apply the rules, write the decision record",
+      "temperature": 0,
+      "needs": [
+        "strong reasoning",
+        "structured JSON output",
+        "tool use",
+        "long context"
+      ],
+      "family": "different from the red team",
+      "provider_env": "XIE_MANAGER_PROVIDER",
+      "api_key_env": "XIE_MANAGER_API_KEY",
+      "model_env": "XIE_MANAGER_MODEL",
+      "api_url_env": "XIE_MANAGER_API_URL",
+      "default_provider": "openai",
+      "timeout_seconds": 900,
+      "max_tokens": 160
+    },
+    "red_team": {
+      "job": "attack the result independently and report a challenge; never vote",
+      "temperature": 0.7,
+      "needs": [
+        "different model family from the workers and manager",
+        "independent context",
+        "web or official-source tools"
+      ],
+      "family": "different from the workers and manager",
+      "provider_env": "XIE_RED_TEAM_PROVIDER",
+      "api_key_env": "XIE_RED_TEAM_API_KEY",
+      "model_env": "XIE_RED_TEAM_MODEL",
+      "api_url_env": "XIE_RED_TEAM_API_URL",
+      "default_provider": "openai",
+      "timeout_seconds": 900,
+      "max_tokens": 160
+    },
+    "local": {
+      "manager_model": "qwen3-8b-manager",
+      "manager_file": "/workspace/models/Qwen_Qwen3-8B-Q4_K_M.gguf",
+      "manager_url": "http://127.0.0.1:8081/v1/chat/completions",
+      "red_team_model": "llama-3.1-8b-red-team",
+      "red_team_file": "/workspace/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "red_team_url": "http://127.0.0.1:8082/v1/chat/completions",
+      "total_gib": 9.27,
+      "runtime": "tested with llama.cpp on this CPU; one model at a time"
+    }
   }
- },
- "agents": [
-  {
-   "id": "flight-evidence-1",
-   "name": "Flight Evidence",
-   "role": "worker",
-   "votes": true,
-   "skills": [
-    "flight",
-    "site",
-    "memory"
-   ],
-   "preferred": "xieflight"
-  },
-  {
-   "id": "official-board-2",
-   "name": "Official Board",
-   "role": "worker",
-   "votes": true,
-   "skills": [
-    "flight",
-    "consistency",
-    "memory",
-    "site"
-   ],
-   "preferred": "xieflight"
-  },
-  {
-   "id": "timeline-3",
-   "name": "Timeline",
-   "role": "worker",
-   "votes": true,
-   "skills": [
-    "flight",
-    "timeline",
-    "memory",
-    "site"
-   ],
-   "preferred": "xieflight"
-  },
-  {
-   "id": "camera-4",
-   "name": "Camera Watch",
-   "role": "worker",
-   "votes": true,
-   "skills": [
-    "camera",
-    "site",
-    "memory"
-   ],
-   "preferred": "xiecamera"
-  },
-  {
-   "id": "memory-5",
-   "name": "Memory Keeper",
-   "role": "worker",
-   "votes": true,
-   "skills": [
-    "memory",
-    "site"
-   ],
-   "preferred": "second-brain"
-  },
-  {
-   "id": "manager-0",
-   "name": "Manager",
-   "role": "manager",
-   "votes": false,
-   "tier": 2,
-   "skills": [
-    "manager",
-    "vote",
-    "flight",
-    "camera",
-    "memory"
-   ],
-   "preferred": "xieflight"
-  },
-  {
-   "id": "red-team-0",
-   "name": "Red Team",
-   "role": "red_team",
-   "votes": false,
-   "challenge": true,
-   "tier": 2,
-   "skills": [
-    "red_team",
-    "flight",
-    "consistency",
-    "memory"
-   ],
-   "preferred": "xieflight"
-  }
- ],
- "model_policy": {
-  "manager": {
-   "job": "run the schedule, collect the five votes, apply the rules, write the decision record",
-   "temperature": 0,
-   "needs": [
-    "strong reasoning",
-    "structured JSON output",
-    "tool use",
-    "long context"
-   ],
-   "family": "different from the red team",
-   "provider_env": "XIE_MANAGER_PROVIDER",
-   "api_key_env": "XIE_MANAGER_API_KEY",
-   "model_env": "XIE_MANAGER_MODEL",
-   "api_url_env": "XIE_MANAGER_API_URL",
-   "default_provider": "openai",
-   "timeout_seconds": 900,
-   "max_tokens": 160
-  },
-  "red_team": {
-   "job": "attack the result independently and report a challenge; never vote",
-   "temperature": 0.7,
-   "needs": [
-    "different model family from the workers and manager",
-    "independent context",
-    "web or official-source tools"
-   ],
-   "family": "different from the workers and manager",
-   "provider_env": "XIE_RED_TEAM_PROVIDER",
-   "api_key_env": "XIE_RED_TEAM_API_KEY",
-   "model_env": "XIE_RED_TEAM_MODEL",
-   "api_url_env": "XIE_RED_TEAM_API_URL",
-   "default_provider": "openai",
-   "timeout_seconds": 900,
-   "max_tokens": 160
-  },
-  "local": {
-   "manager_model": "qwen3-8b-manager",
-   "manager_file": "/workspace/models/Qwen_Qwen3-8B-Q4_K_M.gguf",
-   "manager_url": "http://127.0.0.1:8081/v1/chat/completions",
-   "red_team_model": "llama-3.1-8b-red-team",
-   "red_team_file": "/workspace/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
-   "red_team_url": "http://127.0.0.1:8082/v1/chat/completions",
-   "total_gib": 9.27,
-   "runtime": "tested with llama.cpp on this CPU; one model at a time"
-  }
- }
 }

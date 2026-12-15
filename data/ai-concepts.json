@@ -77,7 +77,7 @@
     {
       "id": "xiescan",
       "name": "XieScan",
-      "status": "planned",
+      "status": "active",
       "description": "Wallet and transaction reader across chains.",
       "workloads": [
         {
@@ -85,6 +85,14 @@
           "name": "Read wallets and transactions",
           "check": "none",
           "status": "planned",
+          "priority": 3,
+          "assigned_to": "memory-5"
+        },
+        {
+          "id": "multichain-wallets",
+          "name": "Index known wallets across six EVM chains",
+          "check": "multichain_wallets",
+          "status": "active",
           "priority": 3,
           "assigned_to": "memory-5"
         }
