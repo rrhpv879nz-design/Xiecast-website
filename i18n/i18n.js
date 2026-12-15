@@ -84,6 +84,43 @@
     });
     document.body.appendChild(box);
   }
+  function googleFallback(code) {
+    if (code === "en") return;
+    if (document.querySelectorAll("[data-i18n]").length) return;
+    var id = "google_translate_element";
+    var box = document.getElementById(id);
+    if (!box) {
+      box = document.createElement("div");
+      box.id = id;
+      box.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden";
+      document.body.appendChild(box);
+    }
+    function apply() {
+      var combo = document.querySelector(".goog-te-combo");
+      if (!combo) { setTimeout(apply, 400); return; }
+      combo.value = code;
+      combo.dispatchEvent(new Event("change"));
+    }
+    window.googleTranslateElementInit = function () {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: "en",
+          includedLanguages: "ar,de,es,fr,hi,it,ja,pt,ru,th,tr,zh",
+          autoDisplay: false
+        }, id);
+      } catch (e) { return; }
+      setTimeout(apply, 700);
+    };
+    if (!window.google || !google.translate) {
+      var s = document.createElement("script");
+      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.async = true;
+      document.body.appendChild(s);
+    } else {
+      window.googleTranslateElementInit();
+    }
+  }
+
   function load(code) {
     Promise.all([
       fetch("i18n/" + code + ".json").then(function (r) { return r.ok ? r.json() : fetch("i18n/en.json").then(function (x) { return x.json(); }); }),
@@ -91,6 +128,7 @@
     ]).then(function (out) {
       paint(code, out[0], out[1].languages);
       switcher(out[1].languages, code);
+      googleFallback(code);
     }).catch(function () { /* English stays; the page is readable either way */ });
   }
   function start() {
