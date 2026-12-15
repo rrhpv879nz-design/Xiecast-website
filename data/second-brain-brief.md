@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T15:44:10Z
+Generated: 2026-12-15T15:49:31Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -112,6 +112,7 @@ The scheduler runs the list in order. After each job it looks at the next pendin
 - **Two local models downloaded and hash-checked** (2026-12-15): Downloaded two GGUF weights to /workspace/models: Qwen3-8B Q4_K_M (5,027,784,224 bytes, 4.68 GiB) for the manager and Llama 3.1 8B Instruct Q4_K_M (4,920,739,232 bytes, 4.58 GiB) for the red team. Total 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata and both files start with the GGUF magic bytes. The host has 4 CPU cores, 15 GB RAM and no GPU, so the models are downloaded but not loaded. The 14B manager was deliberately not downloaded: 9.0 GB and too slow without a GPU. Run one model at a time; scripts/serve_local_model.sh starts either endpoint.
 - **Both local models ran on the free CPU** (2026-12-15): Built llama.cpp on this host and ran the two verified 8B models through the workforce. The Qwen3-8B manager answered in 55.1 seconds and chose review. The Llama 3.1 8B red team answered in 49.7 seconds and raised a challenge. Workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. The models run one at a time because 15 GiB RAM cannot hold both. The wrapper is scripts/run_local_check.sh.
 - **Full local team runs in one report** (2026-12-15): Added --local-team to ai_workforce.py and a scripts/run_local_team.sh wrapper. The runner starts the red-team model, stops it, starts the manager, stops it, and writes one report. Test result: 5/5 workers passing, manager ok, red team ok, vote 5-0 review, 2 minutes 24 seconds on the 4 vCPU host. Each model still runs alone because 15 GiB RAM cannot hold both.
+- **Globe basics and the 13 languages** (2026-12-15): The owner asked for the ten agreed globe basics: official warning polygons, flood and river gauges, cyclone areas, air quality, heat stress, rain accumulation, wind, official stations, population exposure, and tsunami/volcano/aurora, plus the radar time slider. They are built in weather-globe-extra.js with data/globe feeds refreshed every 15 minutes. The owner corrected the language point: the 13 languages were a built-in globe dictionary in the original weather page, not Google Translate. weather-globe-i18n.js now holds all 13 and the globe panel is marked notranslate; Google remains for page prose only.
 
 ## Open items
 - Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.
