@@ -1,11 +1,16 @@
 {
-  "generated_utc": "2026-12-15T14:57:30Z",
+  "generated_utc": "2026-12-15T15:03:01Z",
   "source": "official airport departure boards",
   "note": "Official airport departure boards, read from public airport endpoints. Times are local airport time unless marked UTC. This is a snapshot, not a guarantee.",
-  "errors": [],
+  "errors": [
+    {
+      "airport": "DUB",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
   "counts": {
-    "flights": 694,
-    "delayed": 12,
+    "flights": 623,
+    "delayed": 9,
     "cancelled": 6
   },
   "flights": [
@@ -32,7 +37,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T07:13:21Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "LHR",
@@ -57,7 +62,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T07:13:21Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "LHR",
@@ -82,7 +87,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T13:37:49Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "LHR",
@@ -107,7 +112,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:51:49Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "LHR",
@@ -132,7 +137,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T07:13:21Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "LHR",
@@ -157,7 +162,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:46:29Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "LHR",
@@ -182,132 +187,32 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:14:43Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
-      "airport": "DUB",
-      "airport_name": "Dublin",
+      "airport": "LHR",
+      "airport_name": "Heathrow",
       "direction": "D",
-      "flight_id": "AF1117",
-      "icao": "AFR1117",
-      "airline": "Air France",
-      "destination": "CDG",
-      "destination_name": "Paris CDG",
-      "scheduled_local": "2026-12-15T15:30:00",
-      "scheduled_utc": "2026-12-15T15:30:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED to 16:00",
+      "flight_id": "BA199",
+      "icao": "BAW199",
+      "airline": "British Airways",
+      "destination": "BOM",
+      "destination_name": "Chhatrapati Shivaji Maharaj Airport",
+      "scheduled_local": "2026-12-15T20:15:00",
+      "scheduled_utc": "2026-12-15T20:15:00",
+      "destination_scheduled_local": "2026-12-16T11:10:00",
+      "status": "Delayed 21:30, check-in Zone D",
       "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": "16:00",
-      "delay_minutes": 30,
-      "terminal": "T1",
-      "gate": "304",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-15&limit=100",
+      "status_code": "EX",
+      "status_time_local": "21:30",
+      "delay_minutes": 75,
+      "terminal": "5",
+      "gate": null,
+      "source_url": "https://api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=2026-12-15",
       "registration": null,
       "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-15T14:31:45Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "TK1978",
-      "icao": "THY1978",
-      "airline": "Turkish Airlines",
-      "destination": "IST",
-      "destination_name": "Istanbul",
-      "scheduled_local": "2026-12-15T16:35:00",
-      "scheduled_utc": "2026-12-15T16:35:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED",
-      "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T1",
-      "gate": "306",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-15&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-15T10:47:32Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "FR337",
-      "icao": "RYR337",
-      "airline": "Ryanair",
-      "destination": "LTN",
-      "destination_name": "London LTN",
-      "scheduled_local": "2026-12-15T16:45:00",
-      "scheduled_utc": "2026-12-15T16:45:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED",
-      "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T1",
-      "gate": "111",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-15&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-15T13:32:27Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "AY1386",
-      "icao": "FIN1386",
-      "airline": "Finnair",
-      "destination": "HEL",
-      "destination_name": "Helsinki",
-      "scheduled_local": "2026-12-15T18:05:00",
-      "scheduled_utc": "2026-12-15T18:05:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED",
-      "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T1",
-      "gate": "",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-15&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-15T13:32:27Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "EI3278",
-      "icao": "EIN3278",
-      "airline": "Aer Lingus",
-      "destination": "BHX",
-      "destination_name": "Birmingham",
-      "scheduled_local": "2026-12-15T18:10:00",
-      "scheduled_utc": "2026-12-15T18:10:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED",
-      "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T2",
-      "gate": "",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-15&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-15T14:26:13Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "status_first_seen_utc": "2026-12-15T15:03:01Z",
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "MAN",
@@ -332,7 +237,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T07:48:32Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "MAN",
@@ -357,7 +262,32 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:41:23Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
+    },
+    {
+      "airport": "MAN",
+      "airport_name": "Manchester",
+      "direction": "D",
+      "flight_id": "EZY2063",
+      "icao": "EZY2063",
+      "airline": "EASYJET",
+      "destination": "ATH",
+      "destination_name": "ATHENS",
+      "scheduled_local": "2026-12-15T15:00:00",
+      "scheduled_utc": "2026-12-15T15:00:00Z",
+      "destination_scheduled_local": null,
+      "status": "Final Call - Gate A4",
+      "status_class": "delayed",
+      "status_code": "Final Call - Gate A4",
+      "status_time_local": "15:10",
+      "delay_minutes": 10,
+      "terminal": "2",
+      "gate": "A4",
+      "source_url": "https://d3ebfrkw2baepa.cloudfront.net",
+      "registration": null,
+      "aircraft_type": null,
+      "status_first_seen_utc": "2026-12-15T15:03:01Z",
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "MAN",
@@ -382,7 +312,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:57:30Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "STN",
@@ -407,7 +337,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:57:30Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "STN",
@@ -432,7 +362,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:46:29Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     },
     {
       "airport": "STN",
@@ -457,7 +387,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-15T14:51:49Z",
-      "last_seen_utc": "2026-12-15T14:57:30Z"
+      "last_seen_utc": "2026-12-15T15:03:01Z"
     }
   ]
 }
