@@ -110,10 +110,15 @@
       (worker.cycles || 0) + " · host " + (worker.host || "unknown") + " · job " +
       (job.id || "not listed") + " · refresh " + (job.refresh_seconds || worker.interval_seconds || 60) +
       " s · started " + stamp(worker.started_utc));
+    var dv = model.dataset_validation || model.validation || {};
+    var cv = model.camera_validation || {};
     setText("stage-model", (model.name || "smoke-candidate") + " " + (model.version || "") + " · " +
-      (model.status || "not validated") + " · trained: " + (model.trained ? "yes" : "no") + " · FPR: " +
-      (model.validation && model.validation.false_positive_rate != null
-        ? model.validation.false_positive_rate : "not measured") +
+      (model.status || "not validated") + " · trained: " + (model.trained ? "yes" : "no") +
+      " · dataset test: recall " + (dv.smoke_recall != null ? dv.smoke_recall : "not measured") +
+      ", neutral FPR " + (dv.neutral_false_positive_rate != null ? dv.neutral_false_positive_rate : "not measured") +
+      " on " + (dv.labelled_frames || 0) + " frames · camera validation: " +
+      (cv.labelled_frames || 0) + " frames, FPR " +
+      (cv.false_positive_rate != null ? cv.false_positive_rate : "not measured") +
       ". " + (model.decision || "No score is published."));
     var confirmed = cameras.filter(function (c) { return c.official && c.official.confirmed; }).length;
     setText("stage-official", confirmed

@@ -1,15 +1,33 @@
 {
-  "name": "smoke-candidate",
-  "version": "0.0.0",
+  "name": "smoke-mobilenet-v3-small",
+  "version": "1.0.0",
   "status": "not validated",
-  "trained": false,
-  "training_frames": 0,
+  "trained": true,
+  "training_frames": 2700,
   "validation": {
+    "labelled_frames": 300,
+    "threshold": 0.5,
+    "smoke_recall": 0.8,
+    "neutral_false_positive_rate": 0.03,
+    "fire_false_positive_rate": 0.03,
+    "precision": 0.93
+  },
+  "dataset": "DeepQuestAI Fire-Smoke-Dataset (fire, smoke, neutral)",
+  "decision": "Dataset test passed (recall 0.80, neutral false-positive rate 0.03 on 300 held-out images), but the model is not validated on these camera frames. No score is published.",
+  "updated_utc": "2026-12-15T12:48:32Z",
+  "limits": "Trained and measured on a public fire/smoke/neutral image dataset, not on these highway cameras. The score is a screening cue, not a fire confirmation, and the camera and official gates still apply.",
+  "dataset_note": "The dataset licence is not stated by its publisher. Retrain on licensed, geolocated frames before production use.",
+  "dataset_validation": {
+    "labelled_frames": 300,
+    "threshold": 0.5,
+    "smoke_recall": 0.8,
+    "neutral_false_positive_rate": 0.03,
+    "fire_false_positive_rate": 0.03,
+    "precision": 0.93
+  },
+  "camera_validation": {
     "labelled_frames": 0,
     "false_positive_rate": null,
-    "recall": null,
-    "precision": null
-  },
-  "decision": "No score is published. A model must be trained on labelled frames and its false-positive rate measured before it can score a camera frame.",
-  "updated_utc": "2026-12-15T00:00:00Z"
+    "note": "Not yet labelled on these highway cameras."
+  }
 }

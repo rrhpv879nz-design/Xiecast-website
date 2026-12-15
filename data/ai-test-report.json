@@ -327,25 +327,42 @@
       "severity": "high"
     },
     {
-      "area": "ai-workforce",
-      "id": "consistency:eababa4b47",
-      "lane": "consistency",
-      "message": "a voting worker has no passing workload",
-      "severity": "high"
+      "checks": {
+        "consistency": 74,
+        "reader": 1260
+      },
+      "failed": 3,
+      "known": 3,
+      "new": 0,
+      "passed": {
+        "consistency": 71,
+        "reader": 1260
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T12:49:47Z"
     },
     {
-      "area": "ai-workforce",
-      "id": "consistency:b5cba351e8",
-      "lane": "consistency",
-      "message": "a scheduled job failed",
-      "severity": "high"
+      "checks": {
+        "consistency": 80,
+        "reader": 1260
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 80,
+        "reader": 1260
+      },
+      "resolved": 3,
+      "run_utc": "2026-12-15T12:50:06Z"
     }
   ],
+  "issues": [],
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 3,
-      "passed": 71
+      "failed": 0,
+      "passed": 74
     },
     "learner": {
       "checks": 3,
@@ -372,16 +389,16 @@
       },
       {
         "area": "ai-workforce",
-        "id": "consistency:eababa4b47",
+        "id": "consistency:b5cba351e8",
         "lane": "consistency",
-        "message": "a voting worker has no passing workload",
+        "message": "a scheduled job failed",
         "severity": "high"
       },
       {
         "area": "ai-workforce",
-        "id": "consistency:b5cba351e8",
+        "id": "consistency:eababa4b47",
         "lane": "consistency",
-        "message": "a scheduled job failed",
+        "message": "a voting worker has no passing workload",
         "severity": "high"
       }
     ],
@@ -393,14 +410,14 @@
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
-      "facts": 24,
+      "facts": 25,
       "journal": 15,
       "lessons": 23,
       "notes": 48,
       "pages": 54,
       "sources": 12,
       "team": 7,
-      "tools": 32
+      "tools": 33
     },
     "generated_utc": "2026-12-15T12:49:38Z"
   },
@@ -433,7 +450,7 @@
       "ai_red_team": "rules_only",
       "assigned": 10,
       "challenges": 1,
-      "checks": 240,
+      "checks": 245,
       "concepts": 22,
       "failed": 3,
       "failing": 3,

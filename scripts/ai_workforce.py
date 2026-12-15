@@ -422,6 +422,8 @@ def smoke_live_checks():
     model = data.get("model") or {}
     checks += check(issues, model.get("status") in ("not validated", "validated"), "high", "the live smoke model card has no status")
     checks += check(issues, model.get("status") != "validated" or (model.get("validation") or {}).get("false_positive_rate") is not None, "high", "a validated model has no false-positive rate")
+    camera = model.get("camera_validation") or {}
+    checks += check(issues, "labelled_frames" in camera and "false_positive_rate" in camera, "high", "the smoke model card has no camera-validation gate")
     checks += check(issues, "official agency" in (data.get("official_rule") or ""), "medium", "the live smoke pipeline has no official confirmation rule")
     checks += check(issues, "No alert is sent" in data.get("limits", ""), "medium", "the live smoke pipeline does not state the no-send rule")
     allowed = {"possible smoke", "flatter than usual", "about normal", "night", "snow?", "no history", "unavailable"}
@@ -431,6 +433,7 @@ def smoke_live_checks():
     checks += check(issues, "smoke live pipeline" in text.lower(), "medium", "the live pipeline page has no title")
     checks += check(issues, "No alert is sent" in text, "medium", "the live pipeline page does not state the no-send rule")
     checks += check(issues, "job list" in text.lower(), "medium", "the live pipeline page has no job list")
+    checks += check(issues, "camera validation" in text.lower(), "medium", "the live pipeline page has no camera-validation wording")
     checks += check(issues, "model gate" in text.lower(), "medium", "the live pipeline page has no model gate")
     checks += check(issues, "official confirmation" in text.lower(), "medium", "the live pipeline page has no official confirmation gate")
     script = (ROOT / "smoke-live.js").read_text(errors="replace") if (ROOT / "smoke-live.js").exists() else ""
