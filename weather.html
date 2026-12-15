@@ -54,17 +54,16 @@ html[lang="ja"] body, html[lang="ja"] .xie-3d { font-family: "XieJP", -apple-sys
 </style>
 <script>if(document.fonts){document.fonts.load('12px "XieThai"');}</script>
 </head>
-<body>
+<body class="weather-page">
 <header class="site-header">
   <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
-  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a><a href="pricing.html">Pricing</a></nav>
 </header>
 <main class="sector-main">
 <section class="sector-panel">
 
   <section class="xie-3d notranslate" translate="no" aria-label="XieCast 3D globe">
-    <div class="xie-globe-wrap">
-      <div id="xie-globe" role="application" aria-label="Interactive 3D globe with weather, flood and hazard layers"></div>
+    <details class="globe-layer-menu">
+      <summary><span data-globe-i18n="layers">Layers</span></summary>
       <div class="xie-globe-layers" role="group" aria-label="Globe layers">
         <label><input type="checkbox" data-globe-layer="earth" checked><span data-globe-i18n="earth">Real Earth</span></label>
         <label><input type="checkbox" data-globe-layer="daynight" checked><span data-globe-i18n="daynight">Day / night</span></label>
@@ -89,11 +88,15 @@ html[lang="ja"] body, html[lang="ja"] .xie-3d { font-family: "XieJP", -apple-sys
         <label><input type="checkbox" data-globe-extra="population"><span data-globe-i18n="population">Population</span></label>
         <label><input type="checkbox" data-globe-extra="extra" checked><span data-globe-i18n="extra">Tsunami / volcano / aurora</span></label>
         <div class="globe-buttons"><button type="button" data-globe-reset><span data-globe-i18n="reset">Reset</span></button><button type="button" data-globe-find-floods><span data-globe-i18n="floods">Floods</span></button></div>
+      
       </div>
-      <div class="globe-search notranslate" translate="no">
-        <input id="globe-search-input" type="search" autocomplete="off" placeholder="Search town or city…" data-globe-i18n-placeholder="search_place" aria-label="Search the globe for a town or city">
-        <ul id="globe-search-results" class="globe-search-results" hidden></ul>
-      </div>
+    </details>
+    <div class="xie-globe-wrap">
+      <div id="xie-globe" role="application" aria-label="Interactive 3D globe with weather, flood and hazard layers"></div>
+    </div>
+    <div class="globe-search notranslate" translate="no">
+      <input id="globe-search-input" type="search" autocomplete="off" placeholder="Search town or city…" data-globe-i18n-placeholder="search_place" aria-label="Search the globe for a town or city">
+      <ul id="globe-search-results" class="globe-search-results" hidden></ul>
     </div>
     <div class="radar-bar notranslate" translate="no" aria-label="Radar time slider">
       <span id="radar-label" data-globe-i18n="radar">Radar</span>
