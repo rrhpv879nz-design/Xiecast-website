@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T22:59:28Z",
+  "generated_utc": "2026-12-15T23:02:56Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
@@ -7,7 +7,7 @@
     "high": 0,
     "medium": 3,
     "low": 0,
-    "observed": 40,
+    "observed": 36,
     "tail_known": 0
   },
   "airline_stats": {
@@ -62,7 +62,7 @@
       "rate": 0
     },
     "China Southern": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -106,20 +106,10 @@
       "late": 0,
       "rate": 0
     },
-    "QATAR AIRWAYS": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "Qantas": {
       "n": 1,
       "late": 1,
       "rate": 100
-    },
-    "Qatar Airways": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
     },
     "RYANAIR": {
       "n": 1,
@@ -162,7 +152,7 @@
       "rate": 0
     },
     "W4": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -174,19 +164,19 @@
   },
   "airport_stats": {
     "LHR": {
-      "n": 30,
+      "n": 28,
       "late": 6,
-      "rate": 20
+      "rate": 21
     },
     "LTN": {
-      "n": 3,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
     "MAN": {
-      "n": 3,
+      "n": 2,
       "late": 2,
-      "rate": 67
+      "rate": 100
     },
     "STN": {
       "n": 4,
@@ -204,15 +194,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-15T23:20:00",
       "scheduled_utc": "2026-12-15T23:20:00.000Z",
-      "minutes_until": 20,
-      "risk_score": 35,
+      "minutes_until": 17,
+      "risk_score": 36,
       "risk_label": "medium",
-      "expected_delay_min": 24,
+      "expected_delay_min": 25,
       "confidence": "high",
       "factors": [
-        "airline 8/40 late",
-        "airport 8/40 late",
-        "network 8/40 late",
+        "airline 8/36 late",
+        "airport 8/36 late",
+        "network 8/36 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -222,7 +212,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 40,
+      "route_sample": 36,
       "regular_route": true
     },
     {
@@ -234,15 +224,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-15T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 55,
-      "risk_score": 35,
+      "minutes_until": 52,
+      "risk_score": 36,
       "risk_label": "medium",
-      "expected_delay_min": 24,
+      "expected_delay_min": 25,
       "confidence": "high",
       "factors": [
-        "airline 8/40 late",
-        "airport 8/40 late",
-        "network 8/40 late",
+        "airline 8/36 late",
+        "airport 8/36 late",
+        "network 8/36 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -252,7 +242,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 40,
+      "route_sample": 36,
       "regular_route": true
     },
     {
@@ -264,7 +254,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-15T23:20:00",
       "scheduled_utc": "2026-12-15T23:20:00Z",
-      "minutes_until": 20,
+      "minutes_until": 17,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
