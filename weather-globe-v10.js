@@ -82,6 +82,7 @@
 
   var cityPopupToken = 0;
   var cityPopupTimer = null;
+  var popupRefreshTimer = null;
   var activePopupTab = "now";
 
   function pick() {
@@ -283,6 +284,54 @@
     return html;
   }
 
+  function startPopupRefresh(fn) {
+    if (popupRefreshTimer) clearInterval(popupRefreshTimer);
+    popupRefreshTimer = setInterval(fn, 300000);
+  }
+
+  function refreshFloodPopup(props) {
+    fetch("data/flood-watch.json", { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("flood " + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (!popup) return;
+      var alerts = data.alerts || [];
+      var found = null;
+      for (var i = 0; i < alerts.length; i += 1) {
+        if ((props.url && alerts[i].url === props.url) || (alerts[i].headline === props.headline && alerts[i].area === props.area)) { found = alerts[i]; break; }
+      }
+      if (!found) return;
+      popup.setHTML(floodPopupHtml({
+        kind: "flood", headline: found.headline || found.event, event: found.event, source: found.source,
+        country: found.country, area: found.area, description: found.description, url: found.url,
+        expires: found.expires, when: found.expires, severity: found.severity
+      }));
+    }).catch(function () {});
+  }
+
+  function refreshPowerPopup(props) {
+    fetch("data/power/outages.json", { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("power " + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (!popup) return;
+      var rows = data.outages || [];
+      var found = null;
+      for (var i = 0; i < rows.length; i += 1) if (rows[i].id === props.id) { found = rows[i]; break; }
+      if (!found) return;
+      popup.setHTML(powerPopupHtml({
+        id: found.id, network: found.network, type: found.type, customers: found.customers,
+        location: found.location, source_url: found.source_url, status: found.status,
+        started: found.started_local, restore: found.estimated_restore_local, postcodes: found.postcodes,
+        headline: (found.location || "Power outage") + " — " + found.network,
+        description: (found.type === "unplanned" ? "Unplanned" : "Planned") +
+          " outage" + (found.customers ? ", " + found.customers + " customers" : "") +
+          ". Source: " + found.network + ".",
+        url: found.source_url
+      }));
+    }).catch(function () {});
+  }
+
   function floodPopupHtml(props) {
     var title = props.event || props.headline || props.title || "Flood alert";
     var html = "<div class='xie-popup'>";
@@ -344,6 +393,7 @@
       .addTo(map);
     popup.on("close", function () {
       if (cityPopupTimer) { clearInterval(cityPopupTimer); cityPopupTimer = null; }
+      if (popupRefreshTimer) { clearInterval(popupRefreshTimer); popupRefreshTimer = null; }
     });
     wirePopupTabs();
   }
@@ -441,10 +491,12 @@
     }
     if (layerId === "flood-symbol" || layerId === "flood-fill" || layerId === "flood-line" || layerId === "river-point") {
       showPopup(floodPopupHtml(props), event.lngLat);
+      if (props.kind === "flood") startPopupRefresh(function () { refreshFloodPopup(props); });
       return;
     }
     if (layerId === "power-ring" || layerId === "power-symbol") {
       showPopup(powerPopupHtml(props), event.lngLat);
+      startPopupRefresh(function () { refreshPowerPopup(props); });
       return;
     }
     var title = props.headline || props.title || props.name || props.event || "Map feature";
