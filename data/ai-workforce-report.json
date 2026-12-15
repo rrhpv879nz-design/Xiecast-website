@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T22:52:22Z",
+  "generated_utc": "2026-12-15T22:55:45Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 7,
     "active_workloads": 11,
     "assigned": 11,
-    "passing": 10,
-    "failing": 1,
-    "checks": 255,
-    "failed": 1,
+    "passing": 11,
+    "failing": 0,
+    "checks": 256,
+    "failed": 0,
     "schedule_jobs": 35,
-    "schedule_passed": 32,
-    "schedule_failed": 1,
+    "schedule_passed": 33,
+    "schedule_failed": 0,
     "picked_up": 22,
     "challenges": 0,
     "ai_manager": "rules_only",
@@ -203,16 +203,11 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the live hazard snapshot is older than 15 minutes"
-            }
-          ]
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "threshold-check",
@@ -690,9 +685,9 @@
       ],
       "load": 16,
       "jobs_done": 15,
-      "checks": 155,
-      "failed": 1,
-      "status": "fail"
+      "checks": 156,
+      "failed": 0,
+      "status": "pass"
     },
     {
       "id": "memory-5",
@@ -878,15 +873,10 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the live hazard snapshot is older than 15 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-mobile-alert-relay"
     },
     {
