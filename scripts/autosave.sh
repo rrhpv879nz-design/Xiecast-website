@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Local safety net: commit and push any working-tree change every 15 minutes.
-# Short-lived patch copies live in /tmp and are deleted after one hour.
-# GitHub Actions still owns the data feeds; this only protects hand edits.
+# Local safety net: commit and push any working-tree change within about 30
+# seconds, and again on every later change. Short-lived patch copies live in
+# /tmp and are deleted after one hour. GitHub Actions still owns the data feeds;
+# this only protects hand edits.
 set -u
 cd "$(dirname "$0")/.."
 echo $$ > /tmp/xiecast-autosave.pid
@@ -21,7 +22,12 @@ save() {
     git push origin main >/dev/null 2>&1 || true
   fi
 }
+last=""
 while true; do
-  save
-  sleep 900
+  state=$(git status --porcelain=v1 --untracked-files=all 2>/dev/null | sha256sum | cut -d" " -f1)
+  if [ "$state" != "$last" ]; then
+    save
+    last=$(git status --porcelain=v1 --untracked-files=all 2>/dev/null | sha256sum | cut -d" " -f1)
+  fi
+  sleep 30
 done

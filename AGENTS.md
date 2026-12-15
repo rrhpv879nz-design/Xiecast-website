@@ -111,7 +111,7 @@ The compact brief is regenerated on every build and is committed. The full searc
   and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.
 - The globe reads public feeds directly in the browser. If a feed fails, the status line
   says so; a blank layer is not a claim that nothing is happening.
-- `scripts/autosave.sh` commits and pushes immediately on start, then every fifteen minutes. It
+- `scripts/autosave.sh` commits and pushes immediately on start, then within about thirty seconds of any working-tree change. It
   includes untracked files, so a new page is protected before the next timer tick. It is a local
   safety net, not a replacement for the GitHub Actions data workflows. Never leave work only in
   `/tmp`: this host has already lost an uncommitted `/tmp` tree once.
