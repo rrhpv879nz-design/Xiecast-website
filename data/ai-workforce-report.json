@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T16:09:23Z",
+  "generated_utc": "2026-12-15T16:14:29Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,8 +70,8 @@
     "assigned": 11,
     "passing": 6,
     "failing": 5,
-    "checks": 249,
-    "failed": 6,
+    "checks": 247,
+    "failed": 8,
     "schedule_jobs": 35,
     "schedule_passed": 26,
     "schedule_failed": 6,
@@ -328,12 +328,20 @@
           "name": "Refresh the named city forecasts",
           "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 1,
+          "checks": 10,
+          "failed": 3,
           "issues": [
             {
               "severity": "medium",
               "message": "the city weather refresh is older than 20 minutes"
+            },
+            {
+              "severity": "medium",
+              "message": "the weather page has no city refresh panel"
+            },
+            {
+              "severity": "medium",
+              "message": "the weather page does not mark a missing city"
             }
           ]
         },
@@ -720,8 +728,8 @@
       ],
       "load": 16,
       "jobs_done": 15,
-      "checks": 150,
-      "failed": 6,
+      "checks": 148,
+      "failed": 8,
       "status": "fail"
     },
     {
@@ -1022,12 +1030,20 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 1,
+      "checks": 10,
+      "failed": 3,
       "issues": [
         {
           "severity": "medium",
           "message": "the city weather refresh is older than 20 minutes"
+        },
+        {
+          "severity": "medium",
+          "message": "the weather page has no city refresh panel"
+        },
+        {
+          "severity": "medium",
+          "message": "the weather page does not mark a missing city"
         }
       ],
       "status": "fail",

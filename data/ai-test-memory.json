@@ -13,21 +13,6 @@
         "reader": 1260
       },
       "resolved": 0,
-      "run_utc": "2026-12-15T14:32:14Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1260
-      },
-      "failed": 4,
-      "known": 4,
-      "new": 0,
-      "passed": {
-        "consistency": 70,
-        "reader": 1260
-      },
-      "resolved": 0,
       "run_utc": "2026-12-15T14:37:00Z"
     },
     {
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T16:09:24Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1403
+      },
+      "failed": 20,
+      "known": 5,
+      "new": 15,
+      "passed": {
+        "consistency": 70,
+        "reader": 1387
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T16:14:29Z"
     }
   ],
   "issues": {
@@ -307,9 +307,9 @@
       "first_seen": "2026-12-15T14:21:10Z",
       "id": "consistency:425a5fa8a8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:09:24Z",
+      "last_seen": "2026-12-15T16:14:29Z",
       "message": "camera observations are older than six hours or have no timestamp",
-      "seen_count": 22,
+      "seen_count": 23,
       "severity": "medium"
     },
     "consistency:633d1c5512": {
@@ -317,9 +317,9 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:09:24Z",
+      "last_seen": "2026-12-15T16:14:29Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 28,
+      "seen_count": 29,
       "severity": "high"
     },
     "consistency:b5cba351e8": {
@@ -327,9 +327,9 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:09:24Z",
+      "last_seen": "2026-12-15T16:14:29Z",
       "message": "a scheduled job failed",
-      "seen_count": 28,
+      "seen_count": 29,
       "severity": "high"
     },
     "consistency:eababa4b47": {
@@ -337,9 +337,9 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:09:24Z",
+      "last_seen": "2026-12-15T16:14:29Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 28,
+      "seen_count": 29,
       "severity": "high"
     },
     "reader:389454cfa5": {
@@ -347,9 +347,49 @@
       "first_seen": "2026-12-15T16:04:31Z",
       "id": "reader:389454cfa5",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:09:24Z",
+      "last_seen": "2026-12-15T16:14:29Z",
       "message": "xiepower.html points at missing file weather-list.html#grid-board",
-      "seen_count": 2,
+      "seen_count": 3,
+      "severity": "high"
+    },
+    "reader:6704927a65": {
+      "area": "weather-now.html",
+      "first_seen": "2026-12-15T16:14:29Z",
+      "id": "reader:6704927a65",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:14:29Z",
+      "message": "weather-now.html does not load the shared language file",
+      "seen_count": 1,
+      "severity": "low"
+    },
+    "reader:c0ac397c50": {
+      "area": "weather.html",
+      "first_seen": "2026-12-15T16:14:29Z",
+      "id": "reader:c0ac397c50",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:14:29Z",
+      "message": "weather.html points at missing file weather-climate.html",
+      "seen_count": 1,
+      "severity": "high"
+    },
+    "reader:d35e8dd95a": {
+      "area": "weather.html",
+      "first_seen": "2026-12-15T16:14:29Z",
+      "id": "reader:d35e8dd95a",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:14:29Z",
+      "message": "weather.html points at missing file weather-globe.html",
+      "seen_count": 1,
+      "severity": "high"
+    },
+    "reader:db78449ff5": {
+      "area": "weather.html",
+      "first_seen": "2026-12-15T16:14:29Z",
+      "id": "reader:db78449ff5",
+      "lane": "reader",
+      "last_seen": "2026-12-15T16:14:29Z",
+      "message": "weather.html points at missing file weather-radar.html",
+      "seen_count": 1,
       "severity": "high"
     }
   },
@@ -495,6 +535,6 @@
       "severity": "medium"
     }
   ],
-  "runs": 143,
-  "updated_utc": "2026-12-15T16:09:24Z"
+  "runs": 144,
+  "updated_utc": "2026-12-15T16:14:29Z"
 }
