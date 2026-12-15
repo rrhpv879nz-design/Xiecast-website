@@ -144,6 +144,42 @@
     return "<div><span>" + esc(label) + "</span><b>" + esc(value) + "</b></div>";
   }
 
+  function weatherShort(code) {
+    if (code === null || code === undefined) return "—";
+    var value = Number(code);
+    if (value === 0) return "Clear";
+    if (value === 1) return "Mainly clear";
+    if (value === 2) return "Partly cloudy";
+    if (value === 3) return "Cloudy";
+    if (value === 45 || value === 48) return "Fog";
+    if (value >= 51 && value <= 57) return "Drizzle";
+    if (value >= 61 && value <= 67) return "Rain";
+    if (value >= 71 && value <= 77) return "Snow";
+    if (value >= 80 && value <= 82) return "Showers";
+    if (value === 85 || value === 86) return "Snow showers";
+    if (value >= 95) return "Storm";
+    return "—";
+  }
+
+  function dayLabel(value) {
+    var text = String(value || "");
+    var date = new Date(text + "T00:00:00Z");
+    if (isNaN(date.getTime())) return text || "—";
+    return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][date.getUTCDay()] + " " + text.slice(8, 10);
+  }
+
+  function popupTable(headers, rows) {
+    var html = "<table class='xie-popup-table'><thead><tr>";
+    headers.forEach(function (header) { html += "<th>" + esc(header) + "</th>"; });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr>";
+      row.forEach(function (cell) { html += "<td>" + esc(cell) + "</td>"; });
+      html += "</tr>";
+    });
+    return html + "</tbody></table>";
+  }
+
   function cityPopupHtml(props, live) {
     live = live || {};
     var name = props.name || String(props.headline || "City").split(",")[0];
@@ -171,10 +207,19 @@
     if (gust !== null) windText += " · gust " + numberText(gust, 0, " km/h");
     var rainText = numberText(rainNow, 1, " mm");
     if (snow !== null && Number(snow) > 0) rainText += " · snow " + numberText(snow, 1, " cm");
+    var hasForecast = (live.hourlyRows && live.hourlyRows.length) || (live.dailyRows && live.dailyRows.length);
     var html = "<div class='xie-popup'>";
     html += "<div class='xie-popup-kicker'>City weather</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
     html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + esc(condition || "Conditions unavailable") + "</span></div>";
+    if (hasForecast) {
+      html += "<div class='xie-popup-tabs' role='tablist'>";
+      html += "<button type='button' class='xie-popup-tab is-on' data-popup-tab='now'>Now</button>";
+      html += "<button type='button' class='xie-popup-tab' data-popup-tab='hourly'>24 hours</button>";
+      html += "<button type='button' class='xie-popup-tab' data-popup-tab='daily'>7 days</button>";
+      html += "</div>";
+      html += "<div data-popup-panel='now'>";
+    }
     html += "<div class='xie-popup-grid'>";
     html += popupRow("Feels like", numberText(feels, 0, "°C"));
     html += popupRow("Wind", windText);
@@ -193,8 +238,25 @@
     if (props.camera_network || props.camera_label) html += popupRow("Camera", [props.camera_network, props.camera_label].filter(Boolean).join(" · "));
     if (props.camera_checked) html += popupRow("Camera check", when(props.camera_checked));
     html += "</div>";
+    if (hasForecast) {
+      html += "</div>";
+      html += "<div data-popup-panel='hourly' hidden>";
+      html += popupTable(["Time", "Temp", "Rain", "Wind", "UV", "Sky"], (live.hourlyRows || []).map(function (row) {
+        return [shortTime(row.time), numberText(row.temp, 0, "°"), numberText(row.rain, 1, " mm"), numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
+      }));
+      html += "<div class='xie-popup-note'>Next 24 hours, UTC. Rain in mm; wind in km/h; UV index.</div>";
+      html += "</div>";
+      html += "<div data-popup-panel='daily' hidden>";
+      html += popupTable(["Day", "High / low", "Rain", "Wind", "UV", "Sky"], (live.dailyRows || []).map(function (row) {
+        var rain = numberText(row.rain, 1, " mm");
+        if (row.chance != null) rain += " (" + numberText(row.chance, 0, "%") + ")";
+        return [dayLabel(row.date), numberText(row.high, 0, "°") + " / " + numberText(row.low, 0, "°"), rain, numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
+      }));
+      html += "<div class='xie-popup-note'>Next 7 days, UTC. Rain total in mm; chance in brackets.</div>";
+      html += "</div>";
+    }
     if (updated) html += "<div class='xie-popup-note'>Updated " + esc(when(updated)) + ".</div>";
-    html += "<div class='xie-popup-note'>" + (live.temp != null ? "Live Open-Meteo reading for this point." : "Fetching live temperature, wind, UV and air quality…") + "</div>";
+    html += "<div class='xie-popup-note'>" + (live.temp != null ? "Live Open-Meteo reading and forecast for this point." : "Fetching live temperature, wind, UV and forecast…") + "</div>";
     html += "</div>";
     return html;
   }
@@ -242,7 +304,9 @@
     var forecastUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lat) +
       "&longitude=" + encodeURIComponent(lon) +
       "&current=temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day" +
-      "&hourly=precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&past_days=1&forecast_days=1&timezone=UTC";
+      "&hourly=temperature_2m,precipitation,weather_code,wind_speed_10m,uv_index" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max,sunrise,sunset" +
+      "&past_days=1&forecast_days=7&timezone=UTC";
     var airUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + encodeURIComponent(lat) +
       "&longitude=" + encodeURIComponent(lon) + "&current=pm2_5,pm10,us_aqi,european_aqi&timezone=UTC";
     var forecast = fetch(forecastUrl, { cache: "no-store" }).then(function (response) {
@@ -259,14 +323,25 @@
       var current = f.current || {};
       var acurrent = a.current || {};
       var daily = f.daily || {};
-      var dayIndex = Math.max(0, (daily.time || []).length - 1);
-      var times = (f.hourly || {}).time || [];
-      var values = (f.hourly || {}).precipitation || [];
+      var hourly = f.hourly || {};
+      var times = hourly.time || [];
+      var values = hourly.precipitation || [];
       var hour = String(current.time || "").slice(0, 13);
       var end = times.length - 1;
       for (var i = 0; i < times.length; i += 1) if (String(times[i]).slice(0, 13) === hour) { end = i; break; }
       var rain24 = 0;
       for (var j = Math.max(0, end - 23); j <= end; j += 1) if (typeof values[j] === "number") rain24 += values[j];
+      var today = String(current.time || "").slice(0, 10);
+      var dayIndex = 0;
+      for (var d = 0; d < (daily.time || []).length; d += 1) if (String(daily.time[d]).slice(0, 10) === today) { dayIndex = d; break; }
+      var hourlyRows = [];
+      for (var h = end; h < Math.min(end + 24, times.length); h += 1) {
+        hourlyRows.push({ time: times[h], temp: (hourly.temperature_2m || [])[h], rain: (hourly.precipitation || [])[h], code: (hourly.weather_code || [])[h], wind: (hourly.wind_speed_10m || [])[h], uv: (hourly.uv_index || [])[h] });
+      }
+      var dailyRows = [];
+      for (var k = dayIndex; k < Math.min(dayIndex + 7, (daily.time || []).length); k += 1) {
+        dailyRows.push({ date: daily.time[k], code: (daily.weather_code || [])[k], high: (daily.temperature_2m_max || [])[k], low: (daily.temperature_2m_min || [])[k], rain: (daily.precipitation_sum || [])[k], chance: (daily.precipitation_probability_max || [])[k], wind: (daily.wind_speed_10m_max || [])[k], uv: (daily.uv_index_max || [])[k] });
+      }
       return {
         temp: current.temperature_2m, feels: current.apparent_temperature,
         code: current.weather_code, wind: current.wind_speed_10m, gust: current.wind_gusts_10m,
@@ -278,6 +353,7 @@
         low: (daily.temperature_2m_min || [])[dayIndex],
         rainChance: (daily.precipitation_probability_max || [])[dayIndex],
         sunrise: (daily.sunrise || [])[dayIndex], sunset: (daily.sunset || [])[dayIndex],
+        hourlyRows: hourlyRows, dailyRows: dailyRows,
         time: current.time
       };
     });
