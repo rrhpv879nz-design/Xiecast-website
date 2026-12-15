@@ -138,8 +138,15 @@ The compact brief is regenerated on every build and is committed. The full searc
   PM2.5/PM10, cloud, pressure. Cached `city-refresh.json` values are the fallback.
 - Flood clicks show the full official warning text, area, severity, source, expiry and
   source link. River-watch points also show model peak, 75th percentile and ratio.
+- City popups have Now / 24 hours / 7 days / Cameras tabs. The forecast tabs use
+  Open-Meteo hourly temperature, rain (mm), wind (km/h), UV and weather code, and daily
+  high/low, rain total, chance, wind max, UV max and weather code.
 - Popup CSS is white background with near-black text in `weather.html`; popups are
-  capped at 330 px with internal scrolling and shifted upward when the point is in the
-  lower half of the globe.
+  capped at 500 px with internal scrolling and shifted upward when the point is in the
+  lower half of the globe. City popups refresh every five minutes; flood and power
+  popups re-read their feeds every five minutes.
 - Camera status comes from `city.camera` in `data/weather/city-refresh.json` (16 cities
   currently). It is a network/frame reading, not a claim that rain is visible.
+- `data/city-cameras.json` gives each camera city four stills from its public network
+  (TfL, Caltrans, DriveBC). The Cameras tab opens a full-screen viewer. A network still
+  is not proof of conditions on that exact street.
