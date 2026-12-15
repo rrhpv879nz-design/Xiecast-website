@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedigrees — stud books, sire and dam | XieCast</title>
-<meta name="description" content="Search 21,971 named dogs from 77 public-domain stud books. Each entry gives the sire and dam, and for a sire, the dogs the books record as his offspring.">
+<title>Pedigrees — General Stud Book, sire and dam | XieCast</title>
+<meta name="description" content="Search 12,344 named horses from the public-domain General Stud Book. Each entry gives the sire and dam, and the offspring the books record.">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
@@ -59,29 +59,31 @@
         <circle cx="30" cy="106" r="3"/><circle cx="84" cy="106" r="3"/><circle cx="156" cy="106" r="3"/><circle cx="210" cy="106" r="3"/>
       </g>
     </svg>
-    <h1 class="ped-title">Pedigrees from the stud books</h1>
+    <h1 class="ped-title">Pedigrees from the General Stud Book</h1>
     <div class="ped-stats">
-      <div class="ped-stat"><span class="ped-num" id="ped-total">21,971</span><span class="ped-lab">named dogs</span></div>
-      <div class="ped-stat"><span class="ped-num">13,135</span><span class="ped-lab">sires</span></div>
-      <div class="ped-stat"><span class="ped-num">77</span><span class="ped-lab">stud books</span></div>
-      <div class="ped-stat"><span class="ped-num" id="ped-lines-stat">139,783</span><span class="ped-lab">descent lines</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-total">12,344</span><span class="ped-lab">named horses</span></div>
+      <div class="ped-stat"><span class="ped-num">2,206</span><span class="ped-lab">sires</span></div>
+      <div class="ped-stat"><span class="ped-num">4</span><span class="ped-lab">volumes</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-lines-stat">12,344</span><span class="ped-lab">descent lines</span></div>
     </div>
-    <p class="cellbox xs-explainer">Stud books are the oldest records in the
-    sport: every entry names a dog, its sire and its dam. XieCast has read 77
-    of them from the Internet Archive, printed mostly between 1878 and 1935,
-    and pulled out <strong id="ped-total">21,971</strong> named dogs and
-    <strong id="ped-lines">139,783</strong> descent lines.</p>
+    <p class="cellbox xs-explainer">The General Stud Book is the oldest record
+    of the thoroughbred: every entry names a horse, its sire and its dam.
+    XieCast has read the first four volumes from the Internet Archive, covering
+    the earliest accounts to 1835, and pulled out
+    <strong id="ped-total-copy">12,344</strong> named horses and
+    <strong id="ped-lines">12,344</strong> descent lines.</p>
     <p class="cellbox">Type a name to see its sire and dam. Where the books
-    record a dog as a sire, the entry also lists the offspring they name.</p>
+    record a horse as a sire or dam, the entry also lists the offspring they
+    name.</p>
 
     <form class="ped-search" id="ped-form" role="search">
-      <input id="ped-q" type="search" placeholder="Type a dog's name…" aria-label="Dog name" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <input id="ped-q" type="search" placeholder="Type a horse's name…" aria-label="Horse name" autocomplete="off" autocapitalize="words" spellcheck="false">
     </form>
     <p class="ped-count" id="ped-count"></p>
     <div id="ped-out" aria-live="polite"></div>
 
-    <p class="ped-note" id="ped-foot">Names are exactly as the books' scanned
-    text reads, so a few carry printing or scanning slips. Nothing here is a
+    <p class="ped-note" id="ped-foot">Names are as the books' scanned text
+    reads, so a few carry printing or scanning slips. Nothing here is a
     pedigree certificate — it is what the public record says, quoted.</p>
   </section>
 </main>
@@ -91,18 +93,19 @@
   var INDEX = null, BY_SIRE = null, BY_DAM = null, MAX = 40;
 
   function load() {
-    return fetch("data/sports/book-pedigree-index.json", { cache: "force-cache" })
+    return fetch("data/sports/horse-pedigree-index.json", { cache: "force-cache" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         INDEX = d;
         BY_SIRE = {}; BY_DAM = {};
-        d.dogs.forEach(function (row) {
+        d.horses.forEach(function (row) {
           if (row[1]) (BY_SIRE[row[1]] = BY_SIRE[row[1]] || []).push(row[0]);
           if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
         });
-        document.getElementById("ped-total").textContent = d.dogs.length.toLocaleString("en-GB");
-        document.getElementById("ped-count").textContent =
-          d.dogs.length.toLocaleString("en-GB") + " dogs in the index";
+        var total = d.horses.length.toLocaleString("en-GB");
+        document.getElementById("ped-total").textContent = total;
+        document.getElementById("ped-total-copy").textContent = total;
+        document.getElementById("ped-count").textContent = total + " horses in the index";
         return d;
       });
   }
@@ -116,12 +119,18 @@
     return n;
   }
 
-  function showDog(name) {
+  function showHorse(name) {
     var out = document.getElementById("ped-out");
     out.innerHTML = "";
-    var row = INDEX.dogs.find(function (r) { return r[0] === name; });
+    var row = INDEX.horses.find(function (r) { return r[0] === name; });
     var card = el("div", "ped-card");
     card.appendChild(el("h3", null, name));
+    if (!row) {
+      card.appendChild(el("p", "ped-note", "This name appears as a parent in the books, but has no separate entry in these volumes."));
+      out.appendChild(card);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     var dl = el("dl", "ped-dl");
     dl.style.margin = "0";
     function line(label, value, target) {
@@ -132,7 +141,7 @@
       else if (target) {
         var a = el("a", null, value);
         a.href = "#";
-        a.addEventListener("click", function (e) { e.preventDefault(); showDog(target); });
+        a.addEventListener("click", function (e) { e.preventDefault(); showHorse(target); });
         dd.appendChild(a);
       } else dd.textContent = value;
       d.appendChild(dd);
@@ -144,14 +153,14 @@
     if (kids.length) {
       var d2 = el("div", "ped-row");
       d2.appendChild(el("dt", null, "Offspring"));
-      d2.appendChild(el("dd", null, kids.length + " named in the books as his get"));
+      d2.appendChild(el("dd", null, kids.length + " named in the books as his offspring"));
       dl.appendChild(d2);
     }
     var pups = BY_DAM[name] || [];
     if (pups.length) {
       var d3 = el("div", "ped-row");
-      d3.appendChild(el("dt", null, "Litter"));
-      d3.appendChild(el("dd", null, pups.length + " named in the books as her whelps"));
+      d3.appendChild(el("dt", null, "Produce"));
+      d3.appendChild(el("dd", null, pups.length + " named in the books as her produce"));
       dl.appendChild(d3);
     }
     card.appendChild(dl);
@@ -161,7 +170,7 @@
       all.slice(0, 60).forEach(function (k) {
         var b = el("button", null, k);
         b.type = "button";
-        b.addEventListener("click", function () { showDog(k); });
+        b.addEventListener("click", function () { showHorse(k); });
         tags.appendChild(b);
       });
       card.appendChild(tags);
@@ -176,14 +185,14 @@
     var count = document.getElementById("ped-count");
     out.innerHTML = "";
     var n = norm(q);
-    if (n.length < 2) { count.textContent = INDEX.dogs.length.toLocaleString("en-GB") + " dogs in the index"; return; }
+    if (n.length < 2) { count.textContent = INDEX.horses.length.toLocaleString("en-GB") + " horses in the index"; return; }
     var hits = [];
-    for (var i = 0; i < INDEX.dogs.length && hits.length < MAX; i++) {
-      var r = INDEX.dogs[i];
+    for (var i = 0; i < INDEX.horses.length && hits.length < MAX; i++) {
+      var r = INDEX.horses[i];
       if (norm(r[0]).indexOf(n) !== -1) hits.push(r);
     }
     if (!hits.length) {
-      count.textContent = "No name in these books contains “" + q + "”.";
+      count.textContent = "No horse in these books contains “" + q + "”.";
       return;
     }
     count.textContent = hits.length === MAX ? "First " + MAX + " matches" : hits.length + (hits.length === 1 ? " match" : " matches");
@@ -195,7 +204,7 @@
       b.appendChild(document.createTextNode(r[0]));
       var sub = el("span", "ped-sub", (r[1] ? "sire " + r[1] : "sire not named") + " · " + (r[2] ? "dam " + r[2] : "dam not named"));
       b.appendChild(sub);
-      b.addEventListener("click", function () { showDog(r[0]); });
+      b.addEventListener("click", function () { showHorse(r[0]); });
       li.appendChild(b);
       ul.appendChild(li);
     });
@@ -215,7 +224,7 @@
 
   load().catch(function () {
     document.getElementById("ped-count").textContent =
-      "The pedigree index did not load. Try again in a moment.";
+      "The horse pedigree index did not load. Try again in a moment.";
   });
 })();
 </script>
