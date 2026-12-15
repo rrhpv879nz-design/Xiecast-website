@@ -131,3 +131,15 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `scripts/refresh_power_outages.py` writes the snapshot. `.github/workflows/power-refresh.yml` runs it every five minutes; the page polls the committed file every 60 seconds.
 - Coverage is honest and limited: two utility feeds, not a global outage map. Planned outages are marked separately. ESB only publishes outages above ten properties.
 - If the page or feed disappears, recover the exact files from the conversation event history and commit them before doing anything else. Do not rebuild from memory when an exact copy exists.
+
+## Weather globe popups (2026-12-15)
+- City/town clicks call Open-Meteo live for that point: current temperature, feels-like,
+  condition, wind/gust/direction, rain now and 24 h, humidity, UV index, US AQI,
+  PM2.5/PM10, cloud, pressure. Cached `city-refresh.json` values are the fallback.
+- Flood clicks show the full official warning text, area, severity, source, expiry and
+  source link. River-watch points also show model peak, 75th percentile and ratio.
+- Popup CSS is white background with near-black text in `weather.html`; popups are
+  capped at 330 px with internal scrolling and shifted upward when the point is in the
+  lower half of the globe.
+- Camera status comes from `city.camera` in `data/weather/city-refresh.json` (16 cities
+  currently). It is a network/frame reading, not a claim that rain is visible.
