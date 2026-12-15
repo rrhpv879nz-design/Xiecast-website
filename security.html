@@ -85,21 +85,23 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
   Production canary placement and incident response are still being built.</p>
 
   <h2>Honey pots</h2>
-  <p>We start with low-interaction decoys: fake services, fake records and fake
-  credentials in a sealed environment. They have no outbound route and no path
+  <p>We start with low-interaction decoys and honeybox tripwires: fake services,
+  fake records and fake credentials in a sealed environment. They have no outbound route and no path
   to production, identity, payment or customer data. High-interaction honeypots
   and tarpits are deferred because they add escape, legal and operating risk.</p>
   <p class="muted">Status: design and local components exist. No public honeybox
   is deployed.</p>
 
-  <h2>100 bright stars</h2>
-  <p><strong>100 bright stars</strong> is a target, not a current deployment:
-  one hundred small, isolated decoy or canary cells, each independently
-  controlled and observable. Most would be low-interaction canaries, not public
-  honeypots. The roll-out is staged: a small set first, then twenty, then one
-  hundred, only after isolation and telemetry tests pass.</p>
-  <p class="muted">Status: planned. The first job is to measure detection,
-  false positives, containment time and cost on a small sealed set.</p>
+  <h2>100 bright stars and the decoy constellation</h2>
+  <p><strong>100 bright stars</strong> is the target count for the
+  <strong>decoy constellation</strong>: one hundred small, isolated decoy or
+  canary cells, each independently controlled and observable. Most would be
+  low-interaction canaries or sealed decoy services, not public honeypots. The
+  roll-out is staged: five first, then twenty, then one hundred, only after
+  isolation and telemetry tests pass.</p>
+  <p class="muted">Status: planned, not deployed. One hundred is a planning
+  target, not a magic number. The first job is to measure detection, false
+  positives, containment time and cost on a small sealed set.</p>
 
   <h2>Quantum readiness</h2>
   <p>Quantum readiness means we can migrate cryptography before a
@@ -116,12 +118,14 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
   <p class="muted">Status: architecture seed and inventory plan exist. No
   post-quantum algorithm is active in production.</p>
 
-  <h2>AI-assisted attacks and the second brain</h2>
-  <p>Assume untrusted content can contain instructions. A model may propose, but
+  <h2>AI-agent attacks and the second brain</h2>
+  <p>Assume an AI agent, untrusted content or a compromised tool can try to
+  follow instructions, escalate access or exfiltrate data. A model may propose, but
   it cannot grant itself a tool, credential, permission or approval. A
   deterministic broker authorises tools, and high-impact actions need
   attributable approval.</p>
-  <p>The AI team also uses a <strong>second brain</strong>: the doer cannot
+  <p>Assume untrusted content can contain instructions. The AI team also uses a
+  <strong>second brain</strong>: the doer cannot
   approve its own work. A separate reviewer checks intent, assumptions, risks,
   reversibility, worst case and the smallest safe test. Routine work is
   autonomous; significant work runs inside a bounded mandate; spending, secrets,
