@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T22:43:11Z",
+  "generated_utc": "2026-12-15T22:46:17Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
@@ -7,7 +7,7 @@
     "high": 0,
     "medium": 3,
     "low": 0,
-    "observed": 45,
+    "observed": 42,
     "tail_known": 0
   },
   "airline_stats": {
@@ -47,16 +47,11 @@
       "rate": 0
     },
     "British Airways": {
-      "n": 8,
+      "n": 6,
       "late": 3,
-      "rate": 38
+      "rate": 50
     },
     "Cathay Pacific Airways": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
-    "China Airlines": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -189,9 +184,9 @@
       "rate": 0
     },
     "LHR": {
-      "n": 35,
+      "n": 32,
       "late": 6,
-      "rate": 17
+      "rate": 19
     },
     "LTN": {
       "n": 3,
@@ -211,36 +206,6 @@
   },
   "flights": [
     {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EK070",
-      "airline": "EK",
-      "destination": "Dubai",
-      "destination_name": "Dubai",
-      "scheduled_local": "2026-12-15T23:55:00",
-      "scheduled_utc": null,
-      "minutes_until": 71,
-      "risk_score": 33,
-      "risk_label": "medium",
-      "expected_delay_min": 23,
-      "confidence": "high",
-      "factors": [
-        "airline 7/45 late",
-        "airport 7/45 late",
-        "network 7/45 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet A6-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 45,
-      "regular_route": true
-    },
-    {
       "airport": "DUB",
       "airport_name": "Dublin",
       "flight_id": "5F5712",
@@ -249,15 +214,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-15T23:20:00",
       "scheduled_utc": "2026-12-15T23:20:00.000Z",
-      "minutes_until": 36,
-      "risk_score": 32,
+      "minutes_until": 33,
+      "risk_score": 33,
       "risk_label": "medium",
       "expected_delay_min": 23,
       "confidence": "high",
       "factors": [
-        "airline 7/45 late",
+        "airline 7/42 late",
         "airport 0/1 late",
-        "network 7/45 late",
+        "network 7/42 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -267,7 +232,37 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 45,
+      "route_sample": 42,
+      "regular_route": true
+    },
+    {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "EK070",
+      "airline": "EK",
+      "destination": "Dubai",
+      "destination_name": "Dubai",
+      "scheduled_local": "2026-12-15T23:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 68,
+      "risk_score": 33,
+      "risk_label": "medium",
+      "expected_delay_min": 23,
+      "confidence": "high",
+      "factors": [
+        "airline 7/42 late",
+        "airport 7/42 late",
+        "network 7/42 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 42,
       "regular_route": true
     },
     {
@@ -279,7 +274,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-15T23:20:00",
       "scheduled_utc": "2026-12-15T23:20:00Z",
-      "minutes_until": 36,
+      "minutes_until": 33,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
