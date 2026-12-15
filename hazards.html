@@ -1,319 +1,52 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hazards worldwide &middot; ภัยพิบัติทั่วโลก</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; padding: 22px; background: #080d16; color: #e7eefb;
-  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", Tahoma, sans-serif; }
-main { max-width: 1180px; margin: 0 auto; }
-h1 { font-size: 26px; margin: 0 0 4px; }
-h2 { font-size: 19px; margin: 34px 0 10px; color: #b9c9e3; }
-h3 { font-size: 15px; margin: 0 0 2px; }
-a { color: #8ab4ff; }
-small, .fineprint, .where, .basis, .licence, .terms, .attribution, .muted { color: #8fa0b8; }
-.status { margin: 0 0 4px; color: #a9b8cf; }
-.summary { margin: 10px 0 0; font-weight: 600; }
-.honest { border-left: 3px solid #3a6ea5; padding: 8px 12px; background: #0d1624; color: #b9c9e3; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
-.card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 13px; }
-.card.level-alert { border-color: #ff5c5c; }
-.card.level-watch { border-color: #ffb020; }
-.card.level-unknown { border-color: #5c6678; }
-.card-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.badge.alert, .badge.red { background: #5a1717; color: #ff9b9b; }
-.badge.watch, .badge.orange { background: #4d3408; color: #ffc45c; }
-.badge.quiet, .badge.green { background: #12351f; color: #7fe0a3; }
-.badge.unknown { background: #2a3140; color: #b7c0d0; }
-.metrics { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 13px; }
-.metrics th { text-align: left; font-weight: 500; color: #a9b8cf; padding: 3px 6px 3px 0; }
-.metrics td { padding: 3px 6px; text-align: right; }
-.metrics td.threshold { text-align: right; color: #8fa0b8; font-size: 12px; }
-.metrics tr.muted td, .metrics tr.muted th { opacity: .62; }
-.reasons { margin: 6px 0; padding-left: 18px; color: #d7e2f3; }
-.reasons li { margin: 2px 0; }
-.partial, .feed-error { color: #ffb020; font-size: 13px; }
-.quiet-line { color: #7fe0a3; }
-.section-intro { color: #a9b8cf; margin: 0 0 8px; }
-.table-wrap { overflow-x: auto; border: 1px solid #1e2c42; border-radius: 10px; }
-.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.data-table th, .data-table td { padding: 7px 9px; border-bottom: 1px solid #172235; text-align: left; vertical-align: top; }
-.data-table th { background: #0d1624; color: #a9b8cf; font-weight: 600; position: sticky; top: 0; }
-.data-table tr:last-child td { border-bottom: 0; }
-.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cameras { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-.camera-card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; overflow: hidden; }
-.camera-card img { display: block; width: 100%; height: auto; background: #05080e; }
-.camera-placeholder { min-height: 150px; display: grid; place-items: center; background: #05080e; color: #8fa0b8; }
-.camera-body { padding: 12px; }
-.camera-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.button { display: inline-block; padding: 7px 10px; border-radius: 7px; background: #1d4f8f; color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }
-.button.secondary { background: #24344d; }
-.enso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.enso-stat { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 11px; }
-.enso-stat strong { display: block; font-size: 20px; margin: 3px 0; }
-.enso-label { color: #8fa0b8; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-.enso-note { color: #d7e2f3; }
-.cpc { margin: 10px 0; padding: 10px 14px; border-left: 3px solid #3a6ea5; background: #0d1624; color: #d7e2f3; }
-.cpc footer { color: #8fa0b8; font-size: 12px; margin-top: 6px; }
-.link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.link-group { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 11px; }
-.link-group ul { margin: 6px 0 0; padding-left: 18px; }
-.link-group li { margin: 3px 0; }
-footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42; color: #8fa0b8; font-size: 13px; }
-
-.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-.brand { font-weight: 700; letter-spacing: .02em; color: #b9c9e3; }
-.lang { display: flex; align-items: center; gap: 7px; color: #a9b8cf; font-size: 13px; }
-.lang select { background: #0d1624; color: #e7eefb; border: 1px solid #2a3550;
-  border-radius: 7px; padding: 6px 8px; font: inherit; }
-@media (max-width: 560px) { .topbar { align-items: flex-start; flex-direction: column; } }
-[dir="rtl"] .metrics th, [dir="rtl"] .data-table th, [dir="rtl"] .data-table td { text-align: right; }
-[dir="rtl"] .metrics td { text-align: left; }
-
-
-.pager { display:flex; align-items:center; gap:10px; margin:14px 0 4px; flex-wrap:wrap; }
-.pager button { background:#1d4f8f; color:#fff; border:0; border-radius:7px; padding:7px 11px; font:inherit; font-weight:600; cursor:pointer; }
-.pager button[disabled] { opacity:.4; cursor:default; }
-.pager span { color:#a9b8cf; font-size:13px; }
-.subject-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:14px 0; }
-.subject-link { background:#0d1624; border:1px solid #1e2c42; border-radius:10px; padding:14px; }
-.subject-link h3 { margin:0 0 5px; }
-.subject-link p { margin:0 0 10px; color:#a9b8cf; }
-
-.live-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin:10px 0; }
-.live-block { background:#0d1624; border:1px solid #1e2c42; border-radius:10px; padding:12px; }
-.live-block h3 { margin:0 0 8px; color:#b9c9e3; }
-.live-item { border-top:1px solid #172235; padding:7px 0; display:flex; flex-direction:column; gap:2px; }
-.live-item:first-of-type { border-top:0; }
-.live-detail { color:#8fa0b8; font-size:12px; }
-.live-item a { font-size:12px; }
-</style>
+<title>Hazards — choose a board | XieCast</title>
+<meta name="description" content="Hazards is split into separate boards: live feed, earthquakes, natural events, GDACS, England floods, global flood watch, ENSO, official services, watch list and cameras.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
-<main>
-  <div class="topbar">
-    <div class="brand">XieCast</div>
-    <label class="lang" for="lang-select"><span data-i18n="language">Language</span>
-      <select id="lang-select" aria-label="Language">
-        <option value="en">English</option>
-        <option value="th">ไทย</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="pt">Português</option>
-        <option value="it">Italiano</option>
-        <option value="ru">Русский</option>
-        <option value="ar">العربية</option>
-        <option value="hi">हिन्दी</option>
-        <option value="ja">日本語</option>
-        <option value="zh">中文</option>
-        <option value="tr">Türkçe</option>
-      </select>
-    </label>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a><a href="pricing.html">Pricing</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · choose a board</p>
+  <h1>One hazard concept, one page.</h1>
+  <p class="sector-lead">The old hazard page put every feed, table and link in one long column. Each sub-concept now has its own page. A table stops at ten rows and the pager opens the next ten. This is a relay and screening service, not a warning authority.</p>
+  <div class="sector-badges"><span class="sector-badge">Separate pages</span><span class="sector-badge">10 rows per table</span><span class="sector-badge">Official source named</span><span class="sector-badge">Honest gaps</span></div>
+</section>
+<section class="sector-panel">
+  <h2>Hazard boards</h2>
+  <div class="sector-grid">
+    <a class="sector-card" href="hazards-live.html"><h2>Live feed</h2><p>Earthquakes, natural events, ISS context and floods, checked every 60 seconds.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-earthquakes.html"><h2>Earthquakes</h2><p>USGS events with magnitude, place, depth and source.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-events.html"><h2>Natural events</h2><p>NASA EONET storms, volcanoes, fires and other open events.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-gdacs.html"><h2>Global alerts</h2><p>GDACS flood, cyclone and volcano notifications.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-england-floods.html"><h2>England floods</h2><p>Environment Agency flood warnings and alerts, England only.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-flood-watch.html"><h2>Global flood watch</h2><p>National flood feeds plus the GloFAS river-flow model.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-enso.html"><h2>ENSO</h2><p>El Niño / La Niña state, ONI, RONI and recent seasons.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-services.html"><h2>Official services</h2><p>Links to the agency that owns each warning.</p><span class="sector-tag">Reference</span></a>
+    <a class="sector-card" href="hazards-watch.html"><h2>Watch list</h2><p>Places compared with their own rain history, ten cards per page.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-cameras.html"><h2>Cameras</h2><p>Public camera evidence and camera gaps.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-smoke.html"><h2>Smoke watch</h2><p>Smoke and fire cues from cameras and satellites.</p><span class="sector-tag">Testing</span></a>
+    <a class="sector-card" href="hazards-smoke-live.html"><h2>Smoke live</h2><p>The live smoke pipeline and its limits.</p><span class="sector-tag">Testing</span></a>
   </div>
-  <h1 data-i18n="title">Hazards worldwide</h1>
-  <p class="status">Built 2026-12-14 07:28:22 UTC. <span data-i18n="subtitle">Worldwide rainfall screen, official event feeds and real cameras.</span></p>
-  <p class="summary"><strong>0</strong> <span data-i18n="level_alert">alert</span> &middot; <strong>3</strong> <span data-i18n="level_watch">watch</span> &middot; <strong>31</strong> <span data-i18n="level_quiet">quiet</span> &middot; <strong>0</strong> <span data-i18n="level_unknown">unknown</span></p>
-  <p class="cellbox">Rain is sampled over a 1 km box around each city. The threshold history is ERA5 (~25 km); a free 1 km global archive does not exist, so the page does not claim one.</p>
-  <p class="honest" data-i18n-html="honesty">This page is a screening and relay page. It does not issue warnings. Every alert carries the name of the agency that issued it. Missing data is shown as <strong>unknown</strong>, never as a reassuring zero. Free for smallholders; commercial and enterprise use requires the paid tier.</p>
-
-  <section id="hazard-live" class="card" style="margin:16px 0;padding:14px" aria-live="polite">
-    <h2 style="margin:0 0 6px">Live hazard feed — checked every 60 seconds</h2>
-    <p class="status" id="hazard-live-status">Starting the official-feed check…</p>
-    <div id="hazard-live-body" class="live-grid"></div>
-    <p class="fineprint">USGS earthquakes, NASA EONET events and the ISS position are read directly by this browser every 60 seconds. The page is a feed reader, not a warning service. The ISS block is position context, not a hazard sensor. Mobile alerts use the browser notification permission, not an app. The public alert view is free; commercial and enterprise use needs the paid tier. The push relay is not enabled yet, so no alert is sent automatically from this panel.</p>
-  </section>
-
-
-  <section class="card" style="margin:16px 0;padding:14px">
-    <h2 style="margin:0 0 6px">Mobile alerts without an app</h2>
-    <p style="margin:0 0 6px">The planned route is the browser&rsquo;s own notification permission and the existing service worker. No app store, no install. The public alert view is free; commercial and enterprise use needs the paid tier.</p>
-    <p class="fineprint" style="margin:0">The push relay is not enabled yet. The <strong>mobile-alert-relay</strong> job waits for a human approval, so this page does not claim that an automatic alert is being sent.</p>
-  </section>
-
-  <section class="card" id="high-risk-focus" style="margin:16px 0;padding:14px">
-    <h2 style="margin:0 0 6px">High-risk focus — first wave</h2>
-    <p style="margin:0 0 6px"><strong>El Niño and flood belts:</strong> Piura, Guayaquil, Lima, Trujillo, Chiclayo, Iquitos, Belém, Manaus, Porto Alegre, Brisbane, Rockhampton, Cairns, Auckland, Manila, Cebu, Jakarta, Dhaka, Kolkata, Chennai, Karachi, Beira, Maputo, Nairobi and Addis Ababa.</p>
-    <p style="margin:0 0 6px"><strong>Atlantic, Gulf and Caribbean:</strong> London, Dublin, Cork, Belfast, Glasgow, New York, Houston, New Orleans, Miami, Tampa, San Juan, Port-au-Prince, Santo Domingo, Havana, Guatemala City, San Salvador, Tegucigalpa, Managua, San José and Panama City.</p>
-    <p style="margin:0 0 6px"><strong>Camera coverage found:</strong> London (TfL), California (Caltrans) and British Columbia (DriveBC). No public camera feed is wired yet for Manila, Dhaka, Lima or Jakarta; those city rows say camera gap, not fake coverage.</p>
-    <p style="margin:0 0 6px"><strong>What a camera proves:</strong> TfL, Caltrans and DriveBC are traffic or highway cameras, not flood gauges. A still can show daylight, darkness, glare or a blocked view; it cannot measure rainfall, river level or wind.</p>
-    <p style="margin:0 0 6px"><strong>Camera gaps:</strong> no keyless camera image API is wired yet for the Philippines, Bangladesh, Peru or Indonesia. Those places stay as forecast rows and official warning links until a licensed feed is found; they are not shown as fake camera cards.</p>
-    <p style="margin:0 0 6px"><strong>Data sources:</strong> Met Office warnings for the UK winter, NASA EONET for worldwide events, GDACS for global alerts, and USGS for earthquakes. Each source is named on the row or panel that uses it.</p>
-    <p style="margin:0"><a href="weather.html#city-refresh">Open the city rows</a> &middot; <a href="hazards-cameras.html">Open the camera pages</a></p>
-  </section>
-
-  <section class="card" id="wildfire-cues" style="margin:16px 0;padding:14px">
-    <h2 style="margin:0 0 6px">Wildfire: camera, satellite and ISS cues</h2>
-    <p style="margin:0 0 6px"><strong>Camera:</strong> a warm orange patch or a grey, low-contrast frame can be smoke, flame, sunset, fog, spray or artificial light. The camera page marks it as a cue for human review, never as a fire confirmation.</p>
-    <p style="margin:0 0 6px"><strong>NASA satellites:</strong> NASA EONET lists satellite-detected wildfire events. NASA FIRMS shows thermal anomalies, but its API needs a free MAP_KEY. NASA Worldview shows smoke plumes in satellite imagery. A thermal dot is a detection, not a confirmed fire; smoke can also be cloud or dust.</p>
-    <p style="margin:0 0 6px"><strong>ISS:</strong> the space station block is a live position, not an Earth-observation alert feed. It does not confirm a fire, flood or storm.</p>
-    <p style="margin:0"><a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">NASA FIRMS fire map</a> &middot; <a href="hazards-smoke.html">Open smoke watch</a> &middot; <a href="hazards-smoke-live.html">live pipeline</a> &middot; <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Worldview</a> &middot; <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET</a></p>
-  </section>
-
-  <section class="subject-links">
-    <div class="subject-link"><h3>Watch list</h3><p>34 places compared with their own rain history, 10 cards per page.</p><a class="button" href="hazards-watch.html">Open watch list</a></div>
-    <div class="subject-link"><h3>Cameras</h3><p>DriveBC stills and live camera links, 10 cards per page.</p><a class="button" href="hazards-cameras.html">Open cameras</a></div>
-    <div class="subject-link"><h3>Official feeds</h3><p>Earthquakes, natural events, GDACS, England floods and El Ni&ntilde;o below.</p><a class="button" href="#earthquakes">Open feeds</a></div>
-  </section>
-
-  <h2 data-i18n="earthquakes">Earthquakes worldwide</h2>
-  
-    <p class="section-intro">Worldwide, magnitude 4.5 and above, last 24 hours. 18 events;
-    213 events at all magnitudes in the same window.</p>
-    <div class="table-wrap"><table class="data-table">
-      <thead><tr><th data-i18n="time">Time (UTC)</th><th data-i18n="magnitude">Magnitude</th><th data-i18n="place">Place</th><th data-i18n="depth">Depth</th><th data-i18n="source">Source</th></tr></thead>
-      <tbody><tr><td class="mono">2026-12-13 21:13 UTC</td><td><strong>M5.4</strong></td><td>73 km ENE of Dingxi, China</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 19:45 UTC</td><td><strong>M5.4</strong></td><td>266 km ESE of Attu Station, Alaska</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61d" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 02:09 UTC</td><td><strong>M5.2</strong></td><td>77 km ENE of Hihifo, Tonga</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62m" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 22:09 UTC</td><td><strong>M5.2</strong></td><td>5 km ESE of Santa Catarina Roatina, Mexico</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 04:55 UTC</td><td><strong>M5.1</strong></td><td>108 km WNW of Gizo, Solomon Islands</td><td>95.5 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 18:15 UTC</td><td><strong>M5.1</strong></td><td>144 km ESE of Kimbe, Papua New Guinea</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u616" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 08:39 UTC</td><td><strong>M5.1</strong></td><td>15 km SW of Lata, Solomon Islands</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5za" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 08:55 UTC</td><td><strong>M5</strong></td><td>212 km ESE of Yigo Village, Guam</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zg" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 06:41 UTC</td><td><strong>M4.9</strong></td><td>236 km E of Inhambane, Mozambique</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63f" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-14 03:07 UTC</td><td><strong>M4.9</strong></td><td>South Sandwich Islands region</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u62v" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 17:13 UTC</td><td><strong>M4.8</strong></td><td>150 km W of Houma, Tonga</td><td>232.8 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u612" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 16:53 UTC</td><td><strong>M4.7</strong></td><td>19 km WNW of Ōtsuchi, Japan</td><td>66.1 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u611" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 13:27 UTC</td><td><strong>M4.7</strong></td><td>43 km NNW of Malfa, Italy</td><td>299.1 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60k" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 22:03 UTC</td><td><strong>M4.6</strong></td><td>21 km ENE of Bagacay, Philippines</td><td>85.8 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61x" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 12:41 UTC</td><td><strong>M4.6</strong></td><td>24 km WSW of Ovalle, Chile</td><td>58.1 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u609" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 07:52 UTC</td><td><strong>M4.6</strong></td><td>64 km SW of Merizo Village, Guam</td><td>7.0 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5z8" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 13:06 UTC</td><td><strong>M4.5</strong></td><td>253 km NNE of Lospalos, Timor Leste</td><td>304.5 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u60h" target="_blank" rel="noopener">USGS</a></td></tr><tr><td class="mono">2026-12-13 10:34 UTC</td><td><strong>M4.5</strong></td><td>110 km SW of Brisas Barra de Suchiate, Mexico</td><td>10 km</td><td><a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5zs" target="_blank" rel="noopener">USGS</a></td></tr></tbody>
-    </table></div>
-
-  <h2 data-i18n="natural_events">Natural events worldwide</h2>
-  
-    <div class="table-wrap"><table class="data-table">
-      <thead><tr><th data-i18n="event">Event</th><th data-i18n="category">Category</th><th data-i18n="updated">Last update (UTC)</th><th data-i18n="source">Source</th></tr></thead>
-      <tbody><tr><td>Tropical Cyclone Kaani</td><td>Severe Storms</td><td class="mono">2026-12-11 06:00:00 UTC</td><td><a href="https://www.metoc.navy.mil/jtwc/products/io0626.tcw" target="_blank" rel="noopener">Source</a></td></tr><tr><td>Karangtang Volcano, Indonesia</td><td>Volcanoes</td><td class="mono">2026-12-08 00:00:00 UTC</td><td><a href="https://volcano.si.edu/volcano.cfm?vn=267020" target="_blank" rel="noopener">Source</a></td></tr><tr><td>Tropical Cyclone Bertrand</td><td>Severe Storms</td><td class="mono">2026-12-14 00:00:00 UTC</td><td><a href="https://www.metoc.navy.mil/jtwc/products/sh0527.tcw" target="_blank" rel="noopener">Source</a></td></tr></tbody>
-    </table></div>
-
-  <h2 data-i18n="gdacs">Global flood, storm and volcano alerts</h2>
-  
-    <p class="section-intro">Global flood, cyclone and volcano alerts from GDACS. Green is a low-impact notification; Orange and Red are the ones to read. This page relays the alert, it does not issue it. <span class="muted">Also on GDACS but not shown here: Drought 13, Wildfire 177.</span></p>
-    <div class="table-wrap"><table class="data-table">
-      <thead><tr><th data-i18n="alert">Alert</th><th data-i18n="type">Type</th><th data-i18n="event">Event</th><th data-i18n="country">Country</th><th data-i18n="from">From</th><th data-i18n="source">Source</th></tr></thead>
-      <tbody><tr><td><span class="badge green">Green</span></td><td>Tropical cyclone</td><td>Green notification for tropical cyclone BERTRAND-27. Population affected by Category 1 (120 km/h) wind speeds or higher is 0  (0 in Tropical Storm).</td><td></td><td class="mono">Thu, 03 Dec 2026 06:00:00 GMT</td><td><a href="http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=1001353" target="_blank" rel="noopener">GDACS</a></td></tr><tr><td><span class="badge green">Green</span></td><td>Tropical cyclone</td><td>Green notification for tropical cyclone KAANI-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0  (0 in Tropical Storm).</td><td></td><td class="mono">Tue, 08 Dec 2026 06:00:00 GMT</td><td><a href="http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=1001355" target="_blank" rel="noopener">GDACS</a></td></tr><tr><td><span class="badge green">Green</span></td><td>Tropical cyclone</td><td>Green notification for tropical cyclone YANI-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 371 .</td><td>Cook Islands</td><td class="mono">Fri, 11 Dec 2026 18:00:00 GMT</td><td><a href="http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=1001356" target="_blank" rel="noopener">GDACS</a></td></tr></tbody>
-    </table></div>
-
-  <h2 data-i18n="england_floods">England flood warnings</h2>
-  
-    <p class="section-intro">In force in England: 0 severe, 0 warnings, 3 alerts. England only. Scotland, Wales, Northern Ireland and Ireland have their own services; links are below.</p>
-    <div class="table-wrap"><table class="data-table">
-      <thead><tr><th data-i18n="level">Level</th><th data-i18n="area">Area</th><th data-i18n="river_sea">River or sea</th><th data-i18n="county">County</th><th data-i18n="raised">Raised (UTC)</th><th data-i18n="source">Source</th></tr></thead>
-      <tbody><tr><td>Flood alert</td><td>Tyne and Wear coast</td><td>North Sea</td><td>County Durham, Hartlepool, North Tyneside, South Tyneside, Sunderland</td><td class="mono">2026-12-12T09:08:26</td><td><a href="http://environment.data.gov.uk/flood-monitoring/id/floodAreas/121WAC922" target="_blank" rel="noopener">EA</a></td></tr><tr><td>Flood alert</td><td>The tidal River Waveney from Ellingham to Breydon Water</td><td>Waveney</td><td>Norfolk, Suffolk</td><td class="mono">2026-12-13T12:20:04</td><td><a href="http://environment.data.gov.uk/flood-monitoring/id/floodAreas/054WATBT3" target="_blank" rel="noopener">EA</a></td></tr><tr><td>Flood alert</td><td>The tidal Rivers Bure, Ant and Thurne</td><td>Bure, Ant, Thurne</td><td>Norfolk</td><td class="mono">2026-12-13T12:15:29</td><td><a href="http://environment.data.gov.uk/flood-monitoring/id/floodAreas/054WATBT1" target="_blank" rel="noopener">EA</a></td></tr></tbody>
-    </table></div>
-
-  <h2 id="global-flood-watch">Global flood watch</h2>
-  <p class="section-intro">Official flood and rain warnings from national agencies where a public feed answered, plus a global river-flow model. A blank list is not a claim that no flood exists. <span class="muted">The river-flow model is not a warning.</span></p>
-  <p class="status" id="flood-watch-status">Reading the flood feeds…</p>
-  <div id="flood-watch-body" class="live-grid"></div>
-
-  <h2 data-i18n="enso">El Ni&ntilde;o / La Ni&ntilde;a</h2>
-  
-    <div class="enso-grid">
-      <div class="enso-stat"><span class="enso-label" data-i18n="state">State</span><strong>El Niño Advisory</strong><small>SON 2026</small></div>
-      <div class="enso-stat"><span class="enso-label" data-i18n="oni">ONI</span><strong>2.73 &deg;C</strong><small>Very Strong &middot; record in the series</small></div>
-      <div class="enso-stat"><span class="enso-label" data-i18n="roni">RONI</span><strong>2.15 &deg;C</strong><small>Very Strong</small></div>
-      <div class="enso-stat"><span class="enso-label" data-i18n="nino12_monthly">Ni&ntilde;o-1+2 monthly</span><strong>5.68 &deg;C</strong><small data-i18n="coastal">coastal Peru / Ecuador</small></div>
-      <div class="enso-stat"><span class="enso-label" data-i18n="nino12_weekly">Ni&ntilde;o-1+2 weekly</span><strong>6.4 &deg;C</strong><small>week centred 2026-12-02</small></div>
-    </div>
-    <p class="enso-note">Nino-1+2 is the coastal Peru/Ecuador strip. A coastal El Nino can flood that coast while the basin-wide indices sit near neutral.</p>
-    <blockquote class="cpc">A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.<footer>10 December 2026</footer></blockquote>
-    <p class="fineprint">Source: NOAA Climate Prediction Center via the XieCast ENSO board. Measured indices, not a XieCast forecast.</p>
-
-  <h2 data-i18n="official_services">Official warning services</h2>
-  <p class="section-intro" data-i18n="official_intro">For an official warning, go to the agency that owns it. This page is not a substitute.</p>
-  <div class="link-grid"><div class="link-group"><h3>Global</h3><ul><li><a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a></li><li><a href="https://reliefweb.int/" target="_blank" rel="noopener">ReliefWeb</a></li><li><a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS earthquakes</a></li><li><a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET</a></li><li><a href="https://wmo.int/" target="_blank" rel="noopener">WMO</a></li></ul></div><div class="link-group"><h3>Thailand</h3><ul><li><a href="https://www.tmd.go.th/" target="_blank" rel="noopener">Thai Meteorological Department</a></li><li><a href="https://www.rid.go.th/" target="_blank" rel="noopener">Royal Irrigation Department</a></li><li><a href="https://www.disaster.go.th/" target="_blank" rel="noopener">Disaster Prevention and Mitigation</a></li></ul></div><div class="link-group"><h3>China</h3><ul><li><a href="https://www.cma.gov.cn/" target="_blank" rel="noopener">China Meteorological Administration</a></li></ul></div><div class="link-group"><h3>South America</h3><ul><li><a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">Peru SENAMHI</a></li><li><a href="https://www.inamhi.gob.ec/" target="_blank" rel="noopener">Ecuador INAMHI</a></li><li><a href="https://www.cemaden.gov.br/" target="_blank" rel="noopener">Brazil CEMADEN</a></li></ul></div><div class="link-group"><h3>UK and Ireland</h3><ul><li><a href="https://www.metoffice.gov.uk/" target="_blank" rel="noopener">Met Office</a></li><li><a href="https://www.gov.uk/check-flooding" target="_blank" rel="noopener">England flood warnings</a></li><li><a href="https://www.sepa.org.uk/" target="_blank" rel="noopener">SEPA Scotland</a></li><li><a href="https://naturalresources.wales/" target="_blank" rel="noopener">Natural Resources Wales</a></li><li><a href="https://www.daera-ni.gov.uk/" target="_blank" rel="noopener">DAERA Northern Ireland</a></li><li><a href="https://www.met.ie/" target="_blank" rel="noopener">Met Eireann</a></li><li><a href="https://www.floodinfo.ie/" target="_blank" rel="noopener">Ireland flood info</a></li></ul></div><div class="link-group"><h3>Asia</h3><ul><li><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India IMD</a></li><li><a href="https://www.bmkg.go.id/" target="_blank" rel="noopener">Indonesia BMKG</a></li><li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener">Philippines PAGASA</a></li><li><a href="https://live4.bmd.gov.bd/" target="_blank" rel="noopener">Bangladesh BMD</a></li></ul></div><div class="link-group"><h3>Elsewhere</h3><ul><li><a href="https://www.weather.gov/" target="_blank" rel="noopener">US National Weather Service</a></li><li><a href="http://www.bom.gov.au/" target="_blank" rel="noopener">Australia Bureau of Meteorology</a></li><li><a href="https://nimet.gov.ng/" target="_blank" rel="noopener">Nigeria NiMet</a></li><li><a href="https://meteo.go.ke/" target="_blank" rel="noopener">Kenya Met</a></li></ul></div></div>
-
-  <footer class="page">
-    <p><strong data-i18n="sources">Sources:</strong> Open-Meteo forecast and historical archive (rain, air, river; data CC BY 4.0); USGS (earthquakes); NASA EONET (natural events); GDACS (global alerts); Environment Agency (England floods, OGL v3.0); NOAA CPC (ENSO).</p>
-    <p><strong data-i18n="licence">Licence boundary:</strong> the free Open-Meteo API is non-commercial. The free tier uses it. A paid tier must move to a paid Open-Meteo plan, ERA5 directly, or ECMWF Open Data before it sells access.</p>
-    <p><strong data-i18n="cameras_note">Cameras:</strong> DriveBC stills are re-used under the Open Government Licence &ndash; British Columbia. SkylineWebcams, TfL and Caltrans are linked out because their terms do not permit this page to re-serve their stills. The provider's terms apply when you open them.</p>
-    <p data-i18n="free_for">Built by XieCast. Free for smallholders; paid for commercial and enterprise users. Never a substitute for an official warning.</p>
-    <p class="fineprint" data-i18n="paid_gate">Paid tier is enabled only in markets verified as legally permitted. Where it is not enabled, the free tier remains available.</p>
-    <p class="fineprint" data-i18n="lang_note">Interface language. Source names, alert text and detailed notes remain in English.</p>
-  </footer>
-  <script src="hazard-live.js" defer></script>
+</section>
+<section class="sector-panel">
+  <h2>How this works</h2>
+  <p class="board-note">A hazard page is a relay. It names the agency that issued the alert and links to the official source. A blank table means the free feed returned no row; it is not a claim that nothing is happening. The legacy all-in-one page is kept at <a href="hazards-board.html">Hazards full board</a>.</p>
+</section>
 </main>
-<script>
-(function () {
-  var LANGS = ["en", "th", "es", "fr", "de", "pt", "it", "ru", "ar", "hi", "ja", "zh", "tr"];
-  var STORE = "xie.hazards.lang";
-  var dict = null;
-  function choose() {
-    var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
-    if (q && LANGS.indexOf(q) >= 0) return q;
-    try {
-      var saved = localStorage.getItem(STORE);
-      if (saved && LANGS.indexOf(saved) >= 0) return saved;
-    } catch (e) {}
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-    var code = String(nav).slice(0, 2).toLowerCase();
-    return LANGS.indexOf(code) >= 0 ? code : "en";
-  }
-  function apply(code) {
-    if (!dict) return;
-    var t = dict[code] || dict.en || {};
-    var fallback = dict.en || {};
-    document.documentElement.lang = code;
-    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
-    document.title = (t.title || fallback.title || "Hazards") + " · XieCast";
-    var nodes = document.querySelectorAll("[data-i18n]");
-    for (var i = 0; i < nodes.length; i++) {
-      var key = nodes[i].getAttribute("data-i18n");
-      var value = t[key] || fallback[key];
-      if (value) nodes[i].textContent = value;
-    }
-    var htmlNodes = document.querySelectorAll("[data-i18n-html]");
-    for (var j = 0; j < htmlNodes.length; j++) {
-      var hkey = htmlNodes[j].getAttribute("data-i18n-html");
-      var hvalue = t[hkey] || fallback[hkey];
-      if (hvalue) htmlNodes[j].innerHTML = hvalue;
-    }
-    var badges = document.querySelectorAll("[data-level]");
-    for (var k = 0; k < badges.length; k++) {
-      var lv = badges[k].getAttribute("data-level");
-      var lvText = t["level_" + lv] || fallback["level_" + lv];
-      if (lvText) badges[k].textContent = lvText;
-    }
-    var hazards = document.querySelectorAll("[data-hazard]");
-    for (var m = 0; m < hazards.length; m++) {
-      var hz = hazards[m].getAttribute("data-hazard");
-      var hzText = t["hazard_" + hz] || fallback["hazard_" + hz];
-      if (hzText) hazards[m].textContent = hzText;
-    }
-    var reasons = document.querySelectorAll("[data-reason-metric]");
-    for (var r = 0; r < reasons.length; r++) {
-      var metric = reasons[r].getAttribute("data-reason-metric");
-      var value = reasons[r].getAttribute("data-reason-value");
-      var level = reasons[r].getAttribute("data-reason-level");
-      var limit = reasons[r].getAttribute("data-reason-threshold");
-      var metricText = t[metric] || fallback[metric] || metric;
-      var levelText = t["level_" + level] || fallback["level_" + level] || level;
-      reasons[r].textContent = metricText + " " + value + " mm >= " + levelText + " " + limit + " mm";
-    }
-    var sel = document.getElementById("lang-select");
-    if (sel) sel.value = code;
-  }
-  function load(code) {
-    fetch("i18n/hazards.json").then(function (r) { return r.json(); }).then(function (all) {
-      dict = all;
-      apply(code);
-    }).catch(function () { /* English stays; the page is still usable */ });
-  }
-  var current = choose();
-  var sel = document.getElementById("lang-select");
-  if (sel) {
-    sel.value = current;
-    sel.addEventListener("change", function () {
-      var next = sel.value;
-      current = next;
-      try { localStorage.setItem(STORE, next); } catch (e) {}
-      var url = new URL(location.href);
-      url.searchParams.set("lang", next);
-      history.replaceState(null, "", url);
-      apply(next);
-    });
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { load(current); });
-  } else {
-    load(current);
-  }
-})();
-</script>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="sectors.html">All sectors</a> · <a href="weather.html">Weather globe</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="weather-chip.js" defer></script>
+<script src="i18n/i18n-v2.js" defer></script>
 </body>
 </html>

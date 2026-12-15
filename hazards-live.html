@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live hazard feed | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · live feed</p>
+  <h1>Live official feeds, one page.</h1>
+  <p class="sector-lead">USGS earthquakes, NASA EONET events, the ISS position and the flood-watch feed are checked by this browser every 60 seconds. The ISS block is position context, not a hazard sensor.</p>
+  <div class="sector-badges"><span class="sector-badge">60-second check</span><span class="sector-badge">Official feeds</span><span class="sector-badge">No quiet claim</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html" aria-current="page">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-england-floods.html">England floods</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-enso.html">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="hazard-live-status" class="board-status">Starting the official-feed check…</p>
+  <div id="hazard-live-body" class="live-grid"></div>
+  <p id="flood-watch-status" class="board-status"></p>
+  <p class="board-note">A failed feed is shown as failed, not as zero. The page is a feed reader, not a warning service. Mobile push is not enabled yet.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="hazard-live.js" defer></script>
+</body>
+</html>
