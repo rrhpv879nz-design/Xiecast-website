@@ -77,10 +77,10 @@
         document.getElementById("content").textContent = "No official disruptions recorded yet. The watcher needs a few runs.";
         return;
       }
-      var html = "<table><thead><tr><th>Airport</th><th>Flight</th><th>Scheduled</th><th>Official first seen</th><th>Official status</th><th>Airport time</th><th>ADS-B first seen</th><th>ADS-B lead</th><th>Prediction lead</th></tr></thead><tbody>";
+      var html = "<table><thead><tr><th>Airport</th><th>Flight</th><th>Scheduled</th><th>Official first seen</th><th>Official status</th><th>Airport time</th><th>Delay</th><th>ADS-B first seen</th><th>ADS-B lead</th><th>Prediction lead</th></tr></thead><tbody>";
       rows.forEach(function (r) {
         var lead = r.adsb_lead_minutes;
-        html += "<tr><td>" + esc(r.airport) + "</td><td>" + esc(r.flight_id) + "</td><td>" + esc(time(r.scheduled_local)) + "</td><td>" + esc(time(r.official_first_seen_utc)) + "</td><td>" + esc(r.official_status) + "</td><td>" + esc(r.official_status_time_local || "—") + "</td><td>" + esc(time(r.adsb_first_seen_utc)) + "</td><td class=\"" + (lead > 0 ? "good" : "bad") + "\">" + (lead == null ? "—" : lead + " min") + "</td><td>" + (r.prediction_lead_minutes == null ? "—" : r.prediction_lead_minutes + " min") + "</td></tr>";
+        html += "<tr><td>" + esc(r.airport) + "</td><td>" + esc(r.flight_id) + "</td><td>" + esc(time(r.scheduled_local)) + "</td><td>" + esc(time(r.official_first_seen_utc)) + "</td><td>" + esc(r.official_status) + "</td><td>" + esc(r.official_status_time_local || "—") + "</td><td>" + (r.official_delay_minutes == null ? "—" : r.official_delay_minutes + " min") + "</td><td>" + esc(time(r.adsb_first_seen_utc)) + "</td><td class=\"" + (lead > 0 ? "good" : "bad") + "\">" + (lead == null ? "—" : lead + " min") + "</td><td>" + (r.prediction_lead_minutes == null ? "—" : r.prediction_lead_minutes + " min") + "</td></tr>";
       });
       html += "</tbody></table>";
       document.getElementById("content").outerHTML = html;
