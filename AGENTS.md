@@ -30,6 +30,20 @@ Rules that must not drift:
 
 The compact brief is regenerated on every build and is committed. The full searchable brain is `data/second-brain.json`; the human page is `second-brain.html`.
 
+## Page layout
+- `index.html` is the short sector directory. It must stay short: no concept board belongs on the home page.
+- `weather.html` is the detailed weather board (local weather, forecast, climate, city boards, crypto board and the rest of the old long page). `xieweather.html` is the weather sector hub.
+- Every concept has its own page: `xieflight.html`, `xiecamera.html`, `xiecrypto.html`, `xiemarket.html`, `xiescan.html`, `xiesea.html`, `xiespace.html`, `weather-alerts.html`, `agriculture.html`, `xiesports.html`, `xiebrain.html`, `xieresearch.html`, `pricing.html`, `xiedata.html`, `xie-team.html`, `xie-roadmap.html`, `xie-about.html`, `xie-contact.html` and `sectors.html`.
+- New pages share `sector.css` and must load `i18n/i18n-v2.js` (except `hazards.html`). Keep the honest status labels: Live, Testing, Building, Planned, Plan, Info.
+- Pricing is a plan, not a checkout. The founder £29 one-off and the monthly £29/£49/£129 tiers are separate. The agriculture tier is quoted separately. No card is charged by `pricing.html`.
+
+## XieSpace
+- `space.html` is the working board; `xiespace.html` is the sector hub.
+- `capture_space_extra.py` refreshes comets, fireballs, orbital debris and the ISS. `capture_space_core.py` refreshes close asteroids, aurora, space weather and deep-sky releases. `capture_space_candidates.py` watches the MPC NEO Confirmation Page.
+- The five-minute `Flight refresh` workflow runs all three space captures and commits `data/comets.json`, `data/fireballs.json`, `data/debris.json`, `data/iss.json`, `data/asteroids.json`, `data/aurora.json`, `data/space-weather.json`, `data/deep-sky.json` and `data/space-candidates.json`. The separate `Refresh space data` workflow is a fallback on the same five-minute cadence.
+- The candidate panel reports public MPC candidates and flags objects new to this record. It is **not** a XieCast discovery. Do not claim that XieCast finds asteroids from raw telescope images.
+- The space job list has two checks: `space` (freshness and page) and `space_candidates` (public candidate file and no-discovery wording).
+
 ## Translation
 - Every page except `hazards.html` loads `i18n/i18n-v2.js`. Hazards uses its native `i18n/hazards.json` dictionary.
 - This host caches static files by path and ignores query strings. To change the language layer, copy it to the next version (`i18n-v3.js`), update every page, and leave the old file in place.
@@ -53,9 +67,9 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `data/second-brain-journal.json` is hand-written owner context (not generated). It records today's worldwide-hazard/camera/threshold correction, the missing-airport list, and the decision to run three test lanes now and grow to six later.
 - `ai-tests.html` shows automatic refresh health from the `generated_utc` stamps in the flight, camera and space files, so a stalled schedule is visible without opening Actions.
 - `scripts/ai_test_team.py` runs the shared test lanes: Reader (pages and local assets), Consistency (flight, airport, camera and sky JSON) and Learner (new/known/fixed issues against `data/ai-test-memory.json`). It writes `data/ai-test-report.json`; `ai-tests.html` shows the result. `.github/workflows/ai-test.yml` runs it after every successful `Flight refresh` (about every five minutes), with a 30-minute schedule as a fallback. `Flight refresh` dispatches `AI test team` at the end, and `AI test team` dispatches the next `Flight refresh`. That two-way hand-off, with a short hold in the AI job, keeps a five-minute cadence even when GitHub's own cron is late. It writes `data/ai-workforce-history.json` so the page can show the model runs over time.
-- `data/ai-concepts.json` holds a separate workload list for every concept: XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have an owner; queued and planned workloads are visible but not run.
+- `data/ai-concepts.json` holds a separate workload list for every concept: XieFlight, XieCamera, XieScan, XieSea, XieSpace, Hazards, Second brain, XieCrypto, XieMarket, XieWeather, Weather alerts, Agriculture, XieSports, XieBrain, XieResearch, Pricing, Data register, AI team and the site guide. Active workloads have an owner; queued and planned workloads are visible but not run.
 - `data/ai-workforce.json` is the shared agent pool: Camera Watch, XieFlight Reader and XieFlight Consistency. Agents can switch workloads with `python3 scripts/ai_workforce.py --assign AGENT CONCEPT/WORKLOAD`; `--auto` balances active unowned work; `--list` shows the board.
-- `data/ai-schedule.json` is the ordered job list. It now covers seven concepts and twelve jobs: XieFlight, XieCamera, XieScan, XieSea, Hazards, Second brain and Site health. `scripts/ai_workforce.py` runs the list; after each job it looks at the next pending job and runs it. A job with check `none` waits for a human. Planned concepts run readiness checks, not live product claims.
+- `data/ai-schedule.json` is the ordered job list. It now covers 22 concepts and 28 jobs, from flight and cameras through crypto, weather, agriculture, sports, brain, research, pricing, data, the guide and XieSpace. `scripts/ai_workforce.py` runs the list; after each job it looks at the next pending job and runs it. A job with check `none` waits for a human. Planned concepts run readiness checks, not live product claims.
 - `scripts/ai_workforce.py` runs each active workload and writes `data/ai-workforce-report.json`, grouped by concept, by agent and by schedule job. The supervisor approves deploys and passenger alerts; the target is tier 3 at 99.9% reliability, not a current claim.
 - `scripts/build_airport_traffic.py` groups the official boards with the airborne route list and the ground contacts. It writes `data/airport-traffic.json`; `flight-airports.html` shows board counts, inbound/outbound sky traffic and aircraft on the ground.
 - `airport_watch.py` attaches `registration` and `aircraft_type` when the callsign is visible in `data/flights-uk.json`. The forecast shows an exact tail only when ADS-B sees it; otherwise it shows the airline fleet prefix (for example G-EZ/G-UZ for easyJet), never a guessed registration.
