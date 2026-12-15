@@ -31,5 +31,9 @@ jobs:
             echo "No change"
           else
             git commit -m "Run AI test team"
-            git push
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
           fi
