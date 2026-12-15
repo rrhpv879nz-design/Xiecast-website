@@ -1,0 +1,87 @@
+# Flight disruption alerts
+
+## Goal
+
+Warn a passenger about a possible delay, ground hold, diversion or cancellation before the airport or airline app does, then let them subscribe to alerts by email or SMS.
+
+## What is shipped now
+
+- `scripts/build_flights_uk.py` builds a UK and Ireland ADS-B snapshot from six receiver points.
+- `.github/workflows/flight-refresh.yml` refreshes it every five minutes.
+- `scripts/detect_flight_disruptions.py` compares the new snapshot with the previous state.
+- `data/flight-alerts.json` holds possible disruption evidence.
+- `xieflight-uk-hd.html` shows a **Possible disruptions** panel and links each alert to the aircraft and a flight-status search.
+- `flight-alerts.html` is the alert signup and pricing page.
+
+## Detection rules
+
+These are evidence rules, not official status.
+
+| Rule | Evidence | Confidence |
+|---|---|---|
+| Grounded after flight | Aircraft was airborne, then stayed on the ground at the same point for 20+ minutes | Medium |
+| Returned to takeoff airport | Aircraft was airborne, then landed within 5 km of its takeoff point | Low |
+| Low and slow | Airborne below 6,000 ft and under 180 kt for 8+ minutes | Low |
+
+The first run only creates the baseline. A rule can fire on the second run, after a state change.
+
+## What ADS-B cannot prove
+
+ADS-B does not carry the airline schedule, the gate, the official delay code or a cancellation. A parked aircraft can be normal turnaround. A low aircraft can be a normal approach. A missing aircraft can be a receiver gap.
+
+Therefore:
+
+- no alert may say "cancelled" from ADS-B alone
+- every alert must carry the evidence and a verification link
+- official airline or airport data must confirm a cancellation before it is sent as a cancellation
+
+## Product and subscription
+
+Planned product:
+
+- free board with the possible-disruption panel
+- monthly alert plan for email and SMS
+- choose home airports and watch specific flights
+- alert only when the evidence crosses the chosen confidence level
+
+The paid path needs, in this order:
+
+1. a real schedule and status feed
+2. an SMS or email provider with delivery receipts
+3. consent, opt-out and quiet hours
+4. a payment provider and cancellation terms
+5. a delivery log so a missed alert can be investigated
+
+Until those exist, the signup page stores the request on the device and says delivery is not live. It must not pretend to be a paid live service.
+
+## AI agent design
+
+The agents are workers around a deterministic evidence store, not a replacement for it.
+
+1. **Collector** pulls ADS-B, airport status and airline status on a schedule.
+2. **Evidence** compares snapshots and writes structured facts with timestamps.
+3. **Verifier** checks the fact against an official source and assigns a confidence.
+4. **Writer** turns verified facts into a short passenger message.
+5. **Notifier** sends only after consent, rate limit and confidence checks.
+6. **Auditor** records what was sent, when, and from which source.
+
+The first three can run without an LLM. The writer can use one. The notifier must be deterministic and human-gated for cancellation claims.
+
+## Why "beat the airport" is not guaranteed
+
+An ADS-B receiver can see a return to stand or a diversion before a public status page updates. That is a real speed advantage for observable events. It cannot know an airline decision before the airline makes it. The honest promise is:
+
+> faster evidence, clearly labelled, with an official check before a cancellation claim.
+
+## Build checklist
+
+- [x] Full UK and Ireland ADS-B snapshot, refreshed every five minutes
+- [x] State comparison and possible-disruption JSON
+- [x] Alert panel on the flight board
+- [x] Persistent architecture note in GitHub
+- [ ] Official schedule and status feed
+- [ ] SMS and email delivery with consent
+- [ ] Payment and monthly plan
+- [ ] Alert delivery log and audit page
+- [ ] Backtest against a week of snapshots
+- [ ] Human review queue for cancellation claims

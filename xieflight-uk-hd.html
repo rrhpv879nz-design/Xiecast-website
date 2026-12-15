@@ -37,6 +37,19 @@
   .filters { left:14px; top:222px; display:flex; gap:.35rem; }
   .filters button { border:1px solid var(--line); background:var(--panel); color:var(--muted); border-radius:999px; padding:.32rem .58rem; font:inherit; font-size:.72rem; cursor:pointer; backdrop-filter:blur(10px); }
   .filters button.active { color:#041018; background:var(--accent); border-color:var(--accent); font-weight:700; }
+  .alerts { left:14px; bottom:74px; width:min(340px,calc(100vw - 28px)); max-height:30vh; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:.55rem .65rem; backdrop-filter:blur(14px); box-shadow:0 12px 35px rgba(0,0,0,.3); display:none; }
+  .alerts.open { display:block; }
+  .alerts-head { display:flex; align-items:center; gap:.45rem; font-size:.78rem; }
+  .alerts-head strong { flex:1; }
+  .alerts-head a { color:var(--accent); font-size:.68rem; }
+  .alerts-count { background:rgba(255,144,64,.16); color:#ffb070; border:1px solid rgba(255,144,64,.35); border-radius:999px; padding:.08rem .38rem; font-size:.68rem; }
+  .alert-item { border-top:1px solid var(--line); padding:.4rem 0; cursor:pointer; }
+  .alert-item:hover { color:var(--accent); }
+  .alert-item strong { font-size:.78rem; }
+  .alert-item p { margin:.15rem 0 0; color:var(--muted); font-size:.68rem; line-height:1.35; }
+  .alert-item .verify { color:var(--accent); font-size:.65rem; }
+  .alert-empty { color:var(--muted); font-size:.7rem; padding-top:.35rem; }
+  .alerts-note { color:var(--muted); font-size:.62rem; margin:.4rem 0 0; }
   .legend { left:14px; bottom:30px; display:flex; flex-wrap:wrap; gap:.55rem .8rem; max-width:calc(100vw - 28px); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.45rem .6rem; color:var(--muted); font-size:.67rem; backdrop-filter:blur(10px); }
   .legend span { display:inline-flex; align-items:center; gap:.28rem; white-space:nowrap; }
   .dot { width:.58rem; height:.58rem; border-radius:50%; display:inline-block; }
@@ -67,6 +80,7 @@
     .filters { top:210px; }
     .detail { top:auto; bottom:0; right:0; left:0; width:100%; max-height:46vh; border-radius:14px 14px 0 0; }
     .legend { bottom:14px; font-size:.62rem; }
+    .alerts { bottom:58px; max-height:24vh; }
     .hint { display:none; }
   }
 </style>
@@ -87,6 +101,7 @@
     <a href="flight-airports-test.html">Major airports</a>
     <a href="flight-all-test.html">All contacts</a>
     <a href="flight-delay-test.html">Delay test</a>
+    <a href="flight-alerts.html">Alerts</a>
   </nav>
 </div>
 
@@ -106,6 +121,12 @@
   <button type="button" class="active" data-filter="all">All</button>
   <button type="button" data-filter="air">Airborne</button>
   <button type="button" data-filter="ground">Ground</button>
+</div>
+
+<div class="hud alerts" id="alerts">
+  <div class="alerts-head"><strong>Possible disruptions</strong><span class="alerts-count" id="alert-count">0</span><a href="flight-alerts.html">Get alerts</a></div>
+  <div id="alert-list"></div>
+  <p class="alerts-note">ADS-B evidence only. Not an official delay or cancellation. Verify with the airline or airport.</p>
 </div>
 
 <div class="hud legend">
@@ -142,6 +163,7 @@
 (function () {
   var MAP_STYLE = "https://tiles.openfreemap.org/styles/fiord";
   var DATA_URL = "data/flights-uk.json";
+  var ALERTS_URL = "data/flight-alerts.json";
   var AIRPORTS_URL = "data/airports.json";
   var selectedHex = null;
   var aircraftData = null;
@@ -191,6 +213,39 @@
       };
     });
     return { type: "FeatureCollection", features: features };
+  }
+
+  function renderAlerts(data) {
+    var alerts = (data && data.alerts) || [];
+    var list = $("alert-list");
+    $("alert-count").textContent = alerts.length;
+    $("alerts").classList.add("open");
+    if (!alerts.length) {
+      list.innerHTML = '<div class="alert-empty">No possible disruptions in this snapshot. The detector needs two snapshots before it can flag a change.</div>';
+      return;
+    }
+    list.innerHTML = alerts.slice(0, 8).map(function (a) {
+      var kind = a.kind === "possible_ground_delay" ? "Grounded after flight" :
+        a.kind === "possible_return" ? "Returned to takeoff airport" : "Low and slow";
+      return '<div class="alert-item" data-hex="' + esc(a.hex) + '">' +
+        '<strong>' + esc(a.callsign || a.hex) + ' · ' + esc(kind) + '</strong>' +
+        '<p>' + esc(a.message || "") + '</p>' +
+        '<a class="verify" href="' + esc(a.verify_url || "#") + '" target="_blank" rel="noopener">Verify flight status</a>' +
+        '</div>';
+    }).join("");
+    Array.prototype.forEach.call(list.querySelectorAll(".alert-item"), function (item) {
+      item.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") return;
+        selectAircraft(item.getAttribute("data-hex"), true);
+      });
+    });
+  }
+
+  function loadAlerts() {
+    return fetch(ALERTS_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderAlerts)
+      .catch(function () {});
   }
 
   function updateStats(data) {
@@ -468,6 +523,7 @@
         var hit = map.queryRenderedFeatures(e.point, { layers: ["aircraft"] });
         if (!hit.length) { $("detail").classList.remove("open"); selectedHex = null; if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], ""]); }
       });
+      loadAlerts();
       loadData().then(function () {
         $("loading").classList.add("hidden");
         setTimeout(function () { map.resize(); }, 100);
@@ -495,7 +551,7 @@
         setFilter(b.getAttribute("data-filter"));
       });
     });
-    setInterval(function () { loadData().catch(function () {}); }, 60000);
+    setInterval(function () { loadData().catch(function () {}); loadAlerts(); }, 60000);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

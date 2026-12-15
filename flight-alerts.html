@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight disruption alerts · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --panel-2:#0c2233; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --accent:#7dd3fc; --warn:#ffb070; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 18px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:34px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.42rem .7rem; text-decoration:none; font-size:.8rem; }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.7rem; }
+  h1 { font-size:clamp(2rem,5vw,3.4rem); line-height:1.05; margin:.3rem 0 .8rem; letter-spacing:-.03em; }
+  .lead { color:var(--muted); max-width:720px; font-size:1.05rem; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:28px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .card h2 { margin:0 0 .35rem; font-size:1.1rem; }
+  .card p { margin:.2rem 0; color:var(--muted); font-size:.88rem; }
+  .price { font-size:1.7rem; font-weight:700; margin:.5rem 0 .2rem; }
+  .tag { display:inline-block; background:rgba(125,211,252,.1); border:1px solid var(--line); border-radius:999px; padding:.12rem .45rem; font-size:.68rem; color:var(--accent); }
+  form { margin-top:18px; }
+  label { display:block; font-size:.75rem; color:var(--muted); margin:.8rem 0 .25rem; }
+  input[type=text], input[type=email], input[type=tel] { width:100%; background:var(--panel-2); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:.7rem .8rem; font:inherit; outline:none; }
+  input:focus { border-color:var(--accent); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .check { display:flex; gap:.5rem; align-items:flex-start; color:var(--muted); font-size:.78rem; margin-top:1rem; }
+  .check input { margin-top:.2rem; }
+  button { margin-top:1rem; background:var(--accent); color:#041018; border:0; border-radius:999px; padding:.72rem 1.2rem; font:inherit; font-weight:700; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  .message { margin-top:1rem; padding:.8rem 1rem; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--text); font-size:.88rem; display:none; }
+  .message.show { display:block; }
+  .warn { border-color:rgba(255,176,112,.35); background:rgba(255,144,64,.08); color:#ffd2aa; font-size:.78rem; padding:.75rem .9rem; border-radius:10px; margin-top:18px; }
+  .small { color:var(--muted); font-size:.76rem; }
+  @media (max-width:700px) { .grid, .row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a href="hazards.html">Hazards</a>
+    <a href="cameras.html">Cameras</a>
+  </nav>
+
+  <div class="eyebrow">XieFlight alerts</div>
+  <h1>Know before the airport tells you.</h1>
+  <p class="lead">Possible delays, ground holds, diversions and cancellation risk — built from live aircraft evidence, then checked against official status before a cancellation claim.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Free</span>
+      <h2>Flight board</h2>
+      <p>Live UK and Ireland ADS-B contacts, aircraft details, origin and destination, and possible-disruption evidence.</p>
+      <p><a href="xieflight-uk-hd.html">Open the board →</a></p>
+    </div>
+    <div class="card">
+      <span class="tag">Planned monthly</span>
+      <h2>Passenger alerts</h2>
+      <p>Email and SMS alerts for the flights and airports you choose. Quiet hours and one-tap opt-out.</p>
+      <div class="price">Monthly plan</div>
+      <p class="small">Pricing and delivery are not live yet. Join the waitlist below.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Join the alert waitlist</h2>
+    <p>Tell us where you fly from and how to reach you. We will only use this to contact you about the alert service.</p>
+    <form id="waitlist">
+      <div class="row">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div>
+          <label for="airport">Home airport</label>
+          <input id="airport" type="text" placeholder="LHR, MAN, DUB…">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="phone">Mobile for SMS</label>
+          <input id="phone" type="tel" autocomplete="tel" placeholder="+44…">
+        </div>
+      </div>
+      <label class="check"><input id="consent" type="checkbox" required> I agree to be contacted about flight alerts and understand these are evidence-based estimates, not official airline or airport status.</label>
+      <button type="submit">Join the waitlist</button>
+      <div class="message" id="message" role="status"></div>
+    </form>
+    <div class="warn">This is a waitlist, not a live paid service. Email/SMS delivery and payment are not connected yet. Do not rely on it for a real journey.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = ""; // Set to a real signup endpoint when the backend exists.
+  var form = document.getElementById("waitlist");
+  var message = document.getElementById("message");
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var entry = {
+      name: document.getElementById("name").value.trim(),
+      airport: document.getElementById("airport").value.trim().toUpperCase(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      consent: document.getElementById("consent").checked,
+      saved_utc: new Date().toISOString()
+    };
+    if (!entry.email || !entry.consent) return;
+    try {
+      var key = "xie.flight.waitlist";
+      var list = JSON.parse(localStorage.getItem(key) || "[]");
+      list.push(entry);
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (e) {}
+    if (ENDPOINT) {
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) })
+        .then(function () { message.textContent = "You are on the waitlist. We will contact you when delivery is live."; })
+        .catch(function () { message.textContent = "Saved on this device, but the signup service did not answer."; })
+        .then(function () { message.classList.add("show"); });
+    } else {
+      message.textContent = "Saved on this device. Live email/SMS delivery is not connected yet, so this is a waitlist request only.";
+      message.classList.add("show");
+    }
+    form.reset();
+  });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>
