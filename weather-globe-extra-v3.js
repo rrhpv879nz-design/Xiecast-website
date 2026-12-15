@@ -49,6 +49,9 @@
     document.querySelectorAll("[data-globe-i18n]").forEach(function (node) {
       node.textContent = t(node.getAttribute("data-globe-i18n"));
     });
+    document.querySelectorAll("[data-globe-i18n-placeholder]").forEach(function (node) {
+      node.placeholder = t(node.getAttribute("data-globe-i18n-placeholder"));
+    });
     if (radarFrames.length) {
       var label = document.getElementById("radar-label");
       if (label) label.textContent = t(radarIndex >= radarFrames.length - (radarFrames.nowcastCount || 0) ? "radar_forecast" : "radar_past");

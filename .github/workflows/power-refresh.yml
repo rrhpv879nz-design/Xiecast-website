@@ -1,0 +1,41 @@
+name: XiePower outage refresh
+# The page also polls the committed file every 60 seconds. This workflow
+# refreshes the utility feeds every 5 minutes, GitHub's minimum.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: power-outage-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the utility outage feeds
+        run: python3 scripts/refresh_power_outages.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast power bot"
+          git config user.email "hello@xiecast.com"
+          git add data/power/outages.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh the XiePower outage feed"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

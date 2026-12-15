@@ -9,7 +9,10 @@
   var statusEl = document.getElementById("globe-status");
   var errorEl = document.getElementById("globe-error");
   var groups = {
+    earth: ["earth-raster"],
     daynight: ["daynight-fill", "sun-glow", "sun-core"],
+    lights: ["city-light-glow", "city-light"],
+    power: ["power-ring", "power-dot"],
     flood: ["flood-fill", "flood-line", "flood-point", "river-point"],
     quakes: ["quakes"],
     events: ["events", "event-labels"],
@@ -19,6 +22,8 @@
   };
   var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, rain: 0 };
   var floodFeatures = [];
+  var powerOutages = [];
+  var cityFC = { type: "FeatureCollection", features: [] };
   var popup = null;
   var ready = false;
   var readyQueue = [];
@@ -100,19 +105,77 @@
   }
 
   function addSources() {
+    map.addSource("earth", {
+      type: "raster",
+      tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: "Esri, Maxar, Earthstar Geographics"
+    });
     map.addSource("daynight", { type: "geojson", data: EMPTY });
     map.addSource("sun", { type: "geojson", data: EMPTY });
     map.addSource("flood", { type: "geojson", data: EMPTY });
     map.addSource("quakes", { type: "geojson", data: EMPTY });
     map.addSource("events", { type: "geojson", data: EMPTY });
     map.addSource("cities", { type: "geojson", data: EMPTY });
+    map.addSource("power", { type: "geojson", data: EMPTY });
     map.addSource("iss", { type: "geojson", data: EMPTY });
   }
 
   function addLayers() {
+    var style = map.getStyle();
+    var firstLabel = (style && style.layers || []).filter(function (layer) { return layer.type === "symbol"; })[0];
+    map.addLayer({
+      id: "earth-raster", type: "raster", source: "earth",
+      paint: { "raster-opacity": 0.92, "raster-fade-duration": 0 }
+    }, firstLabel && firstLabel.id);
     map.addLayer({
       id: "daynight-fill", type: "fill", source: "daynight",
-      paint: { "fill-color": "#020617", "fill-opacity": 0.55 }
+      paint: { "fill-color": "#020617", "fill-opacity": 0.78 }
+    });
+    map.addLayer({
+      id: "city-light-glow", type: "circle", source: "cities",
+      filter: [">", ["get", "night_alpha"], 0],
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 8, 9, 14],
+        "circle-color": "#ffb24a",
+        "circle-opacity": ["*", ["get", "night_alpha"], 0.2],
+        "circle-blur": 1.6
+      }
+    });
+    map.addLayer({
+      id: "city-light", type: "circle", source: "cities",
+      filter: [">", ["get", "night_alpha"], 0],
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.4, 5, 2.6, 9, 4.5],
+        "circle-color": "#ffcf7a",
+        "circle-opacity": ["get", "night_alpha"],
+        "circle-blur": 1.2,
+        "circle-stroke-color": "#ffb24a",
+        "circle-stroke-width": 0.4,
+        "circle-stroke-opacity": ["get", "night_alpha"]
+      }
+    });
+    map.addLayer({
+      id: "power-ring", type: "circle", source: "power",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 7, 5, 12, 9, 22],
+        "circle-color": ["case", ["==", ["get", "type"], "unplanned"], "#ff4d5e", "#ffb24a"],
+        "circle-opacity": 0.12,
+        "circle-blur": 0.5,
+        "circle-stroke-color": ["case", ["==", ["get", "type"], "unplanned"], "#ff4d5e", "#ffb24a"],
+        "circle-stroke-width": 1.8,
+        "circle-stroke-opacity": 0.9
+      }
+    });
+    map.addLayer({
+      id: "power-dot", type: "circle", source: "power",
+      paint: {
+        "circle-radius": 3.2,
+        "circle-color": ["case", ["==", ["get", "type"], "unplanned"], "#ff4d5e", "#ffb24a"],
+        "circle-stroke-color": "#03101f",
+        "circle-stroke-width": 1
+      }
     });
     map.addLayer({
       id: "sun-glow", type: "circle", source: "sun",
@@ -213,23 +276,104 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-point", "flood-fill", "flood-line", "quakes", "events", "city-temp", "iss"].forEach(function (id) {
+    ["flood-point", "flood-fill", "flood-line", "quakes", "events", "city-temp", "iss", "power-ring", "power-dot"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
     });
   }
 
-  function nightGeometry(date) {
+  function solarPosition(date) {
     var rad = Math.PI / 180;
     var start = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
     var day = Math.floor((date - start) / 86400000);
-    var decl = 23.44 * Math.sin(2 * Math.PI * (day - 81) / 365) * rad;
-    if (Math.abs(decl) < 0.02) decl = decl < 0 ? -0.02 : 0.02;
-    var subLon = 180 - (date.getUTCHours() + date.getUTCMinutes() / 60) * 15;
+    var hours = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+    var b = 2 * Math.PI * (day - 81) / 364;
+    var equationOfTime = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+    var decl = 23.44 * Math.sin(2 * Math.PI * (day - 81) / 365);
+    var subLon = 180 - (hours + equationOfTime / 60) * 15;
+    while (subLon > 180) subLon -= 360;
+    while (subLon < -180) subLon += 360;
+    return { decl: decl, subLon: subLon };
+  }
+
+  function solarAltitude(lat, lon, sun) {
+    var rad = Math.PI / 180;
+    var hourAngle = (lon - sun.subLon) * rad;
+    var value = Math.sin(lat * rad) * Math.sin(sun.decl * rad) +
+      Math.cos(lat * rad) * Math.cos(sun.decl * rad) * Math.cos(hourAngle);
+    return Math.asin(Math.max(-1, Math.min(1, value))) / rad;
+  }
+
+  function lightAlpha(lat, lon, sun) {
+    return Math.max(0, Math.min(1, (-solarAltitude(lat, lon, sun) - 1) / 8));
+  }
+
+  function distanceKm(lat1, lon1, lat2, lon2) {
+    var rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad;
+    var dLon = (lon2 - lon1) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function applyPowerOutages() {
+    var features = cityFC.features;
+    if (!features.length) return;
+    for (var i = 0; i < features.length; i++) features[i].properties.power_out = false;
+    for (var j = 0; j < powerOutages.length; j++) {
+      var outage = powerOutages[j];
+      if (outage.lat == null || outage.lon == null) continue;
+      var nearest = null;
+      var nearestKm = 31;
+      for (var k = 0; k < features.length; k++) {
+        var p = features[k].properties;
+        var km = distanceKm(Number(outage.lat), Number(outage.lon), Number(p.lat), Number(p.lon));
+        if (km < nearestKm) { nearestKm = km; nearest = p; }
+      }
+      if (nearest) nearest.power_out = true;
+    }
+    updateCityLights(solarPosition(new Date()));
+  }
+
+  function updateCityLights(sun) {
+    var features = cityFC.features;
+    if (!features.length) return;
+    for (var i = 0; i < features.length; i++) {
+      var p = features[i].properties;
+      p.night_alpha = p.power_out ? 0 : lightAlpha(Number(p.lat), Number(p.lon), sun);
+    }
+    setData("cities", cityFC);
+  }
+
+  function loadPowerOutages() {
+    return getJSON("data/power/outages.json").then(function (data) {
+      powerOutages = (data && data.outages) || [];
+      var features = powerOutages.filter(function (o) { return o.lat != null && o.lon != null; }).map(function (o) {
+        return pointFeature(o.lat, o.lon, {
+          id: o.id, network: o.network, type: o.type, customers: o.customers,
+          location: o.location, source_url: o.source_url,
+          headline: (o.location || "Power outage") + " — " + o.network,
+          description: (o.type === "unplanned" ? "Unplanned" : "Planned") +
+            " outage" + (o.customers ? ", " + o.customers + " customers" : "") +
+            ". Source: " + o.network + ".",
+          url: o.source_url
+        });
+      });
+      setData("power", { type: "FeatureCollection", features: features });
+      applyPowerOutages();
+    }).catch(function () {});
+  }
+
+  function nightGeometry(sun) {
+    var rad = Math.PI / 180;
+    var decl = sun.decl * rad;
+    if (Math.abs(decl) < 0.00035) decl = decl < 0 ? -0.00035 : 0.00035;
     var points = [];
-    for (var lon = -180; lon <= 180; lon += 2) {
-      var hourAngle = (lon - subLon) * rad;
+    for (var lon = -180; lon <= 180; lon += 1) {
+      var hourAngle = (lon - sun.subLon) * rad;
       var lat = Math.atan(-Math.cos(hourAngle) / Math.tan(decl)) / rad;
       points.push([lon, Math.max(-89.5, Math.min(89.5, lat))]);
     }
@@ -240,13 +384,15 @@
 
   function updateNight() {
     var now = new Date();
-    setData("daynight", nightGeometry(now));
-    var rad = Math.PI / 180;
-    var start = new Date(Date.UTC(now.getUTCFullYear(), 0, 0));
-    var day = Math.floor((now - start) / 86400000);
-    var decl = 23.44 * Math.sin(2 * Math.PI * (day - 81) / 365);
-    var subLon = 180 - (now.getUTCHours() + now.getUTCMinutes() / 60) * 15;
-    setData("sun", { type: "FeatureCollection", features: [pointFeature(decl, subLon, { name: "Sun overhead" })] });
+    var sun = solarPosition(now);
+    setData("daynight", nightGeometry(sun));
+    setData("sun", { type: "FeatureCollection", features: [pointFeature(sun.decl, sun.subLon, { name: "Sun overhead" })] });
+    updateCityLights(sun);
+  }
+
+  function updateClock() {
+    var clock = document.getElementById("daynight-clock");
+    if (clock) clock.textContent = "UTC " + new Date().toISOString().slice(11, 19);
   }
 
   function loadFlood() {
@@ -322,12 +468,15 @@
         features.push(pointFeature(city.lat, city.lon, {
           headline: city.name + ", " + city.country,
           name: city.name, country: city.country, temp: city.now.temperature_c,
-          condition: city.now.condition, rain60: rain, when: city.now.time
+          condition: city.now.condition, rain60: rain, when: city.now.time,
+          lat: Number(city.lat), lon: Number(city.lon), night_alpha: 0, power_out: false
         }));
         if (rain > 0) counts.rain += 1;
       });
       counts.cities = features.length;
-      setData("cities", { type: "FeatureCollection", features: features });
+      cityFC = { type: "FeatureCollection", features: features };
+      setData("cities", cityFC);
+      applyPowerOutages();
     }).catch(function () { counts.cities = -1; });
   }
 
@@ -357,7 +506,56 @@
 
   function loadAll() {
     setStatus("Loading public feeds…");
-    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadCities(), loadISS()]).then(refreshStatus);
+    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadCities(), loadISS(), loadPowerOutages()]).then(refreshStatus);
+  }
+
+  function bindGlobeSearch() {
+    var input = document.getElementById("globe-search-input");
+    var list = document.getElementById("globe-search-results");
+    if (!input || !list) return;
+    var places = [];
+    getJSON("data/weather/mini.json").then(function (data) {
+      places = (data && data.places || []).filter(function (row) {
+        return row && row[1] && row[5] != null && row[6] != null;
+      });
+    }).catch(function () {});
+    function close() { list.hidden = true; list.innerHTML = ""; }
+    input.addEventListener("input", function () {
+      var query = input.value.trim().toLowerCase();
+      close();
+      if (query.length < 2) return;
+      var hits = places.filter(function (row) {
+        return String(row[1]).toLowerCase().indexOf(query) !== -1 ||
+          String(row[3] || "").toLowerCase().indexOf(query) !== -1;
+      }).sort(function (a, b) {
+        var an = String(a[1]).toLowerCase(), bn = String(b[1]).toLowerCase();
+        var ae = an === query ? 0 : an.indexOf(query) === 0 ? 1 : 2;
+        var be = bn === query ? 0 : bn.indexOf(query) === 0 ? 1 : 2;
+        return ae - be || Number(b[7] || 0) - Number(a[7] || 0);
+      }).slice(0, 8);
+      if (!hits.length) return;
+      hits.forEach(function (row) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = row[1] + (row[2] ? ", " + row[2] : "") + (row[3] ? ", " + row[3] : "");
+        btn.addEventListener("click", function () {
+          input.value = row[1];
+          close();
+          map.flyTo({ center: [Number(row[6]), Number(row[5])], zoom: 6.2, pitch: 0, bearing: 0, duration: 1800, essential: true });
+          setStatus("Flying to " + row[1] + ". Drag to turn the globe; scroll or pinch to zoom.");
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+      list.hidden = false;
+    });
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") { input.value = ""; close(); }
+    });
+    document.addEventListener("click", function (event) {
+      if (!list.hidden && !list.contains(event.target) && event.target !== input) close();
+    });
   }
 
   function bindControls() {
@@ -440,8 +638,11 @@
     addSources();
     addLayers();
     bindControls();
+    bindGlobeSearch();
     updateNight();
+    updateClock();
     setInterval(updateNight, 60000);
+    setInterval(updateClock, 1000);
     loadAll();
     setInterval(loadAll, 120000);
     ready = true;

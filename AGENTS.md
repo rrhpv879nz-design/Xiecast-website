@@ -103,19 +103,31 @@ The compact brief is regenerated on every build and is committed. The full searc
 
 ## 3D globe (2026-12-15)
 - `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:"globe"})`; the old
-  2D canvas globe is gone. The script is `weather-globe-v3.js` (rename it when shipping a
+  2D canvas globe is gone. The live script is `weather-globe-v7.js` with
+  `weather-globe-extra-v3.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a
   change on hosts that cache by path).
 - Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS
   M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,
   and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.
 - The globe reads public feeds directly in the browser. If a feed fails, the status line
   says so; a blank layer is not a claim that nothing is happening.
-- `scripts/autosave.sh` commits and pushes working-tree changes every fifteen minutes. It is a
-  local safety net, not a replacement for the GitHub Actions data workflows.
+- `scripts/autosave.sh` commits and pushes immediately on start, then every fifteen minutes. It
+  includes untracked files, so a new page is protected before the next timer tick. It is a local
+  safety net, not a replacement for the GitHub Actions data workflows. Never leave work only in
+  `/tmp`: this host has already lost an uncommitted `/tmp` tree once.
 
 ## 3D globe basics (2026-12-15)
-- The globe is `weather-globe-v4.js` plus `weather-globe-extra-v2.js`. `weather-globe-i18n.js` carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.
+- The globe is `weather-globe-v7.js` plus `weather-globe-extra-v3.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.
+- City lights are warm markers on the 129 named cities, lit only on the night side from the same solar terminator. The `lights` toggle controls them. This is not a satellite night-lights image.
+- The globe reads `data/power/outages.json` and draws red rings for unplanned outages and amber rings for planned outages. A confirmed outage within 30 km turns that city's light off. The `power` toggle controls the rings. Never infer a cut from carbon intensity or weather.
+- The globe search box reads `data/weather/mini.json` (10,193 GeoNames places). Choosing a result flies the globe to that place at zoom 6.2. Drag turns the globe; scroll or pinch zooms; the navigation control also tilts and resets.
 - The page may use Google Translate for prose, but the globe controls use the built-in dictionary. Do not let Google translate the globe panel: the section is marked `notranslate`.
 - Ten basics are now in the extra module: official warning polygons (NOAA NWS), flood/river gauges, GDACS cyclone wind areas, air quality, apparent-temperature heat stress, 24-hour rain totals, model wind particles, METAR/buoy stations, population points with warning-area exposure, and tsunami/volcano/aurora. The radar layer and time slider use RainViewer.
 - `scripts/refresh_globe_layers.py` writes compact `data/globe/*.json` feeds. `.github/workflows/globe-layers.yml` refreshes them every 15 minutes. Every feed is optional; a failure leaves an empty layer and an error count, never invented data.
 - Flood focus must use flood alerts only, not the global river points, or the map zooms to the whole world.
+
+## XiePower live outage feed
+- `xiepower.html` + `xiepower.js` read `data/power/outages.json`. It combines UK Power Networks live faults (London, South East and East of England) and ESB Networks PowerCheck (Republic of Ireland).
+- `scripts/refresh_power_outages.py` writes the snapshot. `.github/workflows/power-refresh.yml` runs it every five minutes; the page polls the committed file every 60 seconds.
+- Coverage is honest and limited: two utility feeds, not a global outage map. Planned outages are marked separately. ESB only publishes outages above ten properties.
+- If the page or feed disappears, recover the exact files from the conversation event history and commit them before doing anything else. Do not rebuild from memory when an exact copy exists.

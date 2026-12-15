@@ -34,7 +34,7 @@
  * any origin or path the site is served from.
  */
 
-var CACHE_NAME = "xiecast-shell-v13";
+var CACHE_NAME = "xiecast-shell-v14";
 
 var SHELL_FILES = [
   "./",
@@ -43,6 +43,8 @@ var SHELL_FILES = [
   "sectors.html",
   "pricing.html",
   "xieflight.html",
+  "xiepower.html",
+  "xiepower.js",
   "xiescan.html",
   "style.css",
   "app.js",
@@ -56,7 +58,8 @@ var SHELL_FILES = [
 
 var DATA_FILES = [
   "data/forecast.json",
-  "data/trackers.json"
+  "data/trackers.json",
+  "data/power/outages.json"
 ];
 
 self.addEventListener("install", function (event) {
