@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T08:47:58Z",
+  "generated_utc": "2026-12-15T08:51:50Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
@@ -13,7 +13,12 @@
         "tool use",
         "long context"
       ],
-      "family": "different from the red team"
+      "family": "different from the red team",
+      "provider_env": "XIE_MANAGER_PROVIDER",
+      "api_key_env": "XIE_MANAGER_API_KEY",
+      "model_env": "XIE_MANAGER_MODEL",
+      "api_url_env": "XIE_MANAGER_API_URL",
+      "default_provider": "openai"
     },
     "red_team": {
       "job": "attack the result independently and report a challenge; never vote",
@@ -23,7 +28,12 @@
         "independent context",
         "web or official-source tools"
       ],
-      "family": "different from the workers and manager"
+      "family": "different from the workers and manager",
+      "provider_env": "XIE_RED_TEAM_PROVIDER",
+      "api_key_env": "XIE_RED_TEAM_API_KEY",
+      "model_env": "XIE_RED_TEAM_MODEL",
+      "api_url_env": "XIE_RED_TEAM_API_URL",
+      "default_provider": "openai"
     }
   },
   "schedule_rule": "Run the five worker jobs, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
@@ -51,7 +61,9 @@
     "schedule_passed": 6,
     "schedule_failed": 0,
     "picked_up": 2,
-    "challenges": 1
+    "challenges": 1,
+    "ai_manager": "rules_only",
+    "ai_red_team": "rules_only"
   },
   "concepts": [
     {
@@ -518,5 +530,15 @@
     "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
     "manager_review_required": true,
     "autonomous_send": false
+  },
+  "ai": {
+    "manager": {
+      "status": "rules_only",
+      "message": "No manager model configured; the deterministic manager rules ran."
+    },
+    "red_team": {
+      "status": "rules_only",
+      "message": "No red-team model configured; the deterministic red-team checks ran."
+    }
   }
 }

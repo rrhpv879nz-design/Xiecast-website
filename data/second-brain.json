@@ -35,14 +35,14 @@
   ],
   "counts": {
     "brand": 8,
-    "facts": 23,
-    "journal": 11,
+    "facts": 24,
+    "journal": 12,
     "lessons": 20,
-    "notes": 42,
+    "notes": 43,
     "pages": 27,
     "sources": 12,
     "team": 7,
-    "tools": 22
+    "tools": 23
   },
   "facts": [
     {
@@ -148,6 +148,12 @@
       "topic": "Second brain"
     },
     {
+      "id": "fact:board-count",
+      "source": "data/airport-status.json",
+      "statement": "The official board has 893 departure rows across 12 airports.",
+      "topic": "Data"
+    },
+    {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
       "statement": "The airport view has 811 board rows, 277 airborne contacts and 70 aircraft on the ground.",
@@ -174,17 +180,17 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 6 concepts; 5 of 5 active workloads pass. The schedule has 8 jobs and the team picked up 2 after finishing an earlier job.",
+      "statement": "The workforce has 7 agents across 6 concepts; 5 of 5 active workloads pass. The schedule has 8 jobs and the team picked up 2 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 663 of 663 checks with 0 open issues.",
+      "statement": "The last AI test run passed 665 of 665 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:47:58Z",
+  "generated_utc": "2026-12-15T08:51:51Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -354,6 +360,21 @@
       ],
       "text": "The owner chose five voting workers, one separate manager and one separate red-team challenger. The five workers are Flight Evidence, Official Board, Timeline, Camera Watch and Memory Keeper. The manager is tier 2: it runs the schedule, collects the votes and proposes a decision, but it does not vote and cannot send alone. The red team challenges the result and does not vote. Vote rules: 5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks. For the two separate AIs, the manager should be the strongest deterministic reasoning model with structured output and a different model family from the red team; the red team should be a different vendor/model family, higher temperature, independent context and no access to the manager's conclusion before it forms its own. Do not make the red team a voter.",
       "title": "Five workers, one manager, one red team"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-model-calls",
+      "source": "owner instruction, 2026-12-15",
+      "tags": [
+        "ai-team",
+        "manager",
+        "red-team",
+        "models",
+        "api",
+        "guardrail"
+      ],
+      "text": "The two separate AIs are now wired through scripts/ai_model_client.py. The manager and red team can use an OpenAI-compatible endpoint, Anthropic or Gemini. Configuration is by environment: XIE_MANAGER_PROVIDER, XIE_MANAGER_API_KEY, XIE_MANAGER_MODEL, XIE_MANAGER_API_URL and the matching XIE_RED_TEAM variables. If the key or model is missing the report says rules_only and the deterministic path runs. The manager can only make the decision more cautious, never less cautious. The red team can add a challenge but cannot vote. Neither can send a passenger alert. A local test server verified both calls and the guardrail: a manager recommendation of block changed a review to block.",
+      "title": "Manager and red-team model calls are wired"
     }
   ],
   "lessons": [
@@ -541,7 +562,7 @@
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:3eb3652eca",
+      "id": "note:bcb55729ce",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -550,7 +571,7 @@
       "title": "Agents"
     },
     {
-      "id": "note:e5810125ec",
+      "id": "note:ff67cb5ed5",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -559,7 +580,7 @@
       "title": "START HERE \u2014 XIE memory and plan (read before any change)"
     },
     {
-      "id": "note:0fed7c5914",
+      "id": "note:8a30ba4453",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -568,7 +589,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:b3a455bfb2",
+      "id": "note:eae7e10cd7",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -577,7 +598,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:33bf1a242e",
+      "id": "note:edf8a577ac",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -586,7 +607,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:b32007bfe7",
+      "id": "note:9ff2db03ab",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -595,7 +616,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:50abb64927",
+      "id": "note:6c70d3cdbe",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -604,7 +625,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:ea881912f2",
+      "id": "note:3f4655fcd0",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -613,7 +634,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3a9bcca9fb",
+      "id": "note:3fdcb7257c",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -622,7 +643,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:597459e797",
+      "id": "note:714b608037",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -631,7 +652,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:38cedfaf22",
+      "id": "note:b749b8a39f",
       "source": "README.md",
       "tags": [
         "README"
@@ -640,7 +661,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:ec0c8e074b",
+      "id": "note:aab3f7f774",
       "source": "README.md",
       "tags": [
         "README"
@@ -649,7 +670,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:2cddc628bb",
+      "id": "note:f9ca16fe5e",
       "source": "README.md",
       "tags": [
         "README"
@@ -658,7 +679,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:29dbce09da",
+      "id": "note:a44bd96a9d",
       "source": "README.md",
       "tags": [
         "README"
@@ -667,7 +688,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:65547da6ae",
+      "id": "note:c4f866d009",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -677,7 +698,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:a6e3841d06",
+      "id": "note:30595c855c",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -687,7 +708,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:66de1b88f0",
+      "id": "note:0d5affef0e",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -697,7 +718,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:ca866e6b18",
+      "id": "note:3a1aa7108d",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -707,7 +728,7 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:c5476d0823",
+      "id": "note:937db923c9",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -718,7 +739,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:b3af1879ae",
+      "id": "note:d5adcdfd98",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -729,7 +750,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:e32252f29e",
+      "id": "note:1f4be25f17",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -740,7 +761,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:333ed07759",
+      "id": "note:bd02058667",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -751,7 +772,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:9d62d226f3",
+      "id": "note:2d310cd229",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -762,7 +783,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:9830f4b5e6",
+      "id": "note:2afbee22b2",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -773,7 +794,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:a0dbcc2665",
+      "id": "note:82e0d6ebbe",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -784,7 +805,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1a32d14751",
+      "id": "note:1e490dc8db",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -795,7 +816,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:116001c089",
+      "id": "note:e95cfce989",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -806,7 +827,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:8725d5dd1a",
+      "id": "note:1b1c1a02b0",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -817,7 +838,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:a876e2e452",
+      "id": "note:69f2167f79",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -828,7 +849,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:573e27a865",
+      "id": "note:f032e61824",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -839,7 +860,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:5db6a92e7a",
+      "id": "note:de7b7dc985",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -850,7 +871,7 @@
       "title": "Output"
     },
     {
-      "id": "note:34550d306b",
+      "id": "note:10177e9b35",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -861,7 +882,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:c8c7e5c1f3",
+      "id": "note:85395e019e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -872,7 +893,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:6f0363f85c",
+      "id": "note:daf86b35c8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -883,7 +904,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:3c4e2d796f",
+      "id": "note:e4028d2edf",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -894,7 +915,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:719bec557b",
+      "id": "note:10a314253b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -905,7 +926,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:b66578b18c",
+      "id": "note:59d4cb029d",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -916,7 +937,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:de3fb0ad4f",
+      "id": "note:f453fe6e1f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -927,18 +948,29 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:3459dadef8",
+      "id": "note:2b5b127dd8",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
         "DISRUPTION",
         "ALERTS"
       ],
-      "text": "Each concept has its own workload list in `data/ai-concepts.json`. Five workers vote:\n\n- Flight Evidence owns the flight reader workload.\n- Official Board owns the official-check workload.\n- Timeline owns the first-seen comparison.\n- Camera Watch owns the camera registry.\n- Memory Keeper owns the second-brain brief and journal.\n\nThe Manager is separate at tier 2. It collects the five votes, runs the rule and proposes a decision. It does not vote and cannot send alone. The Red Team is separate. It challenges the result but does not vote.\n\nVoting rules: 5-0 is strong, 4-1 is review, 3-2 or split is escalate, and an official contradiction blocks. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job a",
+      "text": "Each concept has its own workload list in `data/ai-concepts.json`. Five workers vote:\n\n- Flight Evidence owns the flight reader workload.\n- Official Board owns the official-check workload.\n- Timeline owns the first-seen comparison.\n- Camera Watch owns the camera registry.\n- Memory Keeper owns the second-brain brief and journal.\n\nThe Manager is separate at tier 2. It collects the five votes, runs the rule and proposes a decision. It does not vote and cannot send alone. The Red Team is separate. It challenges the result but does not vote.\n\nVoting rules: 5-0 is strong, 4-1 is review, 3-2 or split is escalate, and an official contradiction blocks.",
       "title": "AI workload design"
     },
     {
-      "id": "note:f15507bb60",
+      "id": "note:87a66d0d25",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "The deterministic rules always run. The two model calls are optional and separate.\n\n| Role | Provider | Key | Model | URL |\n|---|---|---|---|---|\n| Manager | `XIE_MANAGER_PROVIDER` | `XIE_MANAGER_API_KEY` | `XIE_MANAGER_MODEL` | `XIE_MANAGER_API_URL` |\n| Red team | `XIE_RED_TEAM_PROVIDER` | `XIE_RED_TEAM_API_KEY` | `XIE_RED_TEAM_MODEL` | `XIE_RED_TEAM_API_URL` |\n\nProvider values: `openai` (any OpenAI-compatible endpoint), `anthropic` or `gemini`. If the key or model is missing, the report says `rules_only` and the deterministic path is used.\n\nThe manager may make a decision more cautious, never less cautious. The red team may add a challenge, never a vote. Neither can send a passenger alert. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job fin",
+      "title": "Manager and red-team models"
+    },
+    {
+      "id": "note:e36b90f9f4",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -949,7 +981,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:68aecc4f7b",
+      "id": "note:fea617754f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -960,7 +992,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:63c191d41a",
+      "id": "note:06b6a0fe5e",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1329,6 +1361,12 @@
     }
   ],
   "tools": [
+    {
+      "id": "tool:4eae041edc",
+      "name": "ai_model_client.py",
+      "path": "scripts/ai_model_client.py",
+      "purpose": "Provider-neutral model calls for the manager and red team."
+    },
     {
       "id": "tool:e51602cf37",
       "name": "ai_test_team.py",

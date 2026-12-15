@@ -22,6 +22,7 @@ Rules that must not drift:
 - The manager runs at tier 2: it can coordinate and propose, but a human approves a deploy or a passenger alert. Tier 3 at 99.9% reliability is the target, not a claim.
 - Manager model: strongest deterministic reasoning model, temperature 0, structured JSON and tool use.
 - Red-team model: a different model family from the workers and manager, independent context, higher temperature, no access to the manager's conclusion before it forms its own.
+- Model calls use `scripts/ai_model_client.py`. Configure `XIE_MANAGER_*` and `XIE_RED_TEAM_*` (provider, key, model, URL). Missing key/model means `rules_only`, not an error.
 - The second brain is not optional. Read `data/second-brain-brief.md` or run `python3 scripts/build_second_brain.py --brief` before changing the site.
 - Before finishing, add any new decision or correction to `data/second-brain-journal.json`, then rebuild the brain.
 - Do not say something is built unless it is in the repository or the second brain.

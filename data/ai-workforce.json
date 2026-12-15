@@ -126,7 +126,12 @@
         "tool use",
         "long context"
       ],
-      "family": "different from the red team"
+      "family": "different from the red team",
+      "provider_env": "XIE_MANAGER_PROVIDER",
+      "api_key_env": "XIE_MANAGER_API_KEY",
+      "model_env": "XIE_MANAGER_MODEL",
+      "api_url_env": "XIE_MANAGER_API_URL",
+      "default_provider": "openai"
     },
     "red_team": {
       "job": "attack the result independently and report a challenge; never vote",
@@ -136,7 +141,12 @@
         "independent context",
         "web or official-source tools"
       ],
-      "family": "different from the workers and manager"
+      "family": "different from the workers and manager",
+      "provider_env": "XIE_RED_TEAM_PROVIDER",
+      "api_key_env": "XIE_RED_TEAM_API_KEY",
+      "model_env": "XIE_RED_TEAM_MODEL",
+      "api_url_env": "XIE_RED_TEAM_API_URL",
+      "default_provider": "openai"
     }
   }
 }

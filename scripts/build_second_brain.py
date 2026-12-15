@@ -234,7 +234,7 @@ def facts():
         out.append({
             "id": "fact:workforce-count",
             "topic": "AI team",
-            "statement": f"The workforce has {wc.get('agents', 0)} agents across {wc.get('concepts', 0)} concepts; {wc.get('passing', 0)} of {wc.get('active_workloads', 0)} active workloads pass. The schedule has {wc.get('schedule_jobs', 0)} jobs and the team picked up {wc.get('picked_up', 0)} after finishing an earlier job.",
+            "statement": f"The workforce has {wc.get('agents', 0)} agents across {wc.get('concepts', 0)} concepts; {wc.get('passing', 0)} of {wc.get('active_workloads', 0)} active workloads pass. The schedule has {wc.get('schedule_jobs', 0)} jobs and the team picked up {wc.get('picked_up', 0)} after finishing an earlier job. Manager model: {wc.get('ai_manager', 'unknown')}; red-team model: {wc.get('ai_red_team', 'unknown')}.",
             "source": "data/ai-workforce-report.json",
         })
     if report.get("summary"):

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T08:46:00Z",
+  "updated_utc": "2026-12-15T08:55:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -168,6 +168,21 @@
         "red-team",
         "tier-2",
         "owner-instruction"
+      ],
+      "source": "owner instruction, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-model-calls",
+      "date": "2026-12-15",
+      "title": "Manager and red-team model calls are wired",
+      "text": "The two separate AIs are now wired through scripts/ai_model_client.py. The manager and red team can use an OpenAI-compatible endpoint, Anthropic or Gemini. Configuration is by environment: XIE_MANAGER_PROVIDER, XIE_MANAGER_API_KEY, XIE_MANAGER_MODEL, XIE_MANAGER_API_URL and the matching XIE_RED_TEAM variables. If the key or model is missing the report says rules_only and the deterministic path runs. The manager can only make the decision more cautious, never less cautious. The red team can add a challenge but cannot vote. Neither can send a passenger alert. A local test server verified both calls and the guardrail: a manager recommendation of block changed a review to block.",
+      "tags": [
+        "ai-team",
+        "manager",
+        "red-team",
+        "models",
+        "api",
+        "guardrail"
       ],
       "source": "owner instruction, 2026-12-15"
     }

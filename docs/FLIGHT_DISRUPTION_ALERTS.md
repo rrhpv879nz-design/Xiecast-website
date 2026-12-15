@@ -71,7 +71,20 @@ Each concept has its own workload list in `data/ai-concepts.json`. Five workers 
 
 The Manager is separate at tier 2. It collects the five votes, runs the rule and proposes a decision. It does not vote and cannot send alone. The Red Team is separate. It challenges the result but does not vote.
 
-Voting rules: 5-0 is strong, 4-1 is review, 3-2 or split is escalate, and an official contradiction blocks. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 3 at 99.9% reliability is the target, not a current claim.
+Voting rules: 5-0 is strong, 4-1 is review, 3-2 or split is escalate, and an official contradiction blocks.
+
+## Manager and red-team models
+
+The deterministic rules always run. The two model calls are optional and separate.
+
+| Role | Provider | Key | Model | URL |
+|---|---|---|---|---|
+| Manager | `XIE_MANAGER_PROVIDER` | `XIE_MANAGER_API_KEY` | `XIE_MANAGER_MODEL` | `XIE_MANAGER_API_URL` |
+| Red team | `XIE_RED_TEAM_PROVIDER` | `XIE_RED_TEAM_API_KEY` | `XIE_RED_TEAM_MODEL` | `XIE_RED_TEAM_API_URL` |
+
+Provider values: `openai` (any OpenAI-compatible endpoint), `anthropic` or `gemini`. If the key or model is missing, the report says `rules_only` and the deterministic path is used.
+
+The manager may make a decision more cautious, never less cautious. The red team may add a challenge, never a vote. Neither can send a passenger alert. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 3 at 99.9% reliability is the target, not a current claim.
 
 ## AI agent design
 

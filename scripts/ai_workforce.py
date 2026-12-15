@@ -3,8 +3,8 @@
 
 The agents are a shared pool. Each concept has its own workloads and each
 workload has an owner. Use --assign to switch an agent to another workload.
-This is tier 1: read and report. The supervisor approves a deploy or a
-passenger alert until tier 3 is proven.
+The manager runs at tier 2: it coordinates and proposes. The supervisor
+approves a deploy or a passenger alert until tier 3 is proven.
 """
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ import argparse
 import datetime as dt
 import json
 from pathlib import Path
+
+from ai_model_client import call_model, is_configured
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -239,6 +241,88 @@ def pick_agent(workforce, skill, load_by_agent):
     return min(candidates, key=lambda a: (load_by_agent.get(a["id"], 0), a["id"]))
 
 
+DECISION_RANK = {"propose_publish": 0, "review": 1, "escalate": 2, "block": 3}
+
+
+def _model_brief(jobs, vote):
+    return {
+        "vote": vote,
+        "worker_results": [
+            {"id": j.get("id"), "workload": j.get("workload"), "status": j.get("status"), "checks": j.get("checks"), "failed": j.get("failed")}
+            for j in jobs if j.get("check") not in ("red_team", "none")
+        ],
+        "red_team_result": next(({"id": j.get("id"), "status": j.get("status"), "issues": j.get("issues")} for j in jobs if j.get("check") == "red_team"), None),
+        "rule": "5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks.",
+    }
+
+
+def red_team_ai_review(vote, jobs, workforce):
+    policy = workforce.get("model_policy", {}).get("red_team", {})
+    if not is_configured(policy):
+        return {"status": "rules_only", "message": "No red-team model configured; the deterministic red-team checks ran."}
+    system = (
+        "You are the independent red team for XieFlight. You do not vote. "
+        "Your job is to attack the result, not to agree with it. "
+        "Return only JSON with keys: challenge (true or false), summary (short string), questions (array of short strings). "
+        "Challenge when an alert lacks an official match, a cancellation lacks a source, an official board contradicts the alert, or the evidence is stale."
+    )
+    user = json.dumps(_model_brief(jobs, vote), indent=2)
+    result = call_model(policy, system, user, temperature=policy.get("temperature", 0.7))
+    if result.get("status") != "ok":
+        return {"status": result.get("status"), "provider": result.get("provider"), "model": result.get("model"), "message": result.get("message", "")}
+    data = result.get("json") or {}
+    challenge = bool(data.get("challenge"))
+    guardrail = ""
+    if challenge and vote.get("decision") == "propose_publish":
+        vote["decision"] = "review"
+        vote["reason"] = "The red-team model raised a challenge. The manager must resolve it before a human approves."
+        guardrail = "upgraded to review"
+    return {
+        "status": "ok",
+        "provider": result.get("provider"),
+        "model": result.get("model"),
+        "challenge": challenge,
+        "summary": data.get("summary", ""),
+        "questions": data.get("questions", [])[:5],
+        "guardrail": guardrail,
+    }
+
+
+def manager_ai_review(vote, jobs, workforce):
+    policy = workforce.get("model_policy", {}).get("manager", {})
+    if not is_configured(policy):
+        return {"status": "rules_only", "message": "No manager model configured; the deterministic manager rules ran."}
+    system = (
+        "You are the tier-2 manager for XieFlight. You do not vote and you cannot send or publish. "
+        "Return only JSON with keys: decision (propose_publish, review, escalate or block), note (short string), risks (array of short strings), questions (array of short strings). "
+        "Never choose less caution than the rule result. An official-board failure means block. A red-team challenge means review or block."
+    )
+    user = json.dumps(_model_brief(jobs, vote), indent=2)
+    result = call_model(policy, system, user, temperature=policy.get("temperature", 0))
+    if result.get("status") != "ok":
+        return {"status": result.get("status"), "provider": result.get("provider"), "model": result.get("model"), "message": result.get("message", "")}
+    data = result.get("json") or {}
+    recommended = data.get("decision")
+    guardrail = ""
+    if recommended in DECISION_RANK:
+        if DECISION_RANK[recommended] > DECISION_RANK.get(vote.get("decision"), 0):
+            vote["decision"] = recommended
+            vote["reason"] = data.get("note") or "The manager model escalated the decision."
+            guardrail = "manager made the decision more cautious"
+        elif DECISION_RANK[recommended] < DECISION_RANK.get(vote.get("decision"), 0):
+            guardrail = "ignored a less cautious manager recommendation"
+    return {
+        "status": "ok",
+        "provider": result.get("provider"),
+        "model": result.get("model"),
+        "recommended_decision": recommended,
+        "note": data.get("note", ""),
+        "risks": data.get("risks", [])[:5],
+        "questions": data.get("questions", [])[:5],
+        "guardrail": guardrail,
+    }
+
+
 def build_vote(jobs, workforce):
     voters = [a for a in workforce.get("agents", []) if a.get("role") == "worker" and a.get("votes")]
     votes = []
@@ -427,6 +511,8 @@ def run(concepts, workforce, schedule, only_concept=None):
         })
 
     vote = build_vote(jobs, workforce)
+    red_ai = red_team_ai_review(vote, jobs, workforce)
+    manager_ai = manager_ai_review(vote, jobs, workforce)
     for agent in report_agents:
         if agent.get("role") == "manager":
             agent["status"] = vote["decision"]
@@ -465,14 +551,17 @@ def run(concepts, workforce, schedule, only_concept=None):
             "schedule_failed": schedule_failed,
             "picked_up": picked_up,
             "challenges": challenges,
+            "ai_manager": manager_ai.get("status"),
+            "ai_red_team": red_ai.get("status"),
         },
         "concepts": report_concepts,
         "agents": report_agents,
         "schedule": jobs,
         "vote": vote,
+        "ai": {"manager": manager_ai, "red_team": red_ai},
     }
     OUT.write_text(json.dumps(payload, indent=2) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {active_passed}/{active_total} worker jobs passing, {picked_up} next jobs picked up, {challenges} challenges, vote {vote['result']} -> {vote['decision']}")
+    print(f"wrote {OUT.relative_to(ROOT)}: {active_passed}/{active_total} worker jobs passing, {picked_up} next jobs picked up, {challenges} challenges, vote {vote['result']} -> {vote['decision']} (manager {manager_ai.get('status')}, red team {red_ai.get('status')})")
     return 0
 
 

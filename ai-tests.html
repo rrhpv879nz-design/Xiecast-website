@@ -61,7 +61,7 @@
   </div>
 
   <h2>Who owns what</h2>
-  <div id="workforce" class="empty">Loading the three agents…</div>
+  <div id="workforce" class="empty">Loading the seven roles…</div>
 
   <h2>Workloads by concept</h2>
   <div id="workloads" class="empty">Loading the workload board…</div>
@@ -153,7 +153,8 @@
         "<p class=\"note\"><strong>Result " + esc(vote.result || "—") + "</strong> · rule " + esc(vote.rule || "—") +
         " · red team " + esc(vote.red_team || "—") + " · manager tier " + esc(vote.manager_tier || "—") +
         " · decision " + esc(vote.decision || "—") + ". " + esc(vote.reason || "") +
-        " Human approval required: " + (vote.manager_review_required ? "yes" : "no") + ". Autonomous send: " + (vote.autonomous_send ? "yes" : "no") + ".</p>";
+        " Human approval required: " + (vote.manager_review_required ? "yes" : "no") + ". Autonomous send: " + (vote.autonomous_send ? "yes" : "no") +
+        " · manager AI " + esc((data.ai || {}).manager ? data.ai.manager.status : "—") + " · red-team AI " + esc((data.ai || {}).red_team ? data.ai.red_team.status : "—") + ".</p>";
 
       var scheduleRows = (data.schedule || []).map(function (job) {
         return [esc(job.order), esc(job.id), esc(job.concept) + "/" + esc(job.workload), esc(names[job.assigned_to] || "unassigned"), "<span class=\"" + tone(job.status) + "\">" + esc(job.status) + "</span>", "<span class=\"num\">" + esc(job.checks) + "</span>", esc(job.next_job || "end")];
