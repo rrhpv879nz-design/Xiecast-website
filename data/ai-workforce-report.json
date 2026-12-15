@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-15T10:51:09Z",
+  "generated_utc": "2026-12-15T10:54:51Z",
   "mode": "supervised",
-  "local_team": true,
+  "local_team": false,
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
   "model_policy": {
@@ -77,8 +77,8 @@
     "schedule_failed": 0,
     "picked_up": 2,
     "challenges": 0,
-    "ai_manager": "ok",
-    "ai_red_team": "ok"
+    "ai_manager": "rules_only",
+    "ai_red_team": "rules_only"
   },
   "concepts": [
     {
@@ -538,23 +538,12 @@
   },
   "ai": {
     "manager": {
-      "status": "ok",
-      "provider": "openai",
-      "model": "qwen3-8b-manager",
-      "recommended_decision": "propose_publish",
-      "note": "All votes are yes, no red-team challenge, and all worker results are pass.",
-      "risks": [],
-      "questions": [],
-      "guardrail": ""
+      "status": "rules_only",
+      "message": "No manager model configured; the deterministic manager rules ran."
     },
     "red_team": {
-      "status": "ok",
-      "provider": "openai",
-      "model": "llama-3.1-8b-red-team",
-      "challenge": false,
-      "summary": "The red team passed without finding any issues.",
-      "questions": [],
-      "guardrail": ""
+      "status": "rules_only",
+      "message": "No red-team model configured; the deterministic red-team checks ran."
     }
   }
 }
