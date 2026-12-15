@@ -17,14 +17,16 @@
     quakes: ["quakes"],
     events: ["events", "event-labels"],
     cities: ["city-temp", "city-labels"],
+    towns: ["town-temp", "town-labels"],
     rain: ["city-rain"],
     snow: ["city-snow"],
     iss: ["iss", "iss-label"]
   };
-  var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, rain: 0 };
+  var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, towns: 0, rain: 0 };
   var floodFeatures = [];
   var powerOutages = [];
   var cityFC = { type: "FeatureCollection", features: [] };
+  var townSearchPlaces = [];
   var popup = null;
   var ready = false;
   var readyQueue = [];
@@ -213,7 +215,7 @@
     var hasForecast = (live.hourlyRows && live.hourlyRows.length) || (live.dailyRows && live.dailyRows.length);
     var hasTabs = hasForecast || (cameras && cameras.length);
     var html = "<div class='xie-popup'>";
-    html += "<div class='xie-popup-kicker'>City weather</div>";
+    html += "<div class='xie-popup-kicker'>" + (props.kind === "town" ? "Town weather" : "City weather") + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
     html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + esc(condition || "Conditions unavailable") + "</span></div>";
     if (hasTabs) {
@@ -228,6 +230,7 @@
       html += "<div data-popup-panel='now'>";
     }
     html += "<div class='xie-popup-grid'>";
+    if (props.forecast_short) html += popupRow("Forecast", props.forecast_short);
     html += popupRow("Feels like", numberText(feels, 0, "°C"));
     html += popupRow("Wind", windText);
     html += popupRow("Rain now", rainText);
@@ -554,7 +557,7 @@
     var feature = event.features[0];
     var props = feature.properties || {};
     var layerId = feature.layer && feature.layer.id;
-    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain") {
+    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain" || layerId === "town-temp" || layerId === "town-labels") {
       cityPopup(props, event.lngLat);
       return;
     }
@@ -603,6 +606,7 @@
     map.addSource("quakes", { type: "geojson", data: EMPTY });
     map.addSource("events", { type: "geojson", data: EMPTY });
     map.addSource("cities", { type: "geojson", data: EMPTY });
+    map.addSource("towns", { type: "geojson", data: EMPTY });
     map.addSource("power", { type: "geojson", data: EMPTY });
     map.addSource("iss", { type: "geojson", data: EMPTY });
   }
@@ -882,6 +886,23 @@
     });
 
     map.addLayer({
+      id: "town-temp", type: "circle", source: "towns",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 4, 3.2, 8, 4.8],
+        "circle-color": ["interpolate", ["linear"], ["get", "temp"], -20, "#7dd3fc", 0, "#67e8f9", 10, "#facc15", 20, "#fb923c", 30, "#ef4444", 40, "#b91c1c"],
+        "circle-stroke-color": "rgba(255,255,255,.55)", "circle-stroke-width": 0.5, "circle-opacity": 0.82
+      }
+    });
+    map.addLayer({
+      id: "town-labels", type: "symbol", source: "towns", minzoom: 4.2,
+      layout: {
+        "text-field": ["get", "name"], "text-size": 9, "text-offset": [0, 1.1],
+        "text-anchor": "top", "text-allow-overlap": false, "text-optional": true
+      },
+      paint: { "text-color": "#cfe7f5", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1 }
+    });
+
+    map.addLayer({
       id: "iss", type: "circle", source: "iss",
       paint: { "circle-radius": 4, "circle-color": "#f5d0fe", "circle-stroke-color": "#ffffff", "circle-stroke-width": 1 }
     });
@@ -891,7 +912,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "iss", "power-ring", "power-symbol"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "town-temp", "town-labels", "iss", "power-ring", "power-symbol"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
@@ -1082,10 +1103,13 @@
       (data.cities || []).forEach(function (city) {
         if (!city.now || city.lat == null || city.lon == null) return;
         var rain = Number(city.now.next_60m_mm || 0);
+        var cityDay = (city.days || [])[0];
+        var cityShort = cityDay ? [cityDay.condition, numberText(cityDay.tmax_c, 1, "°") + " / " + numberText(cityDay.tmin_c, 1, "°"), "rain " + numberText(cityDay.rain_mm, 1, " mm") + " (" + numberText(cityDay.rain_probability_pct, 0, "%") + ")"].join(" · ") : "";
         features.push(pointFeature(city.lat, city.lon, {
-          headline: city.name + ", " + city.country,
-          name: city.name, country: city.country, temp: city.now.temperature_c,
+          kind: "city", headline: city.name + ", " + city.country,
+          name: city.name, country: city.country, region: city.region || "", temp: city.now.temperature_c,
           condition: city.now.condition, rain60: rain, weather_code: city.now.weather_code, gust_kmh: city.now.gust_kmh, when: city.now.time,
+          forecast_short: cityShort,
           camera_network: city.camera && city.camera.network, camera_label: city.camera && city.camera.label,
           camera_checked: city.camera && city.camera.checked_utc,
           lat: Number(city.lat), lon: Number(city.lon), night_alpha: 0, power_out: false
@@ -1097,6 +1121,38 @@
       setData("cities", cityFC);
       applyPowerOutages();
     }).catch(function () { counts.cities = -1; });
+  }
+
+  var TOWN_FILES = ["data/weather/towns-europe.json", "data/weather/towns-americas.json", "data/weather/towns-asia-pacific.json", "data/weather/towns-africa-mideast.json"];
+
+  function loadTowns() {
+    return Promise.all(TOWN_FILES.map(function (url) {
+      return getJSON(url).catch(function () { return null; });
+    })).then(function (packs) {
+      var features = [];
+      var searchRows = [];
+      counts.towns = 0;
+      packs.forEach(function (data) {
+        if (!data) return;
+        (data.towns || []).forEach(function (town) {
+          if (!town.now || town.lat == null || town.lon == null) return;
+          features.push(pointFeature(town.lat, town.lon, {
+            kind: "town", id: town.id,
+            headline: town.name + ", " + town.country,
+            name: town.name, country: town.country, country_code: town.country_code, region: town.region || "",
+            population: town.population, temp: town.now.temperature_c,
+            condition: town.now.condition, rain60: Number(town.now.precipitation_mm || 0),
+            weather_code: town.now.weather_code, gust_kmh: town.now.gust_kmh, wind_kmh: town.now.wind_kmh, when: town.now.time,
+            forecast_short: town.short || "",
+            lat: Number(town.lat), lon: Number(town.lon), night_alpha: 0, power_out: false
+          }));
+          searchRows.push(["town:" + town.id, town.name, town.region || "", town.country, town.country_code, Number(town.lat), Number(town.lon), town.population || 0, town.country_code]);
+        });
+      });
+      counts.towns = features.length;
+      townSearchPlaces = searchRows;
+      setData("towns", { type: "FeatureCollection", features: features });
+    }).catch(function () { counts.towns = -1; });
   }
 
   function loadISS() {
@@ -1120,12 +1176,13 @@
     parts.push(counts.quakes < 0 ? tr("quakes") + " " + tr("failed") : counts.quakes + " " + tr("quakes"));
     parts.push(counts.events < 0 ? tr("events") + " " + tr("failed") : counts.events + " " + tr("events"));
     parts.push(counts.cities < 0 ? tr("cities") + " " + tr("failed") : counts.cities + " " + tr("cities"));
+    parts.push(counts.towns < 0 ? tr("towns") + " " + tr("failed") : counts.towns + " " + tr("towns"));
     setStatus(parts.join(" · ") + " · " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC");
   }
 
   function loadAll() {
     setStatus("Loading public feeds…");
-    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadCities(), loadISS(), loadPowerOutages()]).then(refreshStatus);
+    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadCities(), loadTowns(), loadISS(), loadPowerOutages()]).then(refreshStatus);
   }
 
   function bindGlobeSearch() {
@@ -1147,7 +1204,8 @@
     }
     function close() { list.hidden = true; list.innerHTML = ""; }
     function showHits(query) {
-      var hits = places.filter(function (row) {
+      var pool = places.concat(townSearchPlaces);
+      var hits = pool.filter(function (row) {
         return String(row[1]).toLowerCase().indexOf(query) !== -1 ||
           String(row[3] || "").toLowerCase().indexOf(query) !== -1;
       }).sort(function (a, b) {
