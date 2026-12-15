@@ -115,6 +115,10 @@
   }
 
   function popupFor(props, geometry, lngLat) {
+    if ((props.temp_c != null || props.temp != null) && API && API.cityPopup) {
+      API.cityPopup(props, lngLat);
+      return;
+    }
     var title = props.headline || props.name || props.event || props.title || "Map feature";
     var detail = [];
     if (props.source) detail.push(props.source);
@@ -128,16 +132,17 @@
     if (props.wind_kmh != null) detail.push(Math.round(Number(props.wind_kmh)) + " km/h wind");
     if (props.pop != null) detail.push(Number(props.pop).toLocaleString() + " people");
     if (props.when) detail.push(when(props.when));
-    var html = "<strong>" + esc(title) + "</strong>";
-    if (detail.length) html += "<br><span style='color:#9db4c4'>" + esc(detail.join(" · ")) + "</span>";
+    var html = "<div class='xie-popup'><strong class='xie-popup-title'>" + esc(title) + "</strong>";
+    if (detail.length) html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
     if (geometry) {
       var exposure = populationInside(geometry);
-      if (exposure > 0) html += "<br><span style='color:#fde68a'>About " + exposure.toLocaleString() + " people in named city points inside this area (not a census).</span>";
+      if (exposure > 0) html += "<div class='xie-popup-note'>About " + exposure.toLocaleString() + " people in named city points inside this area (not a census).</div>";
     }
-    if (props.description) html += "<br><span style='color:#c7d6e2'>" + esc(String(props.description).slice(0, 260)) + "</span>";
-    if (props.url) html += "<br><a href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 700)) + "</div>";
+    if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
+    html += "</div>";
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: 9, maxWidth: "310px" }).setLngLat(lngLat || popupPosition(geometry)).setHTML(html).addTo(map);
+    popup = new maplibregl.Popup({ closeButton: true, offset: 9, maxWidth: "340px" }).setLngLat(lngLat || popupPosition(geometry)).setHTML(html).addTo(map);
   }
 
   function popupPosition(geometry) {
@@ -425,6 +430,7 @@
           temp_c: city.temp_c, apparent_c: city.apparent_c, humidity_pct: city.humidity_pct,
           us_aqi: city.us_aqi, pm2_5: city.pm2_5, rain_1h: city.rain_1h, rain_24h: city.rain_24h,
           wind_kmh: city.wind_kmh, wind_dir: city.wind_dir, gust_kmh: city.gust_kmh,
+          lat: city.lat, lon: city.lon, weather_code: city.weather_code,
           source: "Open-Meteo", description: city.condition || ""
         }));
         if (city.wind_kmh != null && city.wind_dir != null) windCities.push(city);
