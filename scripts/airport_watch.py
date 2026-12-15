@@ -552,7 +552,8 @@ def parse_html_departures(url, code, name, header="To", tz=LONDON):
         if header.lower() not in strip_tags(table.split("</tr>", 1)[0]).lower():
             continue
         for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S | re.I):
-            cells = [strip_tags(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+            cells = [strip_tags(re.sub(r'<span class="details-for-small">.*?</span>', '', c, flags=re.S | re.I))
+                     for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
             if len(cells) < 6:
                 continue
             destination, airline, flight, date_text, scheduled_text, status = cells[:6]
@@ -651,10 +652,12 @@ def parse_belfast_city():
         if "departing to" not in strip_tags(table.split("</tr>", 1)[0]).lower():
             continue
         for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S | re.I):
-            cells = [strip_tags(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+            cells = [strip_tags(re.sub(r'<span class="mobile-th">.*?</span>', '', c, flags=re.S | re.I))
+                     for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
             if len(cells) < 4:
                 continue
             scheduled_text, flight, destination, airline, status = (cells + [""] * 5)[:5]
+            airline = re.sub(r"\s*logo\s*$", "", airline).strip()
             flight = re.sub(r"\s+", "", flight)
             if not re.match(r"^[A-Z0-9]{2,4}\d+[A-Z]?$", flight) or not re.match(r"^\d{2}:\d{2}$", scheduled_text):
                 continue
