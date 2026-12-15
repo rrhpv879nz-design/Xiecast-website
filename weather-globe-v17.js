@@ -1237,16 +1237,26 @@
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.FullscreenControl(), "top-right");
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+  var attributionTouched = false;
   function closeAttribution() {
+    if (attributionTouched) return;
     var boxes = document.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact");
-    Array.prototype.forEach.call(boxes, function (box) { box.classList.remove("maplibregl-compact-show"); });
+    Array.prototype.forEach.call(boxes, function (box) {
+      box.classList.remove("maplibregl-compact-show");
+      box.removeAttribute("open");
+    });
   }
+  function markAttributionTouched(event) {
+    if (event.target && event.target.closest && event.target.closest(".maplibregl-ctrl-attrib-button")) attributionTouched = true;
+  }
+  document.addEventListener("pointerdown", markAttributionTouched, true);
+  document.addEventListener("click", markAttributionTouched, true);
   closeAttribution();
   setTimeout(closeAttribution, 0);
   setTimeout(closeAttribution, 500);
   setTimeout(closeAttribution, 1500);
+  setTimeout(closeAttribution, 3000);
   map.on("load", closeAttribution);
-  map.on("idle", closeAttribution);
   window.addEventListener("resize", closeAttribution);
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
 
