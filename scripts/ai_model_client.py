@@ -45,12 +45,13 @@ def _openai(policy, key, model, system, user, temperature):
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "temperature": temperature,
+        "max_tokens": policy.get("max_tokens", 700),
     }
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
         "Authorization": "Bearer " + key,
         "Content-Type": "application/json",
     })
-    with urllib.request.urlopen(req, timeout=25) as resp:
+    with urllib.request.urlopen(req, timeout=policy.get("timeout_seconds", 25)) as resp:
         payload = json.loads(resp.read().decode())
     text = payload["choices"][0]["message"]["content"]
     return text, "openai"
