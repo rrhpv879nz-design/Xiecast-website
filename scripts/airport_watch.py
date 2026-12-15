@@ -545,6 +545,148 @@ def enrich_live(records):
         record["aircraft_type"] = (contact.get("type") or contact.get("description")) if contact else None
 
 
+def parse_html_departures(url, code, name, header="To", tz=LONDON):
+    page = fetch_text(url)
+    records = []
+    for table in re.findall(r"<table[^>]*>.*?</table>", page, re.S | re.I):
+        if header.lower() not in strip_tags(table.split("</tr>", 1)[0]).lower():
+            continue
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S | re.I):
+            cells = [strip_tags(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+            if len(cells) < 6:
+                continue
+            destination, airline, flight, date_text, scheduled_text, status = cells[:6]
+            flight = re.sub(r"\s+", "", flight)
+            if not re.match(r"^[A-Z0-9]{2,4}\d+[A-Z]?$", flight) or not re.match(r"^\d{2}:\d{2}$", scheduled_text):
+                continue
+            date_match = re.match(r"^(\d{2})/(\d{2})$", date_text)
+            if not date_match:
+                continue
+            day, month = (int(x) for x in date_match.groups())
+            try:
+                scheduled = datetime(now_utc().year, month, day, int(scheduled_text[:2]), int(scheduled_text[3:]), tzinfo=tz)
+            except ValueError:
+                continue
+            status = status.strip() or "Scheduled"
+            status_class = classify(status)
+            status_time = re.search(r"(\d{2}:\d{2})", status)
+            records.append({
+                "airport": code,
+                "airport_name": name,
+                "direction": "D",
+                "flight_id": flight,
+                "icao": guess_callsign(flight),
+                "airline": airline,
+                "destination": destination,
+                "destination_name": destination,
+                "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+                "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "destination_scheduled_local": None,
+                "status": status,
+                "status_class": status_class,
+                "status_code": status,
+                "status_time_local": status_time.group(1) if status_time and status_class in ("delayed", "departed") else None,
+                "delay_minutes": minutes_late(scheduled_text, status_time.group(1)) if status_class == "delayed" and status_time else None,
+                "terminal": None,
+                "gate": None,
+                "source_url": url,
+            })
+    return records
+
+
+def parse_belfast_international():
+    url = "https://www.belfastairport.com/act/flight-tracker/flights/departures?hours=12&limit=200"
+    request = urllib.request.Request(url, headers={
+        **HEADERS,
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://www.belfastairport.com/flights/departures",
+        "X-Requested-With": "XMLHttpRequest",
+    })
+    with urllib.request.urlopen(request, timeout=35) as response:
+        payload = json.load(response)
+    records = []
+    for item in (payload.get("data") or {}).get("flights", []):
+        scheduled = parse_local((item.get("scheduledTime") or "").replace("Z", "+00:00"))
+        estimated = parse_local((item.get("estimatedTime") or "").replace("Z", "+00:00"))
+        actual = parse_local((item.get("actualTime") or "").replace("Z", "+00:00"))
+        if not scheduled:
+            continue
+        scheduled, estimated, actual = (d.astimezone(LONDON) if d else None for d in (scheduled, estimated, actual))
+        status = ((item.get("status") or {}).get("text") or "").strip() or "Scheduled"
+        status_class = classify(status)
+        if actual:
+            status_class = "departed"
+        elif status_class not in ("cancelled", "delayed") and estimated and (estimated - scheduled).total_seconds() >= 600:
+            status_class = "delayed"
+        flight = re.sub(r"\s+", "", item.get("flightNumber") or "")
+        records.append({
+            "airport": "BFS",
+            "airport_name": "Belfast International",
+            "direction": "D",
+            "flight_id": flight,
+            "icao": guess_callsign(flight),
+            "airline": (item.get("airline") or {}).get("name"),
+            "destination": item.get("destination"),
+            "destination_name": item.get("destinationName") or item.get("destinationDisplayName"),
+            "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+            "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": (item.get("status") or {}).get("code"),
+            "status_time_local": (actual or estimated).strftime("%H:%M") if (actual or estimated) and status_class in ("delayed", "departed") else None,
+            "delay_minutes": int(round((estimated - scheduled).total_seconds() / 60)) if status_class == "delayed" and estimated else None,
+            "terminal": item.get("terminal"),
+            "gate": item.get("gate"),
+            "source_url": url,
+        })
+    return records
+
+
+def parse_belfast_city():
+    url = "https://www.belfastcityairport.com/flight-info/departures"
+    page = fetch_text(url)
+    records = []
+    for table in re.findall(r"<table[^>]*>.*?</table>", page, re.S | re.I):
+        if "departing to" not in strip_tags(table.split("</tr>", 1)[0]).lower():
+            continue
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S | re.I):
+            cells = [strip_tags(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+            if len(cells) < 4:
+                continue
+            scheduled_text, flight, destination, airline, status = (cells + [""] * 5)[:5]
+            flight = re.sub(r"\s+", "", flight)
+            if not re.match(r"^[A-Z0-9]{2,4}\d+[A-Z]?$", flight) or not re.match(r"^\d{2}:\d{2}$", scheduled_text):
+                continue
+            now_local = datetime.now(LONDON)
+            scheduled = now_local.replace(hour=int(scheduled_text[:2]), minute=int(scheduled_text[3:]), second=0, microsecond=0)
+            status = status.strip() or "Scheduled"
+            status_class = classify(status)
+            status_time = re.search(r"(\d{2}:\d{2})", status)
+            records.append({
+                "airport": "BHD",
+                "airport_name": "Belfast City",
+                "direction": "D",
+                "flight_id": flight,
+                "icao": guess_callsign(flight),
+                "airline": airline,
+                "destination": destination,
+                "destination_name": destination,
+                "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+                "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "destination_scheduled_local": None,
+                "status": status,
+                "status_class": status_class,
+                "status_code": status,
+                "status_time_local": status_time.group(1) if status_time and status_class in ("delayed", "departed") else None,
+                "delay_minutes": minutes_late(scheduled_text, status_time.group(1)) if status_class == "delayed" and status_time else None,
+                "terminal": None,
+                "gate": None,
+                "source_url": url,
+            })
+    return records
+
+
 def main():
     now = now_utc()
     records = []
@@ -559,6 +701,11 @@ def main():
         ("BRS", parse_bristol),
         ("LPL", lambda: parse_kmp("https://lpl.content.kmp.co.uk", "LPL", "Liverpool", LONDON)),
         ("SNN", lambda: parse_kmp("https://snn.content.kmp.co.uk", "SNN", "Shannon", DUBLIN)),
+        ("EXT", lambda: parse_html_departures("https://exeter-airport.co.uk/arrivals-departures/", "EXT", "Exeter")),
+        ("NWI", lambda: parse_html_departures("https://www.norwichairport.co.uk/arrivals-departures/", "NWI", "Norwich")),
+        ("BOH", lambda: parse_html_departures("https://www.bournemouthairport.com/arrivals-departures/", "BOH", "Bournemouth")),
+        ("BFS", parse_belfast_international),
+        ("BHD", parse_belfast_city),
     ):
         try:
             records.extend(reader())
