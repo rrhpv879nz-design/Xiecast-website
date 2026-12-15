@@ -280,33 +280,33 @@
       id: "air-circle", type: "circle", source: "city-basics",
       layout: { visibility: "none" },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.5, 5, 5],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 7],
         "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "us_aqi"], -1], 0, "#22c55e", 50, "#facc15", 100, "#fb923c", 150, "#ef4444", 200, "#a855f7", 300, "#7f1d1d"],
-        "circle-opacity": 0.8, "circle-stroke-color": "#fff", "circle-stroke-width": 0.4
+        "circle-opacity": 0.9, "circle-stroke-color": "#fff", "circle-stroke-width": 0.6
       }
     });
     addLayer({
       id: "heat-circle", type: "circle", source: "city-basics",
       layout: { visibility: "none" },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.5, 5, 5],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 7],
         "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "apparent_c"], 0], -20, "#38bdf8", 0, "#67e8f9", 15, "#facc15", 25, "#fb923c", 35, "#ef4444", 45, "#7f1d1d"],
-        "circle-opacity": 0.72, "circle-stroke-color": "#fff", "circle-stroke-width": 0.35
+        "circle-opacity": 0.88, "circle-stroke-color": "#fff", "circle-stroke-width": 0.55
       }
     });
     addLayer({
       id: "rainacc-circle", type: "circle", source: "city-basics",
       layout: { visibility: "none" },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "rain_24h"], 0], 0, 2, 5, 6, 20, 12, 50, 18],
-        "circle-color": "#38bdf8", "circle-opacity": 0.35, "circle-blur": 0.7
+        "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "rain_24h"], 0], 0, 4, 5, 9, 20, 15, 50, 22],
+        "circle-color": "#38bdf8", "circle-opacity": 0.58, "circle-blur": 0.2, "circle-stroke-color": "#bae6fd", "circle-stroke-width": 0.8
       }
     });
 
     addLayer({
       id: "wind-particles", type: "circle", source: "wind",
       layout: { visibility: "none" },
-      paint: { "circle-radius": 1.7, "circle-color": "#dff8ff", "circle-opacity": 0.8 }
+      paint: { "circle-radius": 2.3, "circle-color": "#dff8ff", "circle-opacity": 0.95 }
     });
 
     addLayer({

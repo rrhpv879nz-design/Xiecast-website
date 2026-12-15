@@ -18,6 +18,7 @@
     events: ["events", "event-labels"],
     cities: ["city-temp", "city-labels"],
     rain: ["city-rain"],
+    snow: ["city-snow"],
     iss: ["iss", "iss-label"]
   };
   var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, rain: 0 };
@@ -194,13 +195,13 @@
     map.addLayer({
       id: "flood-line", type: "line", source: "flood",
       filter: ["==", "$type", "Polygon"],
-      paint: { "line-color": "#ff5a6a", "line-width": 1.2, "line-opacity": 0.8 }
+      paint: { "line-color": "#ff5a6a", "line-width": 1.8, "line-opacity": 0.9 }
     });
     map.addLayer({
       id: "flood-point", type: "circle", source: "flood",
       filter: ["==", "kind", "flood"],
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.5, 6, 6],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 6, 8],
         "circle-color": "#ff3b4d", "circle-stroke-color": "#ffd1d6", "circle-stroke-width": 0.8,
         "circle-opacity": 0.9
       }
@@ -209,7 +210,7 @@
       id: "river-point", type: "circle", source: "flood",
       filter: ["==", "kind", "river"],
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.8, 6, 4],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.5, 6, 5],
         "circle-color": "#5eead4", "circle-stroke-color": "#ccfbf1", "circle-stroke-width": 0.6,
         "circle-opacity": 0.8
       }
@@ -259,10 +260,22 @@
     });
     map.addLayer({
       id: "city-rain", type: "circle", source: "cities",
+      filter: [">", ["get", "rain60"], 0],
       layout: { visibility: "none" },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["get", "rain60"], 0, 2, 1, 5, 5, 10, 20, 15],
-        "circle-color": "#38bdf8", "circle-opacity": 0.35, "circle-blur": 0.8
+        "circle-radius": ["interpolate", ["linear"], ["get", "rain60"], 0, 4, 1, 8, 5, 14, 20, 20],
+        "circle-color": "#38bdf8", "circle-opacity": 0.62, "circle-blur": 0.25,
+        "circle-stroke-color": "#bae6fd", "circle-stroke-width": 0.9
+      }
+    });
+    map.addLayer({
+      id: "city-snow", type: "circle", source: "cities",
+      filter: ["in", ["get", "weather_code"], ["literal", [71, 73, 75, 77, 85, 86]]],
+      layout: { visibility: "none" },
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 8],
+        "circle-color": "#e0f2fe", "circle-opacity": 0.85,
+        "circle-stroke-color": "#7dd3fc", "circle-stroke-width": 1
       }
     });
 
@@ -468,7 +481,7 @@
         features.push(pointFeature(city.lat, city.lon, {
           headline: city.name + ", " + city.country,
           name: city.name, country: city.country, temp: city.now.temperature_c,
-          condition: city.now.condition, rain60: rain, when: city.now.time,
+          condition: city.now.condition, rain60: rain, weather_code: city.now.weather_code, when: city.now.time,
           lat: Number(city.lat), lon: Number(city.lon), night_alpha: 0, power_out: false
         }));
         if (rain > 0) counts.rain += 1;
