@@ -724,7 +724,11 @@ def main():
             return True
         return now_local - timedelta(minutes=90) <= scheduled <= now_local + timedelta(hours=6)
 
-    records = [r for r in records if relevant(r)]
+    deduped = {}
+    for record in records:
+        key = (record.get("airport"), record.get("flight_id"), record.get("scheduled_local"), record.get("destination"))
+        deduped.setdefault(key, record)
+    records = [r for r in deduped.values() if relevant(r)]
     enrich_live(records)
     state = json.loads(STATE.read_text()) if STATE.exists() else {"flights": {}}
     previous = state.get("flights", {})
