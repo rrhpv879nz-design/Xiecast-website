@@ -1,0 +1,40 @@
+name: Globe layer refresh
+# Builds compact local feeds for the 3D globe basics every 15 minutes.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: globe-layer-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build globe feeds
+        run: python3 scripts/refresh_globe_layers.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast globe bot"
+          git config user.email "hello@xiecast.com"
+          git add data/globe
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh globe layer feeds"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

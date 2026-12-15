@@ -112,3 +112,10 @@ The compact brief is regenerated on every build and is committed. The full searc
   says so; a blank layer is not a claim that nothing is happening.
 - `scripts/autosave.sh` commits and pushes working-tree changes every fifteen minutes. It is a
   local safety net, not a replacement for the GitHub Actions data workflows.
+
+## 3D globe basics (2026-12-15)
+- The globe is `weather-globe-v3.js` plus `weather-globe-extra.js`. `weather-globe-i18n.js` carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.
+- The page may use Google Translate for prose, but the globe controls use the built-in dictionary. Do not let Google translate the globe panel: the section is marked `notranslate`.
+- Ten basics are now in the extra module: official warning polygons (NOAA NWS), flood/river gauges, GDACS cyclone wind areas, air quality, apparent-temperature heat stress, 24-hour rain totals, model wind particles, METAR/buoy stations, population points with warning-area exposure, and tsunami/volcano/aurora. The radar layer and time slider use RainViewer.
+- `scripts/refresh_globe_layers.py` writes compact `data/globe/*.json` feeds. `.github/workflows/globe-layers.yml` refreshes them every 15 minutes. Every feed is optional; a failure leaves an empty layer and an error count, never invented data.
+- Flood focus must use flood alerts only, not the global river points, or the map zooms to the whole world.

@@ -1,236 +1,255 @@
 {
-  "updated_utc": "2026-12-15T09:55:00Z",
-  "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
-  "entries": [
-    {
-      "id": "journal:2026-12-15-worldwide",
-      "date": "2026-12-15",
-      "title": "Worldwide hazards, real cameras and real thresholds",
-      "text": "The owner corrected a Thailand-only framing. The hazard work is worldwide: China, South America, the UK in winter, Ireland and other regions all matter. El Ni\u00f1o is part of the picture. Pattaya is a concrete example: when it rains hard the drains cannot cope and the streets flood. The owner wants real cameras and real thresholds, not placeholder cameras or made-up numbers. A camera must be tied to a real source, a real view and a stated threshold. Do not call the work Thailand-only.",
-      "tags": [
-        "hazards",
-        "cameras",
-        "thresholds",
-        "worldwide",
-        "china",
-        "el-nino",
-        "pattaya",
-        "uk-winter",
-        "ireland",
-        "south-america"
-      ],
-      "source": "owner conversation, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-airports-sky",
-      "date": "2026-12-15",
-      "title": "Missing airports and the airport/sky view",
-      "text": "The owner asked for the missing airports and for a view of what is in the sky grouped with what is at the airports. Bristol, Liverpool and Shannon were added, taking the connected boards to twelve. The new airport view combines official board counts, inbound and outbound visible aircraft, and aircraft transmitting on the ground within ten nautical miles. Still missing: Edinburgh, Glasgow, Newcastle, Belfast International, Cardiff, Exeter, Bournemouth, Norwich and Belfast City. Edinburgh, Glasgow and Newcastle sit behind Cloudflare from this host. Belfast and Cardiff use JavaScript widgets. Do not pretend these are connected.",
-      "tags": [
-        "airports",
-        "bristol",
-        "liverpool",
-        "shannon",
-        "sky",
-        "ground",
-        "ads-b",
-        "missing-airports"
-      ],
-      "source": "owner conversation, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-ai-team",
-      "date": "2026-12-15",
-      "title": "Three test lanes now, six AI later",
-      "text": "The owner wants three AI test lanes while the site is being tested and built, then six AI agents later. The three active lanes are Reader, Consistency and Learner. They read the pages and data, check that the numbers agree, and remember new, known and fixed issues. The planned six-agent team is Reader, Consistency, Learner, Verifier, Writer and Auditor. The second brain is the shared memory for all of them. The three lanes are deterministic today; do not claim they are six independent LLM agents.",
-      "tags": [
-        "ai-team",
-        "test-team",
-        "reader",
-        "consistency",
-        "learner",
-        "verifier",
-        "writer",
-        "auditor",
-        "second-brain"
-      ],
-      "source": "owner conversation, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-second-brain",
-      "date": "2026-12-15",
-      "title": "Second brain decision",
-      "text": "The second brain is built as a generated, searchable index of facts, pages, data sources, tools, notes and lessons. It is not a replacement for the source file. Every entry names its source. The AI test workflow rebuilds it after every test run. The owner wants the second brain to remember today's conversation so the next session does not repeat the same work or the same mistakes.",
-      "tags": [
-        "second-brain",
-        "memory",
-        "ai-team",
-        "source-of-truth"
-      ],
-      "source": "owner conversation, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-open-items",
-      "date": "2026-12-15",
-      "title": "Open items to carry forward",
-      "text": "Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Ni\u00f1o; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.",
-      "tags": [
-        "open-items",
-        "airports",
-        "cameras",
-        "thresholds",
-        "hazards",
-        "ai-team"
-      ],
-      "source": "owner conversation, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-memory-failure",
-      "date": "2026-12-15",
-      "title": "Memory failure and the fix",
-      "text": "The assistant built the second brain and then worked as if it did not exist. That is the failure this entry fixes. From now on the session starts with AGENTS.md and data/second-brain-brief.md, or with python3 scripts/build_second_brain.py --brief. The brief carries the XIE brand plan, the active three-lane test team, the six-agent plan, today's journal and the open items. The AI test workflow builds the brain before the test and rebuilds it after, so new lessons are not lost. Do not say a thing is built unless it is in the second brain or in the repository.",
-      "tags": [
-        "memory",
-        "second-brain",
-        "process",
-        "xie-plan",
-        "ai-team"
-      ],
-      "source": "owner correction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-xieflight-official-check",
-      "date": "2026-12-15",
-      "title": "Back to XieFlight: official check first",
-      "text": "The owner corrected another drift: the active product is XieFlight, not the camera page. The next step is the official check for every possible ADS-B disruption. scripts/verify_flight_alerts.py now matches each alert to the connected official airport board, writes data/flight-verifications.json, and flight-alerts.html shows the aircraft evidence beside the official status. An alert with no board match stays unverified. A cancellation claim needs the official cancelled status and the source URL. The three test lanes now cover this file, and the flight refresh workflow runs the check every five minutes.",
-      "tags": [
-        "xieflight",
-        "official-check",
-        "verifier",
-        "ai-team",
-        "owner-correction"
-      ],
-      "source": "owner correction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-workforce-split",
-      "date": "2026-12-15",
-      "title": "One camera agent, two XieFlight agents",
-      "text": "The owner set the split: one AI owns the camera section, two AIs own XieFlight. The assistant is the supervisor for now. data/ai-workforce.json records the three owners and their scopes. scripts/ai_workforce.py checks each owner and writes data/ai-workforce-report.json. Autonomy is tier 1 (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 until it is earned.",
-      "tags": [
-        "ai-team",
-        "workforce",
-        "xieflight",
-        "cameras",
-        "autonomy",
-        "owner-instruction"
-      ],
-      "source": "owner instruction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-workloads-per-concept",
-      "date": "2026-12-15",
-      "title": "Separate workloads for each concept",
-      "text": "The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.",
-      "tags": [
-        "ai-team",
-        "workforce",
-        "workloads",
-        "concepts",
-        "switching",
-        "owner-instruction"
-      ],
-      "source": "owner instruction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-auto-schedule",
-      "date": "2026-12-15",
-      "title": "After one job, check the schedule and do the next",
-      "text": "The owner added a scheduler rule: when an agent finishes a job in a workload, it must check the schedule automatically and do the next job in the list. data/ai-schedule.json is the ordered list. scripts/ai_workforce.py runs the list, assigns the next job to a free agent with the right skill, records the result and keeps going. In the latest run the team finished the flight reader, official check and camera registry jobs, then picked up the memory-keeper and camera-sample jobs without a new instruction. The alert-writer job stays manual until a human approves a passenger message.",
-      "tags": [
-        "ai-team",
-        "schedule",
-        "automation",
-        "workforce",
-        "owner-instruction"
-      ],
-      "source": "owner instruction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-five-workers-manager-red-team",
-      "date": "2026-12-15",
-      "title": "Five workers, one manager, one red team",
-      "text": "The owner chose five voting workers, one separate manager and one separate red-team challenger. The five workers are Flight Evidence, Official Board, Timeline, Camera Watch and Memory Keeper. The manager is tier 2: it runs the schedule, collects the votes and proposes a decision, but it does not vote and cannot send alone. The red team challenges the result and does not vote. Vote rules: 5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks. For the two separate AIs, the manager should be the strongest deterministic reasoning model with structured output and a different model family from the red team; the red team should be a different vendor/model family, higher temperature, independent context and no access to the manager's conclusion before it forms its own. Do not make the red team a voter.",
-      "tags": [
-        "ai-team",
-        "voting",
-        "manager",
-        "red-team",
-        "tier-2",
-        "owner-instruction"
-      ],
-      "source": "owner instruction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-model-calls",
-      "date": "2026-12-15",
-      "title": "Manager and red-team model calls are wired",
-      "text": "The two separate AIs are now wired through scripts/ai_model_client.py. The manager and red team can use an OpenAI-compatible endpoint, Anthropic or Gemini. Configuration is by environment: XIE_MANAGER_PROVIDER, XIE_MANAGER_API_KEY, XIE_MANAGER_MODEL, XIE_MANAGER_API_URL and the matching XIE_RED_TEAM variables. If the key or model is missing the report says rules_only and the deterministic path runs. The manager can only make the decision more cautious, never less cautious. The red team can add a challenge but cannot vote. Neither can send a passenger alert. A local test server verified both calls and the guardrail: a manager recommendation of block changed a review to block.",
-      "tags": [
-        "ai-team",
-        "manager",
-        "red-team",
-        "models",
-        "api",
-        "guardrail"
-      ],
-      "source": "owner instruction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-local-weights",
-      "date": "2026-12-15",
-      "title": "Two local models downloaded and hash-checked",
-      "text": "Downloaded two GGUF weights to /workspace/models: Qwen3-8B Q4_K_M (5,027,784,224 bytes, 4.68 GiB) for the manager and Llama 3.1 8B Instruct Q4_K_M (4,920,739,232 bytes, 4.58 GiB) for the red team. Total 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata and both files start with the GGUF magic bytes. The host has 4 CPU cores, 15 GB RAM and no GPU, so the models are downloaded but not loaded. The 14B manager was deliberately not downloaded: 9.0 GB and too slow without a GPU. Run one model at a time; scripts/serve_local_model.sh starts either endpoint.",
-      "tags": [
-        "local-models",
-        "download",
-        "qwen",
-        "llama",
-        "size",
-        "hash",
-        "no-gpu"
-      ],
-      "source": "owner instruction, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-local-live-test",
-      "date": "2026-12-15",
-      "title": "Both local models ran on the free CPU",
-      "text": "Built llama.cpp on this host and ran the two verified 8B models through the workforce. The Qwen3-8B manager answered in 55.1 seconds and chose review. The Llama 3.1 8B red team answered in 49.7 seconds and raised a challenge. Workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. The models run one at a time because 15 GiB RAM cannot hold both. The wrapper is scripts/run_local_check.sh.",
-      "tags": [
-        "local-models",
-        "cpu",
-        "llama.cpp",
-        "live-test",
-        "manager",
-        "red-team"
-      ],
-      "source": "local test, 2026-12-15"
-    },
-    {
-      "id": "journal:2026-12-15-full-local-team",
-      "date": "2026-12-15",
-      "title": "Full local team runs in one report",
-      "text": "Added --local-team to ai_workforce.py and a scripts/run_local_team.sh wrapper. The runner starts the red-team model, stops it, starts the manager, stops it, and writes one report. Test result: 5/5 workers passing, manager ok, red team ok, vote 5-0 review, 2 minutes 24 seconds on the 4 vCPU host. Each model still runs alone because 15 GiB RAM cannot hold both.",
-      "tags": [
-        "local-models",
-        "team",
-        "llama.cpp",
-        "manager",
-        "red-team",
-        "cpu"
-      ],
-      "source": "local test, 2026-12-15"
-    }
-  ]
+ "updated_utc": "2026-12-15T15:50:00Z",
+ "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
+ "entries": [
+  {
+   "id": "journal:2026-12-15-worldwide",
+   "date": "2026-12-15",
+   "title": "Worldwide hazards, real cameras and real thresholds",
+   "text": "The owner corrected a Thailand-only framing. The hazard work is worldwide: China, South America, the UK in winter, Ireland and other regions all matter. El Niño is part of the picture. Pattaya is a concrete example: when it rains hard the drains cannot cope and the streets flood. The owner wants real cameras and real thresholds, not placeholder cameras or made-up numbers. A camera must be tied to a real source, a real view and a stated threshold. Do not call the work Thailand-only.",
+   "tags": [
+    "hazards",
+    "cameras",
+    "thresholds",
+    "worldwide",
+    "china",
+    "el-nino",
+    "pattaya",
+    "uk-winter",
+    "ireland",
+    "south-america"
+   ],
+   "source": "owner conversation, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-airports-sky",
+   "date": "2026-12-15",
+   "title": "Missing airports and the airport/sky view",
+   "text": "The owner asked for the missing airports and for a view of what is in the sky grouped with what is at the airports. Bristol, Liverpool and Shannon were added, taking the connected boards to twelve. The new airport view combines official board counts, inbound and outbound visible aircraft, and aircraft transmitting on the ground within ten nautical miles. Still missing: Edinburgh, Glasgow, Newcastle, Belfast International, Cardiff, Exeter, Bournemouth, Norwich and Belfast City. Edinburgh, Glasgow and Newcastle sit behind Cloudflare from this host. Belfast and Cardiff use JavaScript widgets. Do not pretend these are connected.",
+   "tags": [
+    "airports",
+    "bristol",
+    "liverpool",
+    "shannon",
+    "sky",
+    "ground",
+    "ads-b",
+    "missing-airports"
+   ],
+   "source": "owner conversation, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-ai-team",
+   "date": "2026-12-15",
+   "title": "Three test lanes now, six AI later",
+   "text": "The owner wants three AI test lanes while the site is being tested and built, then six AI agents later. The three active lanes are Reader, Consistency and Learner. They read the pages and data, check that the numbers agree, and remember new, known and fixed issues. The planned six-agent team is Reader, Consistency, Learner, Verifier, Writer and Auditor. The second brain is the shared memory for all of them. The three lanes are deterministic today; do not claim they are six independent LLM agents.",
+   "tags": [
+    "ai-team",
+    "test-team",
+    "reader",
+    "consistency",
+    "learner",
+    "verifier",
+    "writer",
+    "auditor",
+    "second-brain"
+   ],
+   "source": "owner conversation, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-second-brain",
+   "date": "2026-12-15",
+   "title": "Second brain decision",
+   "text": "The second brain is built as a generated, searchable index of facts, pages, data sources, tools, notes and lessons. It is not a replacement for the source file. Every entry names its source. The AI test workflow rebuilds it after every test run. The owner wants the second brain to remember today's conversation so the next session does not repeat the same work or the same mistakes.",
+   "tags": [
+    "second-brain",
+    "memory",
+    "ai-team",
+    "source-of-truth"
+   ],
+   "source": "owner conversation, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-open-items",
+   "date": "2026-12-15",
+   "title": "Open items to carry forward",
+   "text": "Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.",
+   "tags": [
+    "open-items",
+    "airports",
+    "cameras",
+    "thresholds",
+    "hazards",
+    "ai-team"
+   ],
+   "source": "owner conversation, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-memory-failure",
+   "date": "2026-12-15",
+   "title": "Memory failure and the fix",
+   "text": "The assistant built the second brain and then worked as if it did not exist. That is the failure this entry fixes. From now on the session starts with AGENTS.md and data/second-brain-brief.md, or with python3 scripts/build_second_brain.py --brief. The brief carries the XIE brand plan, the active three-lane test team, the six-agent plan, today's journal and the open items. The AI test workflow builds the brain before the test and rebuilds it after, so new lessons are not lost. Do not say a thing is built unless it is in the second brain or in the repository.",
+   "tags": [
+    "memory",
+    "second-brain",
+    "process",
+    "xie-plan",
+    "ai-team"
+   ],
+   "source": "owner correction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-xieflight-official-check",
+   "date": "2026-12-15",
+   "title": "Back to XieFlight: official check first",
+   "text": "The owner corrected another drift: the active product is XieFlight, not the camera page. The next step is the official check for every possible ADS-B disruption. scripts/verify_flight_alerts.py now matches each alert to the connected official airport board, writes data/flight-verifications.json, and flight-alerts.html shows the aircraft evidence beside the official status. An alert with no board match stays unverified. A cancellation claim needs the official cancelled status and the source URL. The three test lanes now cover this file, and the flight refresh workflow runs the check every five minutes.",
+   "tags": [
+    "xieflight",
+    "official-check",
+    "verifier",
+    "ai-team",
+    "owner-correction"
+   ],
+   "source": "owner correction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-workforce-split",
+   "date": "2026-12-15",
+   "title": "One camera agent, two XieFlight agents",
+   "text": "The owner set the split: one AI owns the camera section, two AIs own XieFlight. The assistant is the supervisor for now. data/ai-workforce.json records the three owners and their scopes. scripts/ai_workforce.py checks each owner and writes data/ai-workforce-report.json. Autonomy is tier 1 (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 until it is earned.",
+   "tags": [
+    "ai-team",
+    "workforce",
+    "xieflight",
+    "cameras",
+    "autonomy",
+    "owner-instruction"
+   ],
+   "source": "owner instruction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-workloads-per-concept",
+   "date": "2026-12-15",
+   "title": "Separate workloads for each concept",
+   "text": "The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.",
+   "tags": [
+    "ai-team",
+    "workforce",
+    "workloads",
+    "concepts",
+    "switching",
+    "owner-instruction"
+   ],
+   "source": "owner instruction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-auto-schedule",
+   "date": "2026-12-15",
+   "title": "After one job, check the schedule and do the next",
+   "text": "The owner added a scheduler rule: when an agent finishes a job in a workload, it must check the schedule automatically and do the next job in the list. data/ai-schedule.json is the ordered list. scripts/ai_workforce.py runs the list, assigns the next job to a free agent with the right skill, records the result and keeps going. In the latest run the team finished the flight reader, official check and camera registry jobs, then picked up the memory-keeper and camera-sample jobs without a new instruction. The alert-writer job stays manual until a human approves a passenger message.",
+   "tags": [
+    "ai-team",
+    "schedule",
+    "automation",
+    "workforce",
+    "owner-instruction"
+   ],
+   "source": "owner instruction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-five-workers-manager-red-team",
+   "date": "2026-12-15",
+   "title": "Five workers, one manager, one red team",
+   "text": "The owner chose five voting workers, one separate manager and one separate red-team challenger. The five workers are Flight Evidence, Official Board, Timeline, Camera Watch and Memory Keeper. The manager is tier 2: it runs the schedule, collects the votes and proposes a decision, but it does not vote and cannot send alone. The red team challenges the result and does not vote. Vote rules: 5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks. For the two separate AIs, the manager should be the strongest deterministic reasoning model with structured output and a different model family from the red team; the red team should be a different vendor/model family, higher temperature, independent context and no access to the manager's conclusion before it forms its own. Do not make the red team a voter.",
+   "tags": [
+    "ai-team",
+    "voting",
+    "manager",
+    "red-team",
+    "tier-2",
+    "owner-instruction"
+   ],
+   "source": "owner instruction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-model-calls",
+   "date": "2026-12-15",
+   "title": "Manager and red-team model calls are wired",
+   "text": "The two separate AIs are now wired through scripts/ai_model_client.py. The manager and red team can use an OpenAI-compatible endpoint, Anthropic or Gemini. Configuration is by environment: XIE_MANAGER_PROVIDER, XIE_MANAGER_API_KEY, XIE_MANAGER_MODEL, XIE_MANAGER_API_URL and the matching XIE_RED_TEAM variables. If the key or model is missing the report says rules_only and the deterministic path runs. The manager can only make the decision more cautious, never less cautious. The red team can add a challenge but cannot vote. Neither can send a passenger alert. A local test server verified both calls and the guardrail: a manager recommendation of block changed a review to block.",
+   "tags": [
+    "ai-team",
+    "manager",
+    "red-team",
+    "models",
+    "api",
+    "guardrail"
+   ],
+   "source": "owner instruction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-local-weights",
+   "date": "2026-12-15",
+   "title": "Two local models downloaded and hash-checked",
+   "text": "Downloaded two GGUF weights to /workspace/models: Qwen3-8B Q4_K_M (5,027,784,224 bytes, 4.68 GiB) for the manager and Llama 3.1 8B Instruct Q4_K_M (4,920,739,232 bytes, 4.58 GiB) for the red team. Total 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata and both files start with the GGUF magic bytes. The host has 4 CPU cores, 15 GB RAM and no GPU, so the models are downloaded but not loaded. The 14B manager was deliberately not downloaded: 9.0 GB and too slow without a GPU. Run one model at a time; scripts/serve_local_model.sh starts either endpoint.",
+   "tags": [
+    "local-models",
+    "download",
+    "qwen",
+    "llama",
+    "size",
+    "hash",
+    "no-gpu"
+   ],
+   "source": "owner instruction, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-local-live-test",
+   "date": "2026-12-15",
+   "title": "Both local models ran on the free CPU",
+   "text": "Built llama.cpp on this host and ran the two verified 8B models through the workforce. The Qwen3-8B manager answered in 55.1 seconds and chose review. The Llama 3.1 8B red team answered in 49.7 seconds and raised a challenge. Workers stayed at 5/5 passing. Generation speed is about 6 tokens per second. The models run one at a time because 15 GiB RAM cannot hold both. The wrapper is scripts/run_local_check.sh.",
+   "tags": [
+    "local-models",
+    "cpu",
+    "llama.cpp",
+    "live-test",
+    "manager",
+    "red-team"
+   ],
+   "source": "local test, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-full-local-team",
+   "date": "2026-12-15",
+   "title": "Full local team runs in one report",
+   "text": "Added --local-team to ai_workforce.py and a scripts/run_local_team.sh wrapper. The runner starts the red-team model, stops it, starts the manager, stops it, and writes one report. Test result: 5/5 workers passing, manager ok, red team ok, vote 5-0 review, 2 minutes 24 seconds on the 4 vCPU host. Each model still runs alone because 15 GiB RAM cannot hold both.",
+   "tags": [
+    "local-models",
+    "team",
+    "llama.cpp",
+    "manager",
+    "red-team",
+    "cpu"
+   ],
+   "source": "local test, 2026-12-15"
+  },
+  {
+   "id": "journal:2026-12-15-globe-basics",
+   "date": "2026-12-15",
+   "title": "Globe basics and the 13 languages",
+   "text": "The owner asked for the ten agreed globe basics: official warning polygons, flood and river gauges, cyclone areas, air quality, heat stress, rain accumulation, wind, official stations, population exposure, and tsunami/volcano/aurora, plus the radar time slider. They are built in weather-globe-extra.js with data/globe feeds refreshed every 15 minutes. The owner corrected the language point: the 13 languages were a built-in globe dictionary in the original weather page, not Google Translate. weather-globe-i18n.js now holds all 13 and the globe panel is marked notranslate; Google remains for page prose only.",
+   "tags": [
+    "globe",
+    "weather",
+    "layers",
+    "languages",
+    "13-languages",
+    "radar",
+    "warnings",
+    "flood",
+    "population",
+    "autosave"
+   ],
+   "source": "owner conversation, 2026-12-15"
+  }
+ ]
 }

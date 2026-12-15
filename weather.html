@@ -62,7 +62,11 @@
 .xie-3d { max-width: 780px; }
 .xie-globe-wrap { position: relative; width: 100%; height: min(62vh, 540px); min-height: 360px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(125,211,252,.24); background: #04060c; box-shadow: 0 18px 60px rgba(0,0,0,.42), inset 0 0 70px rgba(14,79,120,.20); }
 #xie-globe { position: absolute; inset: 0; width: 100%; height: 100%; }
-.xie-globe-layers { position: absolute; z-index: 2; top: .65rem; left: .65rem; display: grid; gap: .28rem; padding: .65rem .7rem; border: 1px solid rgba(125,211,252,.22); border-radius: 12px; background: rgba(4,10,20,.82); color: #cfe7f5; font-size: .72rem; line-height: 1.25; backdrop-filter: blur(8px); max-width: 11.5rem; }
+.xie-globe-layers { position: absolute; z-index: 2; top: .65rem; left: .65rem; display: grid; gap: .28rem; padding: .65rem .7rem; border: 1px solid rgba(125,211,252,.22); border-radius: 12px; background: rgba(4,10,20,.86); color: #cfe7f5; font-size: .72rem; line-height: 1.25; backdrop-filter: blur(8px); max-width: 12rem; max-height: 72%; overflow-y: auto; scrollbar-width: thin; }
+.xie-globe-layers .globe-group { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid rgba(125,211,252,.16); color: #7dd3fc; font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; }
+.radar-bar { display: flex; align-items: center; gap: .55rem; margin: .55rem auto 0; max-width: 44rem; color: var(--muted); font-size: .72rem; }
+.radar-bar input { flex: 1; accent-color: #38bdf8; min-width: 5rem; }
+.radar-bar span { white-space: nowrap; }
 .xie-globe-layers label { display: flex; gap: .38rem; align-items: center; cursor: pointer; }
 .xie-globe-layers input { accent-color: #38bdf8; }
 .xie-globe-layers .globe-buttons { display: flex; gap: .3rem; margin-top: .2rem; }
@@ -70,7 +74,7 @@
 .xie-globe-layers button:hover { background: rgba(56,189,248,.32); }
 .globe-status { margin: .55rem auto 0; color: var(--muted); font-size: .72rem; text-align: center; max-width: 44rem; }
 .globe-error { margin: .5rem auto 0; color: #fca5a5; font-size: .78rem; text-align: center; }
-@media (max-width: 560px) { .xie-globe-wrap { height: 56vh; min-height: 300px; } .xie-globe-layers { font-size: .66rem; padding: .5rem; max-width: 9.5rem; } }
+@media (max-width: 560px) { .xie-globe-wrap { height: 56vh; min-height: 300px; } .xie-globe-layers { font-size: .62rem; padding: .45rem; max-width: 9.4rem; max-height: 62%; } .radar-bar { font-size: .64rem; gap: .35rem; } }
 .xie-3d-word { position: relative; margin-top: -1.35rem; font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 900; letter-spacing: .04em; color: #fff; text-shadow: 0 -1px 0 #fff, 1px 1px 0 #d7e2ef, 2px 2px 0 #bac8da, 3px 3px 0 #9fb1c8, 4px 4px 0 #8196b1, 5px 5px 0 #657b98, 6px 6px 0 #50657f, 7px 7px 0 #3d5169, 0 0 28px rgba(88,198,255,.55); }
 .xie-3d-tag { position: relative; margin-top: .15rem; color: var(--muted); font-size: .78rem; letter-spacing: .19em; text-transform: uppercase; }
 .xie-3d-key { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1rem; margin-top: .65rem; color: var(--muted); font-size: .74rem; }
@@ -183,25 +187,43 @@
         <span class="lb-tag">Live</span>
       </a>
     </section>
-<section class="xie-3d" aria-label="XieCast 3D globe">
+<section class="xie-3d notranslate" translate="no" aria-label="XieCast 3D globe">
   <div class="xie-globe-wrap">
     <div id="xie-globe" role="application" aria-label="Interactive 3D globe with weather, flood and hazard layers"></div>
     <div class="xie-globe-layers" role="group" aria-label="Globe layers">
-      <label><input type="checkbox" data-globe-layer="daynight" checked> Day / night</label>
-      <label><input type="checkbox" data-globe-layer="flood" checked> Flood &amp; rain</label>
-      <label><input type="checkbox" data-globe-layer="quakes" checked> Earthquakes</label>
-      <label><input type="checkbox" data-globe-layer="events" checked> Storms &amp; fires</label>
-      <label><input type="checkbox" data-globe-layer="cities" checked> City temperatures</label>
-      <label><input type="checkbox" data-globe-layer="rain"> Rain now</label>
-      <label><input type="checkbox" data-globe-layer="iss" checked> Space station</label>
-      <div class="globe-buttons"><button type="button" data-globe-reset>Reset</button><button type="button" data-globe-find-floods>Floods</button></div>
+      <label><input type="checkbox" data-globe-layer="daynight" checked><span data-globe-i18n="daynight">Day / night</span></label>
+      <label><input type="checkbox" data-globe-layer="flood" checked><span data-globe-i18n="flood">Flood &amp; rain</span></label>
+      <label><input type="checkbox" data-globe-layer="quakes" checked><span data-globe-i18n="quakes">Earthquakes</span></label>
+      <label><input type="checkbox" data-globe-layer="events" checked><span data-globe-i18n="events">Storms &amp; fires</span></label>
+      <label><input type="checkbox" data-globe-layer="cities" checked><span data-globe-i18n="cities">City temperatures</span></label>
+      <label><input type="checkbox" data-globe-layer="rain"><span data-globe-i18n="rain_now">Rain now</span></label>
+      <label><input type="checkbox" data-globe-layer="iss" checked><span data-globe-i18n="iss">Space station</span></label>
+      <div class="globe-group" data-globe-i18n="basics">Basics</div>
+      <label><input type="checkbox" data-globe-extra="radar"><span data-globe-i18n="radar">Radar</span></label>
+      <label><input type="checkbox" data-globe-extra="warnings" checked><span data-globe-i18n="warnings">Official warnings</span></label>
+      <label><input type="checkbox" data-globe-extra="rivers" checked><span data-globe-i18n="rivers">River gauges</span></label>
+      <label><input type="checkbox" data-globe-extra="cyclones" checked><span data-globe-i18n="cyclones">Cyclones</span></label>
+      <label><input type="checkbox" data-globe-extra="air"><span data-globe-i18n="air">Air quality</span></label>
+      <label><input type="checkbox" data-globe-extra="heat"><span data-globe-i18n="heat">Heat stress</span></label>
+      <label><input type="checkbox" data-globe-extra="rainacc"><span data-globe-i18n="rain_total">Rain total</span></label>
+      <label><input type="checkbox" data-globe-extra="wind"><span data-globe-i18n="wind">Wind</span></label>
+      <label><input type="checkbox" data-globe-extra="stations"><span data-globe-i18n="stations">Stations</span></label>
+      <label><input type="checkbox" data-globe-extra="population"><span data-globe-i18n="population">Population</span></label>
+      <label><input type="checkbox" data-globe-extra="extra" checked><span data-globe-i18n="extra">Tsunami / volcano / aurora</span></label>
+      <div class="globe-buttons"><button type="button" data-globe-reset><span data-globe-i18n="reset">Reset</span></button><button type="button" data-globe-find-floods><span data-globe-i18n="floods">Floods</span></button></div>
     </div>
   </div>
-  <p id="globe-status" class="globe-status">Loading the 3D globe…</p>
+  <div class="radar-bar notranslate" translate="no" aria-label="Radar time slider">
+    <span id="radar-label" data-globe-i18n="radar">Radar</span>
+    <input id="radar-slider" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Radar time">
+    <span id="radar-time">--:-- UTC</span>
+  </div>
+  <p id="globe-status" class="globe-status notranslate" translate="no">Loading the 3D globe…</p>
+  <p id="globe-extra-status" class="globe-status notranslate" translate="no"></p>
   <p id="globe-error" class="globe-error" hidden></p>
   <div class="xie-3d-word">XieCast</div>
   <div class="xie-3d-tag">XIE · Expert Intelligent Engine</div>
-  <div class="xie-3d-key" aria-label="Globe layer key"><span>Flood or rain alert</span><span class="river">River-flow watch</span></div>
+  <div class="xie-3d-key" aria-label="Globe layer key"><span data-globe-i18n="key_flood">Flood or rain alert</span><span class="river" data-globe-i18n="key_river">River-flow watch</span></div>
 </section>
 
 <section id="local-weather" class="local-strip" aria-label="Weather where you are">
@@ -1356,7 +1378,9 @@
 <script src="crypto-tools.js"></script>
 <script src="xiescan-app-v3.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
+<script src="weather-globe-i18n.js" defer></script>
 <script src="weather-globe-v3.js" defer></script>
+<script src="weather-globe-extra.js" defer></script>
 <script src="weather-refresh-v2.js" defer></script>
 <script src="weather-chip.js" defer></script>
 

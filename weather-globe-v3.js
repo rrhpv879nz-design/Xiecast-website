@@ -20,6 +20,8 @@
   var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, rain: 0 };
   var floodFeatures = [];
   var popup = null;
+  var ready = false;
+  var readyQueue = [];
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
@@ -336,13 +338,20 @@
     }).catch(function () {});
   }
 
+  function tr(key) {
+    var code = window.XIE_GLOBE_LANG || String(document.documentElement.lang || "en").slice(0, 2);
+    var packs = window.XIE_GLOBE_I18N || {};
+    var pack = packs[code] || packs.en || {};
+    return pack[key] || (packs.en || {})[key] || key;
+  }
+
   function refreshStatus() {
     var parts = [];
-    parts.push(counts.flood < 0 ? "flood feed failed" : counts.flood + " flood/rain alerts");
-    parts.push(counts.river + " river points");
-    parts.push(counts.quakes < 0 ? "quake feed failed" : counts.quakes + " quakes M2.5+ in the last hour");
-    parts.push(counts.events < 0 ? "event feed failed" : counts.events + " storms/fires");
-    parts.push(counts.cities < 0 ? "city feed failed" : counts.cities + " cities");
+    parts.push(counts.flood < 0 ? tr("flood") + " " + tr("failed") : counts.flood + " " + tr("flood"));
+    parts.push(counts.river + " " + tr("rivers"));
+    parts.push(counts.quakes < 0 ? tr("quakes") + " " + tr("failed") : counts.quakes + " " + tr("quakes"));
+    parts.push(counts.events < 0 ? tr("events") + " " + tr("failed") : counts.events + " " + tr("events"));
+    parts.push(counts.cities < 0 ? tr("cities") + " " + tr("failed") : counts.cities + " " + tr("cities"));
     setStatus(parts.join(" · ") + " · " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC");
   }
 
@@ -393,6 +402,12 @@
     return;
   }
 
+  window.XIE_GLOBE = {
+    map: null,
+    onReady: function (fn) { if (ready) fn(); else readyQueue.push(fn); },
+    setStatus: setStatus,
+    refreshStatus: refreshStatus
+  };
   map = new maplibregl.Map({
     container: "xie-globe",
     style: STYLE,
@@ -404,6 +419,7 @@
     antialias: true,
     attributionControl: true
   });
+  window.XIE_GLOBE.map = map;
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.FullscreenControl(), "top-right");
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
@@ -428,6 +444,8 @@
     setInterval(updateNight, 60000);
     loadAll();
     setInterval(loadAll, 120000);
+    ready = true;
+    readyQueue.splice(0).forEach(function (fn) { fn(); });
   });
 
   map.on("error", function (event) {
