@@ -13,8 +13,8 @@
     "precision": 0.93
   },
   "dataset": "DeepQuestAI Fire-Smoke-Dataset (fire, smoke, neutral)",
-  "decision": "Dataset test passed (recall 0.80, neutral false-positive rate 0.03 on 300 held-out images), but the model is not validated on these camera frames. No score is published.",
-  "updated_utc": "2026-12-15T12:48:32Z",
+  "decision": "Camera test: 103 clear frames, 0 smoke frames, false-positive rate 0.233, recall not measured. The camera gate did not pass, so no score is published.",
+  "updated_utc": "2026-12-15T13:04:03Z",
   "limits": "Trained and measured on a public fire/smoke/neutral image dataset, not on these highway cameras. The score is a screening cue, not a fire confirmation, and the camera and official gates still apply.",
   "dataset_note": "The dataset licence is not stated by its publisher. Retrain on licensed, geolocated frames before production use.",
   "dataset_validation": {
@@ -26,8 +26,15 @@
     "precision": 0.93
   },
   "camera_validation": {
-    "labelled_frames": 0,
-    "false_positive_rate": null,
-    "note": "Not yet labelled on these highway cameras."
+    "labelled_frames": 103,
+    "clear_frames": 103,
+    "smoke_frames": 0,
+    "threshold": 0.5,
+    "false_positive_rate": 0.233,
+    "recall": null,
+    "unavailable": 17,
+    "reviewed_utc": "2026-12-15T12:55:00Z",
+    "method": "visual review of a 120-camera TfL contact sheet; unavailable placeholders excluded",
+    "note": "Camera gate not passed. No score is published."
   }
 }

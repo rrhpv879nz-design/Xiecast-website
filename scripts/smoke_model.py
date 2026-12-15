@@ -70,6 +70,17 @@ def _runtime():
     return _RUNTIME
 
 
+def predict(raw: bytes) -> float:
+    """Return the raw smoke probability, bypassing the publication gate."""
+    from PIL import Image
+
+    torch, net, tf, _checkpoint = _runtime()
+    image = Image.open(io.BytesIO(raw)).convert("RGB")
+    with torch.no_grad():
+        probs = torch.softmax(net(tf(image).unsqueeze(0)), dim=1)[0]
+    return float(probs[2])
+
+
 def score(raw: bytes) -> dict:
     """Return a smoke probability only when a validated model is installed."""
     model = card()
@@ -82,12 +93,8 @@ def score(raw: bytes) -> dict:
     try:
         from PIL import Image
 
-        torch, net, tf, checkpoint = _runtime()
-        image = Image.open(io.BytesIO(raw)).convert("RGB")
-        with torch.no_grad():
-            probs = torch.softmax(net(tf(image).unsqueeze(0)), dim=1)[0]
-        smoke = float(probs[2])
-        threshold = float(checkpoint.get("threshold", 0.5))
+        smoke = predict(raw)
+        threshold = float(_runtime()[3].get("threshold", 0.5))
         return {
             "status": "scored",
             "score": round(smoke, 3),
