@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 22,
+    "lessons": 21,
     "notes": 52,
     "pages": 68,
     "sources": 21,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 54 board rows, 90 airborne contacts and 47 aircraft on the ground.",
+      "statement": "The airport view has 54 board rows, 87 airborne contacts and 45 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 90 contacts and 74 with an arrival estimate.",
+      "statement": "The airborne list has 87 contacts and 69 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 4 future departures, 0 high risk and 4 medium risk.",
+      "statement": "The later-day forecast has 3 future departures, 0 high risk and 3 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1714 of 1716 checks with 2 open issues.",
+      "statement": "The last AI test run passed 1715 of 1716 checks with 1 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T22:39:13Z",
+  "generated_utc": "2026-12-15T22:42:30Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -444,37 +444,16 @@
   ],
   "lessons": [
     {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-15T22:39:13Z",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T22:39:13Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]"
-    },
-    {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "lesson:consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T22:39:13Z",
-      "seen_count": 29,
+      "last_seen": "2026-12-15T22:42:29Z",
+      "seen_count": 30,
       "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "forecast observed count is larger than its rows"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
     },
     {
       "area": "ai-workforce",
@@ -646,6 +625,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "per-airport board totals do not add up"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",

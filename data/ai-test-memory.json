@@ -13,21 +13,6 @@
         "reader": 1636
       },
       "resolved": 0,
-      "run_utc": "2026-12-15T21:37:12Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 2,
-      "known": 2,
-      "new": 0,
-      "passed": {
-        "consistency": 72,
-        "reader": 1636
-      },
-      "resolved": 0,
       "run_utc": "2026-12-15T21:40:25Z"
     },
     {
@@ -299,38 +284,36 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T22:39:13Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 1,
+      "known": 1,
+      "new": 0,
+      "passed": {
+        "consistency": 73,
+        "reader": 1636
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-15T22:42:29Z"
     }
   ],
   "issues": {
-    "consistency:64f41c714d": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-15T22:39:13Z",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T22:39:13Z",
-      "message": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]",
-      "seen_count": 1,
-      "severity": "medium"
-    },
     "consistency:f8bbd067df": {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T22:39:13Z",
+      "last_seen": "2026-12-15T22:42:29Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 29,
+      "seen_count": 30,
       "severity": "low"
     }
   },
   "resolved": [
-    {
-      "area": "ai-workforce",
-      "id": "consistency:b5cba351e8",
-      "lane": "consistency",
-      "message": "a scheduled job failed",
-      "severity": "high"
-    },
     {
       "area": "ai-workforce",
       "id": "consistency:eababa4b47",
@@ -463,8 +446,15 @@
       "lane": "consistency",
       "message": "per-airport board totals do not add up",
       "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]",
+      "severity": "medium"
     }
   ],
-  "runs": 175,
-  "updated_utc": "2026-12-15T22:39:13Z"
+  "runs": 176,
+  "updated_utc": "2026-12-15T22:42:29Z"
 }
