@@ -234,7 +234,10 @@ def parse_dublin():
         status_time = estimated_dt.strftime("%H:%M") if estimated_dt else None
         status = status_message
         if status_class == "delayed" and status_time:
-            status = f"{status_message} · delayed to {status_time}".strip(" ·")
+            if status_message.upper() == "DELAYED":
+                status = f"DELAYED to {status_time}"
+            elif "delayed" not in status_message.lower():
+                status = f"{status_message} · delayed to {status_time}".strip(" ·")
         records.append({
             "airport": "DUB",
             "airport_name": "Dublin",
