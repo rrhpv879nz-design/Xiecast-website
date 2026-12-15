@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T22:10:13Z"
+    "generated_utc": "2026-12-15T22:13:54Z"
   },
-  "generated_utc": "2026-12-15T22:12:59Z",
+  "generated_utc": "2026-12-15T22:16:13Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1624
-      },
-      "failed": 10,
-      "known": 10,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1619
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T21:14:03Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,21 +289,43 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1636
       },
       "failed": 2,
       "known": 2,
       "new": 0,
       "passed": {
-        "consistency": 78,
+        "consistency": 72,
         "reader": 1636
       },
       "resolved": 0,
       "run_utc": "2026-12-15T22:12:59Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1636
+      },
+      "failed": 3,
+      "known": 2,
+      "new": 1,
+      "passed": {
+        "consistency": 77,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T22:16:13Z"
     }
   ],
   "issues": [
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
+      "severity": "medium"
+    },
     {
       "area": "airport-traffic",
       "id": "consistency:e7c21a8835",
@@ -337,14 +344,14 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 2,
-      "passed": 72
+      "failed": 3,
+      "passed": 71
     },
     "learner": {
-      "checks": 2,
-      "failed": 0,
+      "checks": 3,
+      "failed": 1,
       "known": 2,
-      "new": 0,
+      "new": 1,
       "passed": 0,
       "resolved": 0
     },
@@ -371,10 +378,18 @@
         "severity": "low"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "airport-status-summary",
+        "id": "consistency:64f41c714d",
+        "lane": "consistency",
+        "message": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
+        "severity": "medium"
+      }
+    ],
     "resolved": []
   },
-  "run": 167,
+  "run": 168,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -388,17 +403,17 @@
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-15T22:12:59Z"
+    "generated_utc": "2026-12-15T22:16:13Z"
   },
   "summary": {
     "checks": 1716,
-    "failed": 2,
+    "failed": 3,
     "high": 0,
     "known": 2,
     "low": 1,
-    "medium": 1,
-    "new": 0,
-    "passed": 1714,
+    "medium": 2,
+    "new": 1,
+    "passed": 1713,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -410,7 +425,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T22:12:59Z",
+    "generated_utc": "2026-12-15T22:16:13Z",
     "summary": {
       "active_concepts": 7,
       "active_workloads": 11,

@@ -3,21 +3,6 @@
     {
       "checks": {
         "consistency": 74,
-        "reader": 1624
-      },
-      "failed": 10,
-      "known": 10,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1619
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T21:14:03Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
         "reader": 1620
       },
       "failed": 5,
@@ -299,17 +284,42 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T22:12:59Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 3,
+      "known": 2,
+      "new": 1,
+      "passed": {
+        "consistency": 71,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T22:16:13Z"
     }
   ],
   "issues": {
+    "consistency:64f41c714d": {
+      "area": "airport-status-summary",
+      "first_seen": "2026-12-15T22:16:13Z",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T22:16:13Z",
+      "message": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
+      "seen_count": 1,
+      "severity": "medium"
+    },
     "consistency:e7c21a8835": {
       "area": "airport-traffic",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-15T22:12:59Z",
+      "last_seen": "2026-12-15T22:16:13Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 21,
+      "seen_count": 22,
       "severity": "medium"
     },
     "consistency:f8bbd067df": {
@@ -317,9 +327,9 @@
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T22:12:59Z",
+      "last_seen": "2026-12-15T22:16:13Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 21,
+      "seen_count": 22,
       "severity": "low"
     }
   },
@@ -465,6 +475,6 @@
       "severity": "high"
     }
   ],
-  "runs": 167,
-  "updated_utc": "2026-12-15T22:12:59Z"
+  "runs": 168,
+  "updated_utc": "2026-12-15T22:16:13Z"
 }
