@@ -134,6 +134,12 @@
     return Math.round(aqi) + " US AQI · " + label;
   }
 
+  function shortTime(value) {
+    if (!value) return "—";
+    var text = String(value);
+    return text.length > 15 ? text.slice(11, 16) : text;
+  }
+
   function popupRow(label, value) {
     return "<div><span>" + esc(label) + "</span><b>" + esc(value) + "</b></div>";
   }
@@ -180,6 +186,10 @@
     html += popupRow("PM2.5 / PM10", numberText(pm25, 1, " / ") + numberText(pm10, 1, " µg/m³"));
     html += popupRow("Cloud cover", numberText(cloud, 0, "%"));
     html += popupRow("Pressure", numberText(pressure, 0, " hPa"));
+    html += popupRow("Dew point", numberText(live.dew, 0, "°C"));
+    html += popupRow("Today high / low", numberText(live.high, 0, "°C") + " / " + numberText(live.low, 0, "°C"));
+    html += popupRow("Rain chance", numberText(live.rainChance, 0, "%"));
+    html += popupRow("Sunrise / sunset", shortTime(live.sunrise) + " / " + shortTime(live.sunset));
     if (props.camera_network || props.camera_label) html += popupRow("Camera", [props.camera_network, props.camera_label].filter(Boolean).join(" · "));
     if (props.camera_checked) html += popupRow("Camera check", when(props.camera_checked));
     html += "</div>";
@@ -231,8 +241,8 @@
   function fetchCityLive(lat, lon) {
     var forecastUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lat) +
       "&longitude=" + encodeURIComponent(lon) +
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day" +
-      "&hourly=precipitation&past_days=1&forecast_days=1&timezone=UTC";
+      "&current=temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day" +
+      "&hourly=precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&past_days=1&forecast_days=1&timezone=UTC";
     var airUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + encodeURIComponent(lat) +
       "&longitude=" + encodeURIComponent(lon) + "&current=pm2_5,pm10,us_aqi,european_aqi&timezone=UTC";
     var forecast = fetch(forecastUrl, { cache: "no-store" }).then(function (response) {
@@ -262,6 +272,10 @@
         rain: current.precipitation, rain24: Math.round(rain24 * 10) / 10,
         snow: current.snowfall, cloud: current.cloud_cover, pressure: current.pressure_msl,
         uv: current.uv_index, aqi: acurrent.us_aqi, pm25: acurrent.pm2_5, pm10: acurrent.pm10,
+        dew: current.dew_point_2m, high: ((f.daily || {}).temperature_2m_max || [])[0],
+        low: ((f.daily || {}).temperature_2m_min || [])[0],
+        rainChance: ((f.daily || {}).precipitation_probability_max || [])[0],
+        sunrise: ((f.daily || {}).sunrise || [])[0], sunset: ((f.daily || {}).sunset || [])[0],
         time: current.time
       };
     });
@@ -484,7 +498,7 @@
     map.addLayer({
       id: "power-symbol", type: "symbol", source: "power",
       layout: {
-        "icon-image": ["case", [">", ["coalesce", ["get", "customers"], 0], 500], "power-bolt-large", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
+        "icon-image": ["case", [">", ["coalesce", ["get", "customers"], 0], 100], "power-bolt-large", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
         "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95], ["interpolate", ["linear"], ["coalesce", ["get", "customers"], 0], 0, 0.82, 500, 1.0, 2000, 1.22]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
@@ -502,18 +516,18 @@
     map.addLayer({
       id: "flood-fill", type: "fill", source: "flood",
       filter: ["==", "$type", "Polygon"],
-      paint: { "fill-color": ["match", ["get", "severity"], "Extreme", "#ef4444", "Severe", "#fb923c", "Moderate", "#facc15", "Minor", "#38bdf8", "#38bdf8"], "fill-opacity": 0.20 }
+      paint: { "fill-color": ["match", ["get", "severity"], "Extreme", "#ef4444", "Severe", "#fb923c", "Moderate", "#facc15", "yellow", "#facc15", "Minor", "#38bdf8", "#38bdf8"], "fill-opacity": 0.20 }
     });
     map.addLayer({
       id: "flood-line", type: "line", source: "flood",
       filter: ["==", "$type", "Polygon"],
-      paint: { "line-color": ["match", ["get", "severity"], "Extreme", "#fecaca", "Severe", "#fed7aa", "Moderate", "#fef08a", "Minor", "#bae6fd", "#bae6fd"], "line-width": 1.8, "line-opacity": 0.95 }
+      paint: { "line-color": ["match", ["get", "severity"], "Extreme", "#fecaca", "Severe", "#fed7aa", "Moderate", "#fef08a", "yellow", "#fef08a", "Minor", "#bae6fd", "#bae6fd"], "line-width": 1.8, "line-opacity": 0.95 }
     });
     map.addLayer({
       id: "flood-symbol", type: "symbol", source: "flood",
       filter: ["==", "kind", "flood"],
       layout: {
-        "icon-image": ["match", ["get", "severity"], "Extreme", "flood-extreme", "Severe", "flood-severe", "Moderate", "flood-moderate", "flood-minor"],
+        "icon-image": ["match", ["get", "severity"], "Extreme", "flood-extreme", "Severe", "flood-severe", "Moderate", "flood-moderate", "yellow", "flood-moderate", "flood-minor"],
         "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95], ["match", ["get", "severity"], "Extreme", 1.25, "Severe", 1.12, "Moderate", 1.0, 0.9]],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
