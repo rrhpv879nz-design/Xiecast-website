@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 echo $$ > /tmp/xiecast-autosave.pid
 BACKUP_DIR=/tmp/xiecast-autosave-backups
 mkdir -p "$BACKUP_DIR"
+( while true; do find "$BACKUP_DIR" -type f -mmin +60 -delete 2>/dev/null || true; sleep 300; done ) &
 while true; do
   sleep 900
   find "$BACKUP_DIR" -type f -mmin +60 -delete 2>/dev/null || true
