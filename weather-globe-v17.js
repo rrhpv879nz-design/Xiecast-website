@@ -1129,16 +1129,20 @@
     var list = document.getElementById("globe-search-results");
     if (!input || !list) return;
     var places = [];
-    getJSON("data/weather/mini.json").then(function (data) {
-      places = (data && data.places || []).filter(function (row) {
-        return row && row[1] && row[5] != null && row[6] != null;
-      });
-    }).catch(function () {});
+    var placesPromise = null;
+    function loadPlaces() {
+      if (!placesPromise) {
+        placesPromise = getJSON("data/weather/mini.json").then(function (data) {
+          places = (data && data.places || []).filter(function (row) {
+            return row && row[1] && row[5] != null && row[6] != null;
+          });
+          return places;
+        }).catch(function () { places = []; return places; });
+      }
+      return placesPromise;
+    }
     function close() { list.hidden = true; list.innerHTML = ""; }
-    input.addEventListener("input", function () {
-      var query = input.value.trim().toLowerCase();
-      close();
-      if (query.length < 2) return;
+    function showHits(query) {
       var hits = places.filter(function (row) {
         return String(row[1]).toLowerCase().indexOf(query) !== -1 ||
           String(row[3] || "").toLowerCase().indexOf(query) !== -1;
@@ -1164,6 +1168,14 @@
         list.appendChild(li);
       });
       list.hidden = false;
+    }
+    input.addEventListener("focus", loadPlaces);
+    input.addEventListener("input", function () {
+      var query = input.value.trim().toLowerCase();
+      close();
+      if (query.length < 2) return;
+      if (places.length) showHits(query);
+      else loadPlaces().then(function () { if (input.value.trim().toLowerCase() === query) showHits(query); });
     });
     input.addEventListener("keydown", function (event) {
       if (event.key === "Escape") { input.value = ""; close(); }
@@ -1281,8 +1293,15 @@
     updateClock();
     setInterval(updateNight, 60000);
     setInterval(updateClock, 1000);
-    loadAll();
-    setInterval(loadAll, 120000);
+    var feedsStarted = false;
+    function startFeeds() {
+      if (feedsStarted) return;
+      feedsStarted = true;
+      loadAll();
+    }
+    map.once("idle", startFeeds);
+    setTimeout(startFeeds, 3500);
+    setInterval(function () { if (feedsStarted) loadAll(); }, 120000);
     ready = true;
     readyQueue.splice(0).forEach(function (fn) { fn(); });
   });
