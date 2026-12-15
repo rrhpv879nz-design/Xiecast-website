@@ -23,11 +23,11 @@
 @font-face { font-family: "XieDevanagari"; src: url("fonts/NotoSansDevanagari-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "XieSC"; src: url("fonts/NotoSansSC-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "XieJP"; src: url("fonts/NotoSansJP-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-html[lang="th"] body, html[lang="th"] .xie-3d { font-family: "XieThai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-html[lang="ar"] body, html[lang="ar"] .xie-3d { font-family: "XieArabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-html[lang="hi"] body, html[lang="hi"] .xie-3d { font-family: "XieDevanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-html[lang="zh"] body, html[lang="zh"] .xie-3d { font-family: "XieSC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-html[lang="ja"] body, html[lang="ja"] .xie-3d { font-family: "XieJP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html[lang="th"] body, html[lang="th"] .xie-3d, html[lang="th"] .xie-popup { font-family: "XieThai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html[lang="ar"] body, html[lang="ar"] .xie-3d, html[lang="ar"] .xie-popup { font-family: "XieArabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html[lang="hi"] body, html[lang="hi"] .xie-3d, html[lang="hi"] .xie-popup { font-family: "XieDevanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html[lang="zh"] body, html[lang="zh"] .xie-3d, html[lang="zh"] .xie-popup { font-family: "XieSC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+html[lang="ja"] body, html[lang="ja"] .xie-3d, html[lang="ja"] .xie-popup { font-family: "XieJP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
 html, body.weather-page { overflow-x: hidden; }
 body.weather-page .site-header { position: relative; top: auto; z-index: 30; justify-content: center; gap: .4rem; padding: .45rem .6rem; min-height: 0; }
@@ -39,7 +39,7 @@ body.weather-page .wordmark { font-size: 1.45rem; text-shadow: 0 -1px 0 rgba(255
 body.weather-page .sector-main { max-width: 100%; padding: .7rem .7rem 2.5rem; overflow-x: clip; }
 body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; padding: .55rem; }
 
-.xie-3d { font-family: "XieThai", "XieArabic", "XieDevanagari", "XieSC", "XieJP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; position: relative; width: 100%; max-width: 900px; margin: 0 auto .75rem; text-align: center; }
+.xie-3d { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; position: relative; width: 100%; max-width: 900px; margin: 0 auto .75rem; text-align: center; }
 .globe-layer-menu { position: relative; z-index: 9; width: 100%; margin: 0 auto .45rem; text-align: center; }
 .globe-layer-menu > summary { display: inline-flex; align-items: center; gap: .35rem; list-style: none; cursor: pointer; border: 1px solid rgba(125,211,252,.32); border-radius: 999px; padding: .32rem .8rem; background: rgba(8,20,34,.94); color: #dff4ff; font-size: .78rem; font-weight: 600; }
 .globe-layer-menu > summary::-webkit-details-marker { display: none; }
@@ -83,7 +83,7 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #ffffff !important; }
 .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #ffffff !important; }
 .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #ffffff !important; }
-.xie-popup { overflow-x: hidden; color: #0b1220; font-family: "XieThai", "XieArabic", "XieDevanagari", "XieSC", "XieJP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.45; text-align: left; }
+.xie-popup { overflow-x: hidden; color: #0b1220; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.45; text-align: left; }
 .xie-popup-kicker { color: #64748b; font-size: .62rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: .15rem; }
 .xie-popup-title { color: #0b1220; display: block; font-size: 1.1rem; line-height: 1.25; }
 .xie-popup-sub { color: #334155; font-size: .75rem; margin-top: .2rem; }
