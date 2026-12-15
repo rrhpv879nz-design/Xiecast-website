@@ -1237,30 +1237,13 @@
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.FullscreenControl(), "top-right");
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
-  var attributionPinned = false;
   function closeAttribution() {
-    if (attributionPinned) return;
-    var boxes = document.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact");
-    Array.prototype.forEach.call(boxes, function (box) { box.classList.remove("maplibregl-compact-show"); });
+    var box = document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact");
+    if (box) box.classList.remove("maplibregl-compact-show");
   }
-  function pinAttribution(event) {
-    if (event.target && event.target.closest && event.target.closest(".maplibregl-ctrl-attrib-button")) attributionPinned = true;
-  }
-  document.addEventListener("pointerdown", pinAttribution, true);
-  document.addEventListener("click", pinAttribution, true);
   closeAttribution();
   setTimeout(closeAttribution, 0);
   setTimeout(closeAttribution, 500);
-  setTimeout(closeAttribution, 1500);
-  setTimeout(closeAttribution, 3000);
-  map.on("load", closeAttribution);
-  map.on("idle", closeAttribution);
-  window.addEventListener("resize", closeAttribution);
-  if (window.MutationObserver) {
-    new MutationObserver(closeAttribution).observe(document.getElementById("xie-globe") || document.body, {
-      attributes: true, attributeFilter: ["class"], subtree: true
-    });
-  }
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
 
   map.on("load", function () {
