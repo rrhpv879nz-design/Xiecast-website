@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-15T23:38:54Z",
+  "generated_utc": "2026-12-15T23:42:03Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 2,
+    "future": 3,
     "high": 0,
     "medium": 1,
-    "low": 1,
-    "observed": 21,
+    "low": 2,
+    "observed": 19,
     "tail_known": 0
   },
   "airline_stats": {
@@ -41,18 +41,13 @@
       "late": 0,
       "rate": 0
     },
-    "El Al": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "Lufthansa": {
       "n": 1,
       "late": 1,
       "rate": 100
     },
     "PEGASUS AIRLINES": {
-      "n": 3,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
@@ -84,9 +79,9 @@
   },
   "airport_stats": {
     "LHR": {
-      "n": 15,
+      "n": 14,
       "late": 5,
-      "rate": 33
+      "rate": 36
     },
     "MAN": {
       "n": 2,
@@ -94,7 +89,7 @@
       "rate": 50
     },
     "STN": {
-      "n": 4,
+      "n": 3,
       "late": 0,
       "rate": 0
     }
@@ -109,15 +104,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-15T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 16,
-      "risk_score": 38,
+      "minutes_until": 12,
+      "risk_score": 39,
       "risk_label": "medium",
-      "expected_delay_min": 26,
+      "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/21 late",
-        "airport 6/21 late",
-        "network 6/21 late",
+        "airline 6/19 late",
+        "airport 6/19 late",
+        "network 6/19 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -127,7 +122,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 21,
+      "route_sample": 19,
       "regular_route": true
     },
     {
@@ -139,15 +134,15 @@
       "destination_name": "London Heathrow",
       "scheduled_local": "2026-12-16T05:30:00",
       "scheduled_utc": "2026-12-16T05:30:00Z",
-      "minutes_until": 351,
-      "risk_score": 22,
+      "minutes_until": 347,
+      "risk_score": 23,
       "risk_label": "low",
-      "expected_delay_min": 17,
+      "expected_delay_min": 18,
       "confidence": "medium",
       "factors": [
         "airline 3/5 late",
-        "airport 6/21 late",
-        "network 6/21 late",
+        "airport 6/19 late",
+        "network 6/19 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -157,7 +152,37 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 21,
+      "route_sample": 19,
+      "regular_route": true
+    },
+    {
+      "airport": "EDI",
+      "airport_name": "EDI",
+      "flight_id": "KL922",
+      "airline": "KLM",
+      "destination": null,
+      "destination_name": "Amsterdam",
+      "scheduled_local": "2026-12-16T05:40:00",
+      "scheduled_utc": "2026-12-16T05:40:00Z",
+      "minutes_until": 357,
+      "risk_score": 21,
+      "risk_label": "low",
+      "expected_delay_min": 17,
+      "confidence": "high",
+      "factors": [
+        "airline 6/19 late",
+        "airport 6/19 late",
+        "network 6/19 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet PH-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 19,
       "regular_route": true
     }
   ]
