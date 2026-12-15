@@ -6,6 +6,7 @@
 <title>XieCast — Weather and climate boards</title>
 <meta name="description" content="XieCast publishes a free weekly probability that at least one day in the next 7 days brings 10 mm or more of rain, for 10 UK sites. Issued every Monday at 06:00 UTC, scored in public, misses included.">
 <link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -58,7 +59,18 @@
 .hub-grid { justify-content: center; }
 .xie-3d { position: relative; width: 100%; max-width: 620px; margin: 1.1rem auto 1.4rem; text-align: center; }
 .xie-3d::before { content: ""; position: absolute; inset: 8% 12%; border-radius: 50%; background: radial-gradient(circle, rgba(58,167,255,.22), rgba(4,6,12,0) 68%); filter: blur(18px); pointer-events: none; }
-#xie-globe { display: block; width: min(390px, 78vw); height: min(390px, 78vw); margin: 0 auto; filter: drop-shadow(0 0 26px rgba(58,167,255,.30)); }
+.xie-3d { max-width: 780px; }
+.xie-globe-wrap { position: relative; width: 100%; height: min(62vh, 540px); min-height: 360px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(125,211,252,.24); background: #04060c; box-shadow: 0 18px 60px rgba(0,0,0,.42), inset 0 0 70px rgba(14,79,120,.20); }
+#xie-globe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xie-globe-layers { position: absolute; z-index: 2; top: .65rem; left: .65rem; display: grid; gap: .28rem; padding: .65rem .7rem; border: 1px solid rgba(125,211,252,.22); border-radius: 12px; background: rgba(4,10,20,.82); color: #cfe7f5; font-size: .72rem; line-height: 1.25; backdrop-filter: blur(8px); max-width: 11.5rem; }
+.xie-globe-layers label { display: flex; gap: .38rem; align-items: center; cursor: pointer; }
+.xie-globe-layers input { accent-color: #38bdf8; }
+.xie-globe-layers .globe-buttons { display: flex; gap: .3rem; margin-top: .2rem; }
+.xie-globe-layers button { flex: 1; border: 1px solid rgba(125,211,252,.28); border-radius: 7px; background: rgba(14,79,120,.55); color: #dff4ff; font: inherit; padding: .25rem .3rem; cursor: pointer; }
+.xie-globe-layers button:hover { background: rgba(56,189,248,.32); }
+.globe-status { margin: .55rem auto 0; color: var(--muted); font-size: .72rem; text-align: center; max-width: 44rem; }
+.globe-error { margin: .5rem auto 0; color: #fca5a5; font-size: .78rem; text-align: center; }
+@media (max-width: 560px) { .xie-globe-wrap { height: 56vh; min-height: 300px; } .xie-globe-layers { font-size: .66rem; padding: .5rem; max-width: 9.5rem; } }
 .xie-3d-word { position: relative; margin-top: -1.35rem; font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 900; letter-spacing: .04em; color: #fff; text-shadow: 0 -1px 0 #fff, 1px 1px 0 #d7e2ef, 2px 2px 0 #bac8da, 3px 3px 0 #9fb1c8, 4px 4px 0 #8196b1, 5px 5px 0 #657b98, 6px 6px 0 #50657f, 7px 7px 0 #3d5169, 0 0 28px rgba(88,198,255,.55); }
 .xie-3d-tag { position: relative; margin-top: .15rem; color: var(--muted); font-size: .78rem; letter-spacing: .19em; text-transform: uppercase; }
 .xie-3d-key { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1rem; margin-top: .65rem; color: var(--muted); font-size: .74rem; }
@@ -172,7 +184,21 @@
       </a>
     </section>
 <section class="xie-3d" aria-label="XieCast 3D globe">
-  <canvas id="xie-globe" width="780" height="780" aria-label="Rotating 3D globe"></canvas>
+  <div class="xie-globe-wrap">
+    <div id="xie-globe" role="application" aria-label="Interactive 3D globe with weather, flood and hazard layers"></div>
+    <div class="xie-globe-layers" role="group" aria-label="Globe layers">
+      <label><input type="checkbox" data-globe-layer="daynight" checked> Day / night</label>
+      <label><input type="checkbox" data-globe-layer="flood" checked> Flood &amp; rain</label>
+      <label><input type="checkbox" data-globe-layer="quakes" checked> Earthquakes</label>
+      <label><input type="checkbox" data-globe-layer="events" checked> Storms &amp; fires</label>
+      <label><input type="checkbox" data-globe-layer="cities" checked> City temperatures</label>
+      <label><input type="checkbox" data-globe-layer="rain"> Rain now</label>
+      <label><input type="checkbox" data-globe-layer="iss" checked> Space station</label>
+      <div class="globe-buttons"><button type="button" data-globe-reset>Reset</button><button type="button" data-globe-find-floods>Floods</button></div>
+    </div>
+  </div>
+  <p id="globe-status" class="globe-status">Loading the 3D globe…</p>
+  <p id="globe-error" class="globe-error" hidden></p>
   <div class="xie-3d-word">XieCast</div>
   <div class="xie-3d-tag">XIE · Expert Intelligent Engine</div>
   <div class="xie-3d-key" aria-label="Globe layer key"><span>Flood or rain alert</span><span class="river">River-flow watch</span></div>
@@ -1329,166 +1355,11 @@
 <script src="world-rain.js"></script>
 <script src="crypto-tools.js"></script>
 <script src="xiescan-app-v3.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
+<script src="weather-globe-v3.js" defer></script>
 <script src="weather-refresh-v2.js" defer></script>
 <script src="weather-chip.js" defer></script>
-<script>
-(function () {
-  var c = document.getElementById("xie-globe");
-  if (!c) return;
-  var ctx = c.getContext("2d");
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var size = 390, R = 150, cx = 195, cy = 195;
-  var rings = [], floods = [], rot = 0, last = 0, ready = false;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function resize() {
-    var parent = c.parentElement;
-    var target = Math.max(240, Math.min(390, parent.clientWidth * 0.82, window.innerHeight * 0.46));
-    size = Math.round(target);
-    c.width = Math.round(size * dpr); c.height = Math.round(size * dpr);
-    c.style.width = size + "px"; c.style.height = size + "px";
-    R = size * 0.39; cx = size / 2; cy = size / 2;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function project(lon, lat, r) {
-    var la = lat * Math.PI / 180;
-    var lo = (lon + rot) * Math.PI / 180;
-    var cl = Math.cos(la);
-    return { x: cx + (r || R) * cl * Math.sin(lo), y: cy - (r || R) * Math.sin(la), z: cl * Math.cos(lo) };
-  }
-
-  function drawArc(points, r, style, width) {
-    ctx.beginPath();
-    var started = false;
-    for (var i = 0; i < points.length; i++) {
-      var p = project(points[i][0], points[i][1], r);
-      if (p.z < 0) { started = false; continue; }
-      if (!started) { ctx.moveTo(p.x, p.y); started = true; } else { ctx.lineTo(p.x, p.y); }
-    }
-    ctx.strokeStyle = style; ctx.lineWidth = width; ctx.stroke();
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, size, size);
-    // atmosphere
-    var g = ctx.createRadialGradient(cx, cy, R * 0.18, cx, cy, R * 1.18);
-    g.addColorStop(0, "rgba(24,70,108,.42)");
-    g.addColorStop(0.72, "rgba(10,35,62,.34)");
-    g.addColorStop(1, "rgba(4,10,20,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); ctx.fill();
-
-    // globe body
-    var b = ctx.createRadialGradient(cx - R * .32, cy - R * .36, R * .08, cx, cy, R);
-    b.addColorStop(0, "#164d78");
-    b.addColorStop(.45, "#0a2d4e");
-    b.addColorStop(.82, "#061a31");
-    b.addColorStop(1, "#030b17");
-    ctx.fillStyle = b; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-
-    // graticule
-    for (var lat = -60; lat <= 60; lat += 30) {
-      var line = []; for (var lon = -180; lon <= 180; lon += 4) line.push([lon, lat]);
-      drawArc(line, R, "rgba(125,211,252,.13)", .7);
-    }
-    for (var lon = -150; lon <= 180; lon += 30) {
-      var mer = []; for (var la = -90; la <= 90; la += 3) mer.push([lon, la]);
-      drawArc(mer, R, "rgba(125,211,252,.10)", .7);
-    }
-
-    // coastlines
-    for (var i = 0; i < rings.length; i++) {
-      drawArc(rings[i], R, "rgba(125,211,252,.70)", 1.05);
-    }
-
-    // rim
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(125,211,252,.42)"; ctx.lineWidth = 1.2; ctx.stroke();
-
-    // orbit ring
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32);
-    ctx.beginPath(); ctx.ellipse(0, 0, R * 1.34, R * .28, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(255,178,36,.24)"; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
-
-    // UK/Ireland marker
-    var uk = project(-2.5, 54.0, R * 1.005);
-    if (uk.z > 0) {
-      ctx.beginPath(); ctx.arc(uk.x, uk.y, 4.2, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffcf7a"; ctx.shadowColor = "#ffcf7a"; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
-      ctx.beginPath(); ctx.arc(uk.x, uk.y, 8.5, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(255,207,122,.45)"; ctx.lineWidth = 1; ctx.stroke();
-    }
-
-    // flood and rain watch markers
-    for (var f = 0; f < floods.length; f++) {
-      var fp = project(floods[f].lon, floods[f].lat, R * 1.006);
-      if (fp.z <= 0) continue;
-      var colour = floods[f].river ? "#5eead4" : "#ff5a6a";
-      ctx.beginPath(); ctx.arc(fp.x, fp.y, floods[f].river ? 2.2 : 3.1, 0, Math.PI * 2);
-      ctx.fillStyle = colour; ctx.shadowColor = colour; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
-      if (!floods[f].river) {
-        ctx.beginPath(); ctx.arc(fp.x, fp.y, 6, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255,90,106,.42)"; ctx.lineWidth = .8; ctx.stroke();
-      }
-    }
-
-    // specular sweep
-    var s = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    s.addColorStop(0, "rgba(255,255,255,.09)"); s.addColorStop(.4, "rgba(255,255,255,0)"); s.addColorStop(1, "rgba(0,0,0,.14)");
-    ctx.fillStyle = s; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-  }
-
-  function frame(t) {
-    if (!last) last = t;
-    if (!reduce) rot += (t - last) * 0.000035;
-    last = t;
-    draw();
-    requestAnimationFrame(frame);
-  }
-
-  function addFloodPoint(item) {
-    var lat = item.lat, lon = item.lon;
-    var geom = item.geometry;
-    if ((lat == null || lon == null) && geom) {
-      var coords = geom.type === "Point" ? [geom.coordinates] : geom.type === "Polygon" ? geom.coordinates[0] : geom.type === "MultiPolygon" ? geom.coordinates[0][0] : [];
-      if (coords.length) {
-        var slat = 0, slon = 0;
-        for (var i = 0; i < coords.length; i++) { slon += Number(coords[i][0]); slat += Number(coords[i][1]); }
-        lat = slat / coords.length; lon = slon / coords.length;
-      }
-    }
-    if (lat == null || lon == null || isNaN(lat) || isNaN(lon)) return;
-    floods.push({ lat: Number(lat), lon: Number(lon), river: !!item.river });
-  }
-
-  function addGeometry(geom) {
-    if (!geom) return;
-    var polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
-    for (var i = 0; i < polys.length; i++) {
-      for (var j = 0; j < polys[i].length; j++) rings.push(polys[i][j]);
-    }
-  }
-
-  resize();
-  window.addEventListener("resize", resize, { passive: true });
-  fetch("data/flood-watch.json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      (d.alerts || []).forEach(addFloodPoint);
-      (d.river_watch || []).forEach(function (item) { addFloodPoint({ lat: item.lat, lon: item.lon, river: true }); });
-    })
-    .catch(function () {});
-
-  fetch("data/geo/world.geojson", { cache: "force-cache" })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      (d.features || []).forEach(function (f) { addGeometry(f.geometry); });
-      ready = true;
-    })
-    .catch(function () { ready = false; });
-  requestAnimationFrame(frame);
-})();
-</script>
 <script>
 (function () {
   try {

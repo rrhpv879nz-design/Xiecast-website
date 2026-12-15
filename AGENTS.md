@@ -99,3 +99,14 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `scripts/build_airport_traffic.py` groups the official boards with the airborne route list and the ground contacts. It writes `data/airport-traffic.json`; `flight-airports.html` shows board counts, inbound/outbound sky traffic and aircraft on the ground.
 - `airport_watch.py` attaches `registration` and `aircraft_type` when the callsign is visible in `data/flights-uk.json`. The forecast shows an exact tail only when ADS-B sees it; otherwise it shows the airline fleet prefix (for example G-EZ/G-UZ for easyJet), never a guessed registration.
 - Competitor scan: `docs/FLIGHT_ALERT_COMPETITORS.md`. The consumer alert market is crowded; the measurable differentiator is UK regional lead time with transparent evidence.
+
+
+## 3D globe (2026-12-15)
+- `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:"globe"})`; the old
+  2D canvas globe is gone. The script is `weather-globe-v3.js` (rename it when shipping a
+  change on hosts that cache by path).
+- Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS
+  M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,
+  and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.
+- The globe reads public feeds directly in the browser. If a feed fails, the status line
+  says so; a blank layer is not a claim that nothing is happening.
