@@ -19,6 +19,14 @@ SUMMARY = ROOT / "data" / "airport-status-summary.json"
 STATE = ROOT / "data" / "airport-status-state.json"
 HISTORY = ROOT / "data" / "airport-status-history.jsonl"
 LONDON = ZoneInfo("Europe/London")
+DUBLIN = ZoneInfo("Europe/Dublin")
+AIRLINE_ICAO = {
+    "AA": "AAL", "AC": "ACA", "AF": "AFR", "AI": "AIC", "AS": "ASA", "AY": "FIN",
+    "BA": "BAW", "BY": "TOM", "DL": "DAL", "EI": "EIN", "FR": "RYR", "IB": "IBE",
+    "KL": "KLM", "LH": "DLH", "LO": "LOT", "LS": "EXS", "MH": "MAS", "PC": "PGT",
+    "QR": "QTR", "SK": "SAS", "SQ": "SIA", "SV": "SVA", "TK": "THY", "U2": "EZY",
+    "UA": "UAL", "VS": "VIR", "W6": "WZZ", "W9": "WZZ",
+}
 NOTE = (
     "Official airport departure boards, read from public airport endpoints. "
     "Times are local airport time unless marked UTC. This is a snapshot, not a guarantee."
@@ -53,6 +61,8 @@ def fetch_text(url):
 
 
 def parse_clock(value):
+    if not value:
+        return None
     try:
         return datetime.strptime(value.strip(), "%H:%M")
     except (TypeError, ValueError):
@@ -77,6 +87,15 @@ def minutes_late(scheduled, actual):
     if delta < -720:
         delta += 1440
     return int(round(delta))
+
+
+def guess_callsign(flight_id):
+    value = (flight_id or "").strip().upper()
+    if not value:
+        return None
+    if value[:3].isalpha() and value[:3] not in AIRLINE_ICAO:
+        return value
+    return AIRLINE_ICAO.get(value[:2], "") + value[2:] or None
 
 
 def classify(status):
@@ -193,6 +212,53 @@ def parse_gatwick():
     return records
 
 
+def parse_dublin():
+    date = datetime.now(DUBLIN).date().isoformat()
+    url = f"https://www.dublinairport.com/api/flight-listing/departures?date={date}&limit=100"
+    payload = json.loads(fetch_text(url))
+    records = []
+    for item in payload.get("content", []):
+        scheduled = item.get("scheduledDateTime")
+        estimated = item.get("estimatedDateTime")
+        scheduled_dt = parse_local(scheduled)
+        if scheduled_dt:
+            scheduled_dt = scheduled_dt.astimezone(DUBLIN) if scheduled_dt.tzinfo else scheduled_dt.replace(tzinfo=DUBLIN)
+        estimated_dt = parse_local(estimated)
+        if estimated_dt:
+            estimated_dt = estimated_dt.astimezone(DUBLIN) if estimated_dt.tzinfo else estimated_dt.replace(tzinfo=DUBLIN)
+        status_message = (item.get("statusMessage") or "").strip()
+        status_class = classify(status_message)
+        if item.get("status") == 3 or item.get("isDelayed"):
+            if status_class not in ("departed", "cancelled"):
+                status_class = "delayed"
+        status_time = estimated_dt.strftime("%H:%M") if estimated_dt else None
+        status = status_message
+        if status_class == "delayed" and status_time:
+            status = f"{status_message} · delayed to {status_time}".strip(" ·")
+        records.append({
+            "airport": "DUB",
+            "airport_name": "Dublin",
+            "direction": "D",
+            "flight_id": item.get("flightIdentity"),
+            "icao": guess_callsign(item.get("flightIdentity")),
+            "airline": item.get("carrierName"),
+            "destination": item.get("airportCode"),
+            "destination_name": item.get("destinationAirportName"),
+            "scheduled_local": scheduled_dt.strftime("%Y-%m-%dT%H:%M:%S") if scheduled_dt else None,
+            "scheduled_utc": scheduled,
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": item.get("status"),
+            "status_time_local": status_time,
+            "delay_minutes": minutes_late(scheduled_dt.strftime("%H:%M") if scheduled_dt else None, status_time) if status_class == "delayed" else None,
+            "terminal": item.get("terminalName"),
+            "gate": item.get("gate"),
+            "source_url": url,
+        })
+    return records
+
+
 def parse_luton():
     url = "https://www.london-luton.co.uk/flights/departures"
     page = fetch_text(url)
@@ -216,7 +282,7 @@ def parse_luton():
             "airport_name": "Luton",
             "direction": "D",
             "flight_id": flight_id,
-            "icao": None,
+            "icao": guess_callsign(flight_id),
             "airline": None,
             "destination": strip_tags(destination),
             "destination_name": strip_tags(destination),
@@ -239,7 +305,7 @@ def main():
     now = now_utc()
     records = []
     errors = []
-    for name, reader in (("LHR", parse_heathrow), ("LGW", parse_gatwick), ("LTN", parse_luton)):
+    for name, reader in (("LHR", parse_heathrow), ("LGW", parse_gatwick), ("LTN", parse_luton), ("DUB", parse_dublin)):
         try:
             records.extend(reader())
         except Exception as exc:  # keep the other airport alive

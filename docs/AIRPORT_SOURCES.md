@@ -14,14 +14,14 @@ There is no single free official feed for every UK and Ireland airport. Each air
 | Heathrow | LHR | `api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=...` | JSON |
 | Gatwick | LGW | `gatwickairport.com/.../LiveFlights-FetchFlights` | HTML table |
 | Luton | LTN | `london-luton.co.uk/flights/departures` | HTML data attributes |
+| Dublin | DUB | `dublinairport.com/api/flight-listing/departures?date=...&limit=100` | JSON |
 
-These three write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+These four write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
 
 ## Next candidates
 
 | Airport | Code | Status |
 |---|---|---|
-| Dublin | DUB | Page reachable; flight board is a JavaScript widget. Search endpoint found, board endpoint still to identify. |
 | Manchester | MAN | Tested `/flights/departures` returns 404; find the current route. |
 | Stansted | STN | Tested `/flights/departures` returns 404; find the current route. |
 | Edinburgh | EDI | Cloudflare challenge (403) from this host. |

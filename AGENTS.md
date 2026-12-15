@@ -12,7 +12,7 @@
 - The board shows visible ADS-B contacts only; it is not a complete list of every aircraft over the UK and Ireland.
 - `scripts/detect_flight_disruptions.py` compares snapshots and writes `data/flight-alerts.json`. It is evidence, not an official delay or cancellation.
 - The paid alert product, official schedule/status feeds and SMS/payment path are specified in `docs/FLIGHT_DISRUPTION_ALERTS.md` and tracked in GitHub issue #3. Do not claim live delivery or cancellation confirmation before those exist.
-- `scripts/airport_watch.py` reads official airport boards every five minutes: Heathrow JSON API, Gatwick live-flights feed and Luton HTML. It records the first time a flight becomes delayed or cancelled. `docs/AIRPORT_SOURCES.md` lists connected airports and the next candidates.
+- `scripts/airport_watch.py` reads official airport boards every five minutes: Heathrow JSON API, Gatwick live-flights feed, Luton HTML and Dublin JSON API. It records the first time a flight becomes delayed or cancelled. `docs/AIRPORT_SOURCES.md` lists connected airports and the next candidates.
 - `scripts/predict_flight_delays.py` flags a departure when its aircraft is still on the ground after the official scheduled time.
 - `scripts/compare_flight_times.py` measures our first-seen time against the airport's first-seen time. `flight-timings.html` shows the difference.
 - Competitor scan: `docs/FLIGHT_ALERT_COMPETITORS.md`. The consumer alert market is crowded; the measurable differentiator is UK regional lead time with transparent evidence.
