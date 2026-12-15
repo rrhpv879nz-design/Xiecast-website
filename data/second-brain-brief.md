@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T23:54:47Z
+Generated: 2026-12-15T23:58:06Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -35,7 +35,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 ## Workloads by concept
 - **XieFlight** (active): flight-reader → flight-evidence-1, official-check → official-board-2, flight-timeline → timeline-3.
 - **XieCamera** (paused): no active workload yet.
-- **XieScan** (planned): no active workload yet.
+- **XieScan** (active): multichain-wallets → memory-5.
 - **XieSea** (planned): no active workload yet.
 - **Hazards** (active): hazard-live → camera-4.
 - **Second brain** (active): memory-keeper → memory-5.
@@ -56,6 +56,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieFlight alerts** (planned): no active workload yet.
 - **XieSpace** (planned): no active workload yet.
 - **Floods** (active): source-watch → camera-4.
+- **XiePower** (active): world-outages → camera-4, globe-power-layer → camera-4.
 
 ## Schedule
 - 1. `job-flight-reader` → xieflight/flight-reader (flight_reader).
@@ -95,7 +96,9 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 29. `job-flight-alert-rules` → xieflight-alerts/flight-alert-rules (flight_alerts).
 - 29. `job-multichain-wallets` → xiescan/multichain-wallets (multichain_wallets).
 - 30. `job-camera-sample` → xiecamera/camera-sample (camera).
+- 30. `job-world-power-outages` → xiepower/world-outages (power_world).
 - 31. `job-red-team` → xieflight/red-team (red_team).
+- 31. `job-globe-power-layer` → xiepower/globe-power-layer (power_globe).
 - 32. `job-alert-writer` → xieflight/alert-writer (none).
 - 33. `job-smoke-watch` → xiecamera-alerts/smoke-watch (smoke_watch).
 - 34. `job-smoke-live` → xiecamera-alerts/smoke-live (smoke_live).
