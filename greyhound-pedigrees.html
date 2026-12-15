@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greyhound pedigrees — stud books, sire and dam | XieCast</title>
+<meta name="description" content="Search 21,971 named dogs from 77 public-domain stud books. Each entry gives the sire and dam. The books are dog registers, not a greyhound-only list.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  .ped-search { display:flex; gap:.6rem; margin:1rem 0 .4rem; flex-wrap:wrap; }
+  .ped-search input { flex:1 1 16rem; min-width:0; padding:.7rem .9rem; border-radius:.6rem;
+    border:1px solid rgba(159,195,232,.35); background:#0b1526; color:#e9f2fd; font-size:1rem; }
+  .ped-search input:focus { outline:2px solid #3aa7ff; outline-offset:1px; }
+  .ped-count { color:#8fa6c4; font-size:.9rem; margin:.2rem 0 .8rem; }
+  .ped-list { list-style:none; padding:0; margin:0; display:grid; gap:.35rem; }
+  .ped-list button { width:100%; text-align:left; padding:.6rem .8rem; border-radius:.5rem;
+    border:1px solid rgba(159,195,232,.18); background:rgba(12,22,38,.85); color:#e9f2fd;
+    font:inherit; cursor:pointer; }
+  .ped-list button:hover, .ped-list button:focus { border-color:#3aa7ff; }
+  .ped-list .ped-sub { display:block; color:#8fa6c4; font-size:.82rem; margin-top:.15rem; }
+  .ped-card { border:1px solid rgba(159,195,232,.22); border-radius:.7rem; padding:1rem;
+    background:rgba(10,18,32,.7); margin-top:1rem; }
+  .ped-card h3 { margin:0 0 .6rem; font-size:1.15rem; }
+  .ped-row { display:flex; gap:.5rem; padding:.28rem 0; border-bottom:1px solid rgba(159,195,232,.1); }
+  .ped-row:last-child { border-bottom:0; }
+  .ped-row dt { color:#8fa6c4; flex:0 0 5.5rem; margin:0; }
+  .ped-row dd { margin:0; flex:1; }
+  .ped-row a { color:#6fd2ff; text-decoration:none; }
+  .ped-row a:hover { text-decoration:underline; }
+  .ped-note { color:#8fa6c4; font-size:.85rem; margin-top:.8rem; }
+  .ped-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.5rem; }
+  .ped-tags button { padding:.3rem .55rem; font-size:.82rem; border-radius:99px;
+    border:1px solid rgba(159,195,232,.22); background:rgba(12,22,38,.85); color:#cfe3fa; cursor:pointer; }
+  .ped-tags button:hover { border-color:#3aa7ff; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </div>
+  <p class="powered">Powered by XIE — Expert Intelligent Engine</p>
+</header>
+
+<main class="xs-main">
+  <section class="panel xs-panel panel-archive">
+    <svg class="ped-tree" viewBox="0 0 240 150" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,178,36,.30)" stroke-width="1.4">
+        <path d="M120 18v34M120 52H60v26M120 52h60v26M60 78H30v26M60 78h24v26M180 78h-24v26M180 78h30v26"/>
+      </g>
+      <g fill="rgba(255,178,36,.55)">
+        <circle cx="120" cy="16" r="4.5"/><circle cx="60" cy="52" r="3.5"/><circle cx="180" cy="52" r="3.5"/>
+        <circle cx="30" cy="106" r="3"/><circle cx="84" cy="106" r="3"/><circle cx="156" cy="106" r="3"/><circle cx="210" cy="106" r="3"/>
+      </g>
+    </svg>
+    <h1 class="ped-title">Greyhound pedigrees from the stud books</h1>
+    <div class="ped-stats">
+      <div class="ped-stat"><span class="ped-num" id="ped-total">21,971</span><span class="ped-lab">named dogs</span></div>
+      <div class="ped-stat"><span class="ped-num">13,135</span><span class="ped-lab">sires</span></div>
+      <div class="ped-stat"><span class="ped-num">77</span><span class="ped-lab">stud books</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-lines-stat">139,783</span><span class="ped-lab">descent lines</span></div>
+    </div>
+    <p class="cellbox xs-explainer">Stud books are the oldest records in the
+    sport: every entry names a dog, its sire and its dam. XieCast has read 77
+    of them from the Internet Archive, printed mostly between 1878 and 1935,
+    and pulled out <strong id="ped-total">21,971</strong> named dogs and
+    <strong id="ped-lines">139,783</strong> descent lines.</p>
+    <p class="cellbox">Type a name to see its sire and dam. Where the books
+    record a dog as a sire, the entry also lists the offspring they name.</p>
+    <p class="cellbox"><strong>What this is:</strong> the public dog stud books.
+    They are not a greyhound-only register; a name appears only if the scanned
+    books record it. Horse pedigrees are on a separate page.</p>
+
+    <form class="ped-search" id="ped-form" role="search">
+      <input id="ped-q" type="search" placeholder="Type a dog's name…" aria-label="Dog name" autocomplete="off" autocapitalize="words" spellcheck="false">
+    </form>
+    <p class="ped-count" id="ped-count"></p>
+    <div id="ped-out" aria-live="polite"></div>
+
+    <p class="ped-note" id="ped-foot">Names are exactly as the books' scanned
+    text reads, so a few carry printing or scanning slips. Nothing here is a
+    pedigree certificate — it is what the public record says, quoted.</p>
+    <p class="ped-note">Also see: <a href="pedigrees.html">Horse pedigrees</a> ·
+    <a href="xiesports.html">Sports hub</a> · <a href="greyhounds.html">Greyhound results</a></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var INDEX = null, BY_SIRE = null, BY_DAM = null, MAX = 40;
+
+  function load() {
+    return fetch("data/sports/book-pedigree-index.json", { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        INDEX = d;
+        BY_SIRE = {}; BY_DAM = {};
+        d.dogs.forEach(function (row) {
+          if (row[1]) (BY_SIRE[row[1]] = BY_SIRE[row[1]] || []).push(row[0]);
+          if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
+        });
+        document.getElementById("ped-total").textContent = d.dogs.length.toLocaleString("en-GB");
+        document.getElementById("ped-count").textContent =
+          d.dogs.length.toLocaleString("en-GB") + " dogs in the index";
+        return d;
+      });
+  }
+
+  function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function showDog(name) {
+    var out = document.getElementById("ped-out");
+    out.innerHTML = "";
+    var row = INDEX.dogs.find(function (r) { return r[0] === name; });
+    var card = el("div", "ped-card");
+    card.appendChild(el("h3", null, name));
+    var dl = el("dl", "ped-dl");
+    dl.style.margin = "0";
+    function line(label, value, target) {
+      var d = el("div", "ped-row");
+      d.appendChild(el("dt", null, label));
+      var dd = el("dd");
+      if (!value) dd.textContent = "not named in these books";
+      else if (target) {
+        var a = el("a", null, value);
+        a.href = "#";
+        a.addEventListener("click", function (e) { e.preventDefault(); showDog(target); });
+        dd.appendChild(a);
+      } else dd.textContent = value;
+      d.appendChild(dd);
+      dl.appendChild(d);
+    }
+    line("Sire", row[1], row[1]);
+    line("Dam", row[2], row[2]);
+    var kids = (BY_SIRE[name] || []).concat([]);
+    if (kids.length) {
+      var d2 = el("div", "ped-row");
+      d2.appendChild(el("dt", null, "Offspring"));
+      d2.appendChild(el("dd", null, kids.length + " named in the books as his get"));
+      dl.appendChild(d2);
+    }
+    var pups = BY_DAM[name] || [];
+    if (pups.length) {
+      var d3 = el("div", "ped-row");
+      d3.appendChild(el("dt", null, "Litter"));
+      d3.appendChild(el("dd", null, pups.length + " named in the books as her whelps"));
+      dl.appendChild(d3);
+    }
+    card.appendChild(dl);
+    var all = kids.concat(pups);
+    if (all.length) {
+      var tags = el("div", "ped-tags");
+      all.slice(0, 60).forEach(function (k) {
+        var b = el("button", null, k);
+        b.type = "button";
+        b.addEventListener("click", function () { showDog(k); });
+        tags.appendChild(b);
+      });
+      card.appendChild(tags);
+      if (all.length > 60) card.appendChild(el("p", "ped-note", "Showing 60 of " + all.length + "."));
+    }
+    out.appendChild(card);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function search(q) {
+    var out = document.getElementById("ped-out");
+    var count = document.getElementById("ped-count");
+    out.innerHTML = "";
+    var n = norm(q);
+    if (n.length < 2) { count.textContent = INDEX.dogs.length.toLocaleString("en-GB") + " dogs in the index"; return; }
+    var hits = [];
+    for (var i = 0; i < INDEX.dogs.length && hits.length < MAX; i++) {
+      var r = INDEX.dogs[i];
+      if (norm(r[0]).indexOf(n) !== -1) hits.push(r);
+    }
+    if (!hits.length) {
+      count.textContent = "No name in these books contains “" + q + "”.";
+      return;
+    }
+    count.textContent = hits.length === MAX ? "First " + MAX + " matches" : hits.length + (hits.length === 1 ? " match" : " matches");
+    var ul = el("ul", "ped-list");
+    hits.forEach(function (r) {
+      var li = el("li");
+      var b = el("button");
+      b.type = "button";
+      b.appendChild(document.createTextNode(r[0]));
+      var sub = el("span", "ped-sub", (r[1] ? "sire " + r[1] : "sire not named") + " · " + (r[2] ? "dam " + r[2] : "dam not named"));
+      b.appendChild(sub);
+      b.addEventListener("click", function () { showDog(r[0]); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    out.appendChild(ul);
+  }
+
+  var timer = null;
+  document.getElementById("ped-q").addEventListener("input", function (e) {
+    var v = e.target.value;
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (INDEX) search(v); }, 160);
+  });
+  document.getElementById("ped-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (INDEX) search(document.getElementById("ped-q").value);
+  });
+
+  load().catch(function () {
+    document.getElementById("ped-count").textContent =
+      "The pedigree index did not load. Try again in a moment.";
+  });
+})();
+</script>
+<script src="weather-chip-v2.js" defer></script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>
