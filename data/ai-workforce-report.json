@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T10:00:56Z",
+  "generated_utc": "2026-12-15T10:02:29Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
@@ -76,8 +76,8 @@
     "schedule_failed": 0,
     "picked_up": 2,
     "challenges": 1,
-    "ai_manager": "ok",
-    "ai_red_team": "ok"
+    "ai_manager": "rules_only",
+    "ai_red_team": "rules_only"
   },
   "concepts": [
     {
@@ -547,33 +547,12 @@
   },
   "ai": {
     "manager": {
-      "status": "ok",
-      "provider": "openai",
-      "model": "qwen3-8b-manager",
-      "recommended_decision": "review",
-      "note": "Red team challenge requires manager review before approval.",
-      "risks": [
-        "Uncertain validity of alerts without official match",
-        "Potential misrepresentation of data"
-      ],
-      "questions": [
-        "Are the 4 alerts truly unverified?",
-        "Can the red team's challenge be resolved with additional evidence?"
-      ],
-      "guardrail": ""
+      "status": "rules_only",
+      "message": "No manager model configured; the deterministic manager rules ran."
     },
     "red_team": {
-      "status": "ok",
-      "provider": "openai",
-      "model": "llama-3.1-8b-red-team",
-      "challenge": true,
-      "summary": "Official board contradicts alert and 4 alerts lack official match.",
-      "questions": [
-        "Why is the official board vote counted when it contradicts other alerts?",
-        "What is the official match for the 4 alerts without a match?",
-        "Why were these 4 alerts published as confirmed when they lack an official match?"
-      ],
-      "guardrail": ""
+      "status": "rules_only",
+      "message": "No red-team model configured; the deterministic red-team checks ran."
     }
   }
 }
