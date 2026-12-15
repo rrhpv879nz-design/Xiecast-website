@@ -13,21 +13,6 @@
         "reader": 1636
       },
       "resolved": 0,
-      "run_utc": "2026-12-15T22:09:40Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 2,
-      "known": 2,
-      "new": 0,
-      "passed": {
-        "consistency": 72,
-        "reader": 1636
-      },
-      "resolved": 0,
       "run_utc": "2026-12-15T22:12:59Z"
     },
     {
@@ -299,38 +284,36 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T23:12:18Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 1,
+      "known": 1,
+      "new": 0,
+      "passed": {
+        "consistency": 73,
+        "reader": 1636
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-15T23:15:32Z"
     }
   ],
   "issues": {
-    "consistency:64f41c714d": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-15T23:12:18Z",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T23:12:18Z",
-      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
-      "seen_count": 1,
-      "severity": "medium"
-    },
     "consistency:f8bbd067df": {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:12:18Z",
+      "last_seen": "2026-12-15T23:15:32Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 39,
+      "seen_count": 40,
       "severity": "low"
     }
   },
   "resolved": [
-    {
-      "area": "weather.html",
-      "id": "reader:db78449ff5",
-      "lane": "reader",
-      "message": "weather.html points at missing file weather-radar.html",
-      "severity": "high"
-    },
     {
       "area": "hazards.html",
       "id": "reader:aeb1df7a64",
@@ -463,8 +446,15 @@
       "lane": "consistency",
       "message": "a voting worker has no passing workload",
       "severity": "high"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
+      "severity": "medium"
     }
   ],
-  "runs": 185,
-  "updated_utc": "2026-12-15T23:12:18Z"
+  "runs": 186,
+  "updated_utc": "2026-12-15T23:15:32Z"
 }

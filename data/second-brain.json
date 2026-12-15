@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 22,
+    "lessons": 21,
     "notes": 52,
     "pages": 68,
     "sources": 21,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 37 board rows, 50 airborne contacts and 27 aircraft on the ground.",
+      "statement": "The airport view has 35 board rows, 49 airborne contacts and 26 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 50 contacts and 39 with an arrival estimate.",
+      "statement": "The airborne list has 49 contacts and 37 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 2 future departures, 0 high risk and 2 medium risk.",
+      "statement": "The later-day forecast has 2 future departures, 1 high risk and 1 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1714 of 1716 checks with 2 open issues.",
+      "statement": "The last AI test run passed 1715 of 1716 checks with 1 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T23:12:18Z",
+  "generated_utc": "2026-12-15T23:15:32Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -444,37 +444,16 @@
   ],
   "lessons": [
     {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-15T23:12:18Z",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T23:12:18Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
       "area": "flight-forecast",
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "lesson:consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:12:18Z",
-      "seen_count": 39,
+      "last_seen": "2026-12-15T23:15:32Z",
+      "seen_count": 40,
       "severity": "low",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "forecast observed count is larger than its rows"
-    },
-    {
-      "area": "weather.html",
-      "id": "lesson:reader:db78449ff5",
-      "lane": "reader",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "weather.html points at missing file weather-radar.html"
     },
     {
       "area": "hazards.html",
@@ -646,6 +625,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
