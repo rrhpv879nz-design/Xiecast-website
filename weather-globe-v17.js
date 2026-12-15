@@ -588,13 +588,15 @@
   }
 
   function addSources() {
-    map.addSource("earth", {
-      type: "raster",
-      tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
-      tileSize: 256,
-      maxzoom: 19,
-      attribution: "Esri, Maxar, Earthstar Geographics"
-    });
+    if (!map.getSource("earth")) {
+      map.addSource("earth", {
+        type: "raster",
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: "Esri, Maxar, Earthstar Geographics"
+      });
+    }
     map.addSource("daynight", { type: "geojson", data: EMPTY });
     map.addSource("sun", { type: "geojson", data: EMPTY });
     map.addSource("flood", { type: "geojson", data: EMPTY });
@@ -722,10 +724,12 @@
     addMapIcons();
     var style = map.getStyle();
     var firstLabel = (style && style.layers || []).filter(function (layer) { return layer.type === "symbol"; })[0];
-    map.addLayer({
-      id: "earth-raster", type: "raster", source: "earth",
-      paint: { "raster-opacity": 0.92, "raster-fade-duration": 0 }
-    }, firstLabel && firstLabel.id);
+    if (!map.getLayer("earth-raster")) {
+      map.addLayer({
+        id: "earth-raster", type: "raster", source: "earth",
+        paint: { "raster-opacity": 0.92, "raster-fade-duration": 0 }
+      }, firstLabel && firstLabel.id);
+    }
     map.addLayer({
       id: "daynight-fill", type: "fill", source: "daynight",
       paint: { "fill-color": "#020617", "fill-opacity": 0.78 }
