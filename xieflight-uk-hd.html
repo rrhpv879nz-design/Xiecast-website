@@ -225,22 +225,77 @@
     $("d-route").textContent = "Route lookup not loaded.";
     $("detail").classList.add("open");
     if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], selectedHex]);
-    if (p.callsign) lookupRoute(p.callsign);
+    if (p.callsign) lookupRoute(p);
   }
 
-  function lookupRoute(callsign) {
+  function distNm(lat1, lon1, lat2, lon2) {
+    var R = 3440.065;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+
+  function clock(date) {
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function airportLine(a) {
+    if (!a) return "Unknown airport";
+    var code = a.iata_code || a.icao_code || "?";
+    var name = a.name || "Unknown airport";
+    var place = [a.municipality, a.country_name].filter(Boolean).join(", ");
+    return code + " · " + name + (place ? " — " + place : "");
+  }
+
+  function lookupRoute(p) {
     var box = $("d-route");
-    box.textContent = "Looking up route…";
-    fetch("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(callsign.trim()), { cache: "no-store" })
+    var callsign = (p.callsign || "").trim();
+    if (!callsign) { box.textContent = "No callsign, so no route lookup is possible."; return; }
+    box.textContent = "Looking up origin and destination…";
+    fetch("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(callsign), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
         var f = d && d.response && d.response.flightroute;
-        if (!f) { box.textContent = "No route found for this callsign."; return; }
-        var from = f.origin && (f.origin.iata || f.origin.icao) || "?";
-        var to = f.destination && (f.destination.iata || f.destination.icao) || "?";
-        box.innerHTML = "Route: <strong>" + esc(from) + " → " + esc(to) + "</strong>" + (f.callsign_iata ? " · " + esc(f.callsign_iata) : "");
+        if (!f) {
+          box.textContent = "No route found for " + callsign + ". The flight may be private, military, or missing from the route database.";
+          return;
+        }
+        var from = f.origin || null;
+        var to = f.destination || null;
+        var fromCode = from && (from.iata_code || from.icao_code) || "?";
+        var toCode = to && (to.iata_code || to.icao_code) || "?";
+        var html = '<div class="route"><strong>' + esc(fromCode) + " → " + esc(toCode) + '</strong>' +
+          (f.callsign_iata ? " · " + esc(f.callsign_iata) : "") + '<br>' +
+          '<span>From:</span> ' + esc(airportLine(from)) + '<br>' +
+          '<span>To:</span> ' + esc(airportLine(to)) + "</div>";
+
+        if (p.lat != null && p.lon != null && from && to &&
+            from.latitude != null && from.longitude != null &&
+            to.latitude != null && to.longitude != null) {
+          var routeNm = distNm(from.latitude, from.longitude, to.latitude, to.longitude);
+          var remainingNm = distNm(p.lat, p.lon, to.latitude, to.longitude);
+          html += '<div class="route">Route distance: <strong>' + Math.round(routeNm) + ' nm</strong>' +
+            ' · remaining about <strong>' + Math.round(remainingNm) + ' nm</strong></div>';
+          if (p.alt_ft !== "ground" && p.ground_speed_kts && p.ground_speed_kts > 80) {
+            var eta = new Date(Date.now() + (remainingNm / p.ground_speed_kts) * 3600 * 1000);
+            var flownNm = Math.max(0, routeNm - remainingNm);
+            var departed = new Date(Date.now() - (flownNm / p.ground_speed_kts) * 3600 * 1000);
+            html += '<div class="route">Estimated arrival: <strong>' + clock(eta) + '</strong>' +
+              ' local · about ' + Math.max(1, Math.round(remainingNm / p.ground_speed_kts * 60)) + ' min' +
+              '<br>Estimated departure: <strong>' + clock(departed) + '</strong>' +
+              ' local · about ' + Math.max(1, Math.round(flownNm / p.ground_speed_kts * 60)) + ' min ago</div>';
+          } else {
+            html += '<div class="route">On the ground — no arrival estimate from this snapshot.</div>';
+          }
+          html += '<div class="note">Times are calculated from the aircraft’s current position, track and ground speed. ' +
+            'They are estimates, not an airline timetable. Wind, routing and air-traffic control will change them.</div>';
+        }
+        box.innerHTML = html;
       })
-      .catch(function () { box.textContent = "Route lookup unavailable."; });
+      .catch(function () { box.textContent = "Route lookup unavailable. Origin and destination could not be loaded."; });
   }
 
   function selectAircraft(hex, fly) {
