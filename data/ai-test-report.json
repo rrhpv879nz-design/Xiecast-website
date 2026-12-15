@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T22:52:50Z"
+    "generated_utc": "2026-12-15T22:56:13Z"
   },
-  "generated_utc": "2026-12-15T22:55:46Z",
+  "generated_utc": "2026-12-15T22:59:02Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 2,
-      "known": 2,
-      "new": 0,
-      "passed": {
-        "consistency": 72,
-        "reader": 1636
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T21:53:27Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,6 +289,21 @@
     },
     {
       "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 1,
+      "known": 1,
+      "new": 0,
+      "passed": {
+        "consistency": 73,
+        "reader": 1636
+      },
+      "resolved": 4,
+      "run_utc": "2026-12-15T22:55:46Z"
+    },
+    {
+      "checks": {
         "consistency": 80,
         "reader": 1636
       },
@@ -314,8 +314,8 @@
         "consistency": 79,
         "reader": 1636
       },
-      "resolved": 4,
-      "run_utc": "2026-12-15T22:55:46Z"
+      "resolved": 0,
+      "run_utc": "2026-12-15T22:59:02Z"
     }
   ],
   "issues": [
@@ -334,12 +334,12 @@
       "passed": 73
     },
     "learner": {
-      "checks": 5,
+      "checks": 1,
       "failed": 0,
       "known": 1,
       "new": 0,
-      "passed": 4,
-      "resolved": 4
+      "passed": 0,
+      "resolved": 0
     },
     "reader": {
       "checks": 1636,
@@ -358,52 +358,23 @@
       }
     ],
     "new": [],
-    "resolved": [
-      {
-        "area": "ai-workforce",
-        "id": "consistency:633d1c5512",
-        "lane": "consistency",
-        "message": "one or more active worker jobs is failing",
-        "severity": "high"
-      },
-      {
-        "area": "airport-status-summary",
-        "id": "consistency:64f41c714d",
-        "lane": "consistency",
-        "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
-        "severity": "medium"
-      },
-      {
-        "area": "ai-workforce",
-        "id": "consistency:b5cba351e8",
-        "lane": "consistency",
-        "message": "a scheduled job failed",
-        "severity": "high"
-      },
-      {
-        "area": "ai-workforce",
-        "id": "consistency:eababa4b47",
-        "lane": "consistency",
-        "message": "a voting worker has no passing workload",
-        "severity": "high"
-      }
-    ]
+    "resolved": []
   },
-  "run": 180,
+  "run": 181,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 25,
+      "lessons": 21,
       "notes": 52,
       "pages": 68,
       "sources": 21,
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-15T22:55:45Z"
+    "generated_utc": "2026-12-15T22:59:01Z"
   },
   "summary": {
     "checks": 1716,
@@ -414,7 +385,7 @@
     "medium": 0,
     "new": 0,
     "passed": 1715,
-    "resolved": 4
+    "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -425,7 +396,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T22:55:45Z",
+    "generated_utc": "2026-12-15T22:59:02Z",
     "summary": {
       "active_concepts": 7,
       "active_workloads": 11,
