@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T08:55:00Z",
+  "updated_utc": "2026-12-15T09:02:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -183,6 +183,22 @@
         "models",
         "api",
         "guardrail"
+      ],
+      "source": "owner instruction, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-local-weights",
+      "date": "2026-12-15",
+      "title": "Two local models downloaded and hash-checked",
+      "text": "Downloaded two GGUF weights to /workspace/models: Qwen3-8B Q4_K_M (5,027,784,224 bytes, 4.68 GiB) for the manager and Llama 3.1 8B Instruct Q4_K_M (4,920,739,232 bytes, 4.58 GiB) for the red team. Total 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata and both files start with the GGUF magic bytes. The host has 4 CPU cores, 15 GB RAM and no GPU, so the models are downloaded but not loaded. The 14B manager was deliberately not downloaded: 9.0 GB and too slow without a GPU. Run one model at a time; scripts/serve_local_model.sh starts either endpoint.",
+      "tags": [
+        "local-models",
+        "download",
+        "qwen",
+        "llama",
+        "size",
+        "hash",
+        "no-gpu"
       ],
       "source": "owner instruction, 2026-12-15"
     }

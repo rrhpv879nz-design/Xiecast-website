@@ -237,6 +237,15 @@ def facts():
             "statement": f"The workforce has {wc.get('agents', 0)} agents across {wc.get('concepts', 0)} concepts; {wc.get('passing', 0)} of {wc.get('active_workloads', 0)} active workloads pass. The schedule has {wc.get('schedule_jobs', 0)} jobs and the team picked up {wc.get('picked_up', 0)} after finishing an earlier job. Manager model: {wc.get('ai_manager', 'unknown')}; red-team model: {wc.get('ai_red_team', 'unknown')}.",
             "source": "data/ai-workforce-report.json",
         })
+    local_models = load("local-models.json", {})
+    if local_models.get("models"):
+        names = " and ".join(f"{m.get('name')} ({m.get('bytes', 0) / 1073741824:.2f} GiB, {m.get('role')})" for m in local_models["models"])
+        out.append({
+            "id": "fact:local-models",
+            "topic": "AI team",
+            "statement": f"The local weights are {names}. Total {local_models.get('total_gib', 0)} GiB. Download status: {local_models.get('download', {}).get('status', 'unknown')}. The 14B manager is not downloaded because this host has no GPU.",
+            "source": "data/local-models.json",
+        })
     if report.get("summary"):
         s = report["summary"]
         out.append({

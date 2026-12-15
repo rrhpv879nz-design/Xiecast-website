@@ -23,6 +23,7 @@ Rules that must not drift:
 - Manager model: strongest deterministic reasoning model, temperature 0, structured JSON and tool use.
 - Red-team model: a different model family from the workers and manager, independent context, higher temperature, no access to the manager's conclusion before it forms its own.
 - Model calls use `scripts/ai_model_client.py`. Configure `XIE_MANAGER_*` and `XIE_RED_TEAM_*` (provider, key, model, URL). Missing key/model means `rules_only`, not an error.
+- Local GGUF weights live in `/workspace/models`: Qwen3-8B Q4_K_M (4.68 GiB, manager) and Llama 3.1 8B Instruct Q4_K_M (4.58 GiB, red team). Total 9.27 GiB, SHA-256 verified. No GPU here; load one at a time. Use `scripts/serve_local_model.sh` when compute is available.
 - The second brain is not optional. Read `data/second-brain-brief.md` or run `python3 scripts/build_second_brain.py --brief` before changing the site.
 - Before finishing, add any new decision or correction to `data/second-brain-journal.json`, then rebuild the brain.
 - Do not say something is built unless it is in the repository or the second brain.

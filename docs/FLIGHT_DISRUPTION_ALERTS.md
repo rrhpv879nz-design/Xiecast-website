@@ -84,7 +84,38 @@ The deterministic rules always run. The two model calls are optional and separat
 
 Provider values: `openai` (any OpenAI-compatible endpoint), `anthropic` or `gemini`. If the key or model is missing, the report says `rules_only` and the deterministic path is used.
 
-The manager may make a decision more cautious, never less cautious. The red team may add a challenge, never a vote. Neither can send a passenger alert. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 3 at 99.9% reliability is the target, not a current claim.
+The manager may make a decision more cautious, never less cautious. The red team may add a challenge, never a vote. Neither can send a passenger alert.
+
+## Local model weights
+
+Two verified GGUF files are downloaded to `/workspace/models`:
+
+| Role | Model | File size | License |
+|---|---|---|---|
+| Manager | Qwen3-8B Q4_K_M | 5,027,784,224 bytes (4.68 GiB) | Apache-2.0 |
+| Red team | Llama 3.1 8B Instruct Q4_K_M | 4,920,739,232 bytes (4.58 GiB) | Llama 3.1 Community |
+
+Total: 9,948,523,456 bytes (9.27 GiB). Both SHA-256 hashes match the Hugging Face LFS metadata. The download script is `scripts/download_local_models.sh`.
+
+This host has 4 CPU cores, 15 GB RAM and no GPU. Load one model at a time, not both. The 14B manager is not downloaded: it is 9.0 GB and too slow without a GPU.
+
+When compute is available, build llama.cpp and start one endpoint:
+
+```bash
+scripts/serve_local_model.sh manager
+# or
+scripts/serve_local_model.sh red_team
+```
+
+Then point the model policy at it:
+
+```text
+XIE_MANAGER_PROVIDER=openai
+XIE_MANAGER_MODEL=qwen3-8b-manager
+XIE_MANAGER_API_URL=http://127.0.0.1:8081/v1/chat/completions
+```
+
+Use `llama-3.1-8b-red-team` and port `8082` for the red team. Run only one at a time on this host. `python3 scripts/ai_workforce.py --list` shows every concept, owner and scheduled job. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. `data/ai-schedule.json` is the ordered list; when a job finishes the scheduler checks the next pending job and runs it. A job with check `none` waits for a human. Tier 3 at 99.9% reliability is the target, not a current claim.
 
 ## AI agent design
 

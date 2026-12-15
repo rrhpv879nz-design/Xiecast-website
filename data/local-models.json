@@ -1,0 +1,72 @@
+{
+  "verified_utc": "2026-12-15T08:58:00Z",
+  "hardware": {
+    "cpu": "AMD EPYC 9B14, 4 vCPU",
+    "ram_gb": 15,
+    "gpu": "none",
+    "disk_free_gb_root": 48,
+    "disk_free_gb_workspace": 25
+  },
+  "recommendation": "Use the two 8B Q4 models now. They fit the disk and run one at a time in 15 GB RAM. Move the manager to a 14B model only when a GPU or paid compute is available.",
+  "models": [
+    {
+      "role": "manager",
+      "name": "Qwen3-8B",
+      "repo": "bartowski/Qwen_Qwen3-8B-GGUF",
+      "file": "Qwen_Qwen3-8B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF/resolve/main/Qwen_Qwen3-8B-Q4_K_M.gguf",
+      "bytes": 5027784224,
+      "gib": 4.68,
+      "sha256": "54fffa050078e984116639c83dfb64b5aa6d4cd474e018b076777c632bbccccd",
+      "license": "Apache-2.0",
+      "context": "32K",
+      "why": "Strong instruction following and structured output for a small local model. It runs the schedule and writes the decision record; it does not vote."
+    },
+    {
+      "role": "red_team",
+      "name": "Llama 3.1 8B Instruct",
+      "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "bytes": 4920739232,
+      "gib": 4.58,
+      "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+      "license": "Llama 3.1 Community License",
+      "context": "128K",
+      "why": "A different model family from the Qwen manager. It challenges the result and never votes."
+    }
+  ],
+  "total_bytes": 9948523456,
+  "total_gib": 9.27,
+  "checks": [
+    "Exact byte size read from the Hugging Face API tree endpoint",
+    "SHA-256 read from the Hugging Face LFS metadata",
+    "License checked on the base model card",
+    "Disk headroom checked before download",
+    "RAM checked: one model at a time, not both together",
+    "Hugging Face security status safe; VirusTotal 0/72 and 0/73; ProtectAI notes PAIT-GGUF-100, so run the weights in a sandbox"
+  ],
+  "not_downloaded_yet": "The 14B manager is deliberately not downloaded. It is 9.0 GB and too slow on 4 CPU cores without a GPU.",
+  "download": {
+    "status": "complete",
+    "directory": "/workspace/models",
+    "verified_utc": "2026-12-15T09:00:00Z",
+    "total_bytes": 9948523456,
+    "total_gib": 9.27,
+    "files": [
+      {
+        "file": "Qwen_Qwen3-8B-Q4_K_M.gguf",
+        "bytes": 5027784224,
+        "sha256": "54fffa050078e984116639c83dfb64b5aa6d4cd474e018b076777c632bbccccd",
+        "status": "verified"
+      },
+      {
+        "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+        "bytes": 4920739232,
+        "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+        "status": "verified"
+      }
+    ],
+    "runtime": "not started; this host has no GPU and 4 CPU cores. Start llama.cpp only when compute is available."
+  }
+}

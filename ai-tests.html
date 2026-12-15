@@ -72,6 +72,9 @@
   <h2>Vote and manager</h2>
   <div id="vote" class="empty">Loading the vote…</div>
 
+  <h2>Local model weights</h2>
+  <div id="local-models" class="empty">Loading local model check…</div>
+
   <h2>The shared test lanes</h2>
   <div id="lanes" class="empty">Loading the last run…</div>
 
@@ -166,6 +169,24 @@
     .catch(function (err) {
       var host = document.getElementById("workforce");
       if (host) host.textContent = "Could not load the workforce report: " + err.message;
+    });
+
+  fetch("data/local-models.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var host = document.getElementById("local-models");
+      if (!host) return;
+      var rows = (data.models || []).map(function (m) {
+        return [esc(m.role), esc(m.name), (m.bytes / 1073741824).toFixed(2) + " GiB", esc(m.license), "<span class=\"good\">verified</span>"];
+      });
+      host.outerHTML = table(["Role", "Model", "Size", "License", "Status"], rows) +
+        "<p class=\"note\">Downloaded to " + esc((data.download || {}).directory || "—") + " and checked against the published SHA-256. " +
+        "Total " + esc((data.total_gib || "—")) + " GiB. " + esc((data.download || {}).runtime || "") + " " +
+        "The 14B manager is not downloaded: it needs a GPU to be useful.</p>";
+    })
+    .catch(function (err) {
+      var host = document.getElementById("local-models");
+      if (host) host.textContent = "Local model check unavailable: " + err.message;
     });
 
   fetch("data/ai-test-report.json?t=" + Date.now(), {cache:"no-store"})
