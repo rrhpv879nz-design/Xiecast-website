@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-15T23:48:15Z",
+  "generated_utc": "2026-12-15T23:50:14Z",
   "mode": "supervised",
-  "local_team": false,
+  "local_team": true,
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
   "model_policy": {
@@ -68,17 +68,17 @@
     "active_concepts": 7,
     "active_workloads": 14,
     "assigned": 14,
-    "passing": 11,
-    "failing": 3,
-    "checks": 279,
-    "failed": 15,
+    "passing": 10,
+    "failing": 4,
+    "checks": 275,
+    "failed": 19,
     "schedule_jobs": 42,
-    "schedule_passed": 35,
-    "schedule_failed": 3,
+    "schedule_passed": 33,
+    "schedule_failed": 5,
     "picked_up": 25,
     "challenges": 1,
-    "ai_manager": "rules_only",
-    "ai_red_team": "rules_only"
+    "ai_manager": "error",
+    "ai_red_team": "error"
   },
   "concepts": [
     {
@@ -90,34 +90,34 @@
         {
           "id": "flight-reader",
           "name": "Read flight pages and alerts",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
+          "checks": 7,
           "failed": 0,
           "issues": []
         },
         {
           "id": "official-check",
           "name": "Match every alert to the official board",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "official-board-2",
-          "checks": 0,
+          "checks": 7,
           "failed": 0,
           "issues": []
         },
         {
           "id": "flight-timeline",
           "name": "Compare first-seen times with the official board",
-          "status": "active",
+          "status": "pass",
           "assigned_to": "timeline-3",
-          "checks": 0,
+          "checks": 7,
           "failed": 0,
           "issues": []
         },
         {
           "id": "alert-writer",
           "name": "Draft a passenger message after verification",
-          "status": "queued",
+          "status": "manual",
           "assigned_to": null,
           "checks": 0,
           "failed": 0,
@@ -128,12 +128,12 @@
           "name": "Challenge the result before the manager decides",
           "status": "challenge",
           "assigned_to": "red-team-0",
-          "checks": 0,
+          "checks": 5,
           "failed": 0,
           "issues": [
             {
               "severity": "challenge",
-              "message": "1 alerts have no official match; do not publish them as confirmed"
+              "message": "2 alerts have no official match; do not publish them as confirmed"
             }
           ]
         }
@@ -329,20 +329,38 @@
         {
           "id": "globe-towns",
           "name": "Fill the weather globe with towns and real weather",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 5,
-          "failed": 0,
-          "issues": []
+          "checks": 4,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "fewer than 50 towns have weather"
+            }
+          ]
         },
         {
           "id": "europe-power",
           "name": "Add European power outages with sources",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 4,
-          "failed": 0,
-          "issues": []
+          "checks": 1,
+          "failed": 3,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "fewer than three European countries have outage data"
+            },
+            {
+              "severity": "medium",
+              "message": "fewer than three outage sources are named"
+            },
+            {
+              "severity": "medium",
+              "message": "the outage file has no honest coverage note"
+            }
+          ]
         },
         {
           "id": "weather-symbols",
@@ -747,7 +765,7 @@
       "jobs_done": 2,
       "checks": 11,
       "failed": 0,
-      "status": "idle"
+      "status": "pass"
     },
     {
       "id": "timeline-3",
@@ -770,7 +788,7 @@
       "jobs_done": 2,
       "checks": 13,
       "failed": 0,
-      "status": "idle"
+      "status": "pass"
     },
     {
       "id": "camera-4",
@@ -807,9 +825,9 @@
       ],
       "load": 19,
       "jobs_done": 18,
-      "checks": 174,
-      "failed": 0,
-      "status": "pass"
+      "checks": 170,
+      "failed": 4,
+      "status": "fail"
     },
     {
       "id": "memory-5",
@@ -859,8 +877,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "block",
-      "decision": "block"
+      "status": "review",
+      "decision": "review"
     },
     {
       "id": "red-team-0",
@@ -879,38 +897,38 @@
         "xieflight/red-team"
       ],
       "load": 1,
-      "jobs_done": 0,
-      "checks": 0,
+      "jobs_done": 1,
+      "checks": 5,
       "failed": 0,
-      "status": "idle"
+      "status": "challenge"
     }
   ],
   "schedule": [
     {
-      "order": 16,
-      "id": "job-weather-board",
-      "concept": "xieweather",
-      "workload": "weather-board",
-      "check": "weather",
-      "assigned_to": "camera-4",
-      "checks": 6,
+      "order": 1,
+      "id": "job-flight-reader",
+      "concept": "xieflight",
+      "workload": "flight-reader",
+      "check": "flight_reader",
+      "assigned_to": "flight-evidence-1",
+      "checks": 7,
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-weather-refresh"
+      "next_job": "job-official-check"
     },
     {
-      "order": 17,
-      "id": "job-weather-refresh",
-      "concept": "xieweather",
-      "workload": "weather-refresh",
-      "check": "weather_refresh",
-      "assigned_to": "camera-4",
-      "checks": 13,
+      "order": 2,
+      "id": "job-official-check",
+      "concept": "xieflight",
+      "workload": "official-check",
+      "check": "flight_consistency",
+      "assigned_to": "official-board-2",
+      "checks": 7,
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-weather-alerts"
+      "next_job": "job-flight-timeline"
     },
     {
       "order": 3,
@@ -1329,10 +1347,15 @@
       "workload": "globe-towns",
       "check": "weather_towns",
       "assigned_to": "camera-4",
-      "checks": 5,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 4,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "fewer than 50 towns have weather"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-camera-alerts"
     },
     {
@@ -1355,10 +1378,23 @@
       "workload": "europe-power",
       "check": "power_europe",
       "assigned_to": "camera-4",
-      "checks": 4,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 1,
+      "failed": 3,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "fewer than three European countries have outage data"
+        },
+        {
+          "severity": "medium",
+          "message": "fewer than three outage sources are named"
+        },
+        {
+          "severity": "medium",
+          "message": "the outage file has no honest coverage note"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-camera-snapshot"
     },
     {
@@ -1443,20 +1479,20 @@
       "issues": [
         {
           "severity": "challenge",
-          "message": "1 alerts have no official match; do not publish them as confirmed"
+          "message": "2 alerts have no official match; do not publish them as confirmed"
         }
       ],
       "status": "challenge",
       "next_job": "job-alert-writer"
     },
     {
-      "order": 27,
-      "id": "job-europe-power",
-      "concept": "xieweather",
-      "workload": "europe-power",
-      "check": "power_europe",
-      "assigned_to": "camera-4",
-      "checks": 4,
+      "order": 32,
+      "id": "job-alert-writer",
+      "concept": "xieflight",
+      "workload": "alert-writer",
+      "check": "none",
+      "assigned_to": null,
+      "checks": 0,
       "failed": 0,
       "issues": [],
       "status": "manual",
@@ -1508,20 +1544,20 @@
       {
         "agent": "flight-evidence-1",
         "name": "Flight Evidence",
-        "job": null,
-        "vote": "abstain"
+        "job": "job-flight-reader",
+        "vote": "yes"
       },
       {
         "agent": "official-board-2",
         "name": "Official Board",
-        "job": null,
-        "vote": "abstain"
+        "job": "job-official-check",
+        "vote": "yes"
       },
       {
         "agent": "timeline-3",
         "name": "Timeline",
-        "job": null,
-        "vote": "abstain"
+        "job": "job-flight-timeline",
+        "vote": "yes"
       },
       {
         "agent": "camera-4",
@@ -1547,19 +1583,23 @@
     "red_team": "challenge",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "block",
-    "reason": "The official board job did not pass. No claim can be published.",
+    "decision": "review",
+    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },
   "ai": {
     "manager": {
-      "status": "rules_only",
-      "message": "No manager model configured; the deterministic manager rules ran."
+      "status": "error",
+      "provider": "openai",
+      "model": "qwen3-8b-manager",
+      "message": "TimeoutError"
     },
     "red_team": {
-      "status": "rules_only",
-      "message": "No red-team model configured; the deterministic red-team checks ran."
+      "status": "error",
+      "provider": "openai",
+      "model": "llama-3.1-8b-red-team",
+      "message": "TimeoutError"
     }
   }
 }
