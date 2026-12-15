@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Read official airport departure pages and record status changes.
+
+Adapters currently cover Heathrow (official JSON API) and Gatwick (official
+live-flights feed). Every run stores the current board and appends only status
+changes to a history file, so announcement times can be measured later.
+"""
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import gzip
+import json
+import re
+import urllib.request
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "airport-status.json"
+SUMMARY = ROOT / "data" / "airport-status-summary.json"
+STATE = ROOT / "data" / "airport-status-state.json"
+HISTORY = ROOT / "data" / "airport-status-history.jsonl"
+LONDON = ZoneInfo("Europe/London")
+NOTE = (
+    "Official airport departure boards, read from public airport endpoints. "
+    "Times are local airport time unless marked UTC. This is a snapshot, not a guarantee."
+)
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+    "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-GB,en;q=0.9",
+}
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def iso(value):
+    return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def fetch_text(url):
+    headers = dict(HEADERS)
+    if "heathrow" in url:
+        headers["Origin"] = "https://www.heathrow.com"
+        headers["Referer"] = "https://www.heathrow.com/departures"
+        headers["Accept"] = "application/json"
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=35) as response:
+        body = response.read()
+        if response.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        return body.decode("utf-8", "replace")
+
+
+def parse_clock(value):
+    try:
+        return datetime.strptime(value.strip(), "%H:%M")
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_local(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed.replace(tzinfo=LONDON) if parsed.tzinfo is None else parsed
+
+
+def minutes_late(scheduled, actual):
+    a, b = parse_clock(scheduled), parse_clock(actual)
+    if not a or not b:
+        return None
+    delta = (b - a).total_seconds() / 60
+    if delta < -720:
+        delta += 1440
+    return int(round(delta))
+
+
+def classify(status):
+    text = (status or "").lower()
+    if "cancel" in text:
+        return "cancelled"
+    if "delay" in text:
+        return "delayed"
+    if "departed" in text or "airborne" in text:
+        return "departed"
+    if "gate closed" in text:
+        return "gate_closed"
+    if "boarding" in text or "final call" in text:
+        return "boarding"
+    if "on time" in text or "expected" in text or "scheduled" in text:
+        return "on_time"
+    return "unknown"
+
+
+def parse_heathrow():
+    date = datetime.now(LONDON).date().isoformat()
+    url = f"https://api-dp-prod.dp.heathrow.com/pihub/flights/departures?date={date}"
+    records = []
+    for item in json.loads(fetch_text(url)):
+        service = item.get("flightService") or {}
+        if service.get("arrivalOrDeparture") != "D":
+            continue
+        if service.get("codeShareStatus") == "CODESHARE_MARKETING_FLIGHT":
+            continue
+        movement = service.get("aircraftMovement") or {}
+        statuses = movement.get("aircraftMovementStatus") or []
+        status = statuses[0] if statuses else {}
+        status_data = {row.get("localisationKey"): row.get("data") for row in status.get("statusData") or []}
+        route = movement.get("route") or {}
+        ports = route.get("portsOfCall") or []
+        origin = next((p for p in ports if p.get("portOfCallType") == "ORIGIN"), {})
+        destination = next((p for p in ports if p.get("portOfCallType") == "DESTINATION"), {})
+        origin_times = (origin.get("operatingTimes") or {}).get("scheduled") or {}
+        destination_times = (destination.get("operatingTimes") or {}).get("scheduled") or {}
+        terminal = (((origin.get("airportFacility") or {}).get("terminalFacility") or {}).get("code"))
+        gate = (((origin.get("airportFacility") or {}).get("terminalFacility") or {}).get("gateFacility") or {}).get("gateNumber")
+        status_text = status.get("message") or status.get("name") or ""
+        status_class = classify(status_text)
+        status_time = status_data.get("Delayed") or status_data.get("Departed") or status_data.get("OnTime")
+        scheduled_local = origin_times.get("local")
+        records.append({
+            "airport": "LHR",
+            "airport_name": "Heathrow",
+            "direction": "D",
+            "flight_id": service.get("iataFlightIdentifier"),
+            "icao": service.get("icaoFlightIdentifier"),
+            "airline": ((service.get("airlineParty") or {}).get("name")),
+            "destination": ((destination.get("airportFacility") or {}).get("iataIdentifier")),
+            "destination_name": ((destination.get("airportFacility") or {}).get("name")),
+            "scheduled_local": scheduled_local,
+            "scheduled_utc": origin_times.get("utc"),
+            "destination_scheduled_local": destination_times.get("local"),
+            "status": status_text,
+            "status_class": status_class,
+            "status_code": status.get("statusCode"),
+            "status_time_local": status_time,
+            "delay_minutes": minutes_late((scheduled_local or "").split("T")[-1][:5], status_time) if status_class == "delayed" else None,
+            "terminal": terminal,
+            "gate": gate,
+            "source_url": url,
+        })
+    return records
+
+
+def strip_tags(value):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value or "")).strip()
+
+
+def parse_gatwick():
+    url = ("https://www.gatwickairport.com/on/demandware.store/Sites-Gatwick-Site/"
+           "en_GB/LiveFlights-FetchFlights?page=0&terminal=all&destination=D&search=")
+    page = fetch_text(url)
+    records = []
+    for match in re.finditer(r'<tr class="flight-line[^"]*" id="([^"]+)">(.*?)</tr>', page, re.S):
+        flight_key, block = match.group(1), match.group(2)
+        parts = flight_key.split("_")
+        if len(parts) < 3:
+            continue
+        flight_id, date, direction = parts[0], parts[1], parts[2]
+        time_match = re.search(r'<td class="time">\s*(.*?)\s*</td>', block, re.S)
+        destination_match = re.search(r'<td class="destination">\s*(.*?)\s*</td>', block, re.S)
+        cells = [strip_tags(v) for v in re.findall(r'<td class="d-none d-md-table-cell">(.*?)</td>', block, re.S)]
+        status = cells[1] if len(cells) > 1 else ""
+        scheduled = strip_tags(time_match.group(1)) if time_match else ""
+        status_class = classify(status)
+        status_time_match = re.search(r'(\d{2}:\d{2})', status)
+        status_time = status_time_match.group(1) if status_time_match else None
+        records.append({
+            "airport": "LGW",
+            "airport_name": "Gatwick",
+            "direction": direction,
+            "flight_id": flight_id,
+            "icao": None,
+            "airline": None,
+            "destination": strip_tags(destination_match.group(1)) if destination_match else None,
+            "destination_name": strip_tags(destination_match.group(1)) if destination_match else None,
+            "scheduled_local": f"{date}T{scheduled}:00" if scheduled else None,
+            "scheduled_utc": None,
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": None,
+            "status_time_local": status_time,
+            "delay_minutes": minutes_late(scheduled, status_time) if status_class == "delayed" else None,
+            "terminal": cells[3] if len(cells) > 3 else None,
+            "gate": cells[2] if len(cells) > 2 else None,
+            "source_url": url,
+        })
+    return records
+
+
+def parse_luton():
+    url = "https://www.london-luton.co.uk/flights/departures"
+    page = fetch_text(url)
+    date = datetime.now(LONDON).date().isoformat()
+    records = []
+    pattern = re.compile(
+        r'data-flightstatus="([^"]*)"[^>]*data-flightorgdest="([^"]*)"[^>]*'
+        r"data-flighttime='([^']*)'[^>]*data-detailsurl='([^']*)'",
+        re.S,
+    )
+    for status, destination, scheduled, details in pattern.findall(page):
+        flight_match = re.search(r"fltnmbr=([A-Z0-9]+)", details)
+        if not flight_match:
+            continue
+        flight_id = flight_match.group(1)
+        status_class = classify(status)
+        status_time_match = re.search(r"(\d{2}:\d{2})", status)
+        status_time = status_time_match.group(1) if status_time_match else None
+        records.append({
+            "airport": "LTN",
+            "airport_name": "Luton",
+            "direction": "D",
+            "flight_id": flight_id,
+            "icao": None,
+            "airline": None,
+            "destination": strip_tags(destination),
+            "destination_name": strip_tags(destination),
+            "scheduled_local": f"{date}T{scheduled}:00" if scheduled else None,
+            "scheduled_utc": None,
+            "destination_scheduled_local": None,
+            "status": strip_tags(status),
+            "status_class": status_class,
+            "status_code": None,
+            "status_time_local": status_time,
+            "delay_minutes": minutes_late(scheduled, status_time) if status_class == "delayed" else None,
+            "terminal": None,
+            "gate": None,
+            "source_url": url,
+        })
+    return records
+
+
+def main():
+    now = now_utc()
+    records = []
+    errors = []
+    for name, reader in (("LHR", parse_heathrow), ("LGW", parse_gatwick), ("LTN", parse_luton)):
+        try:
+            records.extend(reader())
+        except Exception as exc:  # keep the other airport alive
+            errors.append({"airport": name, "error": str(exc)})
+
+    now_local = datetime.now(LONDON)
+    def relevant(record):
+        if record.get("status_class") in ("delayed", "cancelled"):
+            return True
+        scheduled = parse_local(record.get("scheduled_local"))
+        if not scheduled:
+            return True
+        return now_local - timedelta(minutes=90) <= scheduled <= now_local + timedelta(hours=6)
+
+    records = [r for r in records if relevant(r)]
+    state = json.loads(STATE.read_text()) if STATE.exists() else {"flights": {}}
+    previous = state.get("flights", {})
+    current = {}
+    changes = []
+    for record in records:
+        key = "|".join(str(record.get(k) or "") for k in ("airport", "flight_id", "scheduled_local", "direction"))
+        old = previous.get(key)
+        record["status_first_seen_utc"] = (
+            old.get("status_first_seen_utc")
+            if old and old.get("status") == record.get("status") and old.get("delay_minutes") == record.get("delay_minutes")
+            else iso(now)
+        )
+        record["last_seen_utc"] = iso(now)
+        current[key] = {field: record.get(field) for field in (
+            "airport", "flight_id", "icao", "scheduled_local", "status",
+            "status_class", "status_first_seen_utc", "last_seen_utc", "delay_minutes",
+        )}
+        if not old or old.get("status") != record.get("status") or old.get("delay_minutes") != record.get("delay_minutes"):
+            changes.append({
+                "observed_utc": iso(now),
+                "airport": record.get("airport"),
+                "flight_id": record.get("flight_id"),
+                "icao": record.get("icao"),
+                "scheduled_local": record.get("scheduled_local"),
+                "status": record.get("status"),
+                "status_class": record.get("status_class"),
+                "status_time_local": record.get("status_time_local"),
+                "delay_minutes": record.get("delay_minutes"),
+                "previous_status": old.get("status") if old else None,
+                "source_url": record.get("source_url"),
+            })
+
+    STATE.write_text(json.dumps({"generated_utc": iso(now), "flights": current}, indent=2) + "\n")
+    counts = {
+        "flights": len(records),
+        "delayed": sum(1 for r in records if r.get("status_class") == "delayed"),
+        "cancelled": sum(1 for r in records if r.get("status_class") == "cancelled"),
+    }
+    OUT.write_text(json.dumps({
+        "generated_utc": iso(now),
+        "source": "official airport departure boards",
+        "note": NOTE,
+        "errors": errors,
+        "counts": counts,
+        "flights": records,
+    }, indent=2) + "\n")
+    SUMMARY.write_text(json.dumps({
+        "generated_utc": iso(now),
+        "source": "official airport departure boards",
+        "note": NOTE,
+        "errors": errors,
+        "counts": counts,
+        "flights": [r for r in records if r.get("status_class") in ("delayed", "cancelled")],
+    }, indent=2) + "\n")
+    if changes:
+        with HISTORY.open("a") as handle:
+            for change in changes:
+                handle.write(json.dumps(change) + "\n")
+    print(f"read {len(records)} departures; {len(changes)} status changes; errors={errors}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

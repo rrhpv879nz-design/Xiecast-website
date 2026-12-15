@@ -65,6 +65,8 @@
   .detail .close { float:right; background:none; border:0; color:var(--muted); font-size:1.1rem; cursor:pointer; }
   .detail .route { margin-top:.55rem; border-top:1px solid var(--line); padding-top:.5rem; font-size:.78rem; color:var(--muted); }
   .detail .route strong { color:var(--text); }
+  .detail .official { margin-top:.5rem; border-top:1px solid var(--line); padding-top:.5rem; font-size:.76rem; color:var(--muted); }
+  .detail .official strong { color:var(--warn); }
   .maplibregl-popup-content { background:#081926; color:var(--text); border:1px solid var(--line); border-radius:9px; font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
   .maplibregl-popup-tip { border-top-color:#081926; }
   .maplibregl-ctrl-group { background:var(--panel) !important; border:1px solid var(--line) !important; }
@@ -102,6 +104,7 @@
     <a href="flight-all-test.html">All contacts</a>
     <a href="flight-delay-test.html">Delay test</a>
     <a href="flight-alerts.html">Alerts</a>
+    <a href="flight-timings.html">Timings</a>
   </nav>
 </div>
 
@@ -153,6 +156,7 @@
     <div class="cell"><span>Seen</span><strong id="d-seen">—</strong></div>
   </div>
   <div class="route" id="d-route">Route lookup not loaded.</div>
+  <div class="official" id="d-official">Official airport status: loading…</div>
   <p class="note">Positions are the latest ADS-B snapshot. ADS-B only — aircraft without a transponder, military flights, or aircraft outside receiver coverage are not shown. Not an official flight status or delay board.</p>
 </div>
 
@@ -164,6 +168,8 @@
   var MAP_STYLE = "https://tiles.openfreemap.org/styles/fiord";
   var DATA_URL = "data/flights-uk.json";
   var ALERTS_URL = "data/flight-alerts.json";
+  var OFFICIAL_URL = "data/airport-status-summary.json";
+  var officialFlights = {};
   var AIRPORTS_URL = "data/airports.json";
   var selectedHex = null;
   var aircraftData = null;
@@ -213,6 +219,38 @@
       };
     });
     return { type: "FeatureCollection", features: features };
+  }
+
+  function loadOfficial() {
+    return fetch(OFFICIAL_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        officialFlights = {};
+        (data.flights || []).forEach(function (f) {
+          [f.icao, f.flight_id].forEach(function (code) {
+            if (code) officialFlights[String(code).toUpperCase()] = f;
+          });
+        });
+        if (selectedHex) {
+          var f = aircraftData && aircraftData.features.filter(function (x) { return x.properties.hex === selectedHex; })[0];
+          if (f) showOfficial(f.properties);
+        }
+      })
+      .catch(function () {});
+  }
+
+  function showOfficial(p) {
+    var el = $("d-official");
+    if (!el) return;
+    var f = officialFlights[String(p.callsign || "").toUpperCase()];
+    if (!f) {
+      el.innerHTML = '<span>Official airport status:</span> not listed as delayed or cancelled on the current departure board.';
+      return;
+    }
+    el.innerHTML = '<span>Official airport status:</span> <strong>' + esc(f.status || "") + '</strong>' +
+      (f.delay_minutes ? ' · ' + esc(String(f.delay_minutes)) + ' min late' : '') +
+      (f.terminal ? ' · Terminal ' + esc(f.terminal) : '') +
+      (f.gate ? ' · Gate ' + esc(f.gate) : '');
   }
 
   function renderAlerts(data) {
@@ -279,6 +317,7 @@
     $("d-region").textContent = p.region || "—";
     $("d-seen").textContent = p.seen_pos_s == null ? "—" : p.seen_pos_s + " s";
     $("d-route").textContent = "Route lookup not loaded.";
+    showOfficial(p);
     $("detail").classList.add("open");
     if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], selectedHex]);
     if (p.callsign) lookupRoute(p);
@@ -524,6 +563,7 @@
         if (!hit.length) { $("detail").classList.remove("open"); selectedHex = null; if (map.getLayer("selected")) map.setFilter("selected", ["==", ["get", "hex"], ""]); }
       });
       loadAlerts();
+      loadOfficial();
       loadData().then(function () {
         $("loading").classList.add("hidden");
         setTimeout(function () { map.resize(); }, 100);
@@ -551,7 +591,7 @@
         setFilter(b.getAttribute("data-filter"));
       });
     });
-    setInterval(function () { loadData().catch(function () {}); loadAlerts(); }, 60000);
+    setInterval(function () { loadData().catch(function () {}); loadAlerts(); loadOfficial(); }, 60000);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

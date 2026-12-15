@@ -20,11 +20,21 @@ jobs:
         run: python3 scripts/build_flights_uk.py
       - name: Detect possible disruptions
         run: python3 scripts/detect_flight_disruptions.py
+      - name: Read official airport boards
+        run: python3 scripts/airport_watch.py
+      - name: Predict departure delays
+        run: python3 scripts/predict_flight_delays.py
+      - name: Compare timestamps
+        run: python3 scripts/compare_flight_times.py
       - name: Commit if changed
         run: |
           git config user.name "XieCast flight bot"
           git config user.email "hello@xiecast.com"
-          git add data/flights-uk.json data/flight-state.json data/flight-alerts.json
+          git add data/flights-uk.json data/flight-state.json data/flight-alerts.json \
+            data/airport-status-summary.json data/airport-status-state.json \
+            data/airport-status-history.jsonl data/flight-predictions.json \
+            data/flight-predictions-state.json data/flight-predictions-history.jsonl \
+            data/flight-time-comparison.json
           if git diff --cached --quiet; then
             echo "No change"
           else

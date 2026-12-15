@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight timing comparison · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --panel-2:#0c2233; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --accent:#7dd3fc; --warn:#ffb070; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .wrap { max-width:1200px; margin:0 auto; padding:22px 16px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:28px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.4rem .68rem; color:var(--text); text-decoration:none; font-size:.78rem; }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; }
+  h1 { margin:.25rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.03em; }
+  p { color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card span { display:block; color:var(--muted); font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; }
+  .card strong { font-size:1.45rem; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.76rem; }
+  th, td { text-align:left; padding:.5rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:0; }
+  .good { color:#8ef0b0; }
+  .bad { color:var(--warn); }
+  .empty { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--muted); }
+  .note { font-size:.75rem; margin-top:14px; }
+  @media (max-width:800px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a href="flight-alerts.html">Alerts</a>
+    <a href="hazards.html">Hazards</a>
+  </nav>
+  <div class="eyebrow">XieFlight measurement</div>
+  <h1>Who saw it first?</h1>
+  <p>We record the first time an airport shows a flight as delayed or cancelled, then compare it with the first time our ADS-B evidence or prediction flagged the same flight.</p>
+
+  <div class="cards">
+    <div class="card"><span>Official disruptions</span><strong id="official">—</strong></div>
+    <div class="card"><span>ADS-B matches</span><strong id="adsb">—</strong></div>
+    <div class="card"><span>Prediction matches</span><strong id="pred">—</strong></div>
+    <div class="card"><span>Best ADS-B lead</span><strong id="lead">—</strong></div>
+  </div>
+
+  <div id="content" class="empty">Loading the latest comparison…</div>
+  <p class="note">Positive lead means our timestamp was earlier than the airport’s first delayed or cancelled status. This is evidence, not a guarantee. Airport status is the official source.</p>
+</div>
+<script>
+(function () {
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function time(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    return isNaN(d) ? value : d.toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  fetch("data/flight-time-comparison.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var s = data.summary || {};
+      document.getElementById("official").textContent = s.official_delayed_or_cancelled || 0;
+      document.getElementById("adsb").textContent = s.matched_adsb_alerts || 0;
+      document.getElementById("pred").textContent = s.matched_predictions || 0;
+      var leads = s.adsb_lead_minutes || [];
+      document.getElementById("lead").textContent = leads.length ? Math.max.apply(null, leads) + " min" : "—";
+      var rows = (data.samples || []).slice(0, 200);
+      if (!rows.length) {
+        document.getElementById("content").textContent = "No official disruptions recorded yet. The watcher needs a few runs.";
+        return;
+      }
+      var html = "<table><thead><tr><th>Airport</th><th>Flight</th><th>Scheduled</th><th>Official first seen</th><th>Official status</th><th>Airport time</th><th>ADS-B first seen</th><th>ADS-B lead</th><th>Prediction lead</th></tr></thead><tbody>";
+      rows.forEach(function (r) {
+        var lead = r.adsb_lead_minutes;
+        html += "<tr><td>" + esc(r.airport) + "</td><td>" + esc(r.flight_id) + "</td><td>" + esc(time(r.scheduled_local)) + "</td><td>" + esc(time(r.official_first_seen_utc)) + "</td><td>" + esc(r.official_status) + "</td><td>" + esc(r.official_status_time_local || "—") + "</td><td>" + esc(time(r.adsb_first_seen_utc)) + "</td><td class=\"" + (lead > 0 ? "good" : "bad") + "\">" + (lead == null ? "—" : lead + " min") + "</td><td>" + (r.prediction_lead_minutes == null ? "—" : r.prediction_lead_minutes + " min") + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      document.getElementById("content").outerHTML = html;
+    })
+    .catch(function () {
+      document.getElementById("content").textContent = "Timing comparison is not available yet.";
+    });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>

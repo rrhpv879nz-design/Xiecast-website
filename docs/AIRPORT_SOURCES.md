@@ -1,0 +1,48 @@
+# UK and Ireland airport sources
+
+The board needs two things from every airport:
+
+1. the scheduled time, and
+2. the first time the airport changes a flight to delayed or cancelled.
+
+There is no single free official feed for every UK and Ireland airport. Each airport publishes a different page, widget or API. The watcher therefore uses one adapter per source and stores the same fields for all of them.
+
+## Connected now
+
+| Airport | Code | Source | Method |
+|---|---|---|---|
+| Heathrow | LHR | `api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=...` | JSON |
+| Gatwick | LGW | `gatwickairport.com/.../LiveFlights-FetchFlights` | HTML table |
+| Luton | LTN | `london-luton.co.uk/flights/departures` | HTML data attributes |
+
+These three write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+
+## Next candidates
+
+| Airport | Code | Status |
+|---|---|---|
+| Dublin | DUB | Page reachable; flight board is a JavaScript widget. Search endpoint found, board endpoint still to identify. |
+| Manchester | MAN | Tested `/flights/departures` returns 404; find the current route. |
+| Stansted | STN | Tested `/flights/departures` returns 404; find the current route. |
+| Edinburgh | EDI | Cloudflare challenge (403) from this host. |
+| Newcastle | NCL | Cloudflare challenge (403) from this host. |
+| Glasgow | GLA | Cloudflare challenge (403) from this host. |
+| Belfast International | BFS | Page reachable; data loaded by a JavaScript widget. |
+| Cardiff | CWL | Page reachable; data loaded by a JavaScript widget. |
+| Bristol | BRS | Tested path 404; find the current route. |
+| Liverpool | LPL | Tested path 404; find the current route. |
+| Aberdeen | ABZ | Tested path 404; find the current route. |
+| Southampton | SOU | Tested path 404; find the current route. |
+| Exeter | EXT | Tested path 404; find the current route. |
+| Bournemouth | BOH | Tested path 404; find the current route. |
+| Norwich | NWI | Tested path 404; find the current route. |
+| Belfast City | BHD | Tested path 404; find the current route. |
+
+Smaller airports (Newquay, Teesside, Humberside, Inverness, Kirkwall, Sumburgh, Isle of Man, Jersey, Guernsey, Shannon, Cork, Kerry, Ireland West, Donegal, Derry, Waterford) need the same per-airport check.
+
+## What "all flights" requires
+
+- One adapter per airport, not one universal scraper. The pages use different HTML, JSON and JavaScript widgets.
+- A five-minute poll gives five-minute announcement resolution. A faster poll costs more requests and may be blocked.
+- Official status must stay the source of truth. ADS-B can see an aircraft return to stand, but it cannot see an airline's cancellation decision.
+- Every record keeps the original scheduled time, the official status time, the airport's first-seen timestamp and our first-seen timestamp. That is the comparison the product needs.
