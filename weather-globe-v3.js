@@ -340,7 +340,7 @@
     var parts = [];
     parts.push(counts.flood < 0 ? "flood feed failed" : counts.flood + " flood/rain alerts");
     parts.push(counts.river + " river points");
-    parts.push(counts.quakes < 0 ? "quake feed failed" : counts.quakes + " quakes M2.5+");
+    parts.push(counts.quakes < 0 ? "quake feed failed" : counts.quakes + " quakes M2.5+ in the last hour");
     parts.push(counts.events < 0 ? "event feed failed" : counts.events + " storms/fires");
     parts.push(counts.cities < 0 ? "city feed failed" : counts.cities + " cities");
     setStatus(parts.join(" · ") + " · " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC");
@@ -366,14 +366,24 @@
       var features = floodFeatures;
       var points = [];
       features.forEach(function (item) {
+        if (item.properties.kind !== "flood") return;
         var geometry = item.geometry;
         if (!geometry) return;
         if (geometry.type === "Point") points.push(geometry.coordinates);
         else if (geometry.type === "Polygon") points.push(geometry.coordinates[0][0]);
       });
-      if (!points.length) return;
-      var bounds = points.reduce(function (acc, point) { return acc.extend(point); }, new maplibregl.LngLatBounds(points[0], points[0]));
-      map.fitBounds(bounds, { padding: 60, maxZoom: 4.2, duration: 900 });
+      var box = document.querySelector('[data-globe-layer="flood"]');
+      if (box) { box.checked = true; layerGroup("flood", true); }
+      if (!points.length) { setStatus("The flood feed has no mapped alerts right now."); return; }
+      var minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
+      points.forEach(function (point) {
+        minLon = Math.min(minLon, point[0]); maxLon = Math.max(maxLon, point[0]);
+        minLat = Math.min(minLat, point[1]); maxLat = Math.max(maxLat, point[1]);
+      });
+      var span = Math.max(maxLon - minLon, maxLat - minLat);
+      var zoom = span > 160 ? 1.4 : span > 80 ? 1.9 : span > 35 ? 2.6 : 3.5;
+      map.easeTo({ center: [(minLon + maxLon) / 2, (minLat + maxLat) / 2], zoom: zoom, pitch: 0, duration: 900 });
+      setStatus("Showing " + points.length + " mapped flood/rain alerts and " + counts.river + " river points.");
     });
   }
 

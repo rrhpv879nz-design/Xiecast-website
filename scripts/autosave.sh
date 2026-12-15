@@ -5,7 +5,7 @@ set -u
 cd "$(dirname "$0")/.."
 echo $$ > /tmp/xiecast-autosave.pid
 while true; do
-  sleep 300
+  sleep 900
   if git diff --quiet && git diff --cached --quiet; then
     continue
   fi
