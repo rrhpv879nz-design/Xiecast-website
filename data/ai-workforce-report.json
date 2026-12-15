@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T12:16:10Z",
+  "generated_utc": "2026-12-15T12:22:17Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,7 +70,7 @@
     "assigned": 8,
     "passing": 7,
     "failing": 1,
-    "checks": 206,
+    "checks": 212,
     "failed": 1,
     "schedule_jobs": 32,
     "schedule_passed": 28,
@@ -208,11 +208,16 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 0,
-          "issues": []
+          "checks": 11,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the live hazard snapshot is older than 15 minutes"
+            }
+          ]
         },
         {
           "id": "threshold-check",
@@ -311,16 +316,11 @@
         {
           "id": "weather-refresh",
           "name": "Refresh the named city forecasts",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the high-risk city focus is missing or too small"
-            }
-          ]
+          "checks": 13,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "weather-board",
@@ -657,7 +657,7 @@
       ],
       "load": 13,
       "jobs_done": 12,
-      "checks": 107,
+      "checks": 113,
       "failed": 1,
       "status": "fail"
     },
@@ -845,10 +845,15 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 11,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the live hazard snapshot is older than 15 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-mobile-alert-relay"
     },
     {
@@ -949,15 +954,10 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the high-risk city focus is missing or too small"
-        }
-      ],
-      "status": "fail",
+      "checks": 13,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-weather-alerts"
     },
     {

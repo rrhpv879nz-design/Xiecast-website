@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 723 board rows, 413 airborne contacts and 64 aircraft on the ground.",
+      "statement": "The airport view has 726 board rows, 411 airborne contacts and 64 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 413 contacts and 227 with an arrival estimate.",
+      "statement": "The airborne list has 411 contacts and 232 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 620 future departures, 0 high risk and 132 medium risk.",
+      "statement": "The later-day forecast has 626 future departures, 0 high risk and 153 medium risk.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T12:16:11Z",
+  "generated_utc": "2026-12-15T12:22:17Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -429,8 +429,8 @@
       "first_seen": "2026-12-15T12:16:11Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T12:16:11Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T12:22:17Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -441,8 +441,8 @@
       "first_seen": "2026-12-15T12:16:11Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T12:16:11Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T12:22:17Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -453,39 +453,12 @@
       "first_seen": "2026-12-15T12:16:11Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T12:16:11Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T12:22:17Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "lesson:consistency:bb779c1d52",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "traffic board count does not match the deduplicated board"
-    },
-    {
-      "area": "airport-status.json",
-      "id": "lesson:reader:44a47e9376",
-      "lane": "reader",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "airport-status.json is older than one hour or has no timestamp"
-    },
-    {
-      "area": "data",
-      "id": "lesson:reader:ea3b71babb",
-      "lane": "reader",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "required data file airport-status.json is missing"
     },
     {
       "area": "airport-status-summary",
