@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:26:08Z",
+  "generated_utc": "2026-12-15T23:29:06Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
@@ -7,7 +7,7 @@
     "high": 0,
     "medium": 1,
     "low": 0,
-    "observed": 30,
+    "observed": 29,
     "tail_known": 0
   },
   "airline_stats": {
@@ -86,11 +86,6 @@
       "late": 0,
       "rate": 0
     },
-    "Qantas": {
-      "n": 1,
-      "late": 1,
-      "rate": 100
-    },
     "RYANAIR": {
       "n": 1,
       "late": 0,
@@ -124,9 +119,9 @@
   },
   "airport_stats": {
     "LHR": {
-      "n": 24,
-      "late": 6,
-      "rate": 25
+      "n": 23,
+      "late": 5,
+      "rate": 22
     },
     "MAN": {
       "n": 2,
@@ -149,15 +144,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-15T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 28,
-      "risk_score": 36,
+      "minutes_until": 25,
+      "risk_score": 35,
       "risk_label": "medium",
-      "expected_delay_min": 25,
+      "expected_delay_min": 24,
       "confidence": "high",
       "factors": [
-        "airline 7/30 late",
-        "airport 7/30 late",
-        "network 7/30 late",
+        "airline 6/29 late",
+        "airport 6/29 late",
+        "network 6/29 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -167,7 +162,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 30,
+      "route_sample": 29,
       "regular_route": true
     }
   ]
