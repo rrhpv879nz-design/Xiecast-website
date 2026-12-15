@@ -820,6 +820,52 @@ def parse_prestwick():
     return records
 
 
+def parse_hial_departures(url, code, name):
+    html = fetch_text(url)
+    records = []
+    for table in re.findall(r"<table[^>]*>.*?</table>", html, re.S | re.I):
+        if not re.search(r"<th[^>]*>\s*To\s*</th>", table, re.I):
+            continue
+        for row in re.findall(r"<tr[^>]*>.*?</tr>", table, re.S | re.I):
+            cells = [strip_tags(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+            if len(cells) < 4:
+                continue
+            flight, scheduled_text, destination, status = cells[:4]
+            match = re.match(r"(\d{1,2})(?:st|nd|rd|th)?\s+(\w+)\s+(\d{1,2}:\d{2})", scheduled_text)
+            if not match:
+                continue
+            try:
+                day, month_name, clock = match.groups()
+                month = datetime.strptime(month_name[:3], "%b").month
+                scheduled = datetime(datetime.now(LONDON).year, month, int(day),
+                                     *map(int, clock.split(":")), tzinfo=LONDON)
+            except ValueError:
+                continue
+            status = status.strip() or "On time"
+            status_time = re.search(r"at\s+(\d{1,2}:\d{2})", status)
+            records.append({
+                "airport": code,
+                "airport_name": name,
+                "direction": "D",
+                "flight_id": re.sub(r"\s+", "", flight),
+                "icao": guess_callsign(flight),
+                "airline": None,
+                "destination": None,
+                "destination_name": destination,
+                "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S"),
+                "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "destination_scheduled_local": None,
+                "status": status,
+                "status_class": classify(status),
+                "status_time_local": status_time.group(1) if status_time else None,
+                "delay_minutes": minutes_late(clock, status_time.group(1)) if classify(status) == "delayed" and status_time else None,
+                "terminal": None,
+                "gate": None,
+                "source_url": url,
+            })
+    return records
+
+
 def main():
     now = now_utc()
     records = []
@@ -842,6 +888,7 @@ def main():
         ("ORK", parse_cork),
         ("EDI", parse_edinburgh),
         ("PIK", parse_prestwick),
+        ("INV", lambda: parse_hial_departures("https://www.hial.co.uk/inverness-airport/", "INV", "Inverness")),
     ):
         try:
             records.extend(reader())
