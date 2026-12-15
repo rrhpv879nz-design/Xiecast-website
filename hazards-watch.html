@@ -107,6 +107,13 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
   <p class="honest">Each place is compared with its own history. A watch is a screening flag, not an official warning. Missing data stays unknown.</p>
   <h2 data-i18n="watch_list">Watch list</h2>
   <p class="section-intro" data-i18n="watch_intro">Each place is compared with its own history, not a single national number. Urban flooding uses 1 h and 3 h rain; river flooding and landslides use 24 h and 48 h rain.</p>
+  <section class="card" style="margin:14px 0;padding:14px">
+    <h2 style="margin:0 0 6px">Worldwide screen, with local thresholds</h2>
+    <p style="margin:0 0 6px"><strong>El Niño is basin-wide.</strong> This is not a Thailand page. The rows cover South America (Buenos Aires, Piura, Guayaquil, Lima, Bogotá, Rio de Janeiro, São Paulo, Santiago), the UK and Ireland winter (London, Cardiff, Edinburgh, Belfast, Cork, Dublin), China (Beijing, Chengdu, Guangzhou, Shanghai), Southeast Asia (Bangkok, Pattaya, Phuket, Chiang Mai, Mae Sai, Manila, Jakarta), South Asia, Africa and Australia.</p>
+    <p style="margin:0 0 6px"><strong>Thailand's main city risk is drainage flooding.</strong> Pattaya, Bangkok and Phuket are low-lying urban rows; heavy rain can overwhelm drains even when the rain gauge is modest. Chiang Mai and Mae Sai are river-flood rows. A landslide label needs a slope and a long rain trigger, so it is not applied to Pattaya.</p>
+    <p style="margin:0 0 6px"><strong>Pattaya camera check:</strong> Open-Meteo archive at 14:00 local on 13 December 2026 was 0.9 mm in the hour; on 14 December 2026 it was 0.1 mm. The local 1 h watch line is 2.9 mm. That does not support a rainfall-triggered flood at that hour, but a blocked drain can still flood a road; the archive cannot prove a street was dry. The camera is live only; the provider publishes no 2 pm replay. <a href="hazards-cameras.html#pattaya">Open the Pattaya camera</a>.</p>
+    <p style="margin:0"><strong>Thresholds:</strong> each row uses its own local 95th/99th percentile from the Open-Meteo ERA5 archive, not one national number. A watch is a screening flag, not an official warning. For live city rain, open <a href="weather.html#city-refresh">the city refresh</a>.</p>
+  </section>
   <div class="cards">
     <article class="card level-watch">
       <div class="card-head">
@@ -435,7 +442,7 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
         <div>
           <h3>Chiang Mai</h3>
           <p class="where">Thailand &middot;
-            <span data-hazard="landslide">landslide / slope</span></p>
+            <span data-hazard="river_flood">river flood</span></p>
         </div>
         <span class="badge quiet" data-level="quiet">Quiet</span>
       </div>
@@ -449,7 +456,7 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
         <div>
           <h3>Mae Sai</h3>
           <p class="where">Thailand &middot;
-            <span data-hazard="landslide">landslide / slope</span></p>
+            <span data-hazard="river_flood">river flood</span></p>
         </div>
         <span class="badge quiet" data-level="quiet">Quiet</span>
       </div>
@@ -470,6 +477,7 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
       <table class="metrics"><tr class="relevant"><th data-i18n="rain_1h">1 h rain</th><td>0.1 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 2.9 / <span data-i18n="level_alert">alert</span> 6.3</td></tr><tr class="relevant"><th data-i18n="rain_3h">3 h rain</th><td>0.3 mm</td><td class="threshold"><span data-i18n="level_watch">watch</span> 5.8 / <span data-i18n="level_alert">alert</span> 11.4</td></tr><tr class="muted"><th data-i18n="rain_24h">24 h rain</th><td>1 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr class="muted"><th data-i18n="rain_48h">48 h rain</th><td>4.8 mm</td><td class="threshold"><span data-i18n="context">context</span></td></tr><tr><th data-i18n="pm25">PM2.5</th><td>5.8 &micro;g/m&sup3;</td><td class="threshold" data-i18n="air_quiet">air quiet</td></tr><tr><th data-i18n="river_discharge">River discharge</th><td>0.7 m&sup3;/s</td><td class="threshold" data-i18n="river_context">5-day max, context only</td></tr></table>
       <ul class="reasons"><li data-i18n="below_watch">Below the local watch line.</li></ul>
       <p class="basis"><span data-i18n="threshold">Threshold</span>: local 95th/99th percentile, wet-period for 1 h/3 h (Open-Meteo ERA5 archive)</p>
+      <p class="basis"><a href="hazards-cameras.html#pattaya">Open the Pattaya camera</a> &middot; live only; no 2 pm replay.</p>
       
     </article>
     <article class="card level-quiet">
