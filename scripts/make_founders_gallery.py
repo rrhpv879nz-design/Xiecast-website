@@ -142,7 +142,7 @@ page = f'''<!DOCTYPE html>
   </section>
 </main>
 
-<script src="weather-chip.js" defer></script>
+<script src="weather-chip-v2.js" defer></script>
 </body>
 </html>
 '''

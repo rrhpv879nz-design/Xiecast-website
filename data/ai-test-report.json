@@ -7,31 +7,16 @@
   },
   "flight_verifications": {
     "counts": {
-      "alerts": 1,
+      "alerts": 0,
       "official_cancelled": 0,
       "official_delayed": 0,
-      "unverified": 1,
+      "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T21:07:09Z"
+    "generated_utc": "2026-12-15T21:11:28Z"
   },
-  "generated_utc": "2026-12-15T21:10:56Z",
+  "generated_utc": "2026-12-15T21:14:03Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1260
-      },
-      "failed": 4,
-      "known": 4,
-      "new": 0,
-      "passed": {
-        "consistency": 70,
-        "reader": 1260
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T14:52:54Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1628
       },
       "failed": 10,
       "known": 8,
       "new": 2,
       "passed": {
-        "consistency": 75,
+        "consistency": 69,
         "reader": 1623
       },
       "resolved": 3,
       "run_utc": "2026-12-15T21:10:56Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1624
+      },
+      "failed": 10,
+      "known": 10,
+      "new": 0,
+      "passed": {
+        "consistency": 75,
+        "reader": 1619
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T21:14:03Z"
     }
   ],
   "issues": [
@@ -397,17 +397,17 @@
       "passed": 69
     },
     "learner": {
-      "checks": 13,
-      "failed": 2,
-      "known": 8,
-      "new": 2,
-      "passed": 3,
-      "resolved": 3
+      "checks": 10,
+      "failed": 0,
+      "known": 10,
+      "new": 0,
+      "passed": 0,
+      "resolved": 0
     },
     "reader": {
-      "checks": 1628,
+      "checks": 1624,
       "failed": 5,
-      "passed": 1623
+      "passed": 1619
     }
   },
   "learning": {
@@ -448,6 +448,20 @@
         "severity": "high"
       },
       {
+        "area": "airport-traffic",
+        "id": "consistency:e7c21a8835",
+        "lane": "consistency",
+        "message": "per-airport board totals do not add up",
+        "severity": "medium"
+      },
+      {
+        "area": "flight-forecast",
+        "id": "consistency:f8bbd067df",
+        "lane": "consistency",
+        "message": "forecast observed count is larger than its rows",
+        "severity": "low"
+      },
+      {
         "area": "ai-workforce",
         "id": "consistency:633d1c5512",
         "lane": "consistency",
@@ -469,72 +483,35 @@
         "severity": "high"
       }
     ],
-    "new": [
-      {
-        "area": "airport-traffic",
-        "id": "consistency:e7c21a8835",
-        "lane": "consistency",
-        "message": "per-airport board totals do not add up",
-        "severity": "medium"
-      },
-      {
-        "area": "flight-forecast",
-        "id": "consistency:f8bbd067df",
-        "lane": "consistency",
-        "message": "forecast observed count is larger than its rows",
-        "severity": "low"
-      }
-    ],
-    "resolved": [
-      {
-        "area": "cameras",
-        "id": "consistency:425a5fa8a8",
-        "lane": "consistency",
-        "message": "camera observations are older than six hours or have no timestamp",
-        "severity": "medium"
-      },
-      {
-        "area": "xiepower.html",
-        "id": "reader:389454cfa5",
-        "lane": "reader",
-        "message": "xiepower.html points at missing file weather-list.html#grid-board",
-        "severity": "high"
-      },
-      {
-        "area": "xieweather.html",
-        "id": "reader:6704927a65",
-        "lane": "reader",
-        "message": "xieweather.html does not load the shared language file",
-        "severity": "low"
-      }
-    ]
+    "new": [],
+    "resolved": []
   },
-  "run": 147,
+  "run": 148,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 31,
+      "lessons": 30,
       "notes": 52,
       "pages": 67,
       "sources": 21,
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-15T21:10:55Z"
+    "generated_utc": "2026-12-15T21:10:56Z"
   },
   "summary": {
-    "checks": 1708,
+    "checks": 1704,
     "failed": 10,
     "high": 8,
-    "known": 8,
+    "known": 10,
     "low": 1,
     "medium": 1,
-    "new": 2,
-    "passed": 1698,
-    "resolved": 3
+    "new": 0,
+    "passed": 1694,
+    "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
