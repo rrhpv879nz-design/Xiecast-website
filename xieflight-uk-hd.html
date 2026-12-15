@@ -182,6 +182,7 @@
         properties: {
           hex: a.hex || "", callsign: (a.callsign || "").trim(), registration: a.registration || "",
           type: a.type || "", description: a.description || "", alt_ft: a.alt_ft,
+          lat: a.lat, lon: a.lon,
           alt_label: a.alt_ft === "ground" ? "ground" : (a.alt_ft == null ? "—" : a.alt_ft + " ft"),
           ground_speed_kts: a.ground_speed_kts, track_deg: a.track_deg,
           squawk: a.squawk || "", region: a.region || "", seen_pos_s: a.seen_pos_s,
