@@ -116,6 +116,14 @@ scripts/run_local_check.sh manager
 scripts/run_local_check.sh red_team
 ```
 
+To run the full team with both models in one report:
+
+```bash
+scripts/run_local_team.sh
+```
+
+That starts the red-team model, stops it, starts the manager, stops it, and writes one report with both model calls. On this CPU it takes about 2 minutes 24 seconds.
+
 Then point the model policy at it:
 
 ```text

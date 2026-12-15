@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T09:41:00Z",
+  "updated_utc": "2026-12-15T09:55:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -214,6 +214,21 @@
         "live-test",
         "manager",
         "red-team"
+      ],
+      "source": "local test, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-full-local-team",
+      "date": "2026-12-15",
+      "title": "Full local team runs in one report",
+      "text": "Added --local-team to ai_workforce.py and a scripts/run_local_team.sh wrapper. The runner starts the red-team model, stops it, starts the manager, stops it, and writes one report. Test result: 5/5 workers passing, manager ok, red team ok, vote 5-0 review, 2 minutes 24 seconds on the 4 vCPU host. Each model still runs alone because 15 GiB RAM cannot hold both.",
+      "tags": [
+        "local-models",
+        "team",
+        "llama.cpp",
+        "manager",
+        "red-team",
+        "cpu"
       ],
       "source": "local test, 2026-12-15"
     }

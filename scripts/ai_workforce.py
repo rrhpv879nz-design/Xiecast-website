@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 from ai_model_client import call_model, is_configured
+from local_model_runtime import LocalServer
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -379,7 +380,7 @@ def build_vote(jobs, workforce):
     }
 
 
-def run(concepts, workforce, schedule, only_concept=None):
+def run(concepts, workforce, schedule, only_concept=None, local_team=False):
     by_key = {}
     for concept in concepts.get("concepts", []):
         for workload in concept.get("workloads", []):
@@ -512,8 +513,14 @@ def run(concepts, workforce, schedule, only_concept=None):
         })
 
     vote = build_vote(jobs, workforce)
-    red_ai = red_team_ai_review(vote, jobs, workforce)
-    manager_ai = manager_ai_review(vote, jobs, workforce)
+    if local_team:
+        with LocalServer("red_team"):
+            red_ai = red_team_ai_review(vote, jobs, workforce)
+        with LocalServer("manager"):
+            manager_ai = manager_ai_review(vote, jobs, workforce)
+    else:
+        red_ai = red_team_ai_review(vote, jobs, workforce)
+        manager_ai = manager_ai_review(vote, jobs, workforce)
     for agent in report_agents:
         if agent.get("role") == "manager":
             agent["status"] = vote["decision"]
@@ -572,6 +579,7 @@ def main() -> int:
     parser.add_argument("--assign", nargs=2, metavar=("AGENT", "CONCEPT/WORKLOAD"), help="switch an agent to another workload")
     parser.add_argument("--auto", action="store_true", help="assign active unowned workloads to the least-loaded agent")
     parser.add_argument("--concept", help="run one concept only")
+    parser.add_argument("--local-team", action="store_true", help="start the manager and red-team models one at a time, then stop them")
     args = parser.parse_args()
 
     concepts = json.loads(CONCEPTS.read_text())
@@ -587,7 +595,7 @@ def main() -> int:
         auto_assign(concepts, workforce)
         print_list(concepts, workforce, schedule)
         return 0
-    return run(concepts, workforce, schedule, args.concept)
+    return run(concepts, workforce, schedule, args.concept, args.local_team)
 
 
 if __name__ == "__main__":

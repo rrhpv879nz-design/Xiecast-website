@@ -186,6 +186,11 @@
           "red team " + esc(live.red_team.status) + " in " + esc(live.red_team.run_seconds) + " s; " +
           esc(live.workers_passing) + "/" + esc(live.workers_total) + " workers pass. " + esc(live.mode) + ".";
       }
+      if (live.full_team) {
+        liveText += " Full team run: manager " + esc(live.full_team.manager) + ", red team " + esc(live.full_team.red_team) +
+          ", " + esc(live.full_team.workers_passing) + "/" + esc(live.full_team.workers_total) +
+          " workers in " + esc(live.full_team.run_seconds) + " s.";
+      }
       host.outerHTML = table(["Role", "Model", "Size", "License", "Status"], rows) +
         "<p class=\"note\">Downloaded to " + esc((data.download || {}).directory || "—") + " and checked against the published SHA-256. " +
         "Total " + esc((data.total_gib || "—")) + " GiB. " + esc((data.download || {}).runtime || "") + " " +
