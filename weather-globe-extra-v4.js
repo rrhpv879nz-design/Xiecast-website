@@ -115,7 +115,7 @@
   }
 
   function popupFor(props, geometry, lngLat) {
-    if ((props.temp_c != null || props.temp != null) && API && API.cityPopup) {
+    if ((props.temp_c != null || props.temp != null) && !props.kind && !props.flight_category && API && API.cityPopup) {
       API.cityPopup(props, lngLat);
       return;
     }

@@ -900,6 +900,7 @@
   window.XIE_GLOBE = {
     map: null,
     cityPopup: cityPopup,
+    floodPopup: function (props, lngLat) { showPopup(floodPopupHtml(props), lngLat); },
     onReady: function (fn) { if (ready) fn(); else readyQueue.push(fn); },
     setStatus: setStatus,
     refreshStatus: refreshStatus
