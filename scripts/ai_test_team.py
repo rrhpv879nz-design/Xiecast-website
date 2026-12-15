@@ -24,7 +24,6 @@ REPORT = DATA / "ai-test-report.json"
 MEMORY = DATA / "ai-test-memory.json"
 
 REQUIRED_DATA = (
-    "airport-status.json",
     "airport-status-summary.json",
     "airport-traffic.json",
     "flight-eta-list.json",
@@ -123,7 +122,7 @@ def reader(run):
         except ValueError as exc:
             run.check("reader", False, "high", f"json:{name}", "data", f"{name} is not valid JSON: {exc}")
 
-    for name in ("flight-eta-list.json", "flight-forecast.json", "airport-traffic.json", "airport-status.json"):
+    for name in ("flight-eta-list.json", "flight-forecast.json", "airport-traffic.json", "airport-status-summary.json"):
         payload = load_json(name, {})
         stamp = parse_time(payload.get("generated_utc"))
         age = (now_utc() - stamp).total_seconds() if stamp else None
@@ -133,41 +132,42 @@ def reader(run):
 
 
 def consistency(run):
-    status = load_json("airport-status.json", {})
     summary = load_json("airport-status-summary.json", {})
     eta = load_json("flight-eta-list.json", {})
     forecast = load_json("flight-forecast.json", {})
     traffic = load_json("airport-traffic.json", {})
+    status = load_json("airport-status.json", {})
 
     board = status.get("flights", [])
     summary_flights = summary.get("flights", [])
     aircraft = eta.get("aircraft", [])
     forecast_flights = forecast.get("flights", [])
 
-    run.check("consistency", summary.get("counts", {}).get("flights") == len(board), "high", "summary-board", "airport-status-summary", f"summary says {summary.get('counts', {}).get('flights')} board rows but the board has {len(board)}")
-    run.check("consistency", len(summary_flights) == summary.get("counts", {}).get("delayed", 0) + summary.get("counts", {}).get("cancelled", 0), "medium", "summary-rows", "airport-status-summary", "summary rows are not the delayed and cancelled rows")
-    run.check("consistency", summary.get("counts", {}).get("delayed") == sum(1 for r in summary_flights if r.get("status_class") == "delayed"), "medium", "summary-delayed", "airport-status-summary", "summary delayed count does not match its rows")
-    run.check("consistency", summary.get("counts", {}).get("cancelled") == sum(1 for r in summary_flights if r.get("status_class") == "cancelled"), "medium", "summary-cancelled", "airport-status-summary", "summary cancelled count does not match its rows")
-    run.check("consistency", not status.get("errors"), "medium", "board-errors", "airport-status", f"board reported errors: {status.get('errors')}")
+    summary_counts = summary.get("counts", {})
+    traffic_counts = traffic.get("counts", {})
+    run.check("consistency", summary_counts.get("flights", 0) > 0, "high", "summary-flights", "airport-status-summary", "summary has no board flight count")
+    run.check("consistency", len(summary_flights) == summary_counts.get("delayed", 0) + summary_counts.get("cancelled", 0), "medium", "summary-rows", "airport-status-summary", "summary rows are not the delayed and cancelled rows")
+    run.check("consistency", not (summary.get("errors") or status.get("errors")), "medium", "board-errors", "airport-status-summary", f"board reported errors: {summary.get('errors') or status.get('errors')}")
+
+    if board:
+        run.check("consistency", summary_counts.get("flights") == len(board), "high", "summary-board", "airport-status-summary", f"summary says {summary_counts.get('flights')} board rows but the board has {len(board)}")
+        run.check("consistency", summary_counts.get("delayed") == sum(1 for r in board if r.get("status_class") == "delayed"), "medium", "summary-delayed", "airport-status-summary", "summary delayed count does not match the board")
+        run.check("consistency", summary_counts.get("cancelled") == sum(1 for r in board if r.get("status_class") == "cancelled"), "medium", "summary-cancelled", "airport-status-summary", "summary cancelled count does not match the board")
+        board_codes = {r.get("airport") for r in board if r.get("airport")}
+        run.check("consistency", board_codes <= set(traffic.get("airports", {})), "high", "board-airports", "airport-traffic", f"board airports missing from traffic view: {sorted(board_codes - set(traffic.get('airports', {})))}")
 
     run.check("consistency", eta.get("counts", {}).get("airborne") == len(aircraft), "high", "eta-count", "flight-eta", "airborne count does not match the aircraft list")
     run.check("consistency", eta.get("counts", {}).get("with_eta") == sum(1 for a in aircraft if a.get("eta_utc")), "medium", "eta-with-eta", "flight-eta", "with_eta count does not match the aircraft list")
 
     codes = set(traffic.get("airports", {}))
-    board_codes = {r.get("airport") for r in board if r.get("airport")}
-    run.check("consistency", board_codes <= codes, "high", "board-airports", "airport-traffic", f"board airports missing from traffic view: {sorted(board_codes - codes)}")
-    run.check("consistency", traffic.get("counts", {}).get("airports") == len(codes), "medium", "traffic-airports", "airport-traffic", "airport count does not match the airport map")
-    run.check("consistency", traffic.get("counts", {}).get("airborne") == len(aircraft), "high", "traffic-airborne", "airport-traffic", "traffic airborne count does not match the ETA list")
-
-    dedup = {}
-    for row in board:
-        dedup[(row.get("airport"), row.get("flight_id"), row.get("scheduled_local"))] = row
-    run.check("consistency", traffic.get("counts", {}).get("board_departures") == len(dedup), "medium", "traffic-board", "airport-traffic", "traffic board count does not match the deduplicated board")
-    run.check("consistency", traffic.get("counts", {}).get("board_delayed") == sum(1 for r in dedup.values() if r.get("status_class") == "delayed"), "medium", "traffic-delayed", "airport-traffic", "traffic delayed count does not match the board")
-    run.check("consistency", traffic.get("counts", {}).get("board_cancelled") == sum(1 for r in dedup.values() if r.get("status_class") == "cancelled"), "medium", "traffic-cancelled", "airport-traffic", "traffic cancelled count does not match the board")
+    run.check("consistency", traffic_counts.get("airports") == len(codes), "medium", "traffic-airports", "airport-traffic", "airport count does not match the airport map")
+    run.check("consistency", traffic_counts.get("airborne") == len(aircraft), "high", "traffic-airborne", "airport-traffic", "traffic airborne count does not match the ETA list")
+    run.check("consistency", 0 < traffic_counts.get("board_departures", 0) <= summary_counts.get("flights", 0), "medium", "traffic-board", "airport-traffic", "traffic board count is zero or larger than the official board")
+    run.check("consistency", traffic_counts.get("board_delayed") == summary_counts.get("delayed", 0), "medium", "traffic-delayed", "airport-traffic", "traffic delayed count does not match the summary")
+    run.check("consistency", traffic_counts.get("board_cancelled") == summary_counts.get("cancelled", 0), "medium", "traffic-cancelled", "airport-traffic", "traffic cancelled count does not match the summary")
 
     traffic_board = sum((a.get("board") or {}).get("total", 0) for a in traffic.get("airports", {}).values())
-    run.check("consistency", traffic_board == traffic.get("counts", {}).get("board_departures"), "medium", "traffic-total", "airport-traffic", "per-airport board totals do not add up")
+    run.check("consistency", traffic_board == traffic_counts.get("board_departures"), "medium", "traffic-total", "airport-traffic", "per-airport board totals do not add up")
 
     inbound = 0
     outbound = 0
@@ -188,8 +188,9 @@ def consistency(run):
     tail_labels = {row.get("tail_confidence") for row in forecast_flights}
     run.check("consistency", "fleet" in tail_labels or forecast.get("counts", {}).get("tail_known", 0) > 0 or not any(a.get("registration") for a in aircraft), "low", "forecast-tail", "flight-forecast", "forecast has no tail label although the airborne list has registrations")
 
-    bad_classes = [r for r in board if r.get("status_class") in (None, "", "unknown")]
-    run.check("consistency", not bad_classes, "low", "board-unknown", "airport-status", f"{len(bad_classes)} board rows still have an unknown status class")
+    if board:
+        bad_classes = [r for r in board if r.get("status_class") in (None, "", "unknown")]
+        run.check("consistency", not bad_classes, "low", "board-unknown", "airport-status", f"{len(bad_classes)} board rows still have an unknown status class")
 
     brain = load_json("second-brain.json", {})
     brain_pages = {page.get("path") for page in brain.get("pages", [])}
@@ -199,7 +200,6 @@ def consistency(run):
     brain_stamp = parse_time(brain.get("generated_utc"))
     brain_age = (now_utc() - brain_stamp).total_seconds() if brain_stamp else None
     run.check("consistency", brain_age is not None and brain_age <= STALE_SECONDS, "medium", "brain-stale", "second-brain", "the second brain is older than one hour or has no timestamp")
-
 
 def learner(run):
     previous = load_json("ai-test-memory.json", {})

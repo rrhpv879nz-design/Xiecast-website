@@ -20,9 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Build the second brain from the current memory
+        run: python3 scripts/build_second_brain.py
       - name: Read, check and learn
         run: python3 scripts/ai_test_team.py
-      - name: Rebuild the second brain
+      - name: Rebuild the second brain with this run's lessons
         run: python3 scripts/build_second_brain.py
       - name: Commit the report and memory
         run: |
