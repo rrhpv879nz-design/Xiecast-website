@@ -395,7 +395,7 @@
       overlay.id = "xie-camera-full";
       overlay.style.cssText = "align-items:center;background:rgba(3,8,16,.97);display:none;flex-direction:column;inset:0;justify-content:center;padding:18px;position:fixed;z-index:2147483647;";
       overlay.innerHTML = "<button type='button' aria-label='Close camera' style='background:#ffffff;border:0;border-radius:999px;color:#0b1220;cursor:pointer;font-size:26px;line-height:1;padding:4px 12px;position:absolute;right:18px;top:18px;'>&times;</button>" +
-        "<img alt='' style='border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);max-height:86vh;max-width:94vw;object-fit:contain;'>" +
+        "<img alt='' style='border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);height:86vh;object-fit:contain;width:94vw;'>" +
         "<div style='color:#e2e8f0;font:600 13px/1.4 system-ui,sans-serif;margin-top:10px;text-align:center;'></div>";
       overlay.querySelector("button").onclick = closeCameraFullscreen;
       overlay.addEventListener("click", function (event) { if (event.target === overlay) closeCameraFullscreen(); });
