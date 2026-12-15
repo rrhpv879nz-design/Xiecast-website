@@ -1,0 +1,40 @@
+name: Flood source refresh
+# Checks the national flood feeds and the global river-flow model every 15 minutes.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: flood-source-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the national flood feeds
+        run: python3 scripts/refresh_flood_sources.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast flood bot"
+          git config user.email "hello@xiecast.com"
+          git add data/flood-watch.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh the flood watch"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

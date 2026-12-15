@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T11:48:14Z",
+  "updated_utc": "2026-12-15T15:30:00Z",
   "concepts": [
     {
       "id": "xieflight",
@@ -448,6 +448,22 @@
           "status": "planned",
           "priority": 2,
           "assigned_to": "memory-5"
+        }
+      ]
+    },
+    {
+      "id": "floods",
+      "name": "Floods",
+      "status": "active",
+      "description": "Global flood and rain warnings, the country-source register and the river-flow watch.",
+      "workloads": [
+        {
+          "id": "source-watch",
+          "name": "Check every country flood source and its timestamp",
+          "check": "flood_sources",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
         }
       ]
     }

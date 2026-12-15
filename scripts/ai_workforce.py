@@ -199,6 +199,28 @@ def xiesea_checks():
     return checks, issues
 
 
+def flood_sources_checks():
+    issues = []
+    checks = 0
+    data = load("flood-watch.json", {})
+    sources = data.get("sources", [])
+    alerts = data.get("alerts", [])
+    rivers = data.get("river_watch", [])
+    checks += check(issues, bool(data.get("generated_utc")), "high", "flood-watch.json has no generated_utc")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 7200, "high", "flood-watch.json is older than two hours")
+    checks += check(issues, len(sources) >= 8, "high", "the flood source register has fewer than eight sources")
+    required = {"us-nws", "ca-eccc", "gb-ea", "ie-met", "global-gdacs", "global-glofas"}
+    checks += check(issues, required.issubset({s.get("id") for s in sources}), "high", "a required flood source is missing from the register")
+    allowed = {"working", "manual", "blocked", "error"}
+    checks += check(issues, all(s.get("status") in allowed for s in sources), "high", "a flood source has an unknown status")
+    checks += check(issues, all(s.get("url", "").startswith("https://") for s in sources), "medium", "a flood source has no https link")
+    checks += check(issues, all(s.get("checked_utc") for s in sources), "medium", "a flood source has no checked_utc")
+    checks += check(issues, isinstance(alerts, list) and isinstance(rivers, list), "high", "flood-watch.json has no alert or river arrays")
+    checks += check(issues, any(s.get("id") == "us-nws" and s.get("status") == "working" for s in sources), "high", "the US NWS flood source is not working")
+    checks += check(issues, "not a claim" in str(data.get("note", "")).lower(), "medium", "the flood file does not say a blank list is not proof of no flood")
+    return checks, issues
+
+
 def hazards_checks():
     issues = []
     checks = 0
@@ -599,6 +621,7 @@ CHECKS = {
     "xiescan": xiescan_checks,
     "xiesea": xiesea_checks,
     "hazards": hazards_checks,
+    "flood_sources": flood_sources_checks,
     "site": site_checks,
     "flight_reader": flight_reader_checks,
     "flight_consistency": flight_consistency_checks,

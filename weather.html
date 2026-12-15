@@ -61,6 +61,9 @@
 #xie-globe { display: block; width: min(390px, 78vw); height: min(390px, 78vw); margin: 0 auto; filter: drop-shadow(0 0 26px rgba(58,167,255,.30)); }
 .xie-3d-word { position: relative; margin-top: -1.35rem; font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 900; letter-spacing: .04em; color: #fff; text-shadow: 0 -1px 0 #fff, 1px 1px 0 #d7e2ef, 2px 2px 0 #bac8da, 3px 3px 0 #9fb1c8, 4px 4px 0 #8196b1, 5px 5px 0 #657b98, 6px 6px 0 #50657f, 7px 7px 0 #3d5169, 0 0 28px rgba(88,198,255,.55); }
 .xie-3d-tag { position: relative; margin-top: .15rem; color: var(--muted); font-size: .78rem; letter-spacing: .19em; text-transform: uppercase; }
+.xie-3d-key { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1rem; margin-top: .65rem; color: var(--muted); font-size: .74rem; }
+.xie-3d-key span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .35rem; border-radius: 50%; background: #ff5a6a; vertical-align: middle; }
+.xie-3d-key span.river::before { background: #5eead4; }
 @media (max-width: 560px) {
   .site-header { gap: .2rem; }
   .xie-3d { margin-top: .6rem; }
@@ -172,6 +175,7 @@
   <canvas id="xie-globe" width="780" height="780" aria-label="Rotating 3D globe"></canvas>
   <div class="xie-3d-word">XieCast</div>
   <div class="xie-3d-tag">XIE · Expert Intelligent Engine</div>
+  <div class="xie-3d-key" aria-label="Globe layer key"><span>Flood or rain alert</span><span class="river">River-flow watch</span></div>
 </section>
 
 <section id="local-weather" class="local-strip" aria-label="Weather where you are">
@@ -1334,7 +1338,7 @@
   var ctx = c.getContext("2d");
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var size = 390, R = 150, cx = 195, cy = 195;
-  var rings = [], rot = 0, last = 0, ready = false;
+  var rings = [], floods = [], rot = 0, last = 0, ready = false;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function resize() {
@@ -1415,6 +1419,19 @@
       ctx.strokeStyle = "rgba(255,207,122,.45)"; ctx.lineWidth = 1; ctx.stroke();
     }
 
+    // flood and rain watch markers
+    for (var f = 0; f < floods.length; f++) {
+      var fp = project(floods[f].lon, floods[f].lat, R * 1.006);
+      if (fp.z <= 0) continue;
+      var colour = floods[f].river ? "#5eead4" : "#ff5a6a";
+      ctx.beginPath(); ctx.arc(fp.x, fp.y, floods[f].river ? 2.2 : 3.1, 0, Math.PI * 2);
+      ctx.fillStyle = colour; ctx.shadowColor = colour; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
+      if (!floods[f].river) {
+        ctx.beginPath(); ctx.arc(fp.x, fp.y, 6, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255,90,106,.42)"; ctx.lineWidth = .8; ctx.stroke();
+      }
+    }
+
     // specular sweep
     var s = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
     s.addColorStop(0, "rgba(255,255,255,.09)"); s.addColorStop(.4, "rgba(255,255,255,0)"); s.addColorStop(1, "rgba(0,0,0,.14)");
@@ -1429,6 +1446,21 @@
     requestAnimationFrame(frame);
   }
 
+  function addFloodPoint(item) {
+    var lat = item.lat, lon = item.lon;
+    var geom = item.geometry;
+    if ((lat == null || lon == null) && geom) {
+      var coords = geom.type === "Point" ? [geom.coordinates] : geom.type === "Polygon" ? geom.coordinates[0] : geom.type === "MultiPolygon" ? geom.coordinates[0][0] : [];
+      if (coords.length) {
+        var slat = 0, slon = 0;
+        for (var i = 0; i < coords.length; i++) { slon += Number(coords[i][0]); slat += Number(coords[i][1]); }
+        lat = slat / coords.length; lon = slon / coords.length;
+      }
+    }
+    if (lat == null || lon == null || isNaN(lat) || isNaN(lon)) return;
+    floods.push({ lat: Number(lat), lon: Number(lon), river: !!item.river });
+  }
+
   function addGeometry(geom) {
     if (!geom) return;
     var polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
@@ -1439,6 +1471,14 @@
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
+  fetch("data/flood-watch.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      (d.alerts || []).forEach(addFloodPoint);
+      (d.river_watch || []).forEach(function (item) { addFloodPoint({ lat: item.lat, lon: item.lon, river: true }); });
+    })
+    .catch(function () {});
+
   fetch("data/geo/world.geojson", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (d) {

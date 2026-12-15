@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T11:48:14Z",
+  "updated_utc": "2026-12-15T15:30:00Z",
   "rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "jobs": [
     {
@@ -274,6 +274,14 @@
       "status": "pending",
       "order": 34,
       "refresh_seconds": 60
+    },
+    {
+      "order": 35,
+      "id": "job-flood-sources",
+      "concept": "floods",
+      "workload": "source-watch",
+      "check": "flood_sources",
+      "status": "pending"
     }
   ]
 }

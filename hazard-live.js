@@ -5,7 +5,9 @@
   var USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson";
   var EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=30";
   var ISS = "https://api.wheretheiss.at/v1/satellites/25544";
+  var FLOOD_WATCH = "data/flood-watch.json";
   var statusEl = document.getElementById("hazard-live-status");
+  var floodStatusEl = document.getElementById("flood-watch-status");
   var body = document.getElementById("hazard-live-body");
   if (!statusEl || !body) return;
 
@@ -107,6 +109,31 @@
     return box;
   }
 
+  function renderFlood(payload) {
+    var box = el("div", "live-block");
+    box.appendChild(el("h3", null, "Floods and rain · national feeds"));
+    var alerts = (payload && payload.alerts) || [];
+    var rivers = (payload && payload.river_watch) || [];
+    var sources = (payload && payload.sources) || [];
+    if (!alerts.length) {
+      box.appendChild(el("p", "muted", "No active flood or rain alert came back from the feeds that answered. That is not a claim that no flood exists."));
+    }
+    alerts.slice(0, 8).forEach(function (item) {
+      var detail = [item.country, item.event, item.area].filter(Boolean).join(" · ");
+      box.appendChild(row(item.headline || item.event || "Flood alert", detail + (item.expires ? " · expires " + when(item.expires) : ""), item.url));
+    });
+    if (rivers.length) {
+      var top = rivers.slice(0, 4).map(function (item) {
+        return item.lat + "," + item.lon + " ×" + item.ratio;
+      }).join(" · ");
+      box.appendChild(el("p", "muted", "River-flow model, not a warning: " + top + ". Ratio is the seven-day peak against the model's 75th percentile."));
+    }
+    var working = sources.filter(function (source) { return source.status === "working"; }).length;
+    var manual = sources.filter(function (source) { return source.status !== "working"; }).length;
+    box.appendChild(el("p", "muted", working + " sources answered; " + manual + " are manual, blocked or failed. " + ((payload && payload.generated_utc) ? "Checked " + payload.generated_utc + "." : "")));
+    return box;
+  }
+
   function getJSON(url) {
     return fetch(url, { cache: "no-store" }).then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
@@ -117,15 +144,22 @@
   function tick() {
     var started = new Date();
     setStatus("Checking the official feeds…");
-    Promise.allSettled([getJSON(USGS), getJSON(EONET), getJSON(ISS)]).then(function (results) {
+    Promise.allSettled([getJSON(USGS), getJSON(EONET), getJSON(ISS), getJSON(FLOOD_WATCH)]).then(function (results) {
       var quakes = results[0].status === "fulfilled" ? results[0].value : null;
       var events = results[1].status === "fulfilled" ? results[1].value : null;
       var iss = results[2].status === "fulfilled" ? results[2].value : null;
+      var flood = results[3].status === "fulfilled" ? results[3].value : null;
       body.innerHTML = "";
       if (quakes) body.appendChild(renderQuakes(quakes));
       if (events) body.appendChild(renderEvents(events));
       if (iss) body.appendChild(renderISS(iss));
-      if (!quakes && !events) {
+      if (flood) body.appendChild(renderFlood(flood));
+      if (floodStatusEl) {
+        floodStatusEl.textContent = flood
+          ? "Flood feeds checked " + (flood.generated_utc || "at an unknown time") + " · " + ((flood.alerts || []).length) + " alert(s) · " + ((flood.river_watch || []).length) + " river-watch point(s)"
+          : "The flood feed did not answer. Nothing is shown as quiet.";
+      }
+      if (!quakes && !events && !flood) {
         body.appendChild(el("p", "feed-error", "Neither official feed answered. Nothing is shown as quiet; try again in 60 seconds."));
       }
       var checked = started.toISOString().replace("T", " ").slice(0, 19) + " UTC";
