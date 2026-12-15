@@ -222,6 +222,15 @@
           "checks": 11,
           "failed": 0,
           "issues": []
+        },
+        {
+          "id": "mobile-alert-relay",
+          "name": "Send browser notifications without an app",
+          "status": "manual",
+          "assigned_to": "camera-4",
+          "checks": 0,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -632,6 +641,7 @@
         "xiesea/nft-reader",
         "hazards/hazard-live",
         "hazards/threshold-check",
+        "hazards/mobile-alert-relay",
         "xieweather/weather-refresh",
         "xieweather/weather-board",
         "weather-alerts/alert-plan",
@@ -640,7 +650,7 @@
         "xiecamera-alerts/camera-alert-plan",
         "xiespace/space-data"
       ],
-      "load": 12,
+      "load": 13,
       "jobs_done": 12,
       "checks": 106,
       "failed": 0,
@@ -834,10 +844,23 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
-      "next_job": "job-site-health"
+      "next_job": "job-mobile-alert-relay"
     },
     {
       "order": 10,
+      "id": "job-mobile-alert-relay",
+      "concept": "hazards",
+      "workload": "mobile-alert-relay",
+      "check": "none",
+      "assigned_to": "camera-4",
+      "checks": 0,
+      "failed": 0,
+      "issues": [],
+      "status": "manual",
+      "next_job": "job-site-health"
+    },
+    {
+      "order": 11,
       "id": "job-site-health",
       "concept": "site",
       "workload": "site-health",
@@ -850,7 +873,7 @@
       "next_job": "job-space-data"
     },
     {
-      "order": 11,
+      "order": 12,
       "id": "job-space-data",
       "concept": "xiespace",
       "workload": "space-data",
@@ -863,7 +886,7 @@
       "next_job": "job-asteroid-watch"
     },
     {
-      "order": 12,
+      "order": 13,
       "id": "job-asteroid-watch",
       "concept": "xiespace",
       "workload": "asteroid-watch",
@@ -876,7 +899,7 @@
       "next_job": "job-crypto-board"
     },
     {
-      "order": 13,
+      "order": 14,
       "id": "job-crypto-board",
       "concept": "xiecrypto",
       "workload": "coin-board",
@@ -889,7 +912,7 @@
       "next_job": "job-market-search"
     },
     {
-      "order": 14,
+      "order": 15,
       "id": "job-market-search",
       "concept": "xiemarket",
       "workload": "market-search",
@@ -902,7 +925,7 @@
       "next_job": "job-weather-board"
     },
     {
-      "order": 15,
+      "order": 16,
       "id": "job-weather-board",
       "concept": "xieweather",
       "workload": "weather-board",
@@ -915,7 +938,7 @@
       "next_job": "job-weather-refresh"
     },
     {
-      "order": 16,
+      "order": 17,
       "id": "job-weather-refresh",
       "concept": "xieweather",
       "workload": "weather-refresh",
@@ -928,7 +951,7 @@
       "next_job": "job-weather-alerts"
     },
     {
-      "order": 17,
+      "order": 18,
       "id": "job-weather-alerts",
       "concept": "weather-alerts",
       "workload": "alert-plan",
@@ -941,7 +964,7 @@
       "next_job": "job-agriculture"
     },
     {
-      "order": 18,
+      "order": 19,
       "id": "job-agriculture",
       "concept": "agriculture",
       "workload": "agri-weather",
@@ -954,7 +977,7 @@
       "next_job": "job-sports-results"
     },
     {
-      "order": 19,
+      "order": 20,
       "id": "job-sports-results",
       "concept": "xiesports",
       "workload": "sports-results",
@@ -967,7 +990,7 @@
       "next_job": "job-brain-memory"
     },
     {
-      "order": 20,
+      "order": 21,
       "id": "job-brain-memory",
       "concept": "xiebrain",
       "workload": "brain-memory",
@@ -980,7 +1003,7 @@
       "next_job": "job-research-notes"
     },
     {
-      "order": 21,
+      "order": 22,
       "id": "job-research-notes",
       "concept": "xieresearch",
       "workload": "research-notes",
@@ -993,7 +1016,7 @@
       "next_job": "job-pricing-tiers"
     },
     {
-      "order": 22,
+      "order": 23,
       "id": "job-pricing-tiers",
       "concept": "pricing",
       "workload": "tier-page",
@@ -1006,7 +1029,7 @@
       "next_job": "job-data-register"
     },
     {
-      "order": 23,
+      "order": 24,
       "id": "job-data-register",
       "concept": "xiedata",
       "workload": "data-register",
@@ -1019,7 +1042,7 @@
       "next_job": "job-team-page"
     },
     {
-      "order": 24,
+      "order": 25,
       "id": "job-team-page",
       "concept": "xie-team",
       "workload": "team-page",
@@ -1032,7 +1055,7 @@
       "next_job": "job-guide-pages"
     },
     {
-      "order": 25,
+      "order": 26,
       "id": "job-guide-pages",
       "concept": "xie-guide",
       "workload": "guide-pages",
@@ -1045,7 +1068,7 @@
       "next_job": "job-camera-alerts"
     },
     {
-      "order": 26,
+      "order": 27,
       "id": "job-camera-alerts",
       "concept": "xiecamera-alerts",
       "workload": "camera-alert-plan",
@@ -1058,7 +1081,7 @@
       "next_job": "job-camera-snapshot"
     },
     {
-      "order": 27,
+      "order": 28,
       "id": "job-camera-snapshot",
       "concept": "xiecamera-alerts",
       "workload": "camera-snapshot",
@@ -1071,7 +1094,7 @@
       "next_job": "job-flight-alert-rules"
     },
     {
-      "order": 28,
+      "order": 29,
       "id": "job-flight-alert-rules",
       "concept": "xieflight-alerts",
       "workload": "flight-alert-rules",
@@ -1084,7 +1107,7 @@
       "next_job": "job-camera-sample"
     },
     {
-      "order": 29,
+      "order": 30,
       "id": "job-camera-sample",
       "concept": "xiecamera",
       "workload": "camera-sample",
@@ -1097,7 +1120,7 @@
       "next_job": "job-red-team"
     },
     {
-      "order": 30,
+      "order": 31,
       "id": "job-red-team",
       "concept": "xieflight",
       "workload": "red-team",
@@ -1115,7 +1138,7 @@
       "next_job": "job-alert-writer"
     },
     {
-      "order": 31,
+      "order": 32,
       "id": "job-alert-writer",
       "concept": "xieflight",
       "workload": "alert-writer",
