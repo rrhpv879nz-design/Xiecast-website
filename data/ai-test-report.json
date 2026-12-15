@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T08:10:58Z",
+  "generated_utc": "2026-12-15T08:11:14Z",
   "history": [
     {
       "checks": {
@@ -285,14 +285,29 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T08:10:58Z"
+    },
+    {
+      "checks": {
+        "consistency": 19,
+        "reader": 592
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 19,
+        "reader": 592
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T08:11:14Z"
     }
   ],
   "issues": [],
   "lanes": {
     "consistency": {
-      "checks": 24,
+      "checks": 19,
       "failed": 0,
-      "passed": 24
+      "passed": 19
     },
     "learner": {
       "checks": 0,
@@ -313,10 +328,10 @@
     "new": [],
     "resolved": []
   },
-  "run": 19,
+  "run": 20,
   "second_brain": {
     "counts": {
-      "facts": 20,
+      "facts": 19,
       "journal": 5,
       "lessons": 20,
       "notes": 40,
@@ -325,17 +340,17 @@
       "team": 6,
       "tools": 20
     },
-    "generated_utc": "2026-12-15T08:10:58Z"
+    "generated_utc": "2026-12-15T08:11:14Z"
   },
   "summary": {
-    "checks": 616,
+    "checks": 611,
     "failed": 0,
     "high": 0,
     "known": 0,
     "low": 0,
     "medium": 0,
     "new": 0,
-    "passed": 616,
+    "passed": 611,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used."
