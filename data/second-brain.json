@@ -38,11 +38,11 @@
     "facts": 24,
     "journal": 15,
     "lessons": 24,
-    "notes": 48,
+    "notes": 49,
     "pages": 54,
     "sources": 12,
     "team": 7,
-    "tools": 35
+    "tools": 36
   },
   "facts": [
     {
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 625 board rows, 322 airborne contacts and 63 aircraft on the ground.",
+      "statement": "The airport view has 618 board rows, 321 airborne contacts and 61 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 322 contacts and 172 with an arrival estimate.",
+      "statement": "The airborne list has 321 contacts and 172 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 489 future departures, 9 high risk and 197 medium risk.",
+      "statement": "The later-day forecast has 489 future departures, 9 high risk and 151 medium risk.",
       "topic": "Data"
     },
     {
@@ -174,7 +174,7 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 22 concepts; 5 of 10 active workloads pass. The schedule has 34 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 23 concepts; 6 of 11 active workloads pass. The schedule has 35 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1336 of 1340 checks with 4 open issues.",
+      "statement": "The last AI test run passed 1337 of 1341 checks with 4 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T15:28:01Z",
+  "generated_utc": "2026-12-15T15:33:50Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -429,8 +429,8 @@
       "first_seen": "2026-12-15T14:21:10Z",
       "id": "lesson:consistency:425a5fa8a8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:28:01Z",
-      "seen_count": 14,
+      "last_seen": "2026-12-15T15:33:50Z",
+      "seen_count": 15,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -441,8 +441,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:28:01Z",
-      "seen_count": 20,
+      "last_seen": "2026-12-15T15:33:50Z",
+      "seen_count": 21,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -453,8 +453,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:28:01Z",
-      "seen_count": 20,
+      "last_seen": "2026-12-15T15:33:50Z",
+      "seen_count": 21,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -465,8 +465,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:28:01Z",
-      "seen_count": 20,
+      "last_seen": "2026-12-15T15:33:50Z",
+      "seen_count": 21,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -724,8 +724,17 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- `data/flights-uk.json` is built by `scripts/build_flights_uk.py` from six ADS-B receiver points. The `Flight refresh` workflow runs every five minutes and commits the snapshot.\n- Route details use the `adsbdb.com` callsign database. Arrival and departure times are estimates from the aircraft's current position and ground speed, not an airline timetable.\n- The board shows visible ADS-B contacts only; it is not a complete list of every aircraft over the UK and Ireland.\n- `scripts/detect_flight_disruptions.py` compares snapshots and writes `data/flight-alerts.json`. It is evidence, not an official delay or cancellation.\n- The paid alert product, official schedule/status feeds and SMS/payment path are specified in `docs/FLIGHT_DISRUPTION_ALERTS.md` and tracked in GitHub issue #3. Do not claim live delivery or cancellation confirmation before those exist.\n- `scripts/airport_watch.py` reads ",
+      "text": "- `data/flights-uk.json` is built by `scripts/build_flights_uk.py` from six ADS-B receiver points. The `Flight refresh` workflow runs every fifteen minutes and commits the snapshot.\n- Route details use the `adsbdb.com` callsign database. Arrival and departure times are estimates from the aircraft's current position and ground speed, not an airline timetable.\n- The board shows visible ADS-B contacts only; it is not a complete list of every aircraft over the UK and Ireland.\n- `scripts/detect_flight_disruptions.py` compares snapshots and writes `data/flight-alerts.json`. It is evidence, not an official delay or cancellation.\n- The paid alert product, official schedule/status feeds and SMS/payment path are specified in `docs/FLIGHT_DISRUPTION_ALERTS.md` and tracked in GitHub issue #3. Do not claim live delivery or cancellation confirmation before those exist.\n- `scripts/airport_watch.py` rea",
       "title": "XieFlight"
+    },
+    {
+      "id": "note:53d1d47762",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:\"globe\"})`; the old\n 2D canvas globe is gone. The script is `weather-globe-v3.js` (rename it when shipping a\n change on hosts that cache by path).\n- Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS\n M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,\n and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.\n- The globe reads public feeds directly in the browser. If a feed fails, the status line\n says so; a blank layer is not a claim that nothing is happening.\n- `scripts/autosave.sh` commits and pushes working-tree changes every fifteen minutes. It is a\n local safety net, not a replacement for the GitHub Actions data workflows.",
+      "title": "3D globe (2026-12-15)"
     },
     {
       "id": "note:33bf1a242e",
@@ -1853,6 +1862,12 @@
       "name": "predict_flight_delays.py",
       "path": "scripts/predict_flight_delays.py",
       "purpose": "Flag departures whose aircraft is still on the ground after scheduled time."
+    },
+    {
+      "id": "tool:1f25cfa8f3",
+      "name": "refresh_flood_sources.py",
+      "path": "scripts/refresh_flood_sources.py",
+      "purpose": "Check national flood sources and write data/flood-watch.json."
     },
     {
       "id": "tool:7ca2985abc",

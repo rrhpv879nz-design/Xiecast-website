@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T15:28:01Z
+Generated: 2026-12-15T15:33:50Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -55,6 +55,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieCamera alerts** (active): camera-snapshot → camera-4, smoke-watch → camera-4, smoke-live → camera-4.
 - **XieFlight alerts** (planned): no active workload yet.
 - **XieSpace** (planned): no active workload yet.
+- **Floods** (active): source-watch → camera-4.
 
 ## Schedule
 - 1. `job-flight-reader` → xieflight/flight-reader (flight_reader).
@@ -91,6 +92,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 32. `job-alert-writer` → xieflight/alert-writer (none).
 - 33. `job-smoke-watch` → xiecamera-alerts/smoke-watch (smoke_watch).
 - 34. `job-smoke-live` → xiecamera-alerts/smoke-live (smoke_live).
+- 35. `job-flood-sources` → floods/source-watch (flood_sources).
 
 The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.
 
