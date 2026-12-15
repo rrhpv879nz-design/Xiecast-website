@@ -24,6 +24,6 @@ The forecast is deliberately transparent. It does not ask a language model to in
 ## Limits
 
 - The airport boards do not publish the aircraft tail. The watcher attaches a registration only when the callsign is currently visible on ADS-B. Future flights that are not yet airborne show a fleet prefix, not an exact tail. The cascade uses the airline as a proxy when the tail is unknown.
-- Nine airports are connected now: Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen, Manchester, Stansted and East Midlands.
+- Twelve airports are connected now: Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen, Manchester, Stansted, East Midlands, Bristol, Liverpool and Shannon.
 - The model sees only flights that are already on the board. It cannot score a flight that has not been published.
 - Official airport status remains the source of truth.

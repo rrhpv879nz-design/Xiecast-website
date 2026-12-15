@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport and sky groups · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --warn:#ffb070; --good:#8ef0b0; --bad:#ff8f8f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .wrap { max-width:1400px; margin:0 auto; padding:22px 16px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:28px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.4rem .68rem; color:var(--text); text-decoration:none; font-size:.78rem; }
+  nav a.active { border-color:var(--warn); color:var(--warn); }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; }
+  h1 { margin:.25rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.03em; }
+  h2 { margin:28px 0 10px; font-size:1.1rem; }
+  p { color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card span { display:block; color:var(--muted); font-size:.64rem; text-transform:uppercase; letter-spacing:.08em; }
+  .card strong { font-size:1.4rem; font-variant-numeric:tabular-nums; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.73rem; }
+  th, td { text-align:left; padding:.42rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:0; }
+  .mono { font-variant-numeric:tabular-nums; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .muted { color:var(--muted); }
+  .bad { color:var(--bad); }
+  .good { color:var(--good); }
+  .warn { color:var(--warn); }
+  .empty { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--muted); }
+  .note { font-size:.75rem; margin-top:14px; }
+  @media (max-width:900px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid { grid-template-columns:1fr; } table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a class="active" href="flight-airports.html">Airports</a>
+    <a href="flight-eta.html">In the air</a>
+    <a href="flight-forecast.html">Later-day risk</a>
+    <a href="flight-alerts.html">Alerts</a>
+    <a href="flight-timings.html">Timings</a>
+    <a href="hazards.html">Hazards</a>
+  </nav>
+  <div class="eyebrow">XieFlight airport view</div>
+  <h1>What is at the airports and what is in the sky</h1>
+  <p>Official departure boards grouped beside the visible aircraft. “Inbound” means a visible aircraft is heading to that airport. “Outbound” means it left that airport. “On ground” means an aircraft is transmitting on the ground within 10 nautical miles.</p>
+
+  <div class="cards">
+    <div class="card"><span>Airports</span><strong id="airports">—</strong></div>
+    <div class="card"><span>Board departures</span><strong id="board">—</strong></div>
+    <div class="card"><span>Board delayed</span><strong id="delayed">—</strong></div>
+    <div class="card"><span>In the sky</span><strong id="sky">—</strong></div>
+    <div class="card"><span>On the ground</span><strong id="ground">—</strong></div>
+  </div>
+
+  <h2>At the airports</h2>
+  <div id="airport-table" class="empty">Loading the airport groups…</div>
+
+  <h2>Delayed on the boards now</h2>
+  <div id="delayed-table" class="empty">Loading delayed flights…</div>
+
+  <div class="grid">
+    <div>
+      <h2>In the sky by airline</h2>
+      <div id="airline-table" class="empty">Loading sky groups…</div>
+    </div>
+    <div>
+      <h2>Where the sky is coming from</h2>
+      <div id="origin-table" class="empty">Loading origins…</div>
+    </div>
+  </div>
+
+  <h2>Where the sky is going</h2>
+  <div id="destination-table" class="empty">Loading destinations…</div>
+
+  <p class="note">Board status is the official airport view. Sky groups use the callsign route lookup and can be wrong when an airline reuses a callsign. “Route mismatch” contacts are counted in the sky but not shown as reliable inbound or outbound. Ground counts only include aircraft transmitting a ground position; some airport stands are not covered.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function time(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return esc(value);
+    return d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  }
+  function number(value) { return value == null ? "—" : value; }
+  function table(headers, rows) {
+    var html = "<table><thead><tr>";
+    headers.forEach(function (h) { html += "<th>" + esc(h) + "</th>"; });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr>";
+      row.forEach(function (cell) { html += "<td>" + cell + "</td>"; });
+      html += "</tr>";
+    });
+    return html + "</tbody></table>";
+  }
+  fetch("data/airport-traffic.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var c = data.counts || {};
+      document.getElementById("airports").textContent = number(c.airports);
+      document.getElementById("board").textContent = number(c.board_departures);
+      document.getElementById("delayed").textContent = number(c.board_delayed);
+      document.getElementById("sky").textContent = number(c.airborne);
+      document.getElementById("ground").textContent = number(c.ground);
+
+      var codes = Object.keys(data.airports || {}).sort(function (a, b) {
+        return (data.airports[b].board.total || 0) - (data.airports[a].board.total || 0);
+      });
+      var rows = codes.map(function (code) {
+        var a = data.airports[code], b = a.board || {}, s = a.sky || {};
+        var top = (a.airlines || [])[0];
+        var delayedClass = b.delayed ? "bad" : "muted";
+        return [
+          "<strong>" + esc(code) + "</strong><br><span class=\"muted\">" + esc(a.name) + "</span>",
+          "<span class=\"mono\">" + number(b.total) + "</span>",
+          "<span class=\"mono " + delayedClass + "\">" + number(b.delayed) + "</span>",
+          "<span class=\"mono " + (b.cancelled ? "bad" : "muted") + "\">" + number(b.cancelled) + "</span>",
+          "<span class=\"mono\">" + number(s.inbound) + "</span>",
+          "<span class=\"mono\">" + number(s.outbound) + "</span>",
+          "<span class=\"mono\">" + number(a.ground) + "</span>",
+          top ? esc(top.name) + " <span class=\"muted\">(" + top.count + ")</span>" : "—"
+        ];
+      });
+      document.getElementById("airport-table").outerHTML = table(["Airport","Board","Delayed","Cancelled","Inbound","Outbound","On ground","Top airline"], rows);
+
+      var delayedRows = [];
+      codes.forEach(function (code) {
+        (data.airports[code].delayed_flights || []).forEach(function (f) {
+          delayedRows.push([
+            "<strong>" + esc(code) + "</strong>",
+            esc(f.flight_id),
+            esc(f.airline),
+            esc(f.destination),
+            esc(time(f.scheduled_local)),
+            f.delay_minutes == null ? "—" : "<span class=\"bad\">+" + f.delay_minutes + " min</span>",
+            esc(f.status)
+          ]);
+        });
+      });
+      document.getElementById("delayed-table").outerHTML = delayedRows.length
+        ? table(["Airport","Flight","Airline","To","Scheduled","Delay","Status"], delayedRows)
+        : "<div class=\"empty\">No delayed departures on the connected boards right now.</div>";
+
+      var airlineRows = (data.sky_groups.by_airline || []).map(function (a) {
+        return [esc(a.name), "<span class=\"num\">" + number(a.count) + "</span>", "<span class=\"num\">" + number(a.inbound) + "</span>", "<span class=\"num\">" + number(a.outbound) + "</span>"];
+      });
+      document.getElementById("airline-table").outerHTML = table(["Airline","In sky","Inbound","Outbound"], airlineRows);
+
+      function codeRows(items) {
+        return (items || []).map(function (x) {
+          return ["<strong>" + esc(x.code) + "</strong>", "<span class=\"num\">" + number(x.count) + "</span>"];
+        });
+      }
+      document.getElementById("origin-table").outerHTML = table(["Origin","In sky"], codeRows(data.sky_groups.by_origin));
+      document.getElementById("destination-table").outerHTML = table(["Destination","In sky"], codeRows(data.sky_groups.by_destination));
+    })
+    .catch(function (err) {
+      document.getElementById("airport-table").textContent = "Could not load the airport groups: " + err.message;
+    });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 """Read official airport departure pages and record status changes.
 
 Adapters cover Heathrow, Gatwick, Luton, Dublin, Southampton, Aberdeen,
-Manchester, Stansted and East Midlands. Every run stores the current board and appends only status
+Manchester, Stansted, East Midlands, Bristol, Liverpool and Shannon. Every run stores the current board and appends only status
 changes to a history file, so announcement times can be measured later.
 """
 from datetime import datetime, timedelta, timezone
@@ -115,13 +115,13 @@ def classify(status):
         return "cancelled"
     if "delay" in text:
         return "delayed"
-    if "departed" in text or "airborne" in text:
+    if "departed" in text or "airborne" in text or "taxied" in text:
         return "departed"
     if "gate closed" in text:
         return "gate_closed"
-    if "boarding" in text or "final call" in text:
+    if "boarding" in text or "final call" in text or "go to gate" in text or "gate open" in text or "gate closes" in text or "gate info" in text or "due to depart" in text or "departing at" in text:
         return "boarding"
-    if "on time" in text or "expected" in text or "scheduled" in text or "check in" in text or "bag drop" in text:
+    if "on time" in text or "on schedule" in text or "expected" in text or "scheduled" in text or "check in" in text or "check-in" in text or "bag drop" in text or "security" in text or "wait in lounge" in text:
         return "on_time"
     return "unknown"
 
@@ -349,6 +349,94 @@ def parse_mag(code, name):
     return records
 
 
+def parse_bristol():
+    url = "https://www.bristolairport.co.uk/arrivals-and-departures/departures/?view=next24hours"
+    page = fetch_text(url)
+    date = datetime.now(LONDON).date().isoformat()
+    records = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        if "flights__mobile-row-only" in row:
+            continue
+        cells = [strip_tags(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) < 5:
+            continue
+        destination, airline, flight, scheduled, status = cells[:5]
+        status = status.strip() or "Scheduled"
+        flight = re.sub(r"\s+", "", flight)
+        if not re.match(r"^[A-Z0-9]{2,3}\d+$", flight) or not re.match(r"^\d{2}:\d{2}$", scheduled):
+            continue
+        status_class = classify(status)
+        status_time_match = re.search(r"(\d{2}:\d{2})", status)
+        status_time = status_time_match.group(1) if status_time_match else None
+        records.append({
+            "airport": "BRS",
+            "airport_name": "Bristol",
+            "direction": "D",
+            "flight_id": flight,
+            "icao": guess_callsign(flight),
+            "airline": airline,
+            "destination": destination,
+            "destination_name": destination,
+            "scheduled_local": f"{date}T{scheduled}:00",
+            "scheduled_utc": None,
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": status,
+            "status_time_local": status_time if status_class in ("delayed", "departed") else None,
+            "delay_minutes": minutes_late(scheduled, status_time) if status_class == "delayed" else None,
+            "terminal": None,
+            "gate": None,
+            "source_url": url,
+        })
+    return records
+
+
+def parse_kmp(base, code, name, tz):
+    url = base.rstrip("/") + f"/api/liveflightsapi/retrieveliveflights?iataCode={code.lower()}"
+    payload = json.loads(fetch_text(url))
+    records = []
+    for item in payload.get("departures", []):
+        scheduled = parse_local(item.get("scheduledDateTime"))
+        estimated = parse_local(item.get("estimatedDateTime"))
+        if scheduled:
+            scheduled = scheduled.replace(tzinfo=tz) if scheduled.tzinfo is None else scheduled.astimezone(tz)
+        if estimated:
+            estimated = estimated.replace(tzinfo=tz) if estimated.tzinfo is None else estimated.astimezone(tz)
+        status = ((item.get("statusMessage") or {}).get("mainMessage") or "").strip()
+        if not status:
+            status = "On time" if item.get("flightStatus") == "S" else (item.get("flightStatusDesc") or "")
+        status_class = classify(status)
+        if item.get("flightIsCancelled"):
+            status_class = "cancelled"
+        elif status_class not in ("departed", "cancelled") and estimated and scheduled and (estimated - scheduled).total_seconds() >= 600:
+            status_class = "delayed"
+        shown = estimated or scheduled
+        flight = re.sub(r"\s+", "", item.get("flightNumber") or "")
+        records.append({
+            "airport": code,
+            "airport_name": name,
+            "direction": "D",
+            "flight_id": flight,
+            "icao": (item.get("callSign") or guess_callsign(flight)),
+            "airline": item.get("airlineName"),
+            "destination": item.get("locationCode") or item.get("location"),
+            "destination_name": item.get("location"),
+            "scheduled_local": scheduled.strftime("%Y-%m-%dT%H:%M:%S") if scheduled else None,
+            "scheduled_utc": scheduled.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if scheduled else None,
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": item.get("flightStatus"),
+            "status_time_local": shown.strftime("%H:%M") if shown and status_class in ("delayed", "departed") else None,
+            "delay_minutes": int(round((estimated - scheduled).total_seconds() / 60)) if status_class == "delayed" and estimated and scheduled else None,
+            "terminal": item.get("terminalCode"),
+            "gate": item.get("gateCode"),
+            "source_url": url,
+        })
+    return records
+
+
 def parse_umbraco(base, code, name):
     url = base.rstrip("/") + "/Umbraco/api/FlightsApi/RetrieveFlights"
     payload = json.loads(fetch_text(url))
@@ -447,6 +535,10 @@ def enrich_live(records):
         except (OSError, ValueError):
             live = {}
     for record in records:
+        if not (record.get("status") or "").strip():
+            record["status"] = "Scheduled"
+            if record.get("status_class") == "unknown":
+                record["status_class"] = "on_time"
         callsign = (record.get("icao") or guess_callsign(record.get("flight_id")) or "").strip().upper()
         contact = live.get(callsign)
         record["registration"] = contact.get("registration") if contact else None
@@ -464,6 +556,9 @@ def main():
         ("MAN", lambda: parse_mag("MAN", "Manchester")),
         ("STN", lambda: parse_mag("STN", "Stansted")),
         ("EMA", lambda: parse_mag("EMA", "East Midlands")),
+        ("BRS", parse_bristol),
+        ("LPL", lambda: parse_kmp("https://lpl.content.kmp.co.uk", "LPL", "Liverpool", LONDON)),
+        ("SNN", lambda: parse_kmp("https://snn.content.kmp.co.uk", "SNN", "Shannon", DUBLIN)),
     ):
         try:
             records.extend(reader())

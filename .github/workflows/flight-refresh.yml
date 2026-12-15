@@ -30,6 +30,8 @@ jobs:
         run: python3 scripts/compare_flight_times.py
       - name: Forecast later-day delay risk
         run: python3 scripts/forecast_flight_delays.py
+      - name: Group airports and sky
+        run: python3 scripts/build_airport_traffic.py
       - name: Commit if changed
         run: |
           git config user.name "XieCast flight bot"
@@ -39,7 +41,7 @@ jobs:
             data/airport-status-history.jsonl data/flight-predictions.json \
             data/flight-predictions-state.json data/flight-predictions-history.jsonl \
             data/flight-time-comparison.json data/flight-eta-list.json \
-            data/route-cache.json data/flight-forecast.json
+            data/route-cache.json data/flight-forecast.json data/airport-traffic.json
           if git diff --cached --quiet; then
             echo "No change"
           else

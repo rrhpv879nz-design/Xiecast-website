@@ -20,8 +20,11 @@ There is no single free official feed for every UK and Ireland airport. Each air
 | Manchester | MAN | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |
 | Stansted | STN | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |
 | East Midlands | EMA | `d3ebfrkw2baepa.cloudfront.net` GraphQL `allDeparturesWithinMonth` | JSON GraphQL |
+| Bristol | BRS | `bristolairport.co.uk/arrivals-and-departures/departures/?view=next24hours` | HTML table |
+| Liverpool | LPL | `lpl.content.kmp.co.uk/api/liveflightsapi/retrieveliveflights?iataCode=lpl` | JSON |
+| Shannon | SNN | `snn.content.kmp.co.uk/api/liveflightsapi/retrieveliveflights?iataCode=snn` | JSON |
 
-These nine write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+These twelve write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
 
 The Manchester, Stansted and East Midlands public pages use `/departures/`, not `/flights/departures/`. The earlier 404s came from guessing the wrong path. The boards are fed by the MAG GraphQL endpoint above; it accepts a plain POST with no API key from this host.
 
@@ -32,12 +35,8 @@ The Manchester, Stansted and East Midlands public pages use `/departures/`, not 
 | Edinburgh | EDI | Cloudflare challenge (403) from this host. |
 | Newcastle | NCL | Cloudflare challenge (403) from this host. |
 | Glasgow | GLA | Cloudflare challenge (403) from this host. |
-| Belfast International | BFS | Page reachable; data loaded by a JavaScript widget. |
+| Belfast International | BFS | Cloudflare challenge from this host; the visible page is a JavaScript widget. |
 | Cardiff | CWL | Page reachable; data loaded by a JavaScript widget. |
-| Bristol | BRS | Tested path 404; find the current route. |
-| Liverpool | LPL | Tested path 404; find the current route. |
-| Aberdeen | ABZ | Tested path 404; find the current route. |
-| Southampton | SOU | Tested path 404; find the current route. |
 | Exeter | EXT | Tested path 404; find the current route. |
 | Bournemouth | BOH | Tested path 404; find the current route. |
 | Norwich | NWI | Tested path 404; find the current route. |
