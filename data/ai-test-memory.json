@@ -13,21 +13,6 @@
         "reader": 594
       },
       "resolved": 0,
-      "run_utc": "2026-12-15T11:08:51Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 594
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 74,
-        "reader": 594
-      },
-      "resolved": 0,
       "run_utc": "2026-12-15T11:13:54Z"
     },
     {
@@ -299,62 +284,25 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T12:22:17Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1247
+      },
+      "failed": 0,
+      "known": 0,
+      "new": 0,
+      "passed": {
+        "consistency": 74,
+        "reader": 1247
+      },
+      "resolved": 3,
+      "run_utc": "2026-12-15T12:26:01Z"
     }
   ],
-  "issues": {
-    "consistency:633d1c5512": {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T12:16:11Z",
-      "id": "consistency:633d1c5512",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T12:22:17Z",
-      "message": "one or more active worker jobs is failing",
-      "seen_count": 2,
-      "severity": "high"
-    },
-    "consistency:b5cba351e8": {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T12:16:11Z",
-      "id": "consistency:b5cba351e8",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T12:22:17Z",
-      "message": "a scheduled job failed",
-      "seen_count": 2,
-      "severity": "high"
-    },
-    "consistency:eababa4b47": {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T12:16:11Z",
-      "id": "consistency:eababa4b47",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T12:22:17Z",
-      "message": "a voting worker has no passing workload",
-      "seen_count": 2,
-      "severity": "high"
-    }
-  },
+  "issues": {},
   "resolved": [
-    {
-      "area": "airport-traffic",
-      "id": "consistency:bb779c1d52",
-      "lane": "consistency",
-      "message": "traffic board count does not match the deduplicated board",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-status.json",
-      "id": "reader:44a47e9376",
-      "lane": "reader",
-      "message": "airport-status.json is older than one hour or has no timestamp",
-      "severity": "medium"
-    },
-    {
-      "area": "data",
-      "id": "reader:ea3b71babb",
-      "lane": "reader",
-      "message": "required data file airport-status.json is missing",
-      "severity": "high"
-    },
     {
       "area": "cameras",
       "id": "consistency:0cb3911433",
@@ -473,8 +421,29 @@
       "lane": "consistency",
       "message": "a voting worker has no passing workload",
       "severity": "high"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "consistency:633d1c5512",
+      "lane": "consistency",
+      "message": "one or more active worker jobs is failing",
+      "severity": "high"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "consistency:b5cba351e8",
+      "lane": "consistency",
+      "message": "a scheduled job failed",
+      "severity": "high"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "consistency:eababa4b47",
+      "lane": "consistency",
+      "message": "a voting worker has no passing workload",
+      "severity": "high"
     }
   ],
-  "runs": 98,
-  "updated_utc": "2026-12-15T12:22:17Z"
+  "runs": 99,
+  "updated_utc": "2026-12-15T12:26:01Z"
 }

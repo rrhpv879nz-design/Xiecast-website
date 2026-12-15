@@ -15,23 +15,8 @@
     },
     "generated_utc": "2026-12-15T12:21:24Z"
   },
-  "generated_utc": "2026-12-15T12:22:17Z",
+  "generated_utc": "2026-12-15T12:26:01Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 594
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 74,
-        "reader": 594
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T11:08:51Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,57 +289,18 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1236
       },
       "failed": 3,
       "known": 3,
       "new": 0,
       "passed": {
-        "consistency": 77,
+        "consistency": 71,
         "reader": 1236
       },
       "resolved": 0,
       "run_utc": "2026-12-15T12:22:17Z"
-    }
-  ],
-  "issues": [
-    {
-      "area": "ai-workforce",
-      "id": "consistency:633d1c5512",
-      "lane": "consistency",
-      "message": "one or more active worker jobs is failing",
-      "severity": "high"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1247
-      },
-      "failed": 4,
-      "known": 3,
-      "new": 1,
-      "passed": {
-        "consistency": 70,
-        "reader": 1247
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T12:24:10Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1247
-      },
-      "failed": 0,
-      "known": 0,
-      "new": 0,
-      "passed": {
-        "consistency": 74,
-        "reader": 1247
-      },
-      "resolved": 4,
-      "run_utc": "2026-12-15T12:24:22Z"
     },
     {
       "checks": {
@@ -368,8 +314,8 @@
         "consistency": 80,
         "reader": 1247
       },
-      "resolved": 0,
-      "run_utc": "2026-12-15T12:24:41Z"
+      "resolved": 3,
+      "run_utc": "2026-12-15T12:26:01Z"
     }
   ],
   "issues": [],
@@ -382,10 +328,10 @@
     "learner": {
       "checks": 3,
       "failed": 0,
-      "known": 3,
+      "known": 0,
       "new": 0,
-      "passed": 0,
-      "resolved": 0
+      "passed": 3,
+      "resolved": 3
     },
     "reader": {
       "checks": 1247,
@@ -394,7 +340,9 @@
     }
   },
   "learning": {
-    "known": [
+    "known": [],
+    "new": [],
+    "resolved": [
       {
         "area": "ai-workforce",
         "id": "consistency:633d1c5512",
@@ -404,48 +352,46 @@
       },
       {
         "area": "ai-workforce",
-        "id": "consistency:eababa4b47",
-        "lane": "consistency",
-        "message": "a voting worker has no passing workload",
-        "severity": "high"
-      },
-      {
-        "area": "ai-workforce",
         "id": "consistency:b5cba351e8",
         "lane": "consistency",
         "message": "a scheduled job failed",
         "severity": "high"
+      },
+      {
+        "area": "ai-workforce",
+        "id": "consistency:eababa4b47",
+        "lane": "consistency",
+        "message": "a voting worker has no passing workload",
+        "severity": "high"
       }
-    ],
-    "new": [],
-    "resolved": []
+    ]
   },
-  "run": 98,
+  "run": 99,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 25,
       "journal": 15,
-      "lessons": 23,
+      "lessons": 20,
       "notes": 48,
       "pages": 53,
       "sources": 12,
       "team": 7,
       "tools": 30
     },
-    "generated_utc": "2026-12-15T12:22:16Z"
+    "generated_utc": "2026-12-15T12:22:17Z"
   },
   "summary": {
-    "checks": 1316,
-    "failed": 3,
-    "high": 3,
-    "known": 3,
+    "checks": 1327,
+    "failed": 0,
+    "high": 0,
+    "known": 0,
     "low": 0,
     "medium": 0,
     "new": 0,
-    "passed": 1313,
-    "resolved": 0
+    "passed": 1327,
+    "resolved": 3
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -456,7 +402,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T12:22:17Z",
+    "generated_utc": "2026-12-15T12:26:01Z",
     "summary": {
       "active_concepts": 6,
       "active_workloads": 9,
@@ -465,7 +411,7 @@
       "ai_red_team": "rules_only",
       "assigned": 9,
       "challenges": 1,
-      "checks": 212,
+      "checks": 225,
       "concepts": 22,
       "failed": 0,
       "failing": 0,

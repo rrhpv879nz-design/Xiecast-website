@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T12:22:17Z",
+  "generated_utc": "2026-12-15T12:26:01Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -66,15 +66,15 @@
     "red_team": 1,
     "concepts": 22,
     "active_concepts": 6,
-    "active_workloads": 8,
-    "assigned": 8,
-    "passing": 7,
-    "failing": 1,
-    "checks": 212,
-    "failed": 1,
-    "schedule_jobs": 32,
-    "schedule_passed": 28,
-    "schedule_failed": 1,
+    "active_workloads": 9,
+    "assigned": 9,
+    "passing": 9,
+    "failing": 0,
+    "checks": 225,
+    "failed": 0,
+    "schedule_jobs": 33,
+    "schedule_passed": 30,
+    "schedule_failed": 0,
     "picked_up": 22,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -208,16 +208,11 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the live hazard snapshot is older than 15 minutes"
-            }
-          ]
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "threshold-check",
@@ -665,11 +660,11 @@
         "xiecamera-alerts/smoke-watch",
         "xiespace/space-data"
       ],
-      "load": 13,
-      "jobs_done": 12,
-      "checks": 113,
-      "failed": 1,
-      "status": "fail"
+      "load": 14,
+      "jobs_done": 13,
+      "checks": 126,
+      "failed": 0,
+      "status": "pass"
     },
     {
       "id": "memory-5",
@@ -855,15 +850,10 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the live hazard snapshot is older than 15 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-mobile-alert-relay"
     },
     {
