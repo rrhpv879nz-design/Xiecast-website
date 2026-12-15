@@ -167,6 +167,13 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
   var timer = setInterval(function () {
     if (window.XIE_GLOBE && window.XIE_GLOBE.map && window.XIE_GLOBE.map.loaded()) {
       clearInterval(timer);
+      try {
+        var pt = window.XIE_GLOBE.map.project([10, 20]);
+        var dbg = document.createElement("div");
+        dbg.style.cssText = "position:fixed;left:8px;top:8px;z-index:99999;background:#fff;color:#000;padding:6px 8px;font:12px monospace";
+        dbg.textContent = "x=" + pt.x.toFixed(1) + " y=" + pt.y.toFixed(1) + " h=" + window.XIE_GLOBE.map.getCanvas().clientHeight + " ch=" + window.XIE_GLOBE.map.getCanvas().height;
+        document.body.appendChild(dbg);
+      } catch (e) { alert("debug " + e); }
       if (location.search.indexOf("flood") >= 0) {
         window.XIE_GLOBE.floodPopup({
           event: "Flood Warning",
