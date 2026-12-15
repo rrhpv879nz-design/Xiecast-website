@@ -23,11 +23,20 @@ DATA = ROOT / "data"
 HISTORY = DATA / "smoke-watch-history.json"
 OUT = DATA / "smoke-live.json"
 OFFICIAL = DATA / "official-fire-confirmations.json"
+SCHEDULE = DATA / "ai-schedule.json"
 PER_NETWORK = 4
 
 
 def now() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def job() -> dict:
+    try:
+        jobs = json.loads(SCHEDULE.read_text()).get("jobs", [])
+    except Exception:
+        return {}
+    return next((row for row in jobs if row.get("id") == "job-smoke-live"), {})
 
 
 def confirmations() -> dict[str, dict]:
@@ -88,6 +97,7 @@ def run_once(history: dict, events: list[dict], confirmed: dict[str, dict], star
             "id": "smoke-live-1", "host": platform.node(), "started_utc": started,
             "heartbeat_utc": stamp, "interval_seconds": 60, "cycles": cycles,
         },
+        "job": job(),
         "model": smoke_model.card(),
         "official_rule": json.loads(OFFICIAL.read_text()).get("rule", "") if OFFICIAL.exists() else "",
         "sampled": len(cameras),

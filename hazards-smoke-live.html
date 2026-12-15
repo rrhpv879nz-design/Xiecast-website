@@ -66,6 +66,10 @@ small, .fineprint, .muted { color: #8fa0b8; }
   <p class="status" id="smoke-live-status">Reading the live smoke sample&hellip;</p>
   <div id="smoke-live-body" class="table-wrap"></div>
 
+  <h2>Job list</h2>
+  <p class="section-intro">The smoke live worker is a scheduled job. This is the entry the job list runs.</p>
+  <div id="smoke-job-list" class="table-wrap"></div>
+
   <h2>The four rules</h2>
   <div class="stage">
     <p><strong>1. Live view:</strong> the browser checks for a new file every 60 seconds. A heartbeat older than 3 minutes means the worker is not connected, and the page says so instead of pretending it is live.</p>

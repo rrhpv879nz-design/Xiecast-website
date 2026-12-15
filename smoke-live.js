@@ -66,6 +66,35 @@
     return td;
   }
 
+  function renderJob(job) {
+    var body = document.getElementById("smoke-job-list");
+    if (!body) return;
+    if (!job || !job.id) {
+      body.innerHTML = "";
+      body.appendChild(el("p", "muted", "No job entry is available."));
+      return;
+    }
+    var table = el("table", "data-table");
+    var thead = el("thead");
+    var head = el("tr");
+    ["Job", "Concept", "Workload", "Refresh", "Status"].forEach(function (h) {
+      head.appendChild(el("th", null, h));
+    });
+    thead.appendChild(head);
+    table.appendChild(thead);
+    var tbody = el("tbody");
+    var tr = el("tr");
+    tr.appendChild(el("td", null, job.id));
+    tr.appendChild(el("td", null, job.concept || ""));
+    tr.appendChild(el("td", null, job.workload || ""));
+    tr.appendChild(el("td", "mono", (job.refresh_seconds || "?") + " seconds"));
+    tr.appendChild(el("td", null, job.status || ""));
+    tbody.appendChild(tr);
+    table.appendChild(tbody);
+    body.innerHTML = "";
+    body.appendChild(table);
+  }
+
   function render(d) {
     var worker = d.worker || {};
     var model = d.model || {};
@@ -76,8 +105,11 @@
     setText("stage-live", connected
       ? "Worker heartbeat " + age + " minute" + (age === 1 ? "" : "s") + " ago. Live view is connected."
       : "Worker not connected, or the last heartbeat is older than 3 minutes. Showing the last file only.");
+    var job = d.job || {};
     setText("stage-worker", "Every " + (worker.interval_seconds || 60) + " seconds · cycle " +
-      (worker.cycles || 0) + " · host " + (worker.host || "unknown") + " · started " + stamp(worker.started_utc));
+      (worker.cycles || 0) + " · host " + (worker.host || "unknown") + " · job " +
+      (job.id || "not listed") + " · refresh " + (job.refresh_seconds || worker.interval_seconds || 60) +
+      " s · started " + stamp(worker.started_utc));
     setText("stage-model", (model.name || "smoke-candidate") + " " + (model.version || "") + " · " +
       (model.status || "not validated") + " · trained: " + (model.trained ? "yes" : "no") + " · FPR: " +
       (model.validation && model.validation.false_positive_rate != null
@@ -87,6 +119,8 @@
     setText("stage-official", confirmed
       ? confirmed + " official confirmation" + (confirmed === 1 ? "" : "s") + " linked."
       : "No official fire confirmation is linked. A camera cue or model score cannot create one.");
+
+    renderJob(job);
 
     var status = document.getElementById("smoke-live-status");
     if (status) {

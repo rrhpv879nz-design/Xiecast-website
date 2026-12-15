@@ -417,6 +417,8 @@ def smoke_live_checks():
     checks += check(issues, data.get("status") == "ok", "high", "the live smoke pipeline is not ok")
     checks += check(issues, data.get("sampled", 0) > 0 and data.get("answered", 0) > 0, "high", "the live smoke pipeline has no answered cameras")
     checks += check(issues, (data.get("worker") or {}).get("interval_seconds") == 60, "high", "the live smoke worker is not set to 60 seconds")
+    job = data.get("job") or {}
+    checks += check(issues, job.get("id") == "job-smoke-live" and job.get("refresh_seconds") == 60, "high", "the smoke live job is missing from the job list or not set to 60 seconds")
     model = data.get("model") or {}
     checks += check(issues, model.get("status") in ("not validated", "validated"), "high", "the live smoke model card has no status")
     checks += check(issues, model.get("status") != "validated" or (model.get("validation") or {}).get("false_positive_rate") is not None, "high", "a validated model has no false-positive rate")
@@ -428,6 +430,7 @@ def smoke_live_checks():
     text = _page_text("hazards-smoke-live.html")
     checks += check(issues, "smoke live pipeline" in text.lower(), "medium", "the live pipeline page has no title")
     checks += check(issues, "No alert is sent" in text, "medium", "the live pipeline page does not state the no-send rule")
+    checks += check(issues, "job list" in text.lower(), "medium", "the live pipeline page has no job list")
     checks += check(issues, "model gate" in text.lower(), "medium", "the live pipeline page has no model gate")
     checks += check(issues, "official confirmation" in text.lower(), "medium", "the live pipeline page has no official confirmation gate")
     script = (ROOT / "smoke-live.js").read_text(errors="replace") if (ROOT / "smoke-live.js").exists() else ""
