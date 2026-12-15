@@ -3,6 +3,8 @@
 from datetime import datetime, timezone
 from pathlib import Path
 import json
+import time
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,9 +24,17 @@ HEADERS = {"User-Agent": "XieCast flight board (contact: hello@xiecast.com)"}
 
 def fetch(lat: float, lon: float) -> list[dict]:
     url = f"https://api.adsb.lol/v2/point/{lat}/{lon}/{RADIUS_NM}"
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response).get("ac") or []
+    for attempt in range(3):
+        request = urllib.request.Request(url, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response).get("ac") or []
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            raise
+    return []
 
 
 def inside(lat: float, lon: float) -> bool:
@@ -76,6 +86,7 @@ def main() -> int:
                     contacts[converted["hex"]] = converted
         except Exception as exc:
             print(f"point {lat},{lon}: {exc}")
+        time.sleep(0.5)
     aircraft = sorted(
         contacts.values(),
         key=lambda item: item.get("alt_ft") if isinstance(item.get("alt_ft"), int) else -1,

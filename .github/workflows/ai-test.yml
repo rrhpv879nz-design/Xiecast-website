@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   test:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -62,11 +62,11 @@ jobs:
             exit 1
           fi
       - name: Hold the five-minute cadence
-        if: success()
+        if: always()
         timeout-minutes: 4
         run: sleep 180
       - name: Queue the next flight refresh
-        if: success()
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

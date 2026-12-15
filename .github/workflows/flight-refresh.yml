@@ -70,7 +70,7 @@ jobs:
             exit 1
           fi
       - name: Queue the AI team
-        if: success()
+        if: always()
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
