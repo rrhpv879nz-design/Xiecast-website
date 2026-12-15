@@ -1,27 +1,67 @@
 {
-  "generated_utc": "2026-12-15T08:06:11Z",
+  "generated_utc": "2026-12-15T08:21:58Z",
   "source": "ADS-B state comparison",
   "note": "Possible disruption evidence from two ADS-B snapshots. Not an official delay, cancellation or gate status. Verify with the airline or airport.",
   "alerts": [
     {
+      "id": "grounded-48415f",
+      "kind": "possible_ground_delay",
+      "callsign": "KLM64L",
+      "hex": "48415f",
+      "message": "On the ground for 22 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-15T07:59:39Z",
+      "last_seen_utc": "2026-12-15T08:21:58Z",
+      "evidence": {
+        "hex": "48415f",
+        "callsign": "KLM64L",
+        "registration": "PH-BXF",
+        "alt_ft": "ground",
+        "ground_speed_kts": 0.0,
+        "lat": 53.426594,
+        "lon": -6.246964
+      },
+      "verify_url": "https://www.google.com/search?q=KLM64L+flight+status"
+    },
+    {
+      "id": "grounded-39e683",
+      "kind": "possible_ground_delay",
+      "callsign": "AFR95CN",
+      "hex": "39e683",
+      "message": "On the ground for 34 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-15T07:47:13Z",
+      "last_seen_utc": "2026-12-15T08:21:58Z",
+      "evidence": {
+        "hex": "39e683",
+        "callsign": "AFR95CN",
+        "registration": "F-HZUD",
+        "alt_ft": "ground",
+        "ground_speed_kts": 0.0,
+        "lat": 51.462135,
+        "lon": -0.444185
+      },
+      "verify_url": "https://www.google.com/search?q=AFR95CN+flight+status"
+    },
+    {
       "id": "grounded-a4c592",
       "kind": "possible_ground_delay",
-      "callsign": "JBU1620",
+      "callsign": "JBU1621",
       "hex": "a4c592",
-      "message": "On the ground for 59 minutes after being airborne. Possible delay or cancellation risk.",
+      "message": "On the ground for 75 minutes after being airborne. Possible delay or cancellation risk.",
       "confidence": "medium",
       "first_seen_utc": "2026-12-15T07:06:23Z",
-      "last_seen_utc": "2026-12-15T08:06:11Z",
+      "last_seen_utc": "2026-12-15T08:21:58Z",
       "evidence": {
         "hex": "a4c592",
-        "callsign": "JBU1620",
+        "callsign": "JBU1621",
         "registration": "N4062J",
         "alt_ft": "ground",
         "ground_speed_kts": 0.0,
-        "lat": 51.472495,
-        "lon": -0.44199
+        "lat": 51.472492,
+        "lon": -0.441996
       },
-      "verify_url": "https://www.google.com/search?q=JBU1620+flight+status"
+      "verify_url": "https://www.google.com/search?q=JBU1621+flight+status"
     }
   ]
 }
