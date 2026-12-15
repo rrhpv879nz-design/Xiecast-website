@@ -57,6 +57,10 @@ jobs:
             done
             exit 1
           fi
+      - name: Hold the five-minute cadence
+        if: success()
+        timeout-minutes: 4
+        run: sleep 180
       - name: Queue the next flight refresh
         if: success()
         env:
