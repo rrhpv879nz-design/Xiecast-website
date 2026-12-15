@@ -211,15 +211,19 @@
     var rainText = numberText(rainNow, 1, " mm");
     if (snow !== null && Number(snow) > 0) rainText += " · snow " + numberText(snow, 1, " cm");
     var hasForecast = (live.hourlyRows && live.hourlyRows.length) || (live.dailyRows && live.dailyRows.length);
+    var hasTabs = hasForecast || (cameras && cameras.length);
     var html = "<div class='xie-popup'>";
     html += "<div class='xie-popup-kicker'>City weather</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
     html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + esc(condition || "Conditions unavailable") + "</span></div>";
-    if (hasForecast) {
+    if (hasTabs) {
       html += "<div class='xie-popup-tabs' role='tablist'>";
       html += "<button type='button' class='xie-popup-tab is-on' data-popup-tab='now'>Now</button>";
-      html += "<button type='button' class='xie-popup-tab' data-popup-tab='hourly'>24 hours</button>";
-      html += "<button type='button' class='xie-popup-tab' data-popup-tab='daily'>7 days</button>";
+      if (hasForecast) {
+        html += "<button type='button' class='xie-popup-tab' data-popup-tab='hourly'>24 hours</button>";
+        html += "<button type='button' class='xie-popup-tab' data-popup-tab='daily'>7 days</button>";
+      }
+      if (cameras && cameras.length) html += "<button type='button' class='xie-popup-tab' data-popup-tab='cameras'>Cameras</button>";
       html += "</div>";
       html += "<div data-popup-panel='now'>";
     }
@@ -238,25 +242,11 @@
     html += popupRow("Today high / low", numberText(live.high, 0, "°C") + " / " + numberText(live.low, 0, "°C"));
     html += popupRow("Rain chance", numberText(live.rainChance, 0, "%"));
     html += popupRow("Sunrise / sunset", shortTime(live.sunrise) + " / " + shortTime(live.sunset));
-    if (props.camera_network || props.camera_label) html += popupRow("Camera", [props.camera_network, props.camera_label].filter(Boolean).join(" · "));
+    if (props.camera_label) html += popupRow("Camera", props.camera_label);
     if (props.camera_checked) html += popupRow("Camera check", when(props.camera_checked));
     html += "</div>";
-    if (cameras && cameras.length) {
-      html += "<div class='xie-popup-camera-head'>Cameras · " + esc(cameras[0].place || cameras[0].network || "network") + "</div>";
-      html += "<div class='xie-popup-camera-grid'>";
-      cameras.slice(0, 4).forEach(function (cam) {
-        var caption = (cam.name || "Camera") + " · " + (cam.place || cam.network || "");
-        html += "<button type='button' class='xie-popup-camera-item' data-camera-url='" + esc(cam.image_url) + "' data-camera-caption='" + esc(caption) + "'>";
-        html += "<img src='" + esc(cam.image_url) + "' alt='" + esc(caption) + "' loading='lazy' onerror=\"this.style.display='none'\">";
-        html += "<span>" + esc(cam.name || "Camera") + "</span></button>";
-      });
-      html += "</div>";
-      html += "<div class='xie-popup-note'>Network cameras may not be this exact street. Click a still for full screen.</div>";
-    } else if (props.camera_network) {
-      html += "<a class='xie-popup-link' href='cameras.html' target='_blank' rel='noopener'>Open camera watch</a>";
-    }
+    if (hasTabs) html += "</div>";
     if (hasForecast) {
-      html += "</div>";
       html += "<div data-popup-panel='hourly' hidden>";
       html += popupTable(["Time", "Temp", "Rain", "Wind", "UV", "Sky"], (live.hourlyRows || []).map(function (row) {
         return [shortTime(row.time), numberText(row.temp, 0, "°"), numberText(row.rain, 1, " mm"), numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
@@ -270,6 +260,20 @@
         return [dayLabel(row.date), numberText(row.high, 0, "°") + " / " + numberText(row.low, 0, "°"), rain, numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
       }));
       html += "<div class='xie-popup-note'>Next 7 days, UTC. Rain total in mm; chance in brackets.</div>";
+      html += "</div>";
+    }
+    if (cameras && cameras.length) {
+      html += "<div data-popup-panel='cameras' hidden>";
+      html += "<div class='xie-popup-camera-head'>Cameras · " + esc(cameras[0].place || cameras[0].network || "network") + "</div>";
+      html += "<div class='xie-popup-camera-grid'>";
+      cameras.slice(0, 4).forEach(function (cam) {
+        var caption = (cam.name || "Camera") + " · " + (cam.place || cam.network || "");
+        html += "<button type='button' class='xie-popup-camera-item' data-camera-url='" + esc(cam.image_url) + "' data-camera-caption='" + esc(caption) + "'>";
+        html += "<img src='" + esc(cam.image_url) + "' alt='" + esc(caption) + "' loading='lazy' onerror=\"this.style.display='none'\">";
+        html += "<span>" + esc(cam.name || "Camera") + "</span></button>";
+      });
+      html += "</div>";
+      html += "<div class='xie-popup-note'>Network cameras may not be this exact street. Click a still for full screen.</div>";
       html += "</div>";
     }
     if (updated) html += "<div class='xie-popup-note'>Updated " + esc(when(updated)) + ".</div>";
