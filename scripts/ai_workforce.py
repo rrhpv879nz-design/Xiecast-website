@@ -600,6 +600,36 @@ def power_europe_checks():
     return checks, issues
 
 
+def power_world_checks():
+    issues = []
+    checks = 0
+    path, data = _first_data("power/outages-world.json")
+    checks += check(issues, path is not None, "high", "the world outage file is missing")
+    countries = data.get("countries") or data.get("country_blocks") or []
+    outages = data.get("outages") or []
+    checks += check(issues, len(countries) >= 5, "high", "fewer than five country blocks are present")
+    checks += check(issues, len(outages) > 0, "high", "the world outage file has no outages")
+    checks += check(issues, len(data.get("sources") or []) >= 3, "medium", "fewer than three outage sources are named")
+    checks += check(issues, "not complete" in str(data.get("coverage", "")).lower() or "not every" in str(data.get("coverage", "")).lower(), "high", "the world outage file has no honest coverage note")
+    checks += check(issues, all(c.get("name") and c.get("outages") is not None for c in countries), "high", "a country block has no name or outage list")
+    return checks, issues
+
+
+def power_globe_checks():
+    issues = []
+    checks = 0
+    text = ""
+    for name in ("weather-globe-v18.js", "weather-globe-v19.js", "weather-globe-v20.js", "weather-globe.html"):
+        path = ROOT / name
+        if path.exists():
+            text += path.read_text(errors="replace").lower()
+    checks += check(issues, bool(text), "high", "the weather globe files are missing")
+    checks += check(issues, "outages-world.json" in text, "high", "the globe does not read the world outage file")
+    checks += check(issues, "power" in text and ("bolt" in text or "outage" in text), "high", "the globe has no power outage symbol")
+    checks += check(issues, "planned" in text and "unplanned" in text, "medium", "the globe does not separate planned and unplanned outages")
+    return checks, issues
+
+
 def multichain_wallets_checks():
     issues = []
     checks = 0
@@ -732,6 +762,8 @@ CHECKS = {
     "power_europe": power_europe_checks,
     "weather_symbols": weather_symbols_checks,
     "multichain_wallets": multichain_wallets_checks,
+    "power_world": power_world_checks,
+    "power_globe": power_globe_checks,
     "brain": brain_checks,
     "research": research_checks,
     "pricing": pricing_checks,
