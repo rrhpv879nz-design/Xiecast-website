@@ -75,11 +75,20 @@
     body.appendChild(table);
   }
 
-  fetch("data/smoke-watch.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(render)
-    .catch(function (err) {
-      var status = document.getElementById("smoke-watch-status");
-      if (status) status.textContent = "The smoke screening could not be read (" + err.message + ").";
-    });
+  function load() {
+    fetch("data/smoke-watch.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        render(d);
+        var status = document.getElementById("smoke-watch-status");
+        if (status) status.textContent += " Auto-refresh every 60 seconds; the camera sample updates every 5 minutes. Not a video feed.";
+      })
+      .catch(function (err) {
+        var status = document.getElementById("smoke-watch-status");
+        if (status) status.textContent = "The smoke screening could not be read (" + err.message + ").";
+      });
+  }
+
+  load();
+  setInterval(load, 60000);
 })();

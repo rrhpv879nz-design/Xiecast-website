@@ -403,8 +403,10 @@ def smoke_watch_checks():
     checks += check(issues, "not a fire detector and not AI" in text, "medium", "the smoke page does not limit the model claim")
     checks += check(issues, "no alert is sent" in text.lower(), "medium", "the smoke page does not state the no-send rule")
     checks += check(issues, "within 750 km" in text, "medium", "the smoke page does not limit the NASA context")
+    checks += check(issues, "not a video feed" in text, "medium", "the smoke page does not limit the live-feed claim")
     script = (ROOT / "smoke-watch.js").read_text(errors="replace") if (ROOT / "smoke-watch.js").exists() else ""
     checks += check(issues, "possible smoke" in script and "satellite" in script, "medium", "the smoke page does not render the screening and satellite context")
+    checks += check(issues, "setInterval(load, 60000)" in script, "medium", "the smoke page does not refresh its screening file")
     return checks, issues
 
 
