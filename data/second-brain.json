@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 585 board rows, 298 airborne contacts and 67 aircraft on the ground.",
+      "statement": "The airport view has 578 board rows, 294 airborne contacts and 58 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 298 contacts and 189 with an arrival estimate.",
+      "statement": "The airborne list has 294 contacts and 197 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 449 future departures, 25 high risk and 222 medium risk.",
+      "statement": "The later-day forecast has 447 future departures, 23 high risk and 223 medium risk.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T16:04:31Z",
+  "generated_utc": "2026-12-15T16:09:24Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,8 +448,8 @@
       "first_seen": "2026-12-15T14:21:10Z",
       "id": "lesson:consistency:425a5fa8a8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:04:31Z",
-      "seen_count": 21,
+      "last_seen": "2026-12-15T16:09:24Z",
+      "seen_count": 22,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -460,8 +460,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:04:31Z",
-      "seen_count": 27,
+      "last_seen": "2026-12-15T16:09:24Z",
+      "seen_count": 28,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +472,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:04:31Z",
-      "seen_count": 27,
+      "last_seen": "2026-12-15T16:09:24Z",
+      "seen_count": 28,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +484,8 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T16:04:31Z",
-      "seen_count": 27,
+      "last_seen": "2026-12-15T16:09:24Z",
+      "seen_count": 28,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +496,8 @@
       "first_seen": "2026-12-15T16:04:31Z",
       "id": "lesson:reader:389454cfa5",
       "lane": "reader",
-      "last_seen": "2026-12-15T16:04:31Z",
-      "seen_count": 1,
+      "last_seen": "2026-12-15T16:09:24Z",
+      "seen_count": 2,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -764,7 +764,7 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:\"globe\"})`; the old\n 2D canvas globe is gone. The live script is `weather-globe-v7.js` with\n `weather-globe-extra-v3.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a\n change on hosts that cache by path).\n- Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS\n M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,\n and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.\n- The globe reads public feeds directly in the browser. If a feed fails, the status line\n says so; a blank layer is not a claim that nothing is happening.\n- `scripts/autosave.sh` commits and pushes immediately on start, then every fifteen minutes. It\n includes untracked files, so a new page is protected before the next timer tick. It is ",
+      "text": "- `weather.html` uses MapLibre GL JS 5.15 with `map.setProjection({type:\"globe\"})`; the old\n 2D canvas globe is gone. The live script is `weather-globe-v7.js` with\n `weather-globe-extra-v4.js` and `weather-globe-i18n-v3.js` (rename the script when shipping a\n change on hosts that cache by path).\n- Layers: day/night terminator, sun marker, flood/rain alerts, GloFAS river watch, USGS\n M2.5+ earthquakes, NASA EONET storms/fires, Open-Meteo city temperatures, rain-now,\n and the ISS. `data/flood-watch.json` is the flood feed; it is refreshed every 15 minutes.\n- The globe reads public feeds directly in the browser. If a feed fails, the status line\n says so; a blank layer is not a claim that nothing is happening.\n- `scripts/autosave.sh` commits and pushes immediately on start, then within about thirty seconds of any working-tree change. It\n includes untracked files, so a new page is protected b",
       "title": "3D globe (2026-12-15)"
     },
     {
@@ -773,7 +773,7 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- The globe is `weather-globe-v7.js` plus `weather-globe-extra-v3.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.\n- City lights are warm markers on the 129 named cities, lit only on the night side from the same solar terminator. The `lights` toggle controls them. This is not a satellite night-lights image.\n- The globe reads `data/power/outages.json` and draws red rings for unplanned outages and amber rings for planned outages. A confirmed outage within 30 km turns that city's light off. The `power` toggle controls the rings. Never infer a cut from carbon intensity or weather.\n- The globe search box reads `data/weather/mini.json` (10,193 GeoNames places). Choosing a result flies the globe to that place at zoom 6.2. Drag t",
+      "text": "- The globe is `weather-globe-v7.js` plus `weather-globe-extra-v4.js` and `weather-globe-i18n-v3.js`. The dictionary carries the same 13 languages as the weather page: English, Thai, Chinese, Russian, Arabic, Hindi, Japanese, Spanish, French, German, Portuguese, Italian and Turkish.\n- City lights are warm markers on the 129 named cities, lit only on the night side from the same solar terminator. The `lights` toggle controls them. This is not a satellite night-lights image.\n- The globe reads `data/power/outages.json` and draws red rings for unplanned outages and amber rings for planned outages. A confirmed outage within 30 km turns that city's light off. The `power` toggle controls the rings. Never infer a cut from carbon intensity or weather.\n- The globe search box reads `data/weather/mini.json` (10,193 GeoNames places). Choosing a result flies the globe to that place at zoom 6.2. Drag t",
       "title": "3D globe basics (2026-12-15)"
     },
     {
