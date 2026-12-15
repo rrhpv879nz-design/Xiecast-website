@@ -517,6 +517,29 @@ def brain_checks():
     return checks, issues
 
 
+def pedigree_checks():
+    issues = []
+    checks = 0
+    winners = load("sports/race-winners.json", {})
+    tree = load("sports/family-tree.json", {})
+    rows = winners.get("winners", [])
+    stats = tree.get("stats", {})
+    checks += check(issues, winners.get("records", 0) >= 2400, "high", "the race-winner file is missing or too small")
+    checks += check(issues, winners.get("races", 0) >= 20, "medium", "the race-winner file covers too few races")
+    checks += check(issues, bool(rows) and all(r.get("source", "").startswith("https://") for r in rows), "high", "a race winner has no public source URL")
+    checks += check(issues, bool(rows) and all(r.get("horse") for r in rows), "high", "a race winner has no horse name")
+    checks += check(issues, len({(r.get("race"), r.get("year")) for r in rows}) == len(rows), "high", "the race-winner file has duplicate race/year rows")
+    checks += check(issues, bool(rows) and min(r.get("year", 0) for r in rows) <= 1900, "medium", "the race-winner file does not reach 1900")
+    checks += check(issues, stats.get("nodes", 0) >= 100000, "high", "the family tree is missing or too small")
+    checks += check(issues, stats.get("edges", 0) >= 100000, "high", "the family tree has too few parent edges")
+    checks += check(issues, len(tree.get("race_winners", [])) >= 2400, "high", "the family tree does not carry the race winners")
+    checks += check(issues, len(tree.get("wiki_pedigree", {})) >= 4000, "medium", "the Wikipedia pedigree layer is missing")
+    checks += check(issues, len(tree.get("bloodline_links", [])) > 0, "medium", "no winner-to-winner bloodline links were found")
+    note = str(tree.get("note", "")).lower()
+    checks += check(issues, "republication" in note or "not for republication" in note, "high", "the family tree does not carry the no-republication rule")
+    return checks, issues
+
+
 def research_checks():
     issues = []
     checks = 0
@@ -613,6 +636,7 @@ CHECKS = {
     "smoke_live": smoke_live_checks,
     "agriculture": agriculture_checks,
     "sports": sports_checks,
+    "pedigree": pedigree_checks,
     "brain": brain_checks,
     "research": research_checks,
     "pricing": pricing_checks,

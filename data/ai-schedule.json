@@ -1,287 +1,295 @@
 {
-  "updated_utc": "2026-12-15T15:30:00Z",
-  "rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
-  "jobs": [
-    {
-      "order": 1,
-      "id": "job-flight-reader",
-      "concept": "xieflight",
-      "workload": "flight-reader",
-      "check": "flight_reader",
-      "status": "pending"
-    },
-    {
-      "order": 2,
-      "id": "job-official-check",
-      "concept": "xieflight",
-      "workload": "official-check",
-      "check": "flight_consistency",
-      "status": "pending"
-    },
-    {
-      "order": 3,
-      "id": "job-flight-timeline",
-      "concept": "xieflight",
-      "workload": "flight-timeline",
-      "check": "flight_timeline",
-      "status": "pending"
-    },
-    {
-      "order": 4,
-      "id": "job-camera-registry",
-      "concept": "xiecamera",
-      "workload": "camera-registry",
-      "check": "camera",
-      "status": "pending"
-    },
-    {
-      "order": 5,
-      "id": "job-memory-keeper",
-      "concept": "second-brain",
-      "workload": "memory-keeper",
-      "check": "memory",
-      "status": "pending"
-    },
-    {
-      "order": 6,
-      "id": "job-xiescan-wallet",
-      "concept": "xiescan",
-      "workload": "wallet-reader",
-      "check": "xiescan",
-      "status": "pending"
-    },
-    {
-      "order": 7,
-      "id": "job-xiesea-nft",
-      "concept": "xiesea",
-      "workload": "nft-reader",
-      "check": "xiesea",
-      "status": "pending"
-    },
-    {
-      "order": 8,
-      "id": "job-hazards-threshold",
-      "concept": "hazards",
-      "workload": "threshold-check",
-      "check": "hazards",
-      "status": "pending"
-    },
-    {
-      "order": 9,
-      "id": "job-hazard-live",
-      "concept": "hazards",
-      "workload": "hazard-live",
-      "check": "hazard_live",
-      "status": "pending"
-    },
-    {
-      "order": 10,
-      "id": "job-mobile-alert-relay",
-      "concept": "hazards",
-      "workload": "mobile-alert-relay",
-      "check": "none",
-      "status": "pending"
-    },
-    {
-      "order": 11,
-      "id": "job-site-health",
-      "concept": "site",
-      "workload": "site-health",
-      "check": "site",
-      "status": "pending"
-    },
-    {
-      "id": "job-space-data",
-      "concept": "xiespace",
-      "workload": "space-data",
-      "check": "space",
-      "status": "pending",
-      "order": 12
-    },
-    {
-      "id": "job-asteroid-watch",
-      "concept": "xiespace",
-      "workload": "asteroid-watch",
-      "check": "space_candidates",
-      "status": "pending",
-      "order": 13
-    },
-    {
-      "id": "job-crypto-board",
-      "status": "pending",
-      "order": 14,
-      "concept": "xiecrypto",
-      "workload": "coin-board",
-      "check": "crypto"
-    },
-    {
-      "id": "job-market-search",
-      "status": "pending",
-      "order": 15,
-      "concept": "xiemarket",
-      "workload": "market-search",
-      "check": "market"
-    },
-    {
-      "id": "job-weather-board",
-      "status": "pending",
-      "order": 16,
-      "concept": "xieweather",
-      "workload": "weather-board",
-      "check": "weather"
-    },
-    {
-      "id": "job-weather-refresh",
-      "concept": "xieweather",
-      "workload": "weather-refresh",
-      "check": "weather_refresh",
-      "status": "pending",
-      "order": 17
-    },
-    {
-      "id": "job-weather-alerts",
-      "status": "pending",
-      "order": 18,
-      "concept": "weather-alerts",
-      "workload": "alert-plan",
-      "check": "weather_alerts"
-    },
-    {
-      "id": "job-agriculture",
-      "status": "pending",
-      "order": 19,
-      "concept": "agriculture",
-      "workload": "agri-weather",
-      "check": "agriculture"
-    },
-    {
-      "id": "job-sports-results",
-      "status": "pending",
-      "order": 20,
-      "concept": "xiesports",
-      "workload": "sports-results",
-      "check": "sports"
-    },
-    {
-      "id": "job-brain-memory",
-      "status": "pending",
-      "order": 21,
-      "concept": "xiebrain",
-      "workload": "brain-memory",
-      "check": "brain"
-    },
-    {
-      "id": "job-research-notes",
-      "status": "pending",
-      "order": 22,
-      "concept": "xieresearch",
-      "workload": "research-notes",
-      "check": "research"
-    },
-    {
-      "id": "job-pricing-tiers",
-      "status": "pending",
-      "order": 23,
-      "concept": "pricing",
-      "workload": "tier-page",
-      "check": "pricing"
-    },
-    {
-      "id": "job-data-register",
-      "status": "pending",
-      "order": 24,
-      "concept": "xiedata",
-      "workload": "data-register",
-      "check": "data_register"
-    },
-    {
-      "id": "job-team-page",
-      "status": "pending",
-      "order": 25,
-      "concept": "xie-team",
-      "workload": "team-page",
-      "check": "team"
-    },
-    {
-      "id": "job-guide-pages",
-      "status": "pending",
-      "order": 26,
-      "concept": "xie-guide",
-      "workload": "guide-pages",
-      "check": "guide"
-    },
-    {
-      "id": "job-camera-alerts",
-      "status": "pending",
-      "order": 27,
-      "concept": "xiecamera-alerts",
-      "workload": "camera-alert-plan",
-      "check": "camera_alerts"
-    },
-    {
-      "id": "job-camera-snapshot",
-      "concept": "xiecamera-alerts",
-      "workload": "camera-snapshot",
-      "check": "camera_alert_snapshot",
-      "status": "pending",
-      "order": 28
-    },
-    {
-      "id": "job-flight-alert-rules",
-      "status": "pending",
-      "order": 29,
-      "concept": "xieflight-alerts",
-      "workload": "flight-alert-rules",
-      "check": "flight_alerts"
-    },
-    {
-      "id": "job-camera-sample",
-      "status": "pending",
-      "order": 30,
-      "concept": "xiecamera",
-      "workload": "camera-sample",
-      "check": "camera"
-    },
-    {
-      "id": "job-red-team",
-      "status": "pending",
-      "order": 31,
-      "concept": "xieflight",
-      "workload": "red-team",
-      "check": "red_team"
-    },
-    {
-      "id": "job-alert-writer",
-      "status": "pending",
-      "order": 32,
-      "concept": "xieflight",
-      "workload": "alert-writer",
-      "check": "none"
-    },
-    {
-      "id": "job-smoke-watch",
-      "concept": "xiecamera-alerts",
-      "workload": "smoke-watch",
-      "check": "smoke_watch",
-      "status": "pending",
-      "order": 33
-    },
-    {
-      "id": "job-smoke-live",
-      "concept": "xiecamera-alerts",
-      "workload": "smoke-live",
-      "check": "smoke_live",
-      "status": "pending",
-      "order": 34,
-      "refresh_seconds": 60
-    },
-    {
-      "order": 35,
-      "id": "job-flood-sources",
-      "concept": "floods",
-      "workload": "source-watch",
-      "check": "flood_sources",
-      "status": "pending"
-    }
-  ]
+ "updated_utc": "2026-12-15T15:30:00Z",
+ "rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
+ "jobs": [
+  {
+   "order": 1,
+   "id": "job-flight-reader",
+   "concept": "xieflight",
+   "workload": "flight-reader",
+   "check": "flight_reader",
+   "status": "pending"
+  },
+  {
+   "order": 2,
+   "id": "job-official-check",
+   "concept": "xieflight",
+   "workload": "official-check",
+   "check": "flight_consistency",
+   "status": "pending"
+  },
+  {
+   "order": 3,
+   "id": "job-flight-timeline",
+   "concept": "xieflight",
+   "workload": "flight-timeline",
+   "check": "flight_timeline",
+   "status": "pending"
+  },
+  {
+   "order": 4,
+   "id": "job-camera-registry",
+   "concept": "xiecamera",
+   "workload": "camera-registry",
+   "check": "camera",
+   "status": "pending"
+  },
+  {
+   "order": 5,
+   "id": "job-memory-keeper",
+   "concept": "second-brain",
+   "workload": "memory-keeper",
+   "check": "memory",
+   "status": "pending"
+  },
+  {
+   "order": 6,
+   "id": "job-xiescan-wallet",
+   "concept": "xiescan",
+   "workload": "wallet-reader",
+   "check": "xiescan",
+   "status": "pending"
+  },
+  {
+   "order": 7,
+   "id": "job-xiesea-nft",
+   "concept": "xiesea",
+   "workload": "nft-reader",
+   "check": "xiesea",
+   "status": "pending"
+  },
+  {
+   "order": 8,
+   "id": "job-hazards-threshold",
+   "concept": "hazards",
+   "workload": "threshold-check",
+   "check": "hazards",
+   "status": "pending"
+  },
+  {
+   "order": 9,
+   "id": "job-hazard-live",
+   "concept": "hazards",
+   "workload": "hazard-live",
+   "check": "hazard_live",
+   "status": "pending"
+  },
+  {
+   "order": 10,
+   "id": "job-mobile-alert-relay",
+   "concept": "hazards",
+   "workload": "mobile-alert-relay",
+   "check": "none",
+   "status": "pending"
+  },
+  {
+   "order": 11,
+   "id": "job-site-health",
+   "concept": "site",
+   "workload": "site-health",
+   "check": "site",
+   "status": "pending"
+  },
+  {
+   "id": "job-space-data",
+   "concept": "xiespace",
+   "workload": "space-data",
+   "check": "space",
+   "status": "pending",
+   "order": 12
+  },
+  {
+   "id": "job-asteroid-watch",
+   "concept": "xiespace",
+   "workload": "asteroid-watch",
+   "check": "space_candidates",
+   "status": "pending",
+   "order": 13
+  },
+  {
+   "id": "job-crypto-board",
+   "status": "pending",
+   "order": 14,
+   "concept": "xiecrypto",
+   "workload": "coin-board",
+   "check": "crypto"
+  },
+  {
+   "id": "job-market-search",
+   "status": "pending",
+   "order": 15,
+   "concept": "xiemarket",
+   "workload": "market-search",
+   "check": "market"
+  },
+  {
+   "id": "job-weather-board",
+   "status": "pending",
+   "order": 16,
+   "concept": "xieweather",
+   "workload": "weather-board",
+   "check": "weather"
+  },
+  {
+   "id": "job-weather-refresh",
+   "concept": "xieweather",
+   "workload": "weather-refresh",
+   "check": "weather_refresh",
+   "status": "pending",
+   "order": 17
+  },
+  {
+   "id": "job-weather-alerts",
+   "status": "pending",
+   "order": 18,
+   "concept": "weather-alerts",
+   "workload": "alert-plan",
+   "check": "weather_alerts"
+  },
+  {
+   "id": "job-agriculture",
+   "status": "pending",
+   "order": 19,
+   "concept": "agriculture",
+   "workload": "agri-weather",
+   "check": "agriculture"
+  },
+  {
+   "id": "job-sports-results",
+   "status": "pending",
+   "order": 20,
+   "concept": "xiesports",
+   "workload": "sports-results",
+   "check": "sports"
+  },
+  {
+   "id": "job-brain-memory",
+   "status": "pending",
+   "order": 21,
+   "concept": "xiebrain",
+   "workload": "brain-memory",
+   "check": "brain"
+  },
+  {
+   "id": "job-research-notes",
+   "status": "pending",
+   "order": 22,
+   "concept": "xieresearch",
+   "workload": "research-notes",
+   "check": "research"
+  },
+  {
+   "id": "job-pricing-tiers",
+   "status": "pending",
+   "order": 23,
+   "concept": "pricing",
+   "workload": "tier-page",
+   "check": "pricing"
+  },
+  {
+   "id": "job-data-register",
+   "status": "pending",
+   "order": 24,
+   "concept": "xiedata",
+   "workload": "data-register",
+   "check": "data_register"
+  },
+  {
+   "id": "job-team-page",
+   "status": "pending",
+   "order": 25,
+   "concept": "xie-team",
+   "workload": "team-page",
+   "check": "team"
+  },
+  {
+   "id": "job-guide-pages",
+   "status": "pending",
+   "order": 26,
+   "concept": "xie-guide",
+   "workload": "guide-pages",
+   "check": "guide"
+  },
+  {
+   "id": "job-camera-alerts",
+   "status": "pending",
+   "order": 27,
+   "concept": "xiecamera-alerts",
+   "workload": "camera-alert-plan",
+   "check": "camera_alerts"
+  },
+  {
+   "id": "job-camera-snapshot",
+   "concept": "xiecamera-alerts",
+   "workload": "camera-snapshot",
+   "check": "camera_alert_snapshot",
+   "status": "pending",
+   "order": 28
+  },
+  {
+   "id": "job-flight-alert-rules",
+   "status": "pending",
+   "order": 29,
+   "concept": "xieflight-alerts",
+   "workload": "flight-alert-rules",
+   "check": "flight_alerts"
+  },
+  {
+   "id": "job-camera-sample",
+   "status": "pending",
+   "order": 30,
+   "concept": "xiecamera",
+   "workload": "camera-sample",
+   "check": "camera"
+  },
+  {
+   "id": "job-red-team",
+   "status": "pending",
+   "order": 31,
+   "concept": "xieflight",
+   "workload": "red-team",
+   "check": "red_team"
+  },
+  {
+   "id": "job-alert-writer",
+   "status": "pending",
+   "order": 32,
+   "concept": "xieflight",
+   "workload": "alert-writer",
+   "check": "none"
+  },
+  {
+   "id": "job-smoke-watch",
+   "concept": "xiecamera-alerts",
+   "workload": "smoke-watch",
+   "check": "smoke_watch",
+   "status": "pending",
+   "order": 33
+  },
+  {
+   "id": "job-smoke-live",
+   "concept": "xiecamera-alerts",
+   "workload": "smoke-live",
+   "check": "smoke_live",
+   "status": "pending",
+   "order": 34,
+   "refresh_seconds": 60
+  },
+  {
+   "order": 35,
+   "id": "job-flood-sources",
+   "concept": "floods",
+   "workload": "source-watch",
+   "check": "flood_sources",
+   "status": "pending"
+  },
+  {
+   "id": "job-pedigree-research",
+   "concept": "xiesports",
+   "workload": "pedigree-research",
+   "check": "pedigree",
+   "status": "pending",
+   "order": 24
+  }
+ ]
 }
