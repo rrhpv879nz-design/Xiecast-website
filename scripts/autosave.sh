@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
-# Local safety net: commit and push any working-tree change every five minutes.
+# Local safety net: commit and push any working-tree change every 15 minutes.
+# Short-lived patch copies live in /tmp and are deleted after one hour.
 # GitHub Actions still owns the data feeds; this only protects hand edits.
 set -u
 cd "$(dirname "$0")/.."
 echo $$ > /tmp/xiecast-autosave.pid
+BACKUP_DIR=/tmp/xiecast-autosave-backups
+mkdir -p "$BACKUP_DIR"
 while true; do
   sleep 900
+  find "$BACKUP_DIR" -type f -mmin +60 -delete 2>/dev/null || true
+  git diff > "$BACKUP_DIR/autosave-$(date -u +%Y%m%dT%H%MZ).patch" 2>/dev/null || true
   if git diff --quiet && git diff --cached --quiet; then
     continue
   fi
