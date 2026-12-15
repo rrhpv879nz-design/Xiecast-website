@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T08:26:00Z",
+  "updated_utc": "2026-12-15T08:31:00Z",
   "note": "Owner conversation notes. This file is not generated. It is read into the second brain so the next session can find what was asked and decided.",
   "entries": [
     {
@@ -123,6 +123,21 @@
         "xieflight",
         "cameras",
         "autonomy",
+        "owner-instruction"
+      ],
+      "source": "owner instruction, 2026-12-15"
+    },
+    {
+      "id": "journal:2026-12-15-workloads-per-concept",
+      "date": "2026-12-15",
+      "title": "Separate workloads for each concept",
+      "text": "The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.",
+      "tags": [
+        "ai-team",
+        "workforce",
+        "workloads",
+        "concepts",
+        "switching",
         "owner-instruction"
       ],
       "source": "owner instruction, 2026-12-15"

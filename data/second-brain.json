@@ -35,10 +35,10 @@
   ],
   "counts": {
     "brand": 8,
-    "facts": 23,
-    "journal": 8,
+    "facts": 24,
+    "journal": 9,
     "lessons": 20,
-    "notes": 41,
+    "notes": 42,
     "pages": 27,
     "sources": 12,
     "team": 6,
@@ -156,26 +156,32 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 809 board rows, 274 airborne contacts and 76 aircraft on the ground.",
+      "statement": "The airport view has 811 board rows, 277 airborne contacts and 70 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 274 contacts and 228 with an arrival estimate.",
+      "statement": "The airborne list has 277 contacts and 233 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 654 future departures, 0 high risk and 46 medium risk.",
+      "statement": "The later-day forecast has 626 future departures, 1 high risk and 68 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
+      "statement": "The official check covers 3 ADS-B alerts: 0 official cancellations, 0 official delays and 3 unverified.",
       "topic": "Data"
+    },
+    {
+      "id": "fact:workforce-count",
+      "source": "data/ai-workforce-report.json",
+      "statement": "The workforce has 3 agents across 6 concepts; 3 of 3 active workloads pass.",
+      "topic": "AI team"
     },
     {
       "id": "fact:test-count",
@@ -184,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:22:09Z",
+  "generated_utc": "2026-12-15T08:25:15Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -310,27 +316,24 @@
       ],
       "text": "The owner set the split: one AI owns the camera section, two AIs own XieFlight. The assistant is the supervisor for now. data/ai-workforce.json records the three owners and their scopes. scripts/ai_workforce.py checks each owner and writes data/ai-workforce-report.json. Autonomy is tier 1 (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 until it is earned.",
       "title": "One camera agent, two XieFlight agents"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "journal:2026-12-15-workloads-per-concept",
+      "source": "owner instruction, 2026-12-15",
+      "tags": [
+        "ai-team",
+        "workforce",
+        "workloads",
+        "concepts",
+        "switching",
+        "owner-instruction"
+      ],
+      "text": "The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.",
+      "title": "Separate workloads for each concept"
     }
   ],
   "lessons": [
-    {
-      "area": "airport-traffic",
-      "id": "lesson:consistency:4b8454b161",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "traffic delayed count does not match the board"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "lesson:consistency:85151f443b",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "traffic cancelled count does not match the board"
-    },
     {
       "area": "airport-status-summary",
       "id": "lesson:consistency:8da736954a",
@@ -492,6 +495,24 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "camera observations are older than six hours or have no timestamp"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:6d00c9e37b",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "summary delayed count does not match the board"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:8da736954a",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "summary says 875 board rows but the board has 893"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -883,7 +904,18 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:63f1c6c9ae",
+      "id": "note:2b5b127dd8",
+      "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
+      "tags": [
+        "FLIGHT",
+        "DISRUPTION",
+        "ALERTS"
+      ],
+      "text": "Each concept has its own workload list in `data/ai-concepts.json`. The three active agents are a shared pool and can be switched between workloads:\n\n- Camera Watch owns the camera registry workload.\n- XieFlight Reader owns the flight reader workload.\n- XieFlight Consistency owns the official-check workload.\n\n`python3 scripts/ai_workforce.py --list` shows every concept and owner. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.",
+      "title": "AI workload design"
+    },
+    {
+      "id": "note:4536b6dee5",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -894,7 +926,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:987dc2bb7e",
+      "id": "note:6cf2d2277f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -905,7 +937,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:8357ef908e",
+      "id": "note:f47ab788ae",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1272,7 +1304,7 @@
       "id": "tool:5f3d948edd",
       "name": "ai_workforce.py",
       "path": "scripts/ai_workforce.py",
-      "purpose": "Run the three supervised agents: one on cameras, two on XieFlight."
+      "purpose": "Run the supervised AI workforce, one workload list per XIE concept."
     },
     {
       "id": "tool:0792e24535",

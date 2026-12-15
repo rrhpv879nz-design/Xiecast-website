@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T08:22:09Z
+Generated: 2026-12-15T08:25:15Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -29,6 +29,14 @@ Read this before changing the site. It is the compact memory for the owner and t
 - Supervisor: the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert.
 - Autonomy: tier 1 now (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.
 
+## Workloads by concept
+- **XieFlight** (active): flight-reader → flight-reader-1, official-check → flight-consistency-2.
+- **XieCamera** (active): camera-registry → camera-1.
+- **XieScan** (planned): no active workload yet.
+- **XieSea** (planned): no active workload yet.
+- **Hazards** (planned): no active workload yet.
+- **Second brain** (active): no active workload yet.
+
 ## Today's journal
 - **Worldwide hazards, real cameras and real thresholds** (2026-12-15): The owner corrected a Thailand-only framing. The hazard work is worldwide: China, South America, the UK in winter, Ireland and other regions all matter. El Niño is part of the picture. Pattaya is a concrete example: when it rains hard the drains cannot cope and the streets flood. The owner wants real cameras and real thresholds, not placeholder cameras or made-up numbers. A camera must be tied to a real source, a real view and a stated threshold. Do not call the work Thailand-only.
 - **Missing airports and the airport/sky view** (2026-12-15): The owner asked for the missing airports and for a view of what is in the sky grouped with what is at the airports. Bristol, Liverpool and Shannon were added, taking the connected boards to twelve. The new airport view combines official board counts, inbound and outbound visible aircraft, and aircraft transmitting on the ground within ten nautical miles. Still missing: Edinburgh, Glasgow, Newcastle, Belfast International, Cardiff, Exeter, Bournemouth, Norwich and Belfast City. Edinburgh, Glasgow and Newcastle sit behind Cloudflare from this host. Belfast and Cardiff use JavaScript widgets. Do not pretend these are connected.
@@ -38,6 +46,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **Memory failure and the fix** (2026-12-15): The assistant built the second brain and then worked as if it did not exist. That is the failure this entry fixes. From now on the session starts with AGENTS.md and data/second-brain-brief.md, or with python3 scripts/build_second_brain.py --brief. The brief carries the XIE brand plan, the active three-lane test team, the six-agent plan, today's journal and the open items. The AI test workflow builds the brain before the test and rebuilds it after, so new lessons are not lost. Do not say a thing is built unless it is in the second brain or in the repository.
 - **Back to XieFlight: official check first** (2026-12-15): The owner corrected another drift: the active product is XieFlight, not the camera page. The next step is the official check for every possible ADS-B disruption. scripts/verify_flight_alerts.py now matches each alert to the connected official airport board, writes data/flight-verifications.json, and flight-alerts.html shows the aircraft evidence beside the official status. An alert with no board match stays unverified. A cancellation claim needs the official cancelled status and the source URL. The three test lanes now cover this file, and the flight refresh workflow runs the check every five minutes.
 - **One camera agent, two XieFlight agents** (2026-12-15): The owner set the split: one AI owns the camera section, two AIs own XieFlight. The assistant is the supervisor for now. data/ai-workforce.json records the three owners and their scopes. scripts/ai_workforce.py checks each owner and writes data/ai-workforce-report.json. Autonomy is tier 1 (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 until it is earned.
+- **Separate workloads for each concept** (2026-12-15): The owner asked for a separate workload list for every concept so the AI team can switch between jobs. data/ai-concepts.json now has XieFlight, XieCamera, XieScan, XieSea, Hazards and Second brain. Active workloads have one owner; queued and planned work stays visible. data/ai-workforce.json is a shared pool of three agents. python3 scripts/ai_workforce.py --list shows the board; --assign AGENT CONCEPT/WORKLOAD switches an owner; --auto balances active unowned work. The supervisor still approves any deploy or passenger alert.
 
 ## Open items
 - Open items: connect the remaining airports without pretending Cloudflare or widget pages are solved; replace any placeholder camera or threshold with a real source and a stated number; keep the hazard view worldwide, including China, South America, the UK winter, Ireland and El Niño; keep Pattaya drainage flooding visible as a real example; keep the airport/sky grouping current; and grow the test team from three lanes to six only when the extra lanes are real and useful.

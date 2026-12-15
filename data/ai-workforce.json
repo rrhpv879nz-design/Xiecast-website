@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-15T08:25:00Z",
+  "updated_utc": "2026-12-15T08:30:00Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
-  "rule": "One agent owns the camera section. Two agents own XieFlight. They may read, check and propose. A human approves a deploy or a passenger alert until tier 3 is proven.",
+  "rule": "Every concept has its own workload list. Agents are a shared pool and can be switched between workloads. A human approves a deploy or a passenger alert until tier 3 is proven.",
   "autonomy": {
     "current_tier": 1,
     "target_tier": 3,
@@ -17,29 +17,20 @@
     {
       "id": "camera-1",
       "name": "Camera Watch",
-      "scope": "cameras",
-      "status": "active",
-      "tier": 1,
-      "owns": ["cameras.html", "cameras.js", "data/cameras.json", "data/camera-observations.json", "data/camera-history.json"],
-      "job": "Keep the public camera registry real, current and honest about what a still can prove."
+      "skills": ["camera", "site", "memory"],
+      "preferred": "xiecamera"
     },
     {
       "id": "flight-reader-1",
       "name": "XieFlight Reader",
-      "scope": "xieflight-reader",
-      "status": "active",
-      "tier": 1,
-      "owns": ["xieflight-uk-hd.html", "flight-alerts.html", "flight-airports.html", "data/flight-alerts.json"],
-      "job": "Read the XieFlight pages and evidence, and check that the alert list and pages exist."
+      "skills": ["flight", "site", "memory"],
+      "preferred": "xieflight"
     },
     {
       "id": "flight-consistency-2",
       "name": "XieFlight Consistency",
-      "scope": "xieflight-consistency",
-      "status": "active",
-      "tier": 1,
-      "owns": ["data/flight-verifications.json", "data/airport-status-summary.json", "data/airport-traffic.json"],
-      "job": "Match every possible ADS-B disruption to the official board and keep unverified alerts unverified."
+      "skills": ["flight", "consistency", "memory"],
+      "preferred": "xieflight"
     }
   ]
 }

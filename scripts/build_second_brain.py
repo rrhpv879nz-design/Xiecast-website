@@ -187,6 +187,7 @@ def facts():
     eta = load("flight-eta-list.json", {})
     forecast = load("flight-forecast.json", {})
     verifications = load("flight-verifications.json", {})
+    workforce = load("ai-workforce-report.json", {})
     report = load("ai-test-report.json", {})
 
     board = status.get("flights", [])
@@ -226,6 +227,14 @@ def facts():
             "topic": "Data",
             "statement": f"The official check covers {vc.get('alerts', 0)} ADS-B alerts: {vc.get('official_cancelled', 0)} official cancellations, {vc.get('official_delayed', 0)} official delays and {vc.get('unverified', 0)} unverified.",
             "source": "data/flight-verifications.json",
+        })
+    if workforce.get("summary"):
+        wc = workforce["summary"]
+        out.append({
+            "id": "fact:workforce-count",
+            "topic": "AI team",
+            "statement": f"The workforce has {wc.get('agents', 0)} agents across {wc.get('concepts', 0)} concepts; {wc.get('passing', 0)} of {wc.get('active_workloads', 0)} active workloads pass.",
+            "source": "data/ai-workforce-report.json",
         })
     if report.get("summary"):
         s = report["summary"]
@@ -352,6 +361,18 @@ def write_brief(payload):
         "- Do not claim the planned agents are running.",
         "- Supervisor: the human owner plus the assistant. Agents may read, check and propose; a human approves a deploy or a passenger alert.",
         "- Autonomy: tier 1 now (read and report). Tier 2 is propose a fix. Tier 3 is fix and deploy inside guardrails at a 99.9% reliability target. Do not claim tier 3 early.",
+        "",
+        "## Workloads by concept",
+    ]
+    concepts = load("ai-concepts.json", {}).get("concepts", [])
+    for concept in concepts:
+        active_work = [w for w in concept.get("workloads", []) if w.get("status") == "active"]
+        if active_work:
+            owners = ", ".join(f"{w['id']} → {w.get('assigned_to') or 'unassigned'}" for w in active_work)
+            lines.append(f"- **{concept['name']}** ({concept.get('status')}): {owners}.")
+        else:
+            lines.append(f"- **{concept['name']}** ({concept.get('status')}): no active workload yet.")
+    lines += [
         "",
         "## Today's journal",
     ]

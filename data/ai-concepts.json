@@ -1,0 +1,125 @@
+{
+  "updated_utc": "2026-12-15T08:23:57Z",
+  "concepts": [
+    {
+      "id": "xieflight",
+      "name": "XieFlight",
+      "status": "active",
+      "description": "Flight disruption evidence, official checks and passenger alerts.",
+      "workloads": [
+        {
+          "id": "flight-reader",
+          "name": "Read flight pages and alerts",
+          "check": "flight_reader",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "flight-reader-1"
+        },
+        {
+          "id": "official-check",
+          "name": "Match every alert to the official board",
+          "check": "flight_consistency",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "flight-consistency-2"
+        },
+        {
+          "id": "alert-writer",
+          "name": "Draft a passenger message after verification",
+          "check": "none",
+          "status": "queued",
+          "priority": 2,
+          "assigned_to": null
+        }
+      ]
+    },
+    {
+      "id": "xiecamera",
+      "name": "XieCamera",
+      "status": "active",
+      "description": "Public camera registry, observations and honest limits.",
+      "workloads": [
+        {
+          "id": "camera-registry",
+          "name": "Keep the camera registry real and current",
+          "check": "camera",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-1"
+        },
+        {
+          "id": "camera-sample",
+          "name": "Measure a rotating camera sample",
+          "check": "camera",
+          "status": "queued",
+          "priority": 2,
+          "assigned_to": null
+        }
+      ]
+    },
+    {
+      "id": "xiescan",
+      "name": "XieScan",
+      "status": "planned",
+      "description": "Wallet and transaction reader across chains.",
+      "workloads": [
+        {
+          "id": "wallet-reader",
+          "name": "Read wallets and transactions",
+          "check": "none",
+          "status": "planned",
+          "priority": 3,
+          "assigned_to": null
+        }
+      ]
+    },
+    {
+      "id": "xiesea",
+      "name": "XieSea",
+      "status": "planned",
+      "description": "Multi-chain NFT reader.",
+      "workloads": [
+        {
+          "id": "nft-reader",
+          "name": "Read NFT collections and wallets",
+          "check": "none",
+          "status": "planned",
+          "priority": 3,
+          "assigned_to": null
+        }
+      ]
+    },
+    {
+      "id": "hazards",
+      "name": "Hazards",
+      "status": "planned",
+      "description": "Worldwide rainfall, flood and landslide thresholds with real cameras.",
+      "workloads": [
+        {
+          "id": "threshold-check",
+          "name": "Check real thresholds and camera sources",
+          "check": "none",
+          "status": "planned",
+          "priority": 3,
+          "assigned_to": null
+        }
+      ]
+    },
+    {
+      "id": "second-brain",
+      "name": "Second brain",
+      "status": "active",
+      "description": "Shared memory for the owner and the AI team.",
+      "workloads": [
+        {
+          "id": "memory-keeper",
+          "name": "Keep the brief, journal and lessons current",
+          "check": "memory",
+          "status": "queued",
+          "priority": 2,
+          "assigned_to": null
+        }
+      ]
+    }
+  ]
+}

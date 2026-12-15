@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Run the three supervised agents: one on cameras, two on XieFlight.
+"""Run the supervised AI workforce, one workload list per XIE concept.
 
-This is the control plane, not a claim of autonomy. It reads the same data the
-pages read, assigns each check to one owner, and writes a small report. Tier 3
-is the target; the supervisor still approves a deploy or a passenger alert.
+The agents are a shared pool. Each concept has its own workloads and each
+workload has an owner. Use --assign to switch an agent to another workload.
+This is tier 1: read and report. The supervisor approves a deploy or a
+passenger alert until tier 3 is proven.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-CONFIG = DATA / "ai-workforce.json"
+CONCEPTS = DATA / "ai-concepts.json"
+WORKFORCE = DATA / "ai-workforce.json"
 OUT = DATA / "ai-workforce-report.json"
 STALE = 3600
 
@@ -51,7 +54,7 @@ def check(issues, ok, severity, message):
     return 1 if ok else 0
 
 
-def camera_agent():
+def camera_checks():
     issues = []
     checks = 0
     registry = load("cameras.json", {})
@@ -73,15 +76,13 @@ def camera_agent():
     return checks, issues
 
 
-def flight_reader_agent():
+def flight_reader_checks():
     issues = []
     checks = 0
     alerts = load("flight-alerts.json", {})
     verifications = load("flight-verifications.json", {})
-    pages = ["xieflight-uk-hd.html", "flight-alerts.html", "flight-airports.html", "flight-verifications.js"]
-    for page in pages:
+    for page in ("xieflight-uk-hd.html", "flight-alerts.html", "flight-airports.html", "flight-verifications.js"):
         checks += check(issues, (ROOT / page).exists(), "high", f"{page} is missing")
-    checks += check(issues, (DATA / "flight-alerts.json").exists(), "high", "flight-alerts.json is missing")
     checks += check(issues, age(alerts.get("generated_utc")) is not None and age(alerts.get("generated_utc")) <= STALE, "medium", "flight alerts are older than one hour")
     checks += check(issues, verifications.get("counts", {}).get("alerts") == len(alerts.get("alerts", [])), "high", "the official check does not cover every alert")
     page_text = (ROOT / "flight-alerts.html").read_text(errors="replace")
@@ -89,76 +90,198 @@ def flight_reader_agent():
     return checks, issues
 
 
-def flight_consistency_agent():
+def flight_consistency_checks():
     issues = []
     checks = 0
     alerts = load("flight-alerts.json", {})
     verifications = load("flight-verifications.json", {})
     summary = load("airport-status-summary.json", {})
-    checks_list = verifications.get("checks", [])
+    items = verifications.get("checks", [])
     alert_ids = {a.get("id") for a in alerts.get("alerts", [])}
     checks += check(issues, verifications.get("counts", {}).get("alerts") == len(alerts.get("alerts", [])), "high", "verification count does not match the alert count")
-    checks += check(issues, {c.get("alert_id") for c in checks_list} == alert_ids, "medium", "verification IDs do not match the alert IDs")
+    checks += check(issues, {c.get("alert_id") for c in items} == alert_ids, "medium", "verification IDs do not match the alert IDs")
     allowed = {"official_cancelled", "official_delayed", "official_on_time", "unverified"}
-    checks += check(issues, all(c.get("official_status") in allowed for c in checks_list), "high", "a verification has an unknown status")
-    bad_cancel = [c for c in checks_list if c.get("official_status") == "official_cancelled" and (not c.get("official_source_url") or "cancel" not in str(c.get("official_label", "")).lower())]
+    checks += check(issues, all(c.get("official_status") in allowed for c in items), "high", "a verification has an unknown status")
+    bad_cancel = [c for c in items if c.get("official_status") == "official_cancelled" and (not c.get("official_source_url") or "cancel" not in str(c.get("official_label", "")).lower())]
     checks += check(issues, not bad_cancel, "high", f"{len(bad_cancel)} cancellation claims lack an official source or label")
-    bad_unverified = [c for c in checks_list if c.get("official_status") == "unverified" and c.get("official_source_url")]
+    bad_unverified = [c for c in items if c.get("official_status") == "unverified" and c.get("official_source_url")]
     checks += check(issues, not bad_unverified, "medium", f"{len(bad_unverified)} unverified alerts still carry an official source")
     checks += check(issues, age(verifications.get("generated_utc")) is not None and age(verifications.get("generated_utc")) <= STALE, "medium", "official check is older than one hour")
     checks += check(issues, summary.get("counts", {}).get("flights", 0) > 0, "high", "official board summary has no flights")
     return checks, issues
 
 
-def main() -> int:
-    config = json.loads(CONFIG.read_text())
-    results = {}
-    for agent in config.get("agents", []):
-        scope = agent.get("scope")
-        if scope == "cameras":
-            checks, issues = camera_agent()
-        elif scope == "xieflight-reader":
-            checks, issues = flight_reader_agent()
-        elif scope == "xieflight-consistency":
-            checks, issues = flight_consistency_agent()
-        else:
-            checks, issues = 0, [{"severity": "high", "message": "unknown scope " + str(scope)}]
-        results[agent["id"]] = {
+def memory_checks():
+    issues = []
+    checks = 0
+    brain = load("second-brain.json", {})
+    brief = ROOT / "data" / "second-brain-brief.md"
+    checks += check(issues, bool(brain.get("facts")), "high", "the second brain has no facts")
+    checks += check(issues, brief.exists() and len(brief.read_text(errors="replace")) > 300, "high", "the second-brain brief is missing or empty")
+    checks += check(issues, age(brain.get("generated_utc")) is not None and age(brain.get("generated_utc")) <= STALE, "medium", "the second brain is older than one hour")
+    checks += check(issues, len(brain.get("journal", [])) > 0, "medium", "the journal is empty")
+    return checks, issues
+
+
+CHECKS = {
+    "camera": camera_checks,
+    "flight_reader": flight_reader_checks,
+    "flight_consistency": flight_consistency_checks,
+    "memory": memory_checks,
+}
+
+
+def find_workload(concepts, target):
+    concept_id, _, workload_id = target.partition("/")
+    for concept in concepts.get("concepts", []):
+        if concept.get("id") != concept_id:
+            continue
+        for workload in concept.get("workloads", []):
+            if workload.get("id") == workload_id:
+                return concept, workload
+    return None, None
+
+
+def print_list(concepts, workforce):
+    agents = {a["id"]: a["name"] for a in workforce.get("agents", [])}
+    for concept in concepts.get("concepts", []):
+        print(f"{concept['name']} [{concept.get('status')}]")
+        for workload in concept.get("workloads", []):
+            owner = agents.get(workload.get("assigned_to"), "unassigned")
+            print(f"  {workload['id']:20} {workload.get('status'):8} {owner:20} {workload.get('name')}")
+
+
+def assign(concepts, agent_id, target):
+    concept, workload = find_workload(concepts, target)
+    if workload is None:
+        raise SystemExit(f"workload not found: {target}")
+    workload["assigned_to"] = agent_id
+    concepts["updated_utc"] = iso(now())
+    CONCEPTS.write_text(json.dumps(concepts, indent=2) + "\n")
+    print(f"assigned {target} to {agent_id}")
+
+
+def auto_assign(concepts, workforce):
+    agents = workforce.get("agents", [])
+    load_by_agent = {a["id"]: 0 for a in agents}
+    for concept in concepts.get("concepts", []):
+        for workload in concept.get("workloads", []):
+            if workload.get("assigned_to"):
+                load_by_agent[workload["assigned_to"]] = load_by_agent.get(workload["assigned_to"], 0) + 1
+    for concept in concepts.get("concepts", []):
+        if concept.get("status") != "active":
+            continue
+        for workload in concept.get("workloads", []):
+            if workload.get("status") != "active" or workload.get("assigned_to"):
+                continue
+            skill = workload.get("check")
+            candidates = [a for a in agents if skill in a.get("skills", []) or (skill == "flight_reader" and "flight" in a.get("skills", [])) or (skill == "flight_consistency" and "consistency" in a.get("skills", []))]
+            if not candidates:
+                continue
+            chosen = min(candidates, key=lambda a: (load_by_agent.get(a["id"], 0), a["id"]))
+            workload["assigned_to"] = chosen["id"]
+            load_by_agent[chosen["id"]] = load_by_agent.get(chosen["id"], 0) + 1
+    concepts["updated_utc"] = iso(now())
+    CONCEPTS.write_text(json.dumps(concepts, indent=2) + "\n")
+
+
+def run(concepts, workforce, only_concept=None):
+    agents = {a["id"]: a for a in workforce.get("agents", [])}
+    report_concepts = []
+    total_checks = total_failed = 0
+    active_workloads = assigned = passing = failing = 0
+    for concept in concepts.get("concepts", []):
+        if only_concept and concept.get("id") != only_concept:
+            continue
+        rows = []
+        for workload in concept.get("workloads", []):
+            result = {"id": workload["id"], "name": workload.get("name"), "status": workload.get("status"), "assigned_to": workload.get("assigned_to"), "checks": 0, "failed": 0, "issues": []}
+            if workload.get("status") == "active":
+                active_workloads += 1
+                if workload.get("assigned_to"):
+                    assigned += 1
+            if concept.get("status") == "active" and workload.get("status") == "active" and workload.get("assigned_to"):
+                fn = CHECKS.get(workload.get("check"))
+                if fn:
+                    checks, issues = fn()
+                    result.update({"checks": checks, "failed": len(issues), "issues": issues, "status": "pass" if not issues else "fail"})
+                    total_checks += checks
+                    total_failed += len(issues)
+                    passing += 1 if not issues else 0
+                    failing += 1 if issues else 0
+            rows.append(result)
+        report_concepts.append({"id": concept["id"], "name": concept["name"], "status": concept.get("status"), "description": concept.get("description"), "workloads": rows})
+    by_key = {f"{c['id']}/{w['id']}": w for c in report_concepts for w in c.get("workloads", [])}
+    report_agents = []
+    for agent in workforce.get("agents", []):
+        owned = [f"{c['id']}/{w['id']}" for c in concepts.get("concepts", []) for w in c.get("workloads", []) if w.get("assigned_to") == agent["id"]]
+        owned_rows = [by_key[k] for k in owned if k in by_key]
+        failed = sum(w.get("failed", 0) for w in owned_rows)
+        active = [w for w in owned_rows if w.get("status") in ("pass", "fail")]
+        report_agents.append({
             "id": agent["id"],
             "name": agent["name"],
-            "scope": scope,
-            "tier": agent.get("tier", 1),
-            "status": "pass" if not issues else "fail",
-            "checks": checks,
-            "failed": len(issues),
-            "issues": issues,
-        }
-
-    all_issues = [i for r in results.values() for i in r["issues"]]
+            "skills": agent.get("skills", []),
+            "preferred": agent.get("preferred"),
+            "tier": workforce.get("autonomy", {}).get("current_tier", 1),
+            "assigned": owned,
+            "load": len(owned),
+            "checks": sum(w.get("checks", 0) for w in owned_rows),
+            "failed": failed,
+            "status": "fail" if failed else ("pass" if active else "idle"),
+        })
     payload = {
         "generated_utc": iso(now()),
-        "mode": config.get("mode", "supervised"),
-        "supervisor": config.get("supervisor"),
-        "rule": config.get("rule"),
+        "mode": workforce.get("mode", "supervised"),
+        "supervisor": workforce.get("supervisor"),
+        "rule": workforce.get("rule"),
         "autonomy": {
-            "current_tier": config.get("autonomy", {}).get("current_tier", 1),
-            "target_tier": config.get("autonomy", {}).get("target_tier", 3),
-            "target_reliability": config.get("autonomy", {}).get("target_reliability", 0.999),
+            "current_tier": workforce.get("autonomy", {}).get("current_tier", 1),
+            "target_tier": workforce.get("autonomy", {}).get("target_tier", 3),
+            "target_reliability": workforce.get("autonomy", {}).get("target_reliability", 0.999),
             "tier_3_ready": False,
             "reason": "Tier 1 now. Tier 3 needs a long clean run, a rollback path and a supervisor gate for passenger alerts.",
         },
         "summary": {
-            "agents": len(results),
-            "passing": sum(1 for r in results.values() if r["status"] == "pass"),
-            "failing": sum(1 for r in results.values() if r["status"] == "fail"),
-            "checks": sum(r["checks"] for r in results.values()),
-            "failed": len(all_issues),
+            "agents": len(agents),
+            "concepts": len(report_concepts),
+            "active_concepts": sum(1 for c in report_concepts if c["status"] == "active"),
+            "active_workloads": active_workloads,
+            "assigned": assigned,
+            "passing": passing,
+            "failing": failing,
+            "checks": total_checks,
+            "failed": total_failed,
         },
-        "agents": list(results.values()),
+        "concepts": report_concepts,
+        "agents": report_agents,
     }
     OUT.write_text(json.dumps(payload, indent=2) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {payload['summary']['passing']}/{payload['summary']['agents']} agents passing, {payload['summary']['failed']} issues")
+    print(f"wrote {OUT.relative_to(ROOT)}: {passing}/{active_workloads} active workloads passing, {total_failed} issues")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true", help="show concepts, workloads and owners")
+    parser.add_argument("--assign", nargs=2, metavar=("AGENT", "CONCEPT/WORKLOAD"), help="switch an agent to another workload")
+    parser.add_argument("--auto", action="store_true", help="assign active unowned workloads to the least-loaded agent")
+    parser.add_argument("--concept", help="run one concept only")
+    args = parser.parse_args()
+
+    concepts = json.loads(CONCEPTS.read_text())
+    workforce = json.loads(WORKFORCE.read_text())
+    if args.list:
+        print_list(concepts, workforce)
+        return 0
+    if args.assign:
+        assign(concepts, args.assign[0], args.assign[1])
+        return 0
+    if args.auto:
+        auto_assign(concepts, workforce)
+        print_list(concepts, workforce)
+        return 0
+    return run(concepts, workforce, args.concept)
 
 
 if __name__ == "__main__":

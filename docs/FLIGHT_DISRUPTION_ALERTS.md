@@ -59,6 +59,16 @@ The paid path needs, in this order:
 
 Until those exist, the signup page stores the request on the device and says delivery is not live. It must not pretend to be a paid live service.
 
+## AI workload design
+
+Each concept has its own workload list in `data/ai-concepts.json`. The three active agents are a shared pool and can be switched between workloads:
+
+- Camera Watch owns the camera registry workload.
+- XieFlight Reader owns the flight reader workload.
+- XieFlight Consistency owns the official-check workload.
+
+`python3 scripts/ai_workforce.py --list` shows every concept and owner. `--assign AGENT CONCEPT/WORKLOAD` switches an agent. Tier 1 is read and report; tier 3 at 99.9% reliability is the target, not a current claim.
+
 ## AI agent design
 
 The agents are workers around a deterministic evidence store, not a replacement for it.

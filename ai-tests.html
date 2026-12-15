@@ -63,6 +63,9 @@
   <h2>Who owns what</h2>
   <div id="workforce" class="empty">Loading the three agents…</div>
 
+  <h2>Workloads by concept</h2>
+  <div id="workloads" class="empty">Loading the workload board…</div>
+
   <h2>The shared test lanes</h2>
   <div id="lanes" class="empty">Loading the last run…</div>
 
@@ -117,10 +120,21 @@
       if (!host) return;
       var a = data.autonomy || {};
       var rows = (data.agents || []).map(function (agent) {
-        return [esc(agent.name), esc(agent.scope), "<span class=\"" + (agent.status === "pass" ? "good" : "bad") + "\">" + esc(agent.status) + "</span>", "<span class=\"num\">" + esc(agent.checks) + "</span>", "<span class=\"num " + (agent.failed ? "bad" : "muted") + "\">" + esc(agent.failed) + "</span>", "Tier " + esc(agent.tier)];
+        return [esc(agent.name), esc(agent.preferred || "—"), "<span class=\"" + (agent.status === "pass" ? "good" : "bad") + "\">" + esc(agent.status) + "</span>", "<span class=\"num\">" + esc(agent.checks) + "</span>", "<span class=\"num " + (agent.failed ? "bad" : "muted") + "\">" + esc(agent.failed) + "</span>", "Tier " + esc(agent.tier)];
       });
-      host.outerHTML = table(["Agent", "Scope", "Status", "Checks", "Failed", "Autonomy"], rows) +
+      host.outerHTML = table(["Agent", "Home", "Status", "Checks", "Failed", "Autonomy"], rows) +
         "<p class=\"note\">" + esc(data.mode) + " · supervisor: " + esc(data.supervisor) + " · current tier " + esc(a.current_tier) + " → target tier " + esc(a.target_tier) + " at " + esc((Number(a.target_reliability) * 100).toFixed(1)) + "% reliability. " + esc(a.reason) + "</p>";
+      var names = {};
+      (data.agents || []).forEach(function (agent) { names[agent.id] = agent.name; });
+      var workRows = [];
+      (data.concepts || []).forEach(function (concept) {
+        (concept.workloads || []).forEach(function (w) {
+          workRows.push([esc(concept.name) + " <span class=\"muted\">[" + esc(concept.status) + "]</span>", esc(w.name), esc(names[w.assigned_to] || "unassigned"), "<span class=\"" + (w.status === "pass" ? "good" : w.status === "fail" ? "bad" : "muted") + "\">" + esc(w.status) + "</span>", "<span class=\"num\">" + esc(w.checks) + "</span>"]);
+        });
+      });
+      var wl = document.getElementById("workloads");
+      if (wl) wl.outerHTML = table(["Concept", "Workload", "Owner", "Status", "Checks"], workRows) +
+        "<p class=\"note\">Switch an owner with <code>python3 scripts/ai_workforce.py --assign AGENT CONCEPT/WORKLOAD</code>. The supervisor approves any deploy.</p>";
     })
     .catch(function (err) {
       var host = document.getElementById("workforce");

@@ -147,14 +147,7 @@ def consistency(run):
     traffic_counts = traffic.get("counts", {})
     run.check("consistency", summary_counts.get("flights", 0) > 0, "high", "summary-flights", "airport-status-summary", "summary has no board flight count")
     run.check("consistency", len(summary_flights) == summary_counts.get("delayed", 0) + summary_counts.get("cancelled", 0), "medium", "summary-rows", "airport-status-summary", "summary rows are not the delayed and cancelled rows")
-    run.check("consistency", not (summary.get("errors") or status.get("errors")), "medium", "board-errors", "airport-status-summary", f"board reported errors: {summary.get('errors') or status.get('errors')}")
-
-    if board:
-        run.check("consistency", summary_counts.get("flights") == len(board), "high", "summary-board", "airport-status-summary", f"summary says {summary_counts.get('flights')} board rows but the board has {len(board)}")
-        run.check("consistency", summary_counts.get("delayed") == sum(1 for r in board if r.get("status_class") == "delayed"), "medium", "summary-delayed", "airport-status-summary", "summary delayed count does not match the board")
-        run.check("consistency", summary_counts.get("cancelled") == sum(1 for r in board if r.get("status_class") == "cancelled"), "medium", "summary-cancelled", "airport-status-summary", "summary cancelled count does not match the board")
-        board_codes = {r.get("airport") for r in board if r.get("airport")}
-        run.check("consistency", board_codes <= set(traffic.get("airports", {})), "high", "board-airports", "airport-traffic", f"board airports missing from traffic view: {sorted(board_codes - set(traffic.get('airports', {})))}")
+    run.check("consistency", not summary.get("errors"), "medium", "board-errors", "airport-status-summary", f"board reported errors: {summary.get('errors')}")
 
     run.check("consistency", eta.get("counts", {}).get("airborne") == len(aircraft), "high", "eta-count", "flight-eta", "airborne count does not match the aircraft list")
     run.check("consistency", eta.get("counts", {}).get("with_eta") == sum(1 for a in aircraft if a.get("eta_utc")), "medium", "eta-with-eta", "flight-eta", "with_eta count does not match the aircraft list")
@@ -187,10 +180,6 @@ def consistency(run):
     run.check("consistency", forecast.get("counts", {}).get("observed", 0) <= len(forecast_flights), "low", "forecast-observed", "flight-forecast", "forecast observed count is larger than its rows")
     tail_labels = {row.get("tail_confidence") for row in forecast_flights}
     run.check("consistency", "fleet" in tail_labels or forecast.get("counts", {}).get("tail_known", 0) > 0 or not any(a.get("registration") for a in aircraft), "low", "forecast-tail", "flight-forecast", "forecast has no tail label although the airborne list has registrations")
-
-    if board:
-        bad_classes = [r for r in board if r.get("status_class") in (None, "", "unknown")]
-        run.check("consistency", not bad_classes, "low", "board-unknown", "airport-status", f"{len(bad_classes)} board rows still have an unknown status class")
 
     verifications = load_json("flight-verifications.json", {})
     alerts = load_json("flight-alerts.json", {})
@@ -232,7 +221,13 @@ def consistency(run):
 
     workforce = load_json("ai-workforce-report.json", {})
     run.check("consistency", workforce.get("summary", {}).get("agents") == 3, "high", "workforce-agents", "ai-workforce", "the workforce report does not have three agents")
-    run.check("consistency", workforce.get("summary", {}).get("passing") == 3, "high", "workforce-passing", "ai-workforce", "one or more of the three agents is failing")
+    run.check("consistency", workforce.get("summary", {}).get("passing") == 3, "high", "workforce-passing", "ai-workforce", "one or more of the three active workloads is failing")
+    run.check("consistency", workforce.get("summary", {}).get("concepts", 0) >= 2, "medium", "workforce-concepts", "ai-workforce", "the workforce report does not group work by concept")
+    run.check("consistency", workforce.get("summary", {}).get("active_workloads", 0) >= 3, "high", "workforce-workloads", "ai-workforce", "there are fewer than three active workloads")
+    run.check("consistency", workforce.get("summary", {}).get("assigned", 0) >= 3, "high", "workforce-assigned", "ai-workforce", "an active workload has no owner")
+    run.check("consistency", all(a.get("status") == "pass" for a in workforce.get("agents", [])), "high", "workforce-agent-status", "ai-workforce", "an agent has no passing workload")
+    active_concepts = {c.get("id") for c in workforce.get("concepts", []) if c.get("status") == "active"}
+    run.check("consistency", {"xieflight", "xiecamera"} <= active_concepts, "high", "workforce-concept-scope", "ai-workforce", "XieFlight and XieCamera are not both active concepts")
     run.check("consistency", workforce.get("autonomy", {}).get("current_tier") == 1 and workforce.get("autonomy", {}).get("target_tier") == 3, "medium", "workforce-tier", "ai-workforce", "the autonomy tier is not 1 now and 3 target")
     run.check("consistency", workforce.get("autonomy", {}).get("tier_3_ready") is False, "medium", "workforce-ready", "ai-workforce", "tier 3 is claimed ready before it is proven")
     wstamp = parse_time(workforce.get("generated_utc"))

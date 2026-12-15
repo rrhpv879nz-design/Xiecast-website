@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-15T08:22:09Z",
+  "generated_utc": "2026-12-15T08:25:14Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
-  "rule": "One agent owns the camera section. Two agents own XieFlight. They may read, check and propose. A human approves a deploy or a passenger alert until tier 3 is proven.",
+  "rule": "Every concept has its own workload list. Agents are a shared pool and can be switched between workloads. A human approves a deploy or a passenger alert until tier 3 is proven.",
   "autonomy": {
     "current_tier": 1,
     "target_tier": 3,
@@ -12,41 +12,200 @@
   },
   "summary": {
     "agents": 3,
+    "concepts": 6,
+    "active_concepts": 3,
+    "active_workloads": 3,
+    "assigned": 3,
     "passing": 3,
     "failing": 0,
-    "checks": 26,
+    "checks": 25,
     "failed": 0
   },
+  "concepts": [
+    {
+      "id": "xieflight",
+      "name": "XieFlight",
+      "status": "active",
+      "description": "Flight disruption evidence, official checks and passenger alerts.",
+      "workloads": [
+        {
+          "id": "flight-reader",
+          "name": "Read flight pages and alerts",
+          "status": "pass",
+          "assigned_to": "flight-reader-1",
+          "checks": 7,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "official-check",
+          "name": "Match every alert to the official board",
+          "status": "pass",
+          "assigned_to": "flight-consistency-2",
+          "checks": 7,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "alert-writer",
+          "name": "Draft a passenger message after verification",
+          "status": "queued",
+          "assigned_to": null,
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "xiecamera",
+      "name": "XieCamera",
+      "status": "active",
+      "description": "Public camera registry, observations and honest limits.",
+      "workloads": [
+        {
+          "id": "camera-registry",
+          "name": "Keep the camera registry real and current",
+          "status": "pass",
+          "assigned_to": "camera-1",
+          "checks": 11,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "camera-sample",
+          "name": "Measure a rotating camera sample",
+          "status": "queued",
+          "assigned_to": null,
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "xiescan",
+      "name": "XieScan",
+      "status": "planned",
+      "description": "Wallet and transaction reader across chains.",
+      "workloads": [
+        {
+          "id": "wallet-reader",
+          "name": "Read wallets and transactions",
+          "status": "planned",
+          "assigned_to": null,
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "xiesea",
+      "name": "XieSea",
+      "status": "planned",
+      "description": "Multi-chain NFT reader.",
+      "workloads": [
+        {
+          "id": "nft-reader",
+          "name": "Read NFT collections and wallets",
+          "status": "planned",
+          "assigned_to": null,
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "hazards",
+      "name": "Hazards",
+      "status": "planned",
+      "description": "Worldwide rainfall, flood and landslide thresholds with real cameras.",
+      "workloads": [
+        {
+          "id": "threshold-check",
+          "name": "Check real thresholds and camera sources",
+          "status": "planned",
+          "assigned_to": null,
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "second-brain",
+      "name": "Second brain",
+      "status": "active",
+      "description": "Shared memory for the owner and the AI team.",
+      "workloads": [
+        {
+          "id": "memory-keeper",
+          "name": "Keep the brief, journal and lessons current",
+          "status": "queued",
+          "assigned_to": null,
+          "checks": 0,
+          "failed": 0,
+          "issues": []
+        }
+      ]
+    }
+  ],
   "agents": [
     {
       "id": "camera-1",
       "name": "Camera Watch",
-      "scope": "cameras",
+      "skills": [
+        "camera",
+        "site",
+        "memory"
+      ],
+      "preferred": "xiecamera",
       "tier": 1,
-      "status": "pass",
+      "assigned": [
+        "xiecamera/camera-registry"
+      ],
+      "load": 1,
       "checks": 11,
       "failed": 0,
-      "issues": []
+      "status": "pass"
     },
     {
       "id": "flight-reader-1",
       "name": "XieFlight Reader",
-      "scope": "xieflight-reader",
+      "skills": [
+        "flight",
+        "site",
+        "memory"
+      ],
+      "preferred": "xieflight",
       "tier": 1,
-      "status": "pass",
-      "checks": 8,
+      "assigned": [
+        "xieflight/flight-reader"
+      ],
+      "load": 1,
+      "checks": 7,
       "failed": 0,
-      "issues": []
+      "status": "pass"
     },
     {
       "id": "flight-consistency-2",
       "name": "XieFlight Consistency",
-      "scope": "xieflight-consistency",
+      "skills": [
+        "flight",
+        "consistency",
+        "memory"
+      ],
+      "preferred": "xieflight",
       "tier": 1,
-      "status": "pass",
+      "assigned": [
+        "xieflight/official-check"
+      ],
+      "load": 1,
       "checks": 7,
       "failed": 0,
-      "issues": []
+      "status": "pass"
     }
   ]
 }
