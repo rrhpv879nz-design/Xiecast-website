@@ -56,7 +56,7 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 .globe-status { margin: .55rem auto 0; color: var(--muted); font-size: .72rem; text-align: center; max-width: 44rem; }
 .globe-error { margin: .5rem auto 0; color: #fca5a5; font-size: .78rem; text-align: center; }
 .xie-3d-key { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1rem; margin-top: .65rem; color: var(--muted); font-size: .74rem; }
-.xie-3d-key span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .35rem; border-radius: 50%; background: #ff5a6a; vertical-align: middle; }
+.xie-3d-key span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .35rem; border-radius: 3px; background: #38bdf8; vertical-align: middle; }
 .xie-3d-key span.river::before { background: #5eead4; }
 .xie-3d-key span.power::before { background: #ff4d5e; }
 .globe-search { position: relative; z-index: 4; width: min(420px, 100%); margin: .6rem auto 0; }
@@ -67,6 +67,8 @@ body.weather-page .sector-panel { max-width: 980px; margin: .35rem auto 0; paddi
 .globe-search-results button:hover { background: rgba(251,191,36,.14); color: #fff; }
 .daynight-clock { margin-left: auto; font: .72rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: #fbbf24; letter-spacing: .04em; }
 @media (max-width: 560px) { body.weather-page .site-header { padding: .3rem .5rem; } body.weather-page .wc { max-width: 5.6rem; padding: .14rem .32rem; gap: .25rem; } body.weather-page .wc-meta { display: none; } body.weather-page .wc-temp { font-size: .86rem; } body.weather-page .wordmark { font-size: 1.25rem; } body.weather-page .brain-mark { width: 34px; height: 34px; } body.weather-page .sector-panel { padding: .35rem; } .xie-globe-wrap { height: 56vh; min-height: 300px; } .globe-layer-menu .xie-globe-layers { grid-template-columns: 1fr; max-height: 52vh; font-size: .74rem; } .radar-bar { font-size: .64rem; gap: .35rem; } .globe-search { width: 100%; } }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { display: none; }
+.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show .maplibregl-ctrl-attrib-inner { display: block; }
 </style>
 <script>if(document.fonts){document.fonts.load('12px "XieThai"');}</script>
 </head>

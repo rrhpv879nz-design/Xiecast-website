@@ -236,7 +236,7 @@
       id: "power-symbol", type: "symbol", source: "power",
       layout: {
         "icon-image": ["case", ["==", ["get", "type"], "unplanned"], "power-bolt-unplanned", "power-bolt-planned"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.55, 5, 0.75, 9, 1.05],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -258,14 +258,14 @@
     map.addLayer({
       id: "flood-line", type: "line", source: "flood",
       filter: ["==", "$type", "Polygon"],
-      paint: { "line-color": "#ff5a6a", "line-width": 1.8, "line-opacity": 0.9 }
+      paint: { "line-color": "#38bdf8", "line-width": 1.8, "line-opacity": 0.95 }
     });
     map.addLayer({
       id: "flood-symbol", type: "symbol", source: "flood",
       filter: ["==", "kind", "flood"],
       layout: {
         "icon-image": "flood-square",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 0.72, 9, 1.05],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.45, 5, 0.65, 9, 0.95],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -698,6 +698,13 @@
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
   map.addControl(new maplibregl.FullscreenControl(), "top-right");
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+  function closeAttribution() {
+    var box = document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact");
+    if (box) box.classList.remove("maplibregl-compact-show");
+  }
+  closeAttribution();
+  setTimeout(closeAttribution, 0);
+  setTimeout(closeAttribution, 500);
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
 
   map.on("load", function () {
