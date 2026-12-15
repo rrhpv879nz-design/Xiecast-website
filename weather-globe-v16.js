@@ -1243,9 +1243,11 @@
     var boxes = document.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact");
     Array.prototype.forEach.call(boxes, function (box) { box.classList.remove("maplibregl-compact-show"); });
   }
-  document.addEventListener("pointerdown", function (event) {
+  function pinAttribution(event) {
     if (event.target && event.target.closest && event.target.closest(".maplibregl-ctrl-attrib-button")) attributionPinned = true;
-  }, true);
+  }
+  document.addEventListener("pointerdown", pinAttribution, true);
+  document.addEventListener("click", pinAttribution, true);
   closeAttribution();
   setTimeout(closeAttribution, 0);
   setTimeout(closeAttribution, 500);
