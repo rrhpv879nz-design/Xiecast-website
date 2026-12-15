@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke watch · XieHazards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px; background: #080d16; color: #e7eefb;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 10px; color: #b9c9e3; }
+a { color: #8ab4ff; }
+small, .fineprint, .muted { color: #8fa0b8; }
+.status { margin: 0 0 4px; color: #a9b8cf; }
+.honest { border-left: 3px solid #3a6ea5; padding: 8px 12px; background: #0d1624; color: #b9c9e3; }
+.card { background: #0d1624; border: 1px solid #1e2c42; border-radius: 10px; padding: 14px; }
+.table-wrap { overflow-x: auto; border: 1px solid #1e2c42; border-radius: 10px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid #172235; text-align: left; vertical-align: top; }
+.data-table th { background: #0d1624; color: #a9b8cf; font-weight: 600; position: sticky; top: 0; }
+.data-table tr:last-child td { border-bottom: 0; }
+.mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.brand { font-weight: 700; letter-spacing: .02em; color: #b9c9e3; }
+.lang { display: flex; align-items: center; gap: 7px; color: #a9b8cf; font-size: 13px; }
+.lang select { background: #0d1624; color: #e7eefb; border: 1px solid #2a3550;
+  border-radius: 7px; padding: 6px 8px; font: inherit; }
+@media (max-width: 560px) { .topbar { align-items: flex-start; flex-direction: column; } }
+</style>
+</head>
+<body><main>
+  <div class="topbar">
+    <div class="brand">XieCast</div>
+    <label class="lang" for="lang-select"><span data-i18n="language">Language</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">English</option><option value="th">ไทย</option><option value="es">Español</option>
+        <option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option>
+        <option value="it">Italiano</option><option value="ru">Русский</option><option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="zh">中文</option>
+        <option value="tr">Türkçe</option>
+      </select>
+    </label>
+  </div>
+  <p class="status"><a href="hazards.html#wildfire-cues">&larr; All hazards</a> &middot; wildfire cues</p>
+  <h1>Smoke watch</h1>
+  <p class="honest">A two-frame screening aid, not a fire detector and not AI. A row says <strong>possible smoke</strong> only when two consecutive frames are flatter and less colourful than that camera&rsquo;s own daylight normal. Smoke, fog, spray, haze and low cloud all look similar. No alert is sent.</p>
+  <p class="status" id="smoke-watch-status">Reading the smoke screening&hellip;</p>
+  <div id="smoke-watch-body" class="table-wrap"></div>
+  <h2>What the screen can and cannot say</h2>
+  <div class="card">
+    <p><strong>It can say:</strong> this camera is flatter and less colourful than its own normal for two frames in a row. That is a reason for a human to look.</p>
+    <p><strong>It cannot say:</strong> the smoke is from a wildfire, the fire is at a named place, or anyone is in danger. A warm orange patch can be a sunset or street light. A grey frame can be fog, rain, spray or dust.</p>
+    <p><strong>NASA context:</strong> a nearby NASA EONET wildfire event is shown when it is within 750 km and the camera has coordinates. That is context, not confirmation.</p>
+    <p class="fineprint">The next step would be a trained smoke model with geolocation, multi-spectral satellite imagery and a measured false-positive rate. That is not enabled here. Until then, an official agency report is required before calling a fire confirmed.</p>
+  </div>
+  <p class="fineprint">Back to <a href="hazards.html">XieHazards</a> · <a href="hazards-cameras.html">camera pages</a> · <a href="weather-alerts.html#camera-snapshots">alert-review snapshots</a>.</p>
+</main>
+<script src="i18n/i18n-v2.js" defer></script>
+<script src="smoke-watch.js" defer></script>
+</body>
+</html>

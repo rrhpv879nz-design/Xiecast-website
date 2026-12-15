@@ -52,7 +52,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **Data register** (planned): no active workload yet.
 - **AI team** (planned): no active workload yet.
 - **Site guide** (planned): no active workload yet.
-- **XieCamera alerts** (active): camera-snapshot → camera-4.
+- **XieCamera alerts** (active): camera-snapshot → camera-4, smoke-watch → camera-4.
 - **XieFlight alerts** (planned): no active workload yet.
 - **XieSpace** (planned): no active workload yet.
 
@@ -89,6 +89,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 30. `job-camera-sample` → xiecamera/camera-sample (camera).
 - 31. `job-red-team` → xieflight/red-team (red_team).
 - 32. `job-alert-writer` → xieflight/alert-writer (none).
+- 33. `job-smoke-watch` → xiecamera-alerts/smoke-watch (smoke_watch).
 
 The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.
 

@@ -509,6 +509,15 @@
           "checks": 4,
           "failed": 0,
           "issues": []
+        },
+        {
+          "id": "smoke-watch",
+          "name": "Screen a fixed camera sample for possible smoke",
+          "status": "pass",
+          "assigned_to": "camera-4",
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -653,6 +662,7 @@
         "agriculture/agri-weather",
         "xiecamera-alerts/camera-snapshot",
         "xiecamera-alerts/camera-alert-plan",
+        "xiecamera-alerts/smoke-watch",
         "xiespace/space-data"
       ],
       "load": 13,
@@ -1158,6 +1168,19 @@
       "failed": 0,
       "issues": [],
       "status": "manual",
+      "next_job": "job-smoke-watch"
+    },
+    {
+      "order": 33,
+      "id": "job-smoke-watch",
+      "concept": "xiecamera-alerts",
+      "workload": "smoke-watch",
+      "check": "smoke_watch",
+      "assigned_to": "camera-4",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": null
     }
   ],

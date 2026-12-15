@@ -386,6 +386,28 @@ def camera_alert_snapshot_checks():
     checks += check(issues, "Cue" in script and "c.cue" in script, "medium", "the alert page does not show the camera cue")
     return checks, issues
 
+def smoke_watch_checks():
+    issues = []
+    checks = 0
+    data = load("smoke-watch.json", {})
+    checks += check(issues, data.get("status") == "ok", "high", "the smoke screening is not ok")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 1200, "medium", "the smoke screening is older than 20 minutes")
+    checks += check(issues, data.get("sampled", 0) > 0 and data.get("answered", 0) > 0, "high", "the smoke screening has no answered cameras")
+    checks += check(issues, "not a fire confirmation" in data.get("limits", ""), "medium", "the smoke screening does not limit the fire claim")
+    checks += check(issues, "No alert is sent" in data.get("limits", ""), "medium", "the smoke screening does not state the no-send rule")
+    allowed = {"possible smoke", "flatter than usual", "about normal", "night", "snow?", "no history", "unavailable"}
+    checks += check(issues, all(c.get("state") in allowed and "cue" in c and "satellite" in c for c in data.get("cameras", [])), "medium", "a smoke screening row is missing a state, cue or satellite field")
+    checks += check(issues, (ROOT / "hazards-smoke.html").exists(), "high", "hazards-smoke.html is missing")
+    text = _page_text("hazards-smoke.html")
+    checks += check(issues, "smoke watch" in text.lower(), "medium", "the smoke page has no title")
+    checks += check(issues, "not a fire detector and not AI" in text, "medium", "the smoke page does not limit the model claim")
+    checks += check(issues, "no alert is sent" in text.lower(), "medium", "the smoke page does not state the no-send rule")
+    checks += check(issues, "within 750 km" in text, "medium", "the smoke page does not limit the NASA context")
+    script = (ROOT / "smoke-watch.js").read_text(errors="replace") if (ROOT / "smoke-watch.js").exists() else ""
+    checks += check(issues, "possible smoke" in script and "satellite" in script, "medium", "the smoke page does not render the screening and satellite context")
+    return checks, issues
+
+
 def weather_alerts_checks():
     issues = []
     checks = 0
@@ -531,6 +553,7 @@ CHECKS = {
     "hazard_live": hazard_live_checks,
     "weather_alerts": weather_alerts_checks,
     "camera_alert_snapshot": camera_alert_snapshot_checks,
+    "smoke_watch": smoke_watch_checks,
     "agriculture": agriculture_checks,
     "sports": sports_checks,
     "brain": brain_checks,
@@ -613,7 +636,7 @@ def pick_agent(workforce, skill, load_by_agent):
         if agent.get("role") != "worker" and skill != "red_team":
             continue
         skills = set(agent.get("skills", []))
-        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "hazard_live", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates") and "site" in skills):
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "hazard_live", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates", "smoke_watch") and "site" in skills):
             candidates.append(agent)
     if not candidates:
         return None

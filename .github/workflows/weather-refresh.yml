@@ -23,6 +23,8 @@ jobs:
         run: python3 scripts/camera_alert_snapshot.py
       - name: Refresh the named city forecasts
         run: python3 scripts/refresh_weather_cities.py
+      - name: Screen a fixed camera sample for possible smoke
+        run: python3 scripts/smoke_watch.py
       - name: Commit if changed
         timeout-minutes: 4
         env:
@@ -30,7 +32,7 @@ jobs:
         run: |
           git config user.name "XieCast weather bot"
           git config user.email "hello@xiecast.com"
-          git add data/weather/city-refresh.json data/camera-alert-snapshots.json data/camera-alert-state.json data/camera-alert-history.json
+          git add data/weather/city-refresh.json data/camera-alert-snapshots.json data/camera-alert-state.json data/camera-alert-history.json data/smoke-watch.json data/smoke-watch-history.json
           if git diff --cached --quiet; then
             echo "No change"
           else

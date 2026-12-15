@@ -52,6 +52,7 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Camera coverage is honest: London TfL, California Caltrans and British Columbia DriveBC are wired. Manila, Dhaka, Lima and Jakarta have city rows but no keyless camera image API wired yet; the page says camera gap rather than inventing one.
 - Alert-review snapshots carry a `cue`: warm orange patch (possible fire/sunset/lights) or grey low-contrast frame (possible smoke/fog/haze). Neither is a fire confirmation; `weather-alerts.html` shows the cue.
 - Wildfire sources: NASA EONET lists satellite-detected wildfires; NASA FIRMS shows thermal anomalies but its API needs a free `MAP_KEY`; NASA Worldview shows smoke plumes. The ISS block is live position only, not a hazard sensor. The wildfire panel states all of this.
+- Smoke watch is a separate page: `hazards-smoke.html` + `smoke-watch.js` + `scripts/smoke_watch.py`, linked from `hazards.html#wildfire-cues`. It samples a fixed 4 cameras per network every 5 minutes (inside `weather-refresh.yml`) and says "possible smoke" only when two consecutive frames are flatter and less colourful than that camera's own daylight normal. It is not AI and not fire confirmation; a NASA EONET wildfire within 750 km is shown as context only. No alert is sent.
 - UK winter warnings use the Met Office feed; worldwide events use NASA EONET and GDACS, and earthquakes use USGS. The sources are named where they are used.
 
 
