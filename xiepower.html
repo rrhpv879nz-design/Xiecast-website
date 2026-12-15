@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XiePower — live power outages | XieCast</title>
-<meta name="description" content="XiePower reads live power-cut feeds from UK Power Networks and ESB Networks, names the utility and shows the source time. It is not a national warning service.">
+<meta name="description" content="XiePower reads live power-cut feeds from UK Power Networks, ESB Networks, E-Redes and Elia, names each utility and shows the source time. Countries with no public feed get an honest no-open-feed block. It is not a national warning service.">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="stylesheet" href="sector.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -31,6 +31,15 @@
 .xp-pill.planned{background:rgba(255,178,74,.13);color:#ffd08a;border:1px solid rgba(255,178,74,.32)}
 .xp-table a{color:#8cc8ff}
 .xp-empty{text-align:center;color:var(--muted);padding:22px}
+.xp-country{margin:16px 0 0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(5,18,32,.35)}
+.xp-country-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.xp-country-head h3{margin:0;font-size:1.02rem;color:#e7f5ff}
+.xp-country-code{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.66rem;letter-spacing:.06em}
+.xp-country .xp-stats{margin:8px 0}
+.xp-country .xp-note{margin:8px 0}
+.xp-nofeed{padding:12px 14px;border:1px dashed rgba(255,178,74,.45);border-radius:12px;background:rgba(255,178,74,.06);color:#ffe0b0;font-size:.82rem;line-height:1.55}
+.xp-nofeed strong{color:#ffd08a}
+.xp-country .xp-table{min-width:720px}
 .xp-source{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .xp-source div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,18,32,.45);font-size:.8rem;color:#c6d9ec}
 .xp-source a{color:#8cc8ff}
@@ -52,10 +61,12 @@
 </header>
 
 <main class="sector-main">
-<section class="sector-hero"><p class="sector-kicker">XiePower · live utility feed</p><h1>Where the power is out, from the network that owns the line.</h1><p class="sector-lead">XiePower reads the live outage feeds from UK Power Networks and ESB Networks. It shows the utility's own record, the source time and the customers the utility reports. It is not a national warning service, and it does not cover the whole world.</p><div class="sector-badges">
+<section class="sector-hero"><p class="sector-kicker">XiePower · live utility feed</p><h1>Where the power is out, from the network that owns the line.</h1><p class="sector-lead">XiePower reads the live outage feeds from UK Power Networks, ESB Networks, E-Redes and Elia. Each country block shows the utility's own record, the source time and the customers the utility reports. Countries with no public machine-readable feed get a clear no-open-feed block, not an invented outage.</p><div class="sector-badges">
 <span class="sector-badge">UK Power Networks</span>
 <span class="sector-badge">ESB Networks</span>
-<span class="sector-badge">5-minute feed</span>
+<span class="sector-badge">E-Redes</span>
+<span class="sector-badge">Elia</span>
+<span class="sector-badge">No-open-feed blocks</span>
 <span class="sector-badge">Honest coverage</span>
 </div></section>
 
@@ -63,21 +74,23 @@
 <div class="xp-head"><h2>Active outages</h2><div class="xp-stamp" id="xp-stamp">Loading the utility feed…</div></div>
 <div class="xp-stats" id="xp-stats"></div>
 <div class="xp-note" id="xp-note">The page reads the committed snapshot and checks it every 60 seconds. The snapshot itself is refreshed every 5 minutes.</div>
-<div class="xp-table-wrap"><table class="xp-table" data-paginate><thead><tr><th>Network</th><th>Type</th><th>Location</th><th>Customers</th><th>Started (source local)</th><th>Est. restore (source local)</th><th>Source</th></tr></thead><tbody id="xp-rows"><tr><td colspan="7" class="xp-empty">Loading…</td></tr></tbody></table></div>
+<div id="xp-countries"><div class="xp-empty">Loading country blocks…</div></div>
 </section>
 
-<section class="sector-panel"><h2>Where the feed comes from</h2><div class="xp-source" id="xp-sources"></div>
+<section class="sector-panel"><h2>Where the feeds come from</h2><div class="xp-source" id="xp-sources"></div>
 <ul>
 <li>UK Power Networks publishes live faults for London, the South East and the East of England.</li>
 <li>ESB Networks PowerCheck publishes outages in the Republic of Ireland. It only shows outages affecting more than ten properties.</li>
+<li>E-Redes publishes scheduled distribution works in mainland Portugal. It publishes no coordinates or customer counts for those works.</li>
+<li>Elia publishes Belgian transmission-grid component unavailabilities. That is not a customer power-cut list and has no coordinates or customer counts.</li>
 <li>The customer count is the utility's own count. A dash means the utility did not publish one.</li>
 </ul></section>
 
 <section class="sector-panel"><h2>What this is not</h2><ul>
-<li>It is not a complete list for Great Britain, Ireland or the world. It is two utility feeds, not a national grid warning.</li>
+<li>It is not a complete list for Great Britain, Ireland, Portugal, Belgium or the world. It is four utility feeds plus no-open-feed blocks, not a national grid warning.</li>
 <li>A planned outage is maintenance, not a fault. It is marked separately.</li>
-<li>It does not predict a power cut, and it does not confirm one outside these two networks.</li>
-<li>On the weather globe, a confirmed outage within 30 km turns that city's light off and adds a red ring. A city without a nearby feed is unchanged.</li>
+<li>It does not predict a power cut, and it does not confirm one outside these feeds.</li>
+<li>On the weather globe, an outage with published coordinates gets a red or amber bolt. Planned and unplanned outages are separate. An outage with no coordinates is listed in its country block and is not placed on the globe.</li>
 </ul></section>
 
 <section class="sector-panel"><h2>Open the working pages</h2><div class="sector-links">
