@@ -540,6 +540,80 @@ def pedigree_checks():
     return checks, issues
 
 
+def _first_data(pattern):
+    for path in sorted((ROOT / "data").glob(pattern)):
+        try:
+            return path, json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+    return None, {}
+
+
+def pedigree_horse_checks():
+    issues = []
+    checks = 0
+    path, data = _first_data("sports/*horse*bloodline*.json")
+    checks += check(issues, path is not None, "high", "the horse bloodline file is missing")
+    chains = data.get("chains") or data.get("paths") or []
+    checks += check(issues, len(chains) >= 5, "high", "fewer than five horse bloodline chains")
+    checks += check(issues, all(c.get("source") or c.get("sources") for c in chains), "high", "a horse chain has no source")
+    checks += check(issues, all(len(c.get("nodes") or c.get("horses") or []) >= 2 for c in chains), "high", "a horse chain has fewer than two horses")
+    return checks, issues
+
+
+def pedigree_greyhound_checks():
+    issues = []
+    checks = 0
+    path, data = _first_data("sports/*greyhound*family*.json")
+    checks += check(issues, path is not None, "high", "the greyhound family file is missing")
+    nodes = data.get("nodes") or data.get("dogs") or []
+    edges = data.get("edges") or []
+    checks += check(issues, len(nodes) >= 1000, "high", "the greyhound tree has fewer than 1000 dogs")
+    checks += check(issues, len(edges) >= 1000, "high", "the greyhound tree has fewer than 1000 parent edges")
+    checks += check(issues, data.get("max_depth", 0) >= 3, "medium", "the greyhound tree is shallower than three generations")
+    return checks, issues
+
+
+def weather_towns_checks():
+    issues = []
+    checks = 0
+    path, data = _first_data("weather/towns*.json")
+    checks += check(issues, path is not None, "high", "the town weather file is missing")
+    places = data.get("places") or data.get("towns") or []
+    checks += check(issues, len(places) >= 50, "high", "fewer than 50 towns have weather")
+    checks += check(issues, all(p.get("name") and p.get("lat") is not None and p.get("lon") is not None for p in places), "high", "a town has no name or coordinates")
+    checks += check(issues, all(p.get("current") or p.get("days") for p in places), "high", "a town has no current weather or forecast")
+    checks += check(issues, "open-meteo" in str(data.get("source", "")).lower(), "medium", "the town file does not name Open-Meteo")
+    return checks, issues
+
+
+def power_europe_checks():
+    issues = []
+    checks = 0
+    path, data = _first_data("power/outages-europe.json")
+    checks += check(issues, path is not None, "high", "the European outage file is missing")
+    outages = data.get("outages") or []
+    countries = {o.get("country") for o in outages if o.get("country")}
+    checks += check(issues, len(countries) >= 3, "high", "fewer than three European countries have outage data")
+    checks += check(issues, len(data.get("sources") or []) >= 3, "medium", "fewer than three outage sources are named")
+    checks += check(issues, bool(data.get("coverage")) and "not a complete" in str(data.get("coverage", "")).lower(), "medium", "the outage file has no honest coverage note")
+    return checks, issues
+
+
+def weather_symbols_checks():
+    issues = []
+    checks = 0
+    text = ""
+    for name in ("weather-globe.html", "weather-globe-v18.js", "weather-globe-v19.js", "weather-globe-v20.js"):
+        path = ROOT / name
+        if path.exists():
+            text += path.read_text(errors="replace").lower()
+    checks += check(issues, bool(text), "high", "the weather globe files are missing")
+    for key in ("sun", "cloud", "rain", "showers", "storm", "snow", "fog", "wind"):
+        checks += check(issues, key in text, "medium", f"the weather globe has no {key} symbol")
+    return checks, issues
+
+
 def research_checks():
     issues = []
     checks = 0
@@ -637,6 +711,11 @@ CHECKS = {
     "agriculture": agriculture_checks,
     "sports": sports_checks,
     "pedigree": pedigree_checks,
+    "pedigree_horse": pedigree_horse_checks,
+    "pedigree_greyhound": pedigree_greyhound_checks,
+    "weather_towns": weather_towns_checks,
+    "power_europe": power_europe_checks,
+    "weather_symbols": weather_symbols_checks,
     "brain": brain_checks,
     "research": research_checks,
     "pricing": pricing_checks,
