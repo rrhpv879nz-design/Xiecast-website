@@ -1382,7 +1382,7 @@
     }).catch(function () { counts.cities = -1; });
   }
 
-  var TOWN_FILES = ["data/weather/towns-europe.json", "data/weather/towns-americas.json", "data/weather/towns-asia-pacific.json", "data/weather/towns-africa-mideast.json"];
+  var TOWN_FILES = ["data/weather/towns-01-europe.json", "data/weather/towns-02-americas.json", "data/weather/towns-03-asia-pacific.json", "data/weather/towns-04-africa-mideast.json"];
 
   function loadTowns() {
     return Promise.all(TOWN_FILES.map(function (url) {
