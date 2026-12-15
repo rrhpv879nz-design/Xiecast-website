@@ -24,10 +24,16 @@ save() {
 }
 last=""
 while true; do
+  if [ "$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)" != "0" ]; then
+    git push origin main >/dev/null 2>&1 || true
+  fi
   state=$(git status --porcelain=v1 --untracked-files=all 2>/dev/null | sha256sum | cut -d" " -f1)
   if [ "$state" != "$last" ]; then
-    save
-    last=$(git status --porcelain=v1 --untracked-files=all 2>/dev/null | sha256sum | cut -d" " -f1)
+    if save; then
+      last=$(git status --porcelain=v1 --untracked-files=all 2>/dev/null | sha256sum | cut -d" " -f1)
+    else
+      last=""
+    fi
   fi
   sleep 30
 done
