@@ -224,7 +224,7 @@ def consistency(run):
     run.check("consistency", ws.get("agents") == 7, "high", "workforce-agents", "ai-workforce", "the workforce report does not have seven agents")
     run.check("consistency", ws.get("workers") == 5, "high", "workforce-workers", "ai-workforce", "the workforce does not have five voting workers")
     run.check("consistency", ws.get("manager") == 1 and ws.get("red_team") == 1, "high", "workforce-separate", "ai-workforce", "the manager or red team is missing")
-    run.check("consistency", ws.get("passing") == 5, "high", "workforce-passing", "ai-workforce", "one or more of the five worker jobs is failing")
+    run.check("consistency", ws.get("passing", 0) >= 5 and ws.get("failing", 0) == 0 and ws.get("passing") == ws.get("active_workloads"), "high", "workforce-passing", "ai-workforce", "one or more active worker jobs is failing")
     run.check("consistency", ws.get("concepts", 0) >= 2, "medium", "workforce-concepts", "ai-workforce", "the workforce report does not group work by concept")
     run.check("consistency", ws.get("active_workloads", 0) >= 5, "high", "workforce-workloads", "ai-workforce", "there are fewer than five active worker workloads")
     run.check("consistency", ws.get("assigned", 0) >= 5, "high", "workforce-assigned", "ai-workforce", "an active worker workload has no owner")

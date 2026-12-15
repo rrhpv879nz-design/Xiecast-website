@@ -42,7 +42,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **Site health** (planned): no active workload yet.
 - **XieCrypto** (planned): no active workload yet.
 - **XieMarket** (planned): no active workload yet.
-- **XieWeather** (planned): no active workload yet.
+- **XieWeather** (active): weather-refresh → camera-4.
 - **Weather alerts** (planned): no active workload yet.
 - **Agriculture weather** (planned): no active workload yet.
 - **XieSports** (planned): no active workload yet.
@@ -52,7 +52,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **Data register** (planned): no active workload yet.
 - **AI team** (planned): no active workload yet.
 - **Site guide** (planned): no active workload yet.
-- **XieCamera alerts** (planned): no active workload yet.
+- **XieCamera alerts** (active): camera-snapshot → camera-4.
 - **XieFlight alerts** (planned): no active workload yet.
 - **XieSpace** (planned): no active workload yet.
 
@@ -71,20 +71,22 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 12. `job-crypto-board` → xiecrypto/coin-board (crypto).
 - 13. `job-market-search` → xiemarket/market-search (market).
 - 14. `job-weather-board` → xieweather/weather-board (weather).
-- 15. `job-weather-alerts` → weather-alerts/alert-plan (weather_alerts).
-- 16. `job-agriculture` → agriculture/agri-weather (agriculture).
-- 17. `job-sports-results` → xiesports/sports-results (sports).
-- 18. `job-brain-memory` → xiebrain/brain-memory (brain).
-- 19. `job-research-notes` → xieresearch/research-notes (research).
-- 20. `job-pricing-tiers` → pricing/tier-page (pricing).
-- 21. `job-data-register` → xiedata/data-register (data_register).
-- 22. `job-team-page` → xie-team/team-page (team).
-- 23. `job-guide-pages` → xie-guide/guide-pages (guide).
-- 24. `job-camera-alerts` → xiecamera-alerts/camera-alert-plan (camera_alerts).
-- 25. `job-flight-alert-rules` → xieflight-alerts/flight-alert-rules (flight_alerts).
-- 26. `job-camera-sample` → xiecamera/camera-sample (camera).
-- 27. `job-red-team` → xieflight/red-team (red_team).
-- 28. `job-alert-writer` → xieflight/alert-writer (none).
+- 15. `job-weather-refresh` → xieweather/weather-refresh (weather_refresh).
+- 16. `job-weather-alerts` → weather-alerts/alert-plan (weather_alerts).
+- 17. `job-agriculture` → agriculture/agri-weather (agriculture).
+- 18. `job-sports-results` → xiesports/sports-results (sports).
+- 19. `job-brain-memory` → xiebrain/brain-memory (brain).
+- 20. `job-research-notes` → xieresearch/research-notes (research).
+- 21. `job-pricing-tiers` → pricing/tier-page (pricing).
+- 22. `job-data-register` → xiedata/data-register (data_register).
+- 23. `job-team-page` → xie-team/team-page (team).
+- 24. `job-guide-pages` → xie-guide/guide-pages (guide).
+- 25. `job-camera-alerts` → xiecamera-alerts/camera-alert-plan (camera_alerts).
+- 26. `job-camera-snapshot` → xiecamera-alerts/camera-snapshot (camera_alert_snapshot).
+- 27. `job-flight-alert-rules` → xieflight-alerts/flight-alert-rules (flight_alerts).
+- 28. `job-camera-sample` → xiecamera/camera-sample (camera).
+- 29. `job-red-team` → xieflight/red-team (red_team).
+- 30. `job-alert-writer` → xieflight/alert-writer (none).
 
 The scheduler runs the list in order. After each job it looks at the next pending job and runs it. A job with check `none` waits for a human.
 

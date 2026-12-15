@@ -1,0 +1,43 @@
+name: Weather refresh
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: weather-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image reader
+        run: python3 -m pip install --quiet pillow
+      - name: Refresh the named city forecasts
+        run: python3 scripts/refresh_weather_cities.py
+      - name: Take alert-review camera snapshots
+        run: python3 scripts/camera_alert_snapshot.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast weather bot"
+          git config user.email "hello@xiecast.com"
+          git add data/weather/city-refresh.json data/camera-alert-snapshots.json data/camera-alert-state.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh city forecasts and alert camera snapshots"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

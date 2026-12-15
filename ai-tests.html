@@ -68,7 +68,7 @@
 
   <h2>Automatic schedule</h2>
   <div id="schedule" class="empty">Loading the job list…</div>
-  <p class="note">The queue now runs 28 jobs across 22 concepts: flight, cameras, scan, sea, hazards, crypto, market, weather, weather alerts, agriculture, sports, brain, research, pricing, data, team, site health and the guide pages. Planned concepts run readiness checks, not live product claims. The flight refresh runs every five minutes. It hands off to the AI team, the AI team holds a five-minute cadence, then queues the next refresh. The loop keeps going even when GitHub's cron is late.</p>
+  <p class="note">The queue now runs 30 jobs across 22 concepts: flight, cameras, scan, sea, hazards, crypto, market, weather, weather alerts, agriculture, sports, brain, research, pricing, data, team, site health and the guide pages. Planned concepts run readiness checks, not live product claims. The flight refresh runs every five minutes. It hands off to the AI team, the AI team holds a five-minute cadence, then queues the next refresh. The loop keeps going even when GitHub's cron is late.</p>
 
   <h2>Vote and manager</h2>
   <div id="vote" class="empty">Loading the vote…</div>
@@ -258,7 +258,7 @@
         "<span class=\"" + (fresh ? "good" : "bad") + "\">" + (fresh ? "fresh" : "stale") + "</span>"];
     });
     host.outerHTML = table(["Source", "Last generated", "Age", "Status"], rows) +
-      "<p class=\"note\">Automatic schedules: flight every 5 minutes, camera every 6 hours, space every 30 minutes. The AI team runs 28 jobs after every successful flight refresh, plus a 30-minute fallback. A red row means the refresh has not run or has failed.</p>";
+      "<p class=\"note\">Automatic schedules: flight and space every 5 minutes, city weather and alert camera snapshots every 15 minutes, the full camera registry every 6 hours. The AI team runs 30 jobs after every successful flight refresh, plus a 30-minute fallback. A red row means the refresh has not run or has failed.</p>";
   });
 
   fetch("data/ai-test-report.json?t=" + Date.now(), {cache:"no-store"})

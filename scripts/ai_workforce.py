@@ -318,6 +318,37 @@ def weather_checks():
     return checks, issues
 
 
+
+def weather_refresh_checks():
+    issues = []
+    checks = 0
+    data = load("weather/city-refresh.json", {})
+    coverage = data.get("coverage", {})
+    checks += check(issues, data.get("status") == "ok", "high", "the city weather refresh is not ok")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 7200, "medium", "the city weather refresh is older than two hours")
+    checks += check(issues, coverage.get("selected", 0) >= 50, "medium", "the city weather refresh covers fewer than 50 cities")
+    checks += check(issues, coverage.get("with_forecast", 0) > 0, "high", "the city weather refresh has no forecasts")
+    checks += check(issues, coverage.get("without_forecast") == coverage.get("selected", 0) - coverage.get("with_forecast", 0), "medium", "the city coverage counts do not add up")
+    checks += check(issues, len(data.get("cities", [])) == coverage.get("selected", 0), "medium", "the city list does not match the coverage count")
+    text = _page_text("weather.html")
+    checks += check(issues, "city refresh" in text.lower(), "medium", "the weather page has no city refresh panel")
+    checks += check(issues, "no forecast" in text.lower(), "medium", "the weather page does not mark a missing city")
+    return checks, issues
+
+
+def camera_alert_snapshot_checks():
+    issues = []
+    checks = 0
+    data = load("camera-alert-snapshots.json", {})
+    checks += check(issues, data.get("status") == "ok", "high", "the alert camera snapshot is not ok")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 7200, "medium", "the alert camera snapshot is older than two hours")
+    checks += check(issues, data.get("sampled", 0) > 0 and len(data.get("cameras", [])) > 0, "high", "the alert camera snapshot has no cameras")
+    checks += check(issues, "cannot measure rainfall" in data.get("limits", ""), "medium", "the alert camera snapshot does not limit the rainfall claim")
+    text = _page_text("weather-alerts.html")
+    checks += check(issues, "camera snapshots" in text.lower(), "medium", "the alert page has no camera snapshot panel")
+    checks += check(issues, "not an alert" in text.lower(), "medium", "the alert page does not limit the camera claim")
+    return checks, issues
+
 def weather_alerts_checks():
     issues = []
     checks = 0
@@ -436,6 +467,7 @@ def camera_alerts_checks():
     text = _page_text("xiecamera-alerts.html")
     checks += check(issues, "no automatic warning" in text.lower(), "medium", "the camera alert page does not state its send limit")
     checks += check(issues, "cameras.html" in text and "hazards.html" in text, "medium", "the camera alert page does not link its sources")
+    checks += check(issues, "camera snapshots" in text.lower(), "medium", "the camera alert page does not link the alert-review snapshots")
     return checks, issues
 
 
@@ -458,7 +490,9 @@ CHECKS = {
     "crypto": crypto_checks,
     "market": market_checks,
     "weather": weather_checks,
+    "weather_refresh": weather_refresh_checks,
     "weather_alerts": weather_alerts_checks,
+    "camera_alert_snapshot": camera_alert_snapshot_checks,
     "agriculture": agriculture_checks,
     "sports": sports_checks,
     "brain": brain_checks,
@@ -541,7 +575,7 @@ def pick_agent(workforce, skill, load_by_agent):
         if agent.get("role") != "worker" and skill != "red_team":
             continue
         skills = set(agent.get("skills", []))
-        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "site", "crypto", "market", "weather", "weather_alerts", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates") and "site" in skills):
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates") and "site" in skills):
             candidates.append(agent)
     if not candidates:
         return None

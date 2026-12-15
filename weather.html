@@ -66,6 +66,19 @@
   .xie-3d { margin-top: .6rem; }
   .xie-3d-word { margin-top: -1rem; }
 }
+#city-refresh .space-table { table-layout: fixed; }
+#city-refresh .space-table th:nth-child(1) { width: 24%; }
+#city-refresh .space-table th:nth-child(2) { width: 14%; }
+#city-refresh .space-table th:nth-child(3) { width: 16%; }
+#city-refresh .space-table th:nth-child(4) { width: 19%; }
+#city-refresh .space-table th:nth-child(5) { width: 12%; }
+#city-refresh .space-table th:nth-child(6) { width: 15%; }
+#city-refresh .space-table td { vertical-align: top; overflow-wrap: anywhere; }
+#city-refresh .space-table td:nth-child(3),
+#city-refresh .space-table td:nth-child(4),
+#city-refresh .space-table td:nth-child(5) { white-space: nowrap; }
+.city-refresh-scroll { overflow-x: auto; }
+@media (max-width: 720px) { #city-refresh .space-table { min-width: 720px; } }
 </style>
 </head>
 <body>
@@ -345,6 +358,14 @@
   </nav>
 
   <main class="content">
+
+<section id="city-refresh" class="panel" style="max-width:1180px;margin:1.2rem auto;padding:1.25rem">
+  <h2>City refresh &mdash; real forecasts, missing cities marked</h2>
+  <p>Every named city below is checked against Open-Meteo every 15 minutes. The list covers the UK and Ireland in winter, Thailand including Pattaya, China, South America and the main global cities. A city with no forecast is written as <strong>no forecast</strong>; it is never filled with a substitute number.</p>
+  <p id="city-refresh-status" class="status-line cellbox">Reading the city refresh&hellip;</p>
+  <div id="city-refresh-body" class="city-refresh-scroll"></div>
+  <p class="fineprint">This is a separate Open-Meteo snapshot, not the ECMWF 0.25&deg; board above. The main board still carries the 10,193-place list. A city outside that list shows a live forecast here and says so.</p>
+</section>
 
 
     <section class="hero">
@@ -1293,6 +1314,7 @@
 <script src="world-rain.js"></script>
 <script src="crypto-tools.js"></script>
 <script src="xiescan-app-v3.js"></script>
+<script src="weather-refresh.js" defer></script>
 <script src="weather-chip.js" defer></script>
 <script>
 (function () {

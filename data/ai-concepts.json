@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T11:35:26Z",
+  "updated_utc": "2026-12-15T11:48:14Z",
   "concepts": [
     {
       "id": "xieflight",
@@ -189,9 +189,17 @@
     {
       "id": "xieweather",
       "name": "XieWeather",
-      "status": "planned",
+      "status": "active",
       "description": "Local weather, rain odds, climate and city boards.",
       "workloads": [
+        {
+          "id": "weather-refresh",
+          "name": "Refresh the named city forecasts",
+          "check": "weather_refresh",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
         {
           "id": "weather-board",
           "name": "Read the weather boards",
@@ -349,9 +357,17 @@
     {
       "id": "xiecamera-alerts",
       "name": "XieCamera alerts",
-      "status": "planned",
+      "status": "active",
       "description": "Camera-assisted warning plan.",
       "workloads": [
+        {
+          "id": "camera-snapshot",
+          "name": "Take alert-review camera snapshots",
+          "check": "camera_alert_snapshot",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
         {
           "id": "camera-alert-plan",
           "name": "Check the camera alert plan",

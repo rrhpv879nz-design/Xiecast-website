@@ -42,7 +42,7 @@
     "pages": 50,
     "sources": 12,
     "team": 7,
-    "tools": 26
+    "tools": 28
   },
   "facts": [
     {
@@ -168,13 +168,13 @@
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 0 ADS-B alerts: 0 official cancellations, 0 official delays and 0 unverified.",
+      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
       "topic": "Data"
     },
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 22 concepts; 5 of 5 active workloads pass. The schedule has 28 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 22 concepts; 7 of 7 active workloads pass. The schedule has 30 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,7 +186,7 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1295 of 1295 checks with 0 open issues.",
+      "statement": "The last AI test run passed 1299 of 1299 checks with 0 open issues.",
       "topic": "Tests"
     }
   ],
@@ -425,15 +425,6 @@
   ],
   "lessons": [
     {
-      "area": "data",
-      "id": "lesson:reader:ea3b71babb",
-      "lane": "reader",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "required data file airport-status.json is missing"
-    },
-    {
       "area": "airport-traffic",
       "id": "lesson:consistency:4b8454b161",
       "lane": "consistency",
@@ -603,6 +594,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "the second brain page map is out of date: ['xiespace.html'] missing, [] extra"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more of the five worker jobs is failing"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -1659,6 +1659,12 @@
       "purpose": "Build and query the XieCast second brain."
     },
     {
+      "id": "tool:9fdf9e52a9",
+      "name": "camera_alert_snapshot.py",
+      "path": "scripts/camera_alert_snapshot.py",
+      "purpose": "Take a rotating snapshot of alert-relevant cameras."
+    },
+    {
       "id": "tool:0677ace1a7",
       "name": "camera_watch.py",
       "path": "scripts/camera_watch.py",
@@ -1747,6 +1753,12 @@
       "name": "predict_flight_delays.py",
       "path": "scripts/predict_flight_delays.py",
       "purpose": "Flag departures whose aircraft is still on the ground after scheduled time."
+    },
+    {
+      "id": "tool:3be7385c04",
+      "name": "refresh_weather_cities.py",
+      "path": "scripts/refresh_weather_cities.py",
+      "purpose": "Refresh a small, named city list from Open-Meteo."
     },
     {
       "id": "tool:f07d581353",
