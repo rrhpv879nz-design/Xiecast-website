@@ -1,0 +1,7460 @@
+{
+ "schema": 1,
+ "kind": "multichain_wallet_index",
+ "generated_utc": "2026-12-15T23:52:31Z",
+ "status": "ok",
+ "note": "This is NOT every wallet on every chain. It is a sample of known NFT-holder addresses returned by Alchemy for the named collections. An address absent here may still exist, and an address present here may be a contract wallet.",
+ "coverage": "Sample only. Six supported EVM chains: Ethereum, Base, Optimism, Arbitrum, Polygon and BNB Chain. Addresses come from real collection-owner responses; no wallet is invented and no complete-chain claim is made.",
+ "chains": [
+  {
+   "key": "ethereum",
+   "name": "Ethereum",
+   "chain_id": 1,
+   "alchemy_network": "eth-mainnet",
+   "explorer": "https://etherscan.io"
+  },
+  {
+   "key": "base",
+   "name": "Base",
+   "chain_id": 8453,
+   "alchemy_network": "base-mainnet",
+   "explorer": "https://basescan.org"
+  },
+  {
+   "key": "optimism",
+   "name": "Optimism",
+   "chain_id": 10,
+   "alchemy_network": "opt-mainnet",
+   "explorer": "https://optimistic.etherscan.io"
+  },
+  {
+   "key": "arbitrum",
+   "name": "Arbitrum",
+   "chain_id": 42161,
+   "alchemy_network": "arb-mainnet",
+   "explorer": "https://arbiscan.io"
+  },
+  {
+   "key": "polygon",
+   "name": "Polygon",
+   "chain_id": 137,
+   "alchemy_network": "polygon-mainnet",
+   "explorer": "https://polygonscan.com"
+  },
+  {
+   "key": "bsc",
+   "name": "BNB Chain",
+   "chain_id": 56,
+   "alchemy_network": "bnb-mainnet",
+   "explorer": "https://bscscan.com"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Alchemy NFT API",
+   "endpoint": "getOwnersForContract",
+   "note": "Queried with the site Alchemy key; the key is not stored in this file."
+  },
+  {
+   "name": "data/nft-archive.json",
+   "note": "Collection contracts for Ethereum, Base, Optimism, Arbitrum and Polygon."
+  },
+  {
+   "name": "CoinGecko NFT list",
+   "note": "BSC collection contracts used for the BNB Chain sample."
+  }
+ ],
+ "counts": {
+  "addresses": 507,
+  "chains": 6,
+  "collections_queried": 22,
+  "by_chain": {
+   "ethereum": 100,
+   "base": 100,
+   "optimism": 100,
+   "arbitrum": 100,
+   "polygon": 75,
+   "bsc": 75
+  }
+ },
+ "collections_queried": [
+  {
+   "chain": "ethereum",
+   "name": "BoredApeYachtClub",
+   "contract": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+   "owners_returned": 5718,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "ethereum",
+   "name": "Meebits",
+   "contract": "0x7Bd29408f11D2bFC23c34f18275bBf23bB716Bc7",
+   "owners_returned": 6283,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "ethereum",
+   "name": "PudgyPenguins",
+   "contract": "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+   "owners_returned": 4987,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "ethereum",
+   "name": "Cool Cats",
+   "contract": "0x1A92f7381B9F03921564a437210bB9396471050C",
+   "owners_returned": 5375,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "base",
+   "name": "onchain gaias",
+   "contract": "0xa449b4f43d9a33fcdcf397b9cc7aa909012709fd",
+   "owners_returned": 2216,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "base",
+   "name": "Based OnChain Dinos",
+   "contract": "0xd4c5292b9689238f0a51c8505b1d1d6714ce95a0",
+   "owners_returned": 599,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "base",
+   "name": "Tiny Based Frogs",
+   "contract": "0xf0d0df7142f60f7f3847463a509fd8969e3e3a27",
+   "owners_returned": 398,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "base",
+   "name": "based punks",
+   "contract": "0xcb28749c24af4797808364d71d71539bc01e76d4",
+   "owners_returned": 2394,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "optimism",
+   "name": "OptiPunk",
+   "contract": "0xB8Df6Cc3050cC02F967Db1eE48330bA23276A492",
+   "owners_returned": 3026,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "optimism",
+   "name": "Optimistic Bunnies",
+   "contract": "0x52782699900DF91B58eCD618e77847C5774dCD2e",
+   "owners_returned": 2480,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "optimism",
+   "name": "Apetimism",
+   "contract": "0x51E5426eDE4e2d4c2586371372313B5782387222",
+   "owners_returned": 1649,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "optimism",
+   "name": "Bored Town",
+   "contract": "0x8E56343adAFA62DaC9C9A8ac8c742851B0fb8b03",
+   "owners_returned": 3892,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "arbitrum",
+   "name": "Smol Brain",
+   "contract": "0x6325439389e0797ab35752b4f43a14c004f22a9c",
+   "owners_returned": 925,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "arbitrum",
+   "name": "Blueberry Club",
+   "contract": "0x17f4BAa9D35Ee54fFbCb2608e20786473c7aa49f",
+   "owners_returned": 3601,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "arbitrum",
+   "name": "ArbiDudesGenOne",
+   "contract": "0x1ac7A2fC7f66fA4edf2713A88CD4Bad24220c86C",
+   "owners_returned": 4574,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "arbitrum",
+   "name": "Government Toucans",
+   "contract": "0x642FfAb2752Df3BCE97083709F36080fb1482c80",
+   "owners_returned": 14797,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "polygon",
+   "name": "Aavegotchi",
+   "contract": "0x86935F11C86623deC8a25696E1C19a8659CbF95d",
+   "owners_returned": 5886,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "polygon",
+   "name": "Chicken Derby",
+   "contract": "0x8634666ba15ada4bbc83b9dbf285f73d9e46e4c2",
+   "owners_returned": 5403,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "polygon",
+   "name": "Courtyard",
+   "contract": "0x251be3a17af4892035c37ebf5890f4a4d889dcad",
+   "owners_returned": 50000,
+   "sampled": 25,
+   "source": "data/nft-archive.json"
+  },
+  {
+   "chain": "bsc",
+   "name": "Alien Horror Apes Official",
+   "contract": "0xe33cc98d90975ad42e56251b0a1cd8bda9faf003",
+   "owners_returned": 205,
+   "sampled": 25,
+   "source": "CoinGecko NFT list"
+  },
+  {
+   "chain": "bsc",
+   "name": "CryptoZoo Base Animal",
+   "contract": "0xb6a988721fac6805e991b3ac7cb295a0b6cdbd38",
+   "owners_returned": 820,
+   "sampled": 25,
+   "source": "CoinGecko NFT list"
+  },
+  {
+   "chain": "bsc",
+   "name": "Synclub's SnBNB Early Adopters",
+   "contract": "0x6848dbcb498b32675a83e88841facfcd43ef8e32",
+   "owners_returned": 23935,
+   "sampled": 25,
+   "source": "CoinGecko NFT list"
+  }
+ ],
+ "errors": [],
+ "addresses": [
+  {
+   "address": "0x00000000e8334445e02d819eafd75addf2133a5f",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x0000000533d328b444f10101ed67d3b818c5d7ea",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x0000000887a4be075cb55757e2ff72df21032a81",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00000056e69f44b7f6ac4af5c73d2bebd2e00c03",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x00000059daa4a6b15b4a2cb9f7a54c51b66cafba",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0000014ffa35ed6ad0d5c9c079c908716c113eb8",
+   "chains": [
+    "arbitrum",
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans",
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum",
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000012f97407fdd95f53f162738ddd10626efe3a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000072ba5d51098b904a927dde54c22ad480b5b5",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00080000158a9930aeb508823103b0a977161c47",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x000872be5ec7dc8197ef6618ef507d9a449cac1a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x00094d9f8c36d577c932e07a2be0f20679dd7fc2",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000a460f9e5fc39b30976cbf3484d4826941f558",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x000a6457cd56f92ba4824344e1d16923762725e7",
+   "chains": [
+    "arbitrum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Optimistic Bunnies",
+    "Apetimism",
+    "Bored Town",
+    "Government Toucans"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Optimistic Bunnies owner on optimism",
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism",
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x000aa644afae99d06c9a0ed0e41b1e61beca958d",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000aa85b2f728748d6833bb41f9b35716070970d",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000ab07b26c48ef3caf9ec23520d86794c9fd74a",
+   "chains": [
+    "arbitrum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Government Toucans"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x000aba3fffb94d769c3aa1b3eacdc237de18802e",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x000c9d4824cfcd31ef2c52203c20f967e4ca08e0",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000dbfb4bc9f3ad3dfb6f51213e24c6595f1d3e7",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x000e7b6ccab98087535fbbb74bb4cb2b0b9dab8d",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0011eaa39468412f260c45397a30790e42260ded",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x001534e08b36c2329e6f7d1db1ec2c0ce2bf2303",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x00173c4cb23e6d876fcb036ba954a2f9cfcafa19",
+   "chains": [
+    "arbitrum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town",
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism",
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00199737bf10f8e5b2344bd82f2d65fce1a4eb73",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x001b024b98ee862aa01eea595c4c16a0213d2611",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x001ff98eec1f93ef2b39303243b40621b21cb102",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0028112a819a2fea8802b27c8abd755152f548ba",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x0031a2d5ea5b69bcb8e191f5f0ae7919e9c9f0db",
+   "chains": [
+    "arbitrum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies",
+    "Smol Brain",
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism",
+    "Smol Brain owner on arbitrum",
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0032b5f3473d2959f83c2ea9d6ed8afa910cbe74",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x0037636b7f8cd7104c54d902a7009fa02a04f38b",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne",
+    "Government Toucans"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum",
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x003d560e4f20c963ab96f5d5921a78067f11380a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x00406f6395b83bb984711109b419a4bec3098633",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00409fc839a2ec2e6d12305423d37cd011279c09",
+   "chains": [
+    "arbitrum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Apetimism",
+    "Bored Town",
+    "Government Toucans"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism",
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0042241e84fbb9bcc663ad86d1eec89b88d55471",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x0043f8113eb1257bc6314fe0434eec0d9bac3837",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0045cb2b22bc2615a09a90bda866ff272c893906",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x004768e7767518f2d2bfebe0e040f3b9e112f7ab",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x004ca99a713cbf26397604dd2ea5f093572a222a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x004df8c2be1e2127d2c6c16936ff03c1d0a534b1",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Government Toucans"
+   ],
+   "evidence": [
+    "Government Toucans owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:25Z"
+  },
+  {
+   "address": "0x005c3d681436c798c0749249de8113f588a3e058",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x005df03951fac36e8cc39b7d03eadf00829815b4",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x005f77c52ecdffc4a66d8833348fa89b4c49069f",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x006116f956a8e543612299e583dad4315aed9d24",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x006254729ad977042210071b2e118c82739a191b",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0065058668b350bee2763d43d14ff293d916b106",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0066f410930e8623d83366bb90a4d34b338b861d",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0068346e68b9a40507ab7818b41b5024177f211d",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0068e91105b0d2c52de69c6efb6329b66b1cdac5",
+   "chains": [
+    "arbitrum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Optimistic Bunnies",
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Optimistic Bunnies owner on optimism",
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x006f2f82b798e11f37e1ad141b50282c827b5df1",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x007b0ecca1c7668b107b278796bdc098aead2b4b",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x007d0b37d768ece51ed5bc296ffe3be850ea990b",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x007eb9fe5553d5027149a05ff715efe55ca4247a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00845273fd2566e172ab6cc995666b57605dadde",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x008becef05592e0244eba8cc99af30c8a62ba456",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x008d3aad83462283a105fe590a42197864d0fb7c",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x008efab47ac5be5ecf20a98fae98d0dca3124594",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0094e8e1cfa5d8682427be91f92b5872a18c1adb",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x009562bf12940ea230ab354fcee7eb79fa174c26",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00a8bec03805bcfaafab1050dbcf90f57982d750",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00b75309658cf33f090fd5585ba0337394e9cc5c",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00b99e045e63ef702ce5abaf8b145f2b4a509787",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00c0760336855d069cb09f0ee7857464bab5eb30",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00c156fc1efa2fa3fa747841af665439d689bde2",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00c92394c779e78ace580acf7aacfb4c6a86470c",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00c9b5c56463c7e2f91d879ce049dcce96cd4589",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00db49c6015179625915a5534023bb90a68a3200",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00dbfe34e8f1185c049e59fb8b788ca77fbb98be",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00de2fe39d388ed0562cb9b1d4d54e77fc2b7e99",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x00e0d2aff7cd6f2e80f94a448a3573dde2642855",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "ArbiDudesGenOne"
+   ],
+   "evidence": [
+    "ArbiDudesGenOne owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x00f2e5c81e4e4418c8dc3954be83181581a2c534",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x011f12448534ee0c60dd63270da3d82909753590",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x012e168acb9fdc90a4ed9fd6ca2834d9bf5b579e",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x013040bcc92ca0bec2670d61f06da7c36678222a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x015067ee4b1d20cb205700b012ffdcf569aa58e4",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x01572de0e62e6d3e689a9d9ed93579749fb991e4",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x015c9ac6e7e7460a9e27279fe59847f54ab16df4",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x015e6e8b827a860b8851a6c8c3da932f8834f072",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x01c8138e6ecc36584072604b116e3959eb425630",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x01cc04f495ac2f1af22ec1b71e63da574216a996",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x01e50eaf63508641acfb39d7400ed02a4a1a364c",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x01eff757ea17955beae3317444d8ee418c2fd845",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x01f9e39aaeaa93e025c83ab8fdcd8a3e2b506410",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Blueberry Club"
+   ],
+   "evidence": [
+    "Blueberry Club owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:24Z"
+  },
+  {
+   "address": "0x0237667063fb6fc44c8c5a65599f7ddf22a51577",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0266d88a7832bdfe995675486be85ec40af1172c",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x02716ed63c44e84d87cc79fad4aaed27293194cb",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x027b16769124bae1ac66979ef7e9acb829b78415",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0297c8d39bb7c90bfe03e60ed674d175e843d62b",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x02a82254dc04efc9b0242c278322bc4aca464522",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x02a904e90adcbb2aecf6dafb396f95a06d71b51a",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x03026b4b075d6f037150cb4fb01223e5ac0de981",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x03812c437cce85494cfa65fdc9cded37baccc8e1",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0381f5471fb14b3df228c70985490d5ff97821a1",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x03befddb1bbc35da84f4ae585231efc0451419aa",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x04042b374afcf097e20aedea4c2a9c8a81b9c733",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0434169c1a0447e78da2e638b896c02805b39e64",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x049569adb8a1e8a9349e9f1111c7b7993a4612eb",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x04b248f113c2479861045093f3e3f62aa79351ef",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x04ccafdb49fa5961ec55c234a005e7663cc2eaaf",
+   "chains": [
+    "arbitrum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Smol Brain"
+   ],
+   "evidence": [
+    "Smol Brain owner on arbitrum"
+   ],
+   "verified_utc": "2026-12-15T23:52:23Z"
+  },
+  {
+   "address": "0x0000000000ad737a527c2757136ae83bb40b925e",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x00000000d82a627770d4ea1791d84f5d20721ca4",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x00034d5a069d069be4a05e29373e35fd1627a63b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x000488429af0fe9b62f61e3f33638d3970a3cec9",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x00063ddb30be7bc2292583d5f143e9d6e6228440",
+   "chains": [
+    "base",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias",
+    "Based OnChain Dinos",
+    "Bored Town"
+   ],
+   "evidence": [
+    "onchain gaias owner on base",
+    "Based OnChain Dinos owner on base",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x000cbf0bec88214aab15bc1fa40d3c30b3ca97a9",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x0010b70d4987d0d2a410c7df7df8460b3136219e",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x0029ab135b5be72168bf80f140d60a9264dbd0c5",
+   "chains": [
+    "base",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias",
+    "based punks",
+    "OptiPunk"
+   ],
+   "evidence": [
+    "onchain gaias owner on base",
+    "based punks owner on base",
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x002f6997ea3948132b548d2a5a7bc3e33ab90347",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x0033009100ef46b4585949ec68fe7093c7a71ace",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x004cad75155af30b36b33358047604b8a9227f6c",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x005b41103d59ec8f966ea98229ba9409479e4ea0",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x00665698fcba4e021742cb6d04225faee4bd79bf",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x0074b55ebc71d7576d6fcfd2531ffc8b09688f87",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x0078f47826d26800d6f88431fc8b9afc2285641a",
+   "chains": [
+    "base",
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats",
+    "onchain gaias"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum",
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x008de861efedc4617caeb1d27a6aa0e6e7e2c987",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x0090720fed7fed66ed658118b7b3bb0189d3a495",
+   "chains": [
+    "base",
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos",
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base",
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x00952ebf4f01013f794087d6e0ee9b7db3e98262",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x009ae2d1a7240cfc89095fab06ed24f1641d9169",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x00a01620eeb27ca22e341a1e5bc3270c1a47acb2",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x00a2c950ee25bf3fce521bd40c55c4c088f7351b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x00b1824eed3d5ee15d054e91fd00a5ef9e05adb5",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x00d4c071966169a82e999c99cb9468052ad506ee",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x00d9c6f99b294092a12d19ccf0a642efdbfbeeba",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x00de941478bce28995318726a7a727935105d5dd",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x00f9614794cf5e47984956e1af4b3e15728bdcf2",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x00fb7ccb1f054792252d31b2f6a5d3e923765d02",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x010d004994113122fe3d8c59398b8490f72016cf",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x011000c5718cfd213a1850706370ca55dd5e5565",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x0116bc6d6248a99cfcc0d644ed3250a7c45b3c94",
+   "chains": [
+    "base",
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins",
+    "onchain gaias"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum",
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0119a5a7286d89d669e645138d1c6ea274aa6a48",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x012e65aa91ad64003d213de231a2f6a26ac624da",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x0147b4aa99c35cfa6af62382a143cdb27a4ee92b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x01561645bea0f28710f7117754846c9211818d67",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x01570760ffedcb89d71dfd2c69b5ae2a11658769",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x015927d8f90d51bf7e2e5b8aa82930b5a5e87641",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0159c7c66a9f63f719b0a2269fda774f7ca0039c",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x015ba73b866c0facfecc84fe90d72ed1f4598380",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x01658f5d899e03492dc832c8ee8839ffd80b7f09",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x017509667887ae02b114b46dbf81a025e37d1a75",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x01772e50f13f21e6a278e692423c4d514837f9de",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0182db475a62289ae124342c772abbf75b2a6e7b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x01974549c9b9a30d47c548a16b120b1caa7b586c",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x01974e78652e79c5510d616599fc1728318caa7b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x019b0ee245fb09aaf92ac93ca3309832b7974681",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x019b337f128fd5eb9f7e3fd36acaf6c334c7492b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x019c61a6f661881802841b7c1d7def9f5403f888",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x019ed608dd806b80193942f2a960e7ac8abb2ee3",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x01b4fae0b350af95d1bd8fb1341d9dce1a87a453",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias",
+    "based punks"
+   ],
+   "evidence": [
+    "onchain gaias owner on base",
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x01c2f6e624e5b29b5dfb83871afc2b7961510aa4",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x01e2f9e6a951e6e70f1d4e08e49f5bacae7d9fe0",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x01e8c764fb0183246d6ab1b98a1536b8e5b23e1a",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x01f89c344b02ff200c3599702857e7b895b6d16e",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x0200a077acb7a1f0eb3a3c1fb3e412300940506b",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0208306d45665585b153f8e3459141f2d1e7c48a",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x0208ddbc05a91e1b937e8b3140b62ef22a274c95",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "onchain gaias"
+   ],
+   "evidence": [
+    "onchain gaias owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:18Z"
+  },
+  {
+   "address": "0x020998745ce4d7f5fe916a4d18b541cd423603e2",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x020ca66c30bec2c4fe3861a94e4db4a498a35872",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x021588f95b0a2ef503843d65effd2988daf63063",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x021d5abea6efbcd5dba2c8ae9237471448ea0856",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x023be507168c9d660584bc33f4ec480d62c30d25",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x0241dfb8165dac08d3f78cb931cf46d110f16733",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x02535f81854b731a185a765286f7196c6c2b63a4",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x02579bf7dfdd4d86685c46d7077654c94f38debf",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x0275c55aec4a7265bb316d05db30ab62f5552c27",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "based punks"
+   ],
+   "evidence": [
+    "based punks owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:20Z"
+  },
+  {
+   "address": "0x02feeb0ade57b6adeede5a4eeea6cf8c21beb6b1",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x034003a936c0544dd3ec7447323efdad3aa4ec59",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x035b36660fe7dcca636cdc7a3bc2b9d4ab0bbf65",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x03757f2b37e67481f33b24c12cfe60e773472869",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0395e1991cf36f41d594ff20d342465ca1ec1622",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x03a37aab9e1507492525de21af4b7403e52310c3",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x03d1d91db6050bc2e57d92fe8955c25724329b94",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x041be0b39a80388364fe223dcd2b733d5a1144c4",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x04a05b3cb04318ff083b190b15dda003216b30f4",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x054f32130b646875b2e614947eba0f6cc9626c81",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x055062dfca63c09b8dcbe019abe3c028811c1ed4",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x05e189e1bbaf77f1654f0983872fd938ae592edd",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x06c1a3b6d3d4752e45d74f93e25e9ebd1f087f55",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x073f8e2d22c2c74dfe98ad998741bcce2c399152",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x08034c21ae1f11fcfe124efe35fdfcef3a7b14c5",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0836a702af23727dcba744eaf0ae3e78113694e1",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0897ea15cb7c78d57f87b6d6e2497e303df5f2ed",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x089bdecb5d1293624ef10d9051e082e2f31a7b2f",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x09168ac6691bc2a23b9fe8ef0155b84958eaf7d6",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x097da8e483b747541ffc26e8b00b59ebb4a6d77f",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0982eea2724c027a3c748493a8d4dd948799faa3",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x09a65024232ec332c54d907336057076deed47d6",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x09d8841dfd4481f271d939326035af6e92e56a1c",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0a295ba051e4dec263c77f1b353f86e3823784ff",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0a591f038c4c576346daa4f0b50edb80f5ccb635",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0a76ce3ffa3a674298fcdb23b8858691a96bae03",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0ae19aab4fd6028c9a26edd0d44f16d20c68cb4a",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0ae358222ed5bd9bd73137bdcfed9319c9ad69c5",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0b1d7713a5a0e7495fbaba84415455ebba1ae484",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0bb618d7c55ce7fed637164cf45d577c03979d9a",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Based OnChain Dinos",
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Based OnChain Dinos owner on base",
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x0c4f5dedbf29dcb6db59f9e0badc84dfbcd06e32",
+   "chains": [
+    "base"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Tiny Based Frogs"
+   ],
+   "evidence": [
+    "Tiny Based Frogs owner on base"
+   ],
+   "verified_utc": "2026-12-15T23:52:19Z"
+  },
+  {
+   "address": "0x00000002f32c0886ee65d68059fbdb76ef6a6996",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0000000a7e98d4b406403701025ca41e6251c91d",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0000003f25f9e4d1b71ab5bdf48d04e744d52267",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0000006d14ce3cf81449c3ba1f26108df0a4de8b",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0000007c28eae82765e597c082e4ad2dfc71725f",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x000000df34e2422bb7744bc93ab7594d371e2d4e",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0000040f1111c5c3d2037940658ee770bb37e0a2",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x000008df1517eee2d2dbb3ea7510b0f8e078aa80",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x00001234b801beaba5bc8801ff58891bc28ab8e4",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0000d63384edb7202492904deec3181396bbbbae",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0001f898c4763a7a0444d91600f00c7eec586b90",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0003718e112ba252e5685fc985561d0b774190fa",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x000500568ed1364c824421eae656a85f2a6b61cf",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x000566b53e028d21e104e4320de61c2314ef4064",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0008bb335a71a97ae89cf99388d7be70d7ef4660",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x000a7a93cb40fee0f9f04c71311b516adf7fe3b7",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x000d67c485e9c4332c8d1dee30e906a0c17ef6d6",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x00127fa50aeb00d97135c2509613718a8e5cdcf8",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x00129f3b77ccf59d24b791c5e1019fa2e6798067",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x00145b5162234551ff4e5dcf1b8509a5a42143af",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0015f91e93996d7e5979bf32391a8be59aadd606",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0016f085357b97898a68d71b11666b704b03b025",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x0019053f5665800635619cd2cfb02a3011bd5a86",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x001bae50301ecf5304b352dd0501ea2b73325753",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Synclub's SnBNB Early Adopters"
+   ],
+   "evidence": [
+    "Synclub's SnBNB Early Adopters owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:30Z"
+  },
+  {
+   "address": "0x001bceef26e5e693c811bde69b32600a6efd9c5a",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x00218590be184f05c136e8a96b33a873ededee5c",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x004fccfb70db6748ef5872895898527e25ae56b2",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0065eea59ba9a295b49274c08cf1d8db5daf120f",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x00a2fc5a39295bb913ddfbb5820e5c56b5775476",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x00ad2c082436787f6f2cd6afe6c539594c73d158",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x00e53da366eeeb025b6847affd231c611fb38c36",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0235d7bcd8b1318c479c316685a6147947df266c",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0262b386537b00823bf6b9e81468a8f59bbefce3",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x02da1ac0bd5e8a53f5e6c1ee329ac2d608777da7",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x03469e8ca8e2a7bb0b96e79045ac0f1d9194ca56",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0356cc8252fc534a26f041095b3b29ff31912d2d",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x04805da9effa7dee29b351b43d2240b6b93bac72",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x04891a6b907a53e01797404d9af0e605ad260efb",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x04918aa9c9ca16166cebab92e9ca6f9b42a2d193",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0521a6e1f6d6c83bae98022ce2d0df94f209c737",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x055e80e8921f659f6b13cff3bd11bab1dd69b633",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0595b2a441bc3e36a43a55d76148a221102c58fd",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x059d653836d54013f10ee2d8468b0d26a2e91297",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x05c00cef0f843000a6f8506a19fa4beb591c519c",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x05de2e7180fc2c8c0b80297eea15758fe19ac514",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x061d10dd8dbb38f93f35207ce0c3110c8722a240",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0624e509f40e45c94e43f9cf2c47ac9c9a100130",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x06429bae7a4b1aba4c2b06c33ebb047f4e4e1a82",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0661e8c6404f3ba66ea4a375c99eee769faa9c81",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x06a34b9cab3cfaa1538f93b6ece717260b75fe2d",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x06cc354582f0c62a181b2f97d32ac99cae96629c",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x07ad1cc85b929cdac9c3c9fcd442e93e21bc44e0",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x08213233fb13d5e6c855242db213c4b847aa5567",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x08b8790c071785b3c7c3389078642adf394ba178",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "CryptoZoo Base Animal"
+   ],
+   "evidence": [
+    "CryptoZoo Base Animal owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x08bfab5ebe7feb78414a66c5cdced737250db6f6",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x091cae2675fe45bad40038bf480add0ab652c601",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0a3cdf75aac28110b77b8a09f3f70427dfdc1738",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0a9bad0bfbc378551ed2f76caf4319e7a4c29d9f",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0cfb2bd763212aea78cb7e5b8a7f38dce4a4e313",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0e4221ce1552e683c1b43aee9122b7f6ee30fa76",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0e6eccddd1ccf310c47b15bab8a52523a8a9e861",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0ea03176c700d2628b16928306d5a80889d63965",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0ed6ea3b718db9b1703c4a4f330ed3650f689677",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x0eddf3234f33263913b320b49315460b7737a443",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x10105f3d741afee65835fe9dea74e905c989b483",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x102be1ea61155516310f72a54e0736072ec0c8a3",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x1104a05f9f87c4ecc7c4f9b23f20ae44d5cfe166",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x1554f68b54a80fbde4f35290636a0ce0acd2e7d0",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x159aad11602d790421c5bdb464355af166f3fa4f",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x186785d4cba7263532f1da9bbec3da612dd6d085",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x1b7bcca9d760cc85f482df2f82f4309892fd0fc5",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x1b7cbd6b0d3bce60aae2c65f34a8455e3c0a7981",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x1d32e922dbd4df971303b82ea64267e827506b5c",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x1ec0249d839c78676686b288e75f477948d4cc58",
+   "chains": [
+    "bsc"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Alien Horror Apes Official"
+   ],
+   "evidence": [
+    "Alien Horror Apes Official owner on bsc"
+   ],
+   "verified_utc": "2026-12-15T23:52:29Z"
+  },
+  {
+   "address": "0x000000000000c35e4364deffa9059dbadaefd4f8",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x000000064730640b7d670408d74280924883064f",
+   "chains": [
+    "ethereum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats",
+    "OptiPunk"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum",
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0000db5c8b030ae20308ac975898e09741e70000",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00014f7b477698b15f7c87bb778edf3b65d2967f",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00084121aec4309cb20db622a28c717720e888e0",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x000847a2a8edc220ad1dad66bf1017e7cdc33c3d",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x000bf68755eaee7158571d17b94582734f5f54cc",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x000cf72a9ef810df048da5196389bc0a12b231ad",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x001442c1a4c7ca5ec68091fc246ff9377e234510",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00189b281d7249950ecbe735653536c4a1821351",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x001fd093d89b24f7de35bc47b6d01c750f398707",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x0022f267eb8a8463c241e3bd23184e0c7dc783f3",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0023107592fbba07b981b33a0a9660084003cb23",
+   "chains": [
+    "ethereum",
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats",
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum",
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00232fdd0d1564bec00befb11377a5239893c735",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub",
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum",
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00271b1264ed0a131812012265094076ecd88d04",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x002851fd898dbc4bfae7f9fe1f7f35de94fcb250",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x002b60cd86d3aeae2a1c1b64c24d1664992fd4d5",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x002c54b006d87ed0f7592973a7c77433640df12e",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x002e3ab4bdf0cd4295c0f86e546fc6aac6a5c3c3",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x002e843f85521c4e48e667185663902a7a3a9c10",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x002f106cb33059872262a03cc99e2c70b37cfe50",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00326e37cef76788f6b0cf643c94481d60bd3d58",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x0032b1f84da897e42a88ba04a46cdcf5951a8d96",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0032c91f58b1216edad3c75b3239278b858c99bd",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0033deb7fb9f39e36410c00e145dfc5df02c665e",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x003a324f92f3da19f1816c7449bab8d02ffffde9",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x003f6b20bfa4b5cab701960ecf73859cb3c095fc",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x0040e422002b4e02383b192c9c53b03b61a9526f",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x004ae75e6e1065303eea5107cd2be284595d6bf9",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x004b8ed337c61dd778f167fc2406424a52032aa8",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x004c0aa29f74073b4c82917632c25284e369c2f5",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x004cc3223e842d9d2af6b8ca93a4d40838e85462",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x004daae2621017da004fbf15135f9ecb6d3b900c",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x004dff68d988c1c2b7ff23ff3d0fbc22fd610940",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub",
+    "Cool Cats"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum",
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x0054f730ed963e5e180b08a59f53e5c6d9675d27",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x005511abc82b5956ca57a743021bd7c56c53ab0c",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x005546189fe997ba112cf2af8215ba4718e654ec",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x0056bcfe33f5c6dfa62b6d3d3cf5a957429828bb",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x005734d7d408bccf41cff34b46244551d01f0a6b",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00584363400c0b874277edd8cb16bc58b4b00ae2",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x005c2759842864f6a919cb8e33fef19dc3e7eb5a",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x005d64b3fedd6d53edf19142087d51c7ac6ba595",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x005fd9bedc3360cb28bbf4402b4475e09a1e0a55",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x0060b0f5986185d06100a3f555c28f615a5d0cce",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00625b930019707240c1d8975474578a8bc3cc57",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x0062fe73f30843d3cc3bb959546dd2851679c07b",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x006706b3aced8f9c82f45055521b875be51da06f",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00675eee9e1844dad6e43e991ec3313a57478a99",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00698fc49926c4e56fe6937f88bc15ad793182da",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x006a23da150d1362cb1e728410b0c3d718c117a5",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x006b1609f3b44430f9899f4f6083cfcff5d8bf9b",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x006d6cd818773ef5a3a0c1d90702c017dece5291",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x006ebf6895474a1461f05233d23d1eadaf8c4c2e",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0075ba8bbb3f9177d14ce60881c6d5479d36ed91",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00774750c8017f3cf313bda8a0780e98781f4330",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub",
+    "Meebits"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum",
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00863374ba9501a531e0fe8a609d7391cdd32daa",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0086cddfd4982a92958aea12515578b3ab30eb3a",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub",
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum",
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00891c3b8c85640260cd531faf91682772e27fda",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00894291491077a1f9793e0c3d7f01f66187e2d3",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x008d7a063eb5f7c706b72fbe48ce532defe153d1",
+   "chains": [
+    "ethereum",
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats",
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum",
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x009323594d211951fed99eb1e7a5fa95142d8043",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x0095c1827f806b4514b64a85eed75be1e22b99da",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0099e92adca2876afc2ce0686b35864b48bc1743",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x009a969ca70de90bb910fd5400008ff6d93c423c",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x009e1203889e3388f0f2f8ee76c55a4393520e11",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00a1b46319be9163b8ae30dbe506235608a563dc",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00a3ada968a89b5f599e4c6324c015009c85a6e4",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00a6da37591523f31b6eb602cedbbc489dea5ece",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00aa01d075218250b4cb59e24c553966b67ec5de",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00ab23a3704d2b550a2c1f5ffc00e728e76ca3bd",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00ac3bcf30ff838ee50ddd24c1d7f0cd72aacf4d",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00ac4257d3848f6e2e3a64d30f221b3fa095ae8f",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00b1f5966a03e8f9f583b04afe5619bb91a16bdd",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00b278dd68f9d8491795ffaf771120638bef1686",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00b46775b43c0b5c9487b81a2a2daee75226c313",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "BoredApeYachtClub"
+   ],
+   "evidence": [
+    "BoredApeYachtClub owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:15Z"
+  },
+  {
+   "address": "0x00b6f8f1ee0241075799aa7474c70304d8fa0814",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Cool Cats"
+   ],
+   "evidence": [
+    "Cool Cats owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00b8a06af5cca62b226cf16d6070e455c1540bd9",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00bc5b61042fa8375dba651a2309bc5595302ec1",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00be60f18710d306d82677eaa7d212c85a1937b0",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00bf92464b3153fca0a088ea17ace254611136c7",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00c6718bb74549e3cb18b708177d8c5a28c2680e",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00c6aa88a801c3ddf9a41297c1a4db10ac21bea0",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00d14200be905e1d8724517daf9c39348b6c9b5a",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00dcdd43bd25f78ae91c12f3c295dc11d3065e00",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00e28b3c8f3deab3a5ba722a87b2d707c49c6679",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00e84f6541cf506aeb027f1290f720033c34961d",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00ea95c08064a987f96e2632b78951e5dd0bc0e3",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00eea078f8fbfc5d62458584e95306e60c4a638e",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x00f29ed858a03fd32f892f6decda7ddbe412af44",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00fc10b21525d7fa8bcea12dcd8e11b93ae47cae",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Meebits",
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "Meebits owner on ethereum",
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:16Z"
+  },
+  {
+   "address": "0x00fe2cf86775b19d9f3f177c1defcc6cb170a0cd",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x010c7738e45f34463f75a8a53dcfc0be396958e5",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x010fc1eb649b828e298ebf39dd581b04c9e33b8f",
+   "chains": [
+    "ethereum"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "PudgyPenguins"
+   ],
+   "evidence": [
+    "PudgyPenguins owner on ethereum"
+   ],
+   "verified_utc": "2026-12-15T23:52:17Z"
+  },
+  {
+   "address": "0x0000091ef50eed49bcb2bbc6554e21d851605830",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00002d6063b81d142c66ad1fd25aaa07a32b0000",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x000036458123fc92ef80383da89ac026d30b0000",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x000089246c441cf063dcd009c0b27a0960ca0000",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies",
+    "Apetimism"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism",
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x000f38c11de32df3bfd065c37eec99a00a42546f",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism",
+    "Bored Town"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x001335fb70903bbb779cfe7fb58f59fb8050d858",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0013b99e50372d609f1e1a8af83544878e99fcf7",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0013d7285e41f473458f19697992d018b14e08f4",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0023715104e790c1920439a444f777929eb7c556",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Bored Town"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x002748db885d4ccfe3c7c92143f0805f4ebeec01",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0031ea06f194c64ab30e447f64124fda416ff82d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00350571ef908b5790bbff8ec3de63022355eb4c",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0036534c48a754163f0f446601f36bcfda840f57",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x003c06a6168e9d2474e2c7f588d819b75f8025e5",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0040daac32d83c78546ae36da42a496b28ab09e1",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x004bd9fa16b3b37cf5e4619b434685eacc597100",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x005e45710f2e0b99ab5407ad74620996183d8221",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0064b28742ee529579dba1074f0a1633ac1194b8",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Apetimism"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x006c77e68d2ce85db549bac376b4c7283a332447",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism",
+    "Bored Town"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x006edddfe3950311bfb0a0c9691c3ece91a2e67b",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x006f216c5d0266479aea6fcc24b73867b474f499",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x007a853eed81abe67c900b6f2cefd4f1317a6ea6",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x007ba8d73f25d12e82630ad0568bec6ad0aad1f2",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00826296dbb0f2fcf676412eeab998ef696514bb",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0083e010e9ae9530b362037fffec0f0a63e85d75",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0096a03e49e7428cb1588458e068af0f5ebddfc6",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x009d117640270db2f8fd941f3e4e432b8d6e166a",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00b6024a62bc1563f0290afba2aaab6b50bf93f4",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00b9eaba1f7a2da2ee57a39b125ca5098da95aea",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Optimistic Bunnies",
+    "Apetimism"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Optimistic Bunnies owner on optimism",
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00ba074a8cce4c33d1bf17b53d3be9d986e815e9",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00c6a1a5f61558491bc8ceda03fdb4658513ccea",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00cbc670efc807b020c6118812a8b45677a9c3c9",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00ccef1f2c02a986841a6eece88451be8f86958d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00d1f0f2a05407829edc71a07aeea3db43080281",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00dee2ed1908c7f5d40a5146a4a4f18e53a45695",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00e0f7897acf2b1867a1262508ffad376a4cec29",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00e18b6b5d09922377d5608f9b8ba20c1862deb4",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x00f481acd6a656c087306ef726694055224f23a9",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0109c3637111947c9f80b8da4115bc05de8e2385",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk",
+    "Apetimism",
+    "Bored Town"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism",
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x010cfff54b5aa24db4f2555004f3bd74e0920c36",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0111111000100c90675213490ea2aebdcfda48fe",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x011344f58bc47bcd1801df47b56de710df7efe3c",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism",
+    "Bored Town"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x012db66110d211e5aa15171b15265384f22fd1de",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x012fd6ff6d903c4b42869fae84a2106785817721",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x013e0a9ac418ca71de2b3b8ae7b67fbd13f2ab4a",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0144e2eab1b77a3a3293bd17cfb228be2cd84b5e",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x014b0094e8c926067eff9bcf7f28608d80cb3694",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x014ebdb07094a411fc3fbb0031f69a89ba8de87d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x015016c9a8a7f407f093cb0c46869f0bc510ec16",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0157602e1fe8985cb5cf40f9294430a863ef4b1d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism",
+    "Bored Town"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism",
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0158879dbfced74a4d1994d48a18983e0d8de0dc",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x015a2c6080f554ad428632a89a0743fcf766eacc",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x016d4da7c7cd614cd50149a373873ff090b9782e",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0174667d7d912b7de9e3aab231b5922ccfdb382e",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Bored Town"
+   ],
+   "evidence": [
+    "Bored Town owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0175b32dfc64088fe25f8a4d6291caa7ef5b909d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x017eb7f0a942b30f9a3680990d769a20b32217bd",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x0182fda738ba846e7727569d3f6b206b3604afbd",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x01950f8d8b3cf2e7ddf7bbd5acd099b30cd4398d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x019c279e1b86d3f51f27c0c0c9853dff0e004b72",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x019ea35eb8e2e46191fd72a04c66312ad17248d2",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x01a2c2660002261dd6ca424de09c02c909ffd9d3",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x01a2c42e3b89f55e361f66b6316596f2ee75a362",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x01a3bba234cfbcb8c6a4519e5ebcb085caa92970",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x01a8708b90749872d93dfe7833abe8c214245452",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "OptiPunk"
+   ],
+   "evidence": [
+    "OptiPunk owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x01e7f16e17c50d070eb66787f25ce3be405d6038",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x01f0baa0a972706db15746f048e4d5c79173193d",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0220b62e0080425b8db90b9efb3548d5fcd5899f",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0243b9b785895a8609d6224dbac48c942d954717",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Optimistic Bunnies"
+   ],
+   "evidence": [
+    "Optimistic Bunnies owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:21Z"
+  },
+  {
+   "address": "0x024e2cd17848d6fe16862510726d474e7ac6fabc",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0263c49283e72bdf42c0e52f7140d4d90cfbbcf6",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x02670b2a31cf34be148033d0fc1425398aa97e04",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x02b83b235f20830475879a9fd391764c4c28627b",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x0302f495deee51627014e73e3b5f937fbdfb2680",
+   "chains": [
+    "optimism"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Apetimism"
+   ],
+   "evidence": [
+    "Apetimism owner on optimism"
+   ],
+   "verified_utc": "2026-12-15T23:52:22Z"
+  },
+  {
+   "address": "0x00000000051cbce3fd04148cce2c0adc7c651829",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0000000b85a5b214ef2a3a49b6950eb98afd890c",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00000655388d579492cf53ca6f490eaa30711112",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x000023a3af6232d20a209db7a3fd3375a082a4f0",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0000871f7b3b9c10a1f3858eb802970e252ddd45",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00009074b29c413b975fd1b45f78380a8c756080",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0000b81c6c9ac666804e00d638391691b9900000",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x0000dacbf814b33b2d6432ab8e1557f56fc40000",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00016faf189bf52f324bda60fdc75af301240086",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0001de82c696b6b18f0a401de0463ebb3c631111",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00026c3a178113e8c286f93f9ba4b8b7c05744cc",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00028f1e8310917b15b62fc35bb9f6486d7ba7e7",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0002ab0d08901939a980ae4c6d13b68a00549277",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0002cddb24f220ccaedc292e78dcccca60248fe9",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0002f4ad5074c5515fe7b646ee59771991776480",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0002fd0f1d0708fdf065d3625b2ee83d210d58d9",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x000381f710a7f91985c22adcb48bfd1877aaa8d3",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0003ae97611d51fa54d38becdb91300b4c56d9a0",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0003b33cf3efca6216f046d0619976f1c600c02b",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x000461a73d3985eef4923655782aa5d0de75c111",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00048c9e81848a0ea1652684be41001925080d78",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0004b2c521a62153dd00e61a6476587c70b1697e",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x000592c6dd23d07e58f61ed8ce52b1dfea291554",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00062581a5a3a1b95102bfe51e178185a8e5a383",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00064e885741ed13a122c5a115999e05c71b8fca",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0006c3574408a334d7698275c1061a3d0a44a681",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0006caded59a069f5bf5a591e29c574db6cda189",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0006d09df7b0e8dce98463b95439475fcec29111",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x00079d63073569f986f977b5240915c0386fd54a",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x0007b5f761a03511778e432aafad3df98a5bd907",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Courtyard"
+   ],
+   "evidence": [
+    "Courtyard owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:28Z"
+  },
+  {
+   "address": "0x000cfbeaa19f035b577fc3697798e2337314eef5",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x000d547f1025cad42b60270bbb808d2dfd14770c",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x000e7579ae3b9519360b09153494b9bc1f426317",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x001611ef237f2392a37655f60db6a87887570804",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x001709b366bb85f0fb2cc4ef18833392ebba5756",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x001900845643957d031ecdb3c5fd84ef08f6aaca",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x001daa61eaa241a8d89607194fc3b1184dcb9b4c",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0021ee68644923b539601a223513b1a12260f6b6",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x0030b9f1925408d79be83c7cecfffdbacb638e9b",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0033cb27b51128f4cf30fed2168fe7ac07ef23e8",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x003df5ff5e304c49df324a8db6c2621d9503d768",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x004edd5e53a99df933770be40702f3f95634aef7",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00536aeef1a6737d3fa75a4373546ffb8092b002",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x0057aef39caf4085bf3f91661eb2e6e6f513244f",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0057b22d4385adfbc48a6581b141e04acdaf7768",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x005e5cac6eb7637edf689403e01b86bda451ef61",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x005f16f017aa933bb41965b52848ceb8ee48b171",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x0060036e180cbf08050bfd4805491dd1bc46671f",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00651b9e2924f1a5b63f6460832ab211e5829190",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x006ad0c801818c3c40b4581d4473fcee07457dcb",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x007500f00f95fb668b3307918c32020899a29501",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x0078c86e12186e2de1ff6fef5f1ada2bffde4ea5",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00798709b7e522a82199ea2afd47d7d3f299408a",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x007dbdd0fbbda6440e167e72568dfe22ef892706",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x0086c8f6ceccec9afd9912e9f1b1f946a7503b0c",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x0091c05a50ef584f09c5c8b813a207198643788a",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x00987cbce7014389197f9d5468dab5a8facffee0",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x009cc6a845c43b7d19eae5a0598c4dc5181249ca",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x00b2d9689ad5d6cdd1d584d7ae4d5703c203d595",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x00b58109b0b5acec3225e71612bb6849897fe334",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00b713a147ea5cfd42c8e0c87adbfa21d1b92a1e",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x00b73697688bbb4ceec57c1271fe4a772029a511",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00d1e2045e03617c6c9fbacccd44d568c02f115c",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00d672e53e8e9bcd4ee4bb2f05032b3c25e3c04c",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00decfeec5d6d9d77275cfdc1e447cf284ae13e2",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00dfb75af1849dc0aeb492c3f6f7f00a89c00169",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x00e14767ab59d8cafb776e91354805d8f1bf4d0f",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x00e554787bae96f93e1a5af370d434e3f9ff5a4f",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00e6bc5f73ef330c5f553554dcec8a863db84a23",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Aavegotchi"
+   ],
+   "evidence": [
+    "Aavegotchi owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:26Z"
+  },
+  {
+   "address": "0x00f4c6af18a12e83eb0f6bd0af45980b8edcb7d1",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x01132178b017130faa839ece506cd17adb5ee95d",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x012117cc4ee2de977b33ff8d0eae9f6e7509ba08",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  },
+  {
+   "address": "0x01217cba352fe341286c161d5ee667e12b681f50",
+   "chains": [
+    "polygon"
+   ],
+   "source": "Alchemy NFT API getOwnersForContract",
+   "collections": [
+    "Chicken Derby"
+   ],
+   "evidence": [
+    "Chicken Derby owner on polygon"
+   ],
+   "verified_utc": "2026-12-15T23:52:27Z"
+  }
+ ]
+}
