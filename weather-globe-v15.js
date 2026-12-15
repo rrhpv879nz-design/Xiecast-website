@@ -266,10 +266,12 @@
       html += "<div data-popup-panel='cameras' hidden>";
       html += "<div class='xie-popup-camera-head'>Cameras · " + esc(cameras[0].place || cameras[0].network || "network") + "</div>";
       html += "<div class='xie-popup-camera-grid'>";
+      var cameraStamp = Date.now();
       cameras.slice(0, 4).forEach(function (cam) {
         var caption = (cam.name || "Camera") + " · " + (cam.place || cam.network || "");
-        html += "<button type='button' class='xie-popup-camera-item' data-camera-url='" + esc(cam.image_url) + "' data-camera-caption='" + esc(caption) + "'>";
-        html += "<img src='" + esc(cam.image_url) + "' alt='" + esc(caption) + "' loading='lazy' onerror=\"this.style.display='none'\">";
+        var still = cam.image_url + (cam.image_url.indexOf("?") < 0 ? "?" : "&") + "t=" + cameraStamp;
+        html += "<button type='button' class='xie-popup-camera-item' data-camera-url='" + esc(still) + "' data-camera-caption='" + esc(caption) + "'>";
+        html += "<img src='" + esc(still) + "' alt='" + esc(caption) + "' loading='lazy' onerror=\"this.style.display='none'\">";
         html += "<span>" + esc(cam.name || "Camera") + "</span></button>";
       });
       html += "</div>";
