@@ -162,6 +162,30 @@
         ctx.stroke();
       });
     });
+    addMapIcon("rain-cloud", 48, function (ctx) {
+      ctx.fillStyle = "#e0f2fe";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(10, 29);
+      ctx.arc(15, 22, 8, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.arc(24, 16, 11, Math.PI, Math.PI * 1.9);
+      ctx.arc(35, 23, 8, Math.PI * 1.4, Math.PI * 0.5);
+      ctx.lineTo(38, 30);
+      ctx.lineTo(10, 30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      [[16, 35, 14, 42], [24, 35, 22, 43], [32, 35, 30, 42]].forEach(function (drop) {
+        ctx.beginPath();
+        ctx.moveTo(drop[0], drop[1]);
+        ctx.lineTo(drop[2], drop[3]);
+        ctx.stroke();
+      });
+    });
     ["unplanned", "planned"].forEach(function (type) {
       addMapIcon("power-bolt-" + type, 48, function (ctx) {
         ctx.fillStyle = type === "unplanned" ? "#dc2626" : "#d97706";
@@ -323,13 +347,14 @@
       paint: { "text-color": "#d8ecf8", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1 }
     });
     map.addLayer({
-      id: "city-rain", type: "circle", source: "cities",
+      id: "city-rain", type: "symbol", source: "cities",
       filter: [">", ["get", "rain60"], 0],
-      layout: { visibility: "none" },
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["get", "rain60"], 0, 4, 1, 8, 5, 14, 20, 20],
-        "circle-color": "#38bdf8", "circle-opacity": 0.62, "circle-blur": 0.25,
-        "circle-stroke-color": "#bae6fd", "circle-stroke-width": 0.9
+      layout: {
+        visibility: "none",
+        "icon-image": "rain-cloud",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 0.75, 9, 1.05],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
       }
     });
     map.addLayer({
