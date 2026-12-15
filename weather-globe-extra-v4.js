@@ -143,9 +143,13 @@
     html += "</div>";
     if (popup) popup.remove();
     var at = lngLat || popupPosition(geometry);
-    var anchor = "bottom";
-    try { anchor = map.project(at).y > map.getCanvas().clientHeight * 0.5 ? "bottom" : "top"; } catch (error) {}
-    popup = new maplibregl.Popup({ closeButton: true, offset: 9, anchor: anchor, maxWidth: "340px" }).setLngLat(at).setHTML(html).addTo(map);
+    var offset = [0, 10];
+    try {
+      var height = map.getCanvas().clientHeight;
+      var y = map.project(at).y;
+      if (y > height * 0.5) offset = [0, -Math.min(300, Math.max(120, y - 20))];
+    } catch (error) {}
+    popup = new maplibregl.Popup({ closeButton: true, offset: offset, anchor: "top", maxWidth: "340px" }).setLngLat(at).setHTML(html).addTo(map);
   }
 
   function popupPosition(geometry) {

@@ -206,16 +206,18 @@
     return html;
   }
 
-  function popupAnchor(lngLat) {
+  function popupOffset(lngLat) {
     try {
-      var point = map.project(lngLat);
-      return point.y > map.getCanvas().clientHeight * 0.5 ? "bottom" : "top";
-    } catch (error) { return "bottom"; }
+      var height = map.getCanvas().clientHeight;
+      var y = map.project(lngLat).y;
+      if (y > height * 0.5) return [0, -Math.min(300, Math.max(120, y - 20))];
+    } catch (error) {}
+    return [0, 10];
   }
 
   function showPopup(html, lngLat) {
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: 12, anchor: popupAnchor(lngLat), maxWidth: "340px" })
+    popup = new maplibregl.Popup({ closeButton: true, offset: popupOffset(lngLat), anchor: "top", maxWidth: "340px" })
       .setLngLat(lngLat)
       .setHTML(html)
       .addTo(map);
