@@ -13,25 +13,10 @@
       "unverified": 2,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T23:38:54Z"
+    "generated_utc": "2026-12-15T23:42:02Z"
   },
-  "generated_utc": "2026-12-15T23:41:32Z",
+  "generated_utc": "2026-12-15T23:44:58Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 2,
-      "known": 1,
-      "new": 1,
-      "passed": {
-        "consistency": 72,
-        "reader": 1636
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-15T22:39:13Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,21 +289,43 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1636
       },
       "failed": 5,
       "known": 5,
       "new": 0,
       "passed": {
-        "consistency": 75,
+        "consistency": 69,
         "reader": 1636
       },
       "resolved": 0,
       "run_utc": "2026-12-15T23:41:32Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1636
+      },
+      "failed": 6,
+      "known": 5,
+      "new": 1,
+      "passed": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T23:44:58Z"
     }
   ],
   "issues": [
+    {
+      "area": "airport-traffic",
+      "id": "consistency:e7c21a8835",
+      "lane": "consistency",
+      "message": "per-airport board totals do not add up",
+      "severity": "medium"
+    },
     {
       "area": "flight-forecast",
       "id": "consistency:f8bbd067df",
@@ -358,14 +365,14 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 5,
-      "passed": 69
+      "failed": 6,
+      "passed": 68
     },
     "learner": {
-      "checks": 5,
-      "failed": 0,
+      "checks": 6,
+      "failed": 1,
       "known": 5,
-      "new": 0,
+      "new": 1,
       "passed": 0,
       "resolved": 0
     },
@@ -413,10 +420,18 @@
         "severity": "high"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "airport-traffic",
+        "id": "consistency:e7c21a8835",
+        "lane": "consistency",
+        "message": "per-airport board totals do not add up",
+        "severity": "medium"
+      }
+    ],
     "resolved": []
   },
-  "run": 194,
+  "run": 195,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -430,17 +445,17 @@
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-15T23:41:32Z"
+    "generated_utc": "2026-12-15T23:44:57Z"
   },
   "summary": {
     "checks": 1716,
-    "failed": 5,
+    "failed": 6,
     "high": 4,
     "known": 5,
     "low": 1,
-    "medium": 0,
-    "new": 0,
-    "passed": 1711,
+    "medium": 1,
+    "new": 1,
+    "passed": 1710,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -452,7 +467,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T23:41:32Z",
+    "generated_utc": "2026-12-15T23:44:58Z",
     "summary": {
       "active_concepts": 7,
       "active_workloads": 14,
