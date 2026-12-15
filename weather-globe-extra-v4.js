@@ -142,7 +142,10 @@
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
     html += "</div>";
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: 9, anchor: "bottom", maxWidth: "340px" }).setLngLat(lngLat || popupPosition(geometry)).setHTML(html).addTo(map);
+    var at = lngLat || popupPosition(geometry);
+    var anchor = "bottom";
+    try { anchor = map.project(at).y > map.getCanvas().clientHeight * 0.5 ? "bottom" : "top"; } catch (error) {}
+    popup = new maplibregl.Popup({ closeButton: true, offset: 9, anchor: anchor, maxWidth: "340px" }).setLngLat(at).setHTML(html).addTo(map);
   }
 
   function popupPosition(geometry) {

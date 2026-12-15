@@ -206,9 +206,16 @@
     return html;
   }
 
+  function popupAnchor(lngLat) {
+    try {
+      var point = map.project(lngLat);
+      return point.y > map.getCanvas().clientHeight * 0.5 ? "bottom" : "top";
+    } catch (error) { return "bottom"; }
+  }
+
   function showPopup(html, lngLat) {
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ closeButton: true, offset: 10, anchor: "bottom", maxWidth: "340px" })
+    popup = new maplibregl.Popup({ closeButton: true, offset: 12, anchor: popupAnchor(lngLat), maxWidth: "340px" })
       .setLngLat(lngLat)
       .setHTML(html)
       .addTo(map);
