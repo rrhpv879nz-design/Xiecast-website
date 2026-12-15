@@ -287,7 +287,7 @@
     var feature = event.features[0];
     var props = feature.properties || {};
     var layerId = feature.layer && feature.layer.id;
-    if (layerId === "city-temp" || layerId === "city-snow" || layerId === "city-rain") {
+    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain") {
       cityPopup(props, event.lngLat);
       return;
     }
@@ -587,7 +587,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "iss", "power-ring", "power-symbol"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "iss", "power-ring", "power-symbol"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
