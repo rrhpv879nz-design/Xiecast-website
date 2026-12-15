@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Read official airport departure pages and record status changes.
 
-Adapters currently cover Heathrow (official JSON API) and Gatwick (official
-live-flights feed). Every run stores the current board and appends only status
+Adapters cover Heathrow, Gatwick, Luton, Dublin, Southampton and Aberdeen. Every run stores the current board and appends only status
 changes to a history file, so announcement times can be measured later.
 """
 from datetime import datetime, timedelta, timezone
@@ -110,7 +109,7 @@ def classify(status):
         return "gate_closed"
     if "boarding" in text or "final call" in text:
         return "boarding"
-    if "on time" in text or "expected" in text or "scheduled" in text:
+    if "on time" in text or "expected" in text or "scheduled" in text or "check in" in text or "bag drop" in text:
         return "on_time"
     return "unknown"
 
@@ -262,6 +261,50 @@ def parse_dublin():
     return records
 
 
+def parse_umbraco(base, code, name):
+    url = base.rstrip("/") + "/Umbraco/api/FlightsApi/RetrieveFlights"
+    payload = json.loads(fetch_text(url))
+    records = []
+    for item in payload.get("departures", []):
+        scheduled_dt = parse_local(item.get("scheduledDateTime"))
+        if scheduled_dt:
+            scheduled_dt = scheduled_dt.replace(tzinfo=LONDON) if scheduled_dt.tzinfo is None else scheduled_dt.astimezone(LONDON)
+        estimated_dt = parse_local(item.get("estimatedDateTime"))
+        if estimated_dt:
+            estimated_dt = estimated_dt.replace(tzinfo=LONDON) if estimated_dt.tzinfo is None else estimated_dt.astimezone(LONDON)
+        status = ((item.get("statusMessage") or {}).get("mainMessage") or "").strip()
+        status_class = classify(status)
+        if estimated_dt and scheduled_dt and status_class not in ("departed", "cancelled"):
+            if (estimated_dt - scheduled_dt).total_seconds() >= 600:
+                status_class = "delayed"
+        status_time = estimated_dt.strftime("%H:%M") if estimated_dt else None
+        delay = None
+        if status_class == "delayed" and scheduled_dt and estimated_dt:
+            delay = int(round((estimated_dt - scheduled_dt).total_seconds() / 60))
+        records.append({
+            "airport": code,
+            "airport_name": name,
+            "direction": "D",
+            "flight_id": item.get("flightNumber"),
+            "icao": guess_callsign(item.get("flightNumber")),
+            "airline": item.get("airlineName"),
+            "destination": item.get("locationCode") or item.get("location"),
+            "destination_name": item.get("location"),
+            "scheduled_local": scheduled_dt.strftime("%Y-%m-%dT%H:%M:%S") if scheduled_dt else None,
+            "scheduled_utc": scheduled_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if scheduled_dt else None,
+            "destination_scheduled_local": None,
+            "status": status,
+            "status_class": status_class,
+            "status_code": (item.get("statusMessage") or {}).get("colourClass"),
+            "status_time_local": status_time if status_class in ("delayed", "departed") else None,
+            "delay_minutes": delay,
+            "terminal": None,
+            "gate": None,
+            "source_url": url,
+        })
+    return records
+
+
 def parse_luton():
     url = "https://www.london-luton.co.uk/flights/departures"
     page = fetch_text(url)
@@ -308,7 +351,11 @@ def main():
     now = now_utc()
     records = []
     errors = []
-    for name, reader in (("LHR", parse_heathrow), ("LGW", parse_gatwick), ("LTN", parse_luton), ("DUB", parse_dublin)):
+    for name, reader in (
+        ("LHR", parse_heathrow), ("LGW", parse_gatwick), ("LTN", parse_luton), ("DUB", parse_dublin),
+        ("SOU", lambda: parse_umbraco("https://www.southamptonairport.com", "SOU", "Southampton")),
+        ("ABZ", lambda: parse_umbraco("https://www.aberdeenairport.com", "ABZ", "Aberdeen")),
+    ):
         try:
             records.extend(reader())
         except Exception as exc:  # keep the other airport alive

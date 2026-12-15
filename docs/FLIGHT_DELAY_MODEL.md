@@ -24,6 +24,6 @@ The forecast is deliberately transparent. It does not ask a language model to in
 ## Limits
 
 - The airport boards do not publish the aircraft tail. The cascade uses the airline as a proxy, not a confirmed same-aircraft rotation.
-- Only four airports are connected now: Heathrow, Gatwick, Luton and Dublin.
+- Six airports are connected now: Heathrow, Gatwick, Luton, Dublin, Southampton and Aberdeen.
 - The model sees only flights that are already on the board. It cannot score a flight that has not been published.
 - Official airport status remains the source of truth.

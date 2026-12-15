@@ -15,8 +15,10 @@ There is no single free official feed for every UK and Ireland airport. Each air
 | Gatwick | LGW | `gatwickairport.com/.../LiveFlights-FetchFlights` | HTML table |
 | Luton | LTN | `london-luton.co.uk/flights/departures` | HTML data attributes |
 | Dublin | DUB | `dublinairport.com/api/flight-listing/departures?date=...&limit=100` | JSON |
+| Southampton | SOU | `southamptonairport.com/Umbraco/api/FlightsApi/RetrieveFlights` | JSON |
+| Aberdeen | ABZ | `aberdeenairport.com/Umbraco/api/FlightsApi/RetrieveFlights` | JSON |
 
-These four write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
+These six write `data/airport-status.json`, `data/airport-status-summary.json`, `data/airport-status-state.json` and `data/airport-status-history.jsonl`.
 
 ## Next candidates
 
