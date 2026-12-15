@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>England flood warnings — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · England floods</p>
+  <h1>England flood warnings, one page.</h1>
+  <p class="sector-lead">This board filters the flood-watch snapshot for Environment Agency rows. England only. Scotland, Wales, Northern Ireland and Ireland have separate services and are not mixed into this table.</p>
+  <div class="sector-badges"><span class="sector-badge">Environment Agency</span><span class="sector-badge">England only</span><span class="sector-badge">10 rows per page</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-england-floods.html" aria-current="page">England floods</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-enso.html">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="board-status" class="board-status">Reading the England flood rows…</p>
+  <div id="board-body"></div>
+  <p class="board-note">An empty table means the Environment Agency feed returned no active row in this snapshot. Check the official service before treating any area as safe. <a href="https://www.gov.uk/check-flooding" target="_blank" rel="noopener">Open the official England flood checker</a>.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  fetch("data/flood-watch.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var rows = (data.alerts || []).filter(function (a) {
+      var source = String(a.source || "").toLowerCase();
+      return source.indexOf("environment agency") !== -1 || source === "ea" || String(a.country || "").toLowerCase() === "england";
+    });
+    body.innerHTML = rows.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Level</th><th>Area</th><th>River or sea</th><th>County</th><th>Raised</th><th>Source</th></tr></thead><tbody>' + rows.map(function (a) {
+      return "<tr><td>" + esc(a.event || a.severity || "Flood alert") + "</td><td>" + esc(a.area || "—") + "</td><td>" + esc(a.river || "—") + "</td><td>" + esc(a.county || "—") + "</td><td class=\"num\">" + esc(a.onset || a.expires || "—") + "</td><td><a href=\"" + esc(a.url || "https://www.gov.uk/check-flooding") + "\" target=\"_blank\" rel=\"noopener\">EA</a></td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">The snapshot has no active Environment Agency row. That is not proof that England is flood-free; it means this free feed returned none.</div>';
+    status.textContent = rows.length + " England rows · snapshot " + (data.generated_utc || "unknown time");
+    status.className = "board-status";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function (error) {
+    status.textContent = "The flood snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No flood feed is available. The page will not invent a warning.</div>';
+  });
+})();
+</script>
+</body>
+</html>

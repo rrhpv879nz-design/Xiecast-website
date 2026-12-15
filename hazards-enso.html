@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENSO — El Niño / La Niña state | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · ENSO</p>
+  <h1>The Pacific state, measured.</h1>
+  <p class="sector-lead">XieCast measures the Pacific and grades the official forecasters. It issues no ENSO forecast. The values below are the latest NOAA CPC state and recent seasons.</p>
+  <div class="sector-badges"><span class="sector-badge">NOAA CPC</span><span class="sector-badge">Measured state</span><span class="sector-badge">No XieCast forecast</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-england-floods.html">England floods</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-enso.html" aria-current="page">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="board-status" class="board-status">Reading the ENSO board…</p>
+  <div id="board-body"></div>
+  <p class="board-note">Source: NOAA Climate Prediction Center via the XieCast ENSO board. A coastal El Niño can flood Peru and Ecuador while the basin-wide index sits near neutral.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function stat(label, value, note) {
+    return '<div class="enso-stat"><span class="enso-label">' + esc(label) + '</span><strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></div>';
+  }
+  fetch("data/enso.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var state = data.state || {};
+    var oni = state.oni || {};
+    var roni = state.roni || {};
+    var event = state.current_event || {};
+    var monthly = (data.regions && data.regions.monthly && data.regions.monthly.latest) || {};
+    var cards = '<div class="enso-grid">' +
+      stat("State", state.alert_status || "—", state.latest_season || "—") +
+      stat("ONI", oni.value_label || "—", (oni.phase || "—") + " · " + (oni.band || "—")) +
+      stat("RONI", roni.value_label || "—", "rank " + (roni.rank_all_seasons || "—") + " of " + (roni.seasons_counted || "—")) +
+      stat("Niño-1+2 monthly", monthly.nino12_label || "—", "coastal Peru / Ecuador") +
+      stat("Current event", event.phase || "—", "started " + (event.start_season || "—") + " · peak " + (event.peak_label || "—")) +
+      '</div>';
+    var seasons = (state.recent_seasons || []).slice(-10).reverse();
+    var table = seasons.length ? '<h3 style="font-size:1rem;margin:1rem 0 .35rem">Recent seasons</h3><div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Season</th><th>ONI</th></tr></thead><tbody>' + seasons.map(function (s) {
+      return "<tr><td>" + esc(s.season) + "</td><td class=\"num\">" + esc(s.oni) + " °C</td></tr>";
+    }).join("") + "</tbody></table></div>" : "";
+    body.innerHTML = cards + table;
+    status.textContent = "NOAA CPC · " + (state.latest_season || "latest season") + " · discussion " + (state.discussion_issued || "unknown");
+    status.className = "board-status";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function (error) {
+    status.textContent = "The ENSO board failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No ENSO file is available. The page will not invent a state.</div>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global flood watch — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="hazards.html">Hazards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieHazards · global flood watch</p>
+  <h1>Flood alerts and river watch, separate.</h1>
+  <p class="sector-lead">Official national flood feeds are in the first table. The second table is the GloFAS river-flow model, which is not a warning. Each table stops at ten rows; the pager opens the next ten.</p>
+  <div class="sector-badges"><span class="sector-badge">National feeds</span><span class="sector-badge">River model</span><span class="sector-badge">10 rows per page</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-england-floods.html">England floods</a><a href="hazards-flood-watch.html" aria-current="page">Flood watch</a><a href="hazards-enso.html">ENSO</a><a href="hazards-services.html">Services</a></div>
+  <p id="board-status" class="board-status">Reading the flood feeds…</p>
+  <h2 style="font-size:1rem;margin:.8rem 0 .3rem">Official flood alerts</h2>
+  <div id="alerts-body"></div>
+  <h2 style="font-size:1rem;margin:1rem 0 .3rem">River-flow watch — model, not warning</h2>
+  <div id="rivers-body"></div>
+  <p class="board-note">A blank table is not a claim that no flood exists. The river ratio is the seven-day peak against the model’s 75th percentile; it is a screening number.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("board-status");
+  var alertsBody = document.getElementById("alerts-body");
+  var riversBody = document.getElementById("rivers-body");
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  fetch("data/flood-watch.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var alerts = data.alerts || [];
+    alertsBody.innerHTML = alerts.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Agency</th><th>Country</th><th>Event</th><th>Area</th><th>Severity</th><th>Expires</th><th>Source</th></tr></thead><tbody>' + alerts.map(function (a) {
+      return "<tr><td>" + esc(a.source || "—") + "</td><td>" + esc(a.country || "—") + "</td><td>" + esc(a.event || "—") + "</td><td>" + esc(a.area || "—") + "</td><td>" + esc(a.severity || "—") + "</td><td class=\"num\">" + esc(a.expires || "—") + "</td><td><a href=\"" + esc(a.url || "#") + "\" target=\"_blank\" rel=\"noopener\">Source</a></td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">No official flood alert came back from the feeds that answered.</div>';
+    var rivers = data.river_watch || [];
+    riversBody.innerHTML = rivers.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Latitude</th><th>Longitude</th><th>Peak flow</th><th>75th percentile</th><th>Ratio</th></tr></thead><tbody>' + rivers.map(function (r) {
+      return "<tr><td class=\"num\">" + esc(r.lat) + "</td><td class=\"num\">" + esc(r.lon) + "</td><td class=\"num\">" + esc(r.peak_m3s) + " m³/s</td><td class=\"num\">" + esc(r.p75_m3s) + " m³/s</td><td class=\"num\">×" + esc(r.ratio) + "</td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">No river-flow rows came back.</div>';
+    status.textContent = alerts.length + " official alerts · " + rivers.length + " river-watch points · snapshot " + (data.generated_utc || "unknown time");
+    status.className = "board-status";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function (error) {
+    status.textContent = "The flood feed failed: " + error.message;
+    status.className = "board-status bad";
+    alertsBody.innerHTML = '<div class="board-empty">No flood feed is available. The page will not invent an alert.</div>';
+  });
+})();
+</script>
+</body>
+</html>
