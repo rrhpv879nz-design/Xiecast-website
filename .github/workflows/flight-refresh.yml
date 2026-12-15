@@ -36,6 +36,12 @@ jobs:
         run: python3 scripts/forecast_flight_delays.py
       - name: Group airports and sky
         run: python3 scripts/build_airport_traffic.py
+      - name: Refresh space data every five minutes
+        continue-on-error: true
+        run: |
+          python3 scripts/capture_space_extra.py
+          python3 scripts/capture_space_core.py
+          python3 scripts/capture_space_candidates.py
       - name: Commit if changed
         timeout-minutes: 4
         env:
@@ -49,7 +55,10 @@ jobs:
             data/flight-verifications.json \
             data/flight-predictions-state.json data/flight-predictions-history.jsonl \
             data/flight-time-comparison.json data/flight-eta-list.json \
-            data/route-cache.json data/flight-forecast.json data/airport-traffic.json
+            data/route-cache.json data/flight-forecast.json data/airport-traffic.json \
+            data/comets.json data/fireballs.json data/debris.json data/iss.json \
+            data/asteroids.json data/aurora.json data/space-weather.json data/deep-sky.json \
+            data/space-candidates.json
           if git diff --cached --quiet; then
             echo "No change"
           else

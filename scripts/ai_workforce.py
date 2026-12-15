@@ -228,8 +228,245 @@ def site_checks():
     checks += check(issues, "data/ai-workforce-history.json" in text, "medium", "the AI tests page does not load the model history")
     return checks, issues
 
+
+def _page_text(name):
+    page = ROOT / name
+    return page.read_text(errors="replace") if page.exists() else ""
+
+
+
+def _age_hours(iso):
+    if not iso:
+        return 9999.0
+    try:
+        then = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        return max(0.0, (now() - then).total_seconds() / 3600)
+    except ValueError:
+        return 9999.0
+
+
+def space_checks():
+    issues = []
+    checks = 0
+    names = ("comets.json", "fireballs.json", "debris.json", "iss.json",
+             "asteroids.json", "aurora.json", "space-weather.json", "deep-sky.json")
+    checks += check(issues, (ROOT / "space.html").exists(), "high", "space.html is missing")
+    checks += check(issues, (ROOT / "space-candidates.js").exists(), "high", "space-candidates.js is missing")
+    for name in names:
+        data = load(name, {})
+        stamp = data.get("generated_utc") or data.get("fetched_utc")
+        checks += check(issues, (ROOT / "data" / name).exists(), "high", f"data/{name} is missing")
+        checks += check(issues, _age_hours(stamp) <= 1.0, "medium", f"data/{name} is older than one hour")
+    text = _page_text("space.html")
+    checks += check(issues, "asteroid candidates" in text.lower(), "medium", "the space page has no candidate panel")
+    checks += check(issues, "not a discovery" in text.lower(), "medium", "the space page does not limit the discovery claim")
+    return checks, issues
+
+
+def space_candidates_checks():
+    issues = []
+    checks = 0
+    data = load("space-candidates.json", {})
+    checks += check(issues, data.get("status") == "ok", "high", "the public candidate list is not ok")
+    checks += check(issues, data.get("count", 0) > 0, "high", "the public candidate list is empty")
+    checks += check(issues, isinstance(data.get("new_since_last"), list), "medium", "the candidate list has no new-object field")
+    checks += check(issues, "not discoveries by XieCast" in data.get("note", ""), "medium", "the candidate file does not limit the claim")
+    checks += check(issues, (ROOT / "space-candidates.js").exists(), "high", "space-candidates.js is missing")
+    return checks, issues
+
+def crypto_checks():
+    issues = []
+    checks = 0
+    manifest = load("crypto/manifest.json", {})
+    universe = manifest.get("universe", {})
+    checks += check(issues, (ROOT / "xiecrypto.html").exists(), "high", "xiecrypto.html is missing")
+    checks += check(issues, (ROOT / "dashboard.html").exists(), "high", "dashboard.html is missing")
+    checks += check(issues, universe.get("count", 0) > 0, "high", "the crypto manifest has no coins")
+    checks += check(issues, manifest.get("status") == "ok", "medium", "the crypto manifest is not ok")
+    checks += check(issues, bool(manifest.get("honesty_line")), "medium", "the crypto manifest has no honesty line")
+    text = _page_text("xiecrypto.html")
+    checks += check(issues, "investment advice" in text.lower(), "medium", "the crypto page has no investment-advice warning")
+    checks += check(issues, "weather.html#crypto-board" in text, "medium", "the crypto page does not link the live board")
+    return checks, issues
+
+
+def market_checks():
+    issues = []
+    checks = 0
+    dex = load("dex-flow.json", {})
+    checks += check(issues, (ROOT / "xiemarket.html").exists(), "high", "xiemarket.html is missing")
+    checks += check(issues, bool(dex.get("source")), "medium", "the DEX flow file has no source")
+    text = _page_text("xiemarket.html")
+    checks += check(issues, "search" in text.lower(), "medium", "the market page has no search description")
+    checks += check(issues, "source" in text.lower(), "medium", "the market page does not mention its source")
+    checks += check(issues, "guaranteed" not in text.lower(), "medium", "the market page makes a guarantee")
+    return checks, issues
+
+
+def weather_checks():
+    issues = []
+    checks = 0
+    forecast = load("forecast.json", {})
+    trackers = load("trackers.json", {})
+    checks += check(issues, (ROOT / "xieweather.html").exists(), "high", "xieweather.html is missing")
+    checks += check(issues, (ROOT / "weather.html").exists(), "high", "weather.html is missing")
+    checks += check(issues, bool(forecast.get("source")), "medium", "the forecast file has no source")
+    checks += check(issues, bool(trackers.get("entries")), "medium", "the climate trackers have no entries")
+    text = _page_text("xieweather.html")
+    checks += check(issues, "forecast is not a warning" in text.lower(), "medium", "the weather page does not separate forecast from warning")
+    checks += check(issues, "weather.html" in text, "medium", "the weather hub does not link the detailed board")
+    return checks, issues
+
+
+def weather_alerts_checks():
+    issues = []
+    checks = 0
+    warnings = load("metoffice-warnings.json", {})
+    checks += check(issues, (ROOT / "weather-alerts.html").exists(), "high", "weather-alerts.html is missing")
+    checks += check(issues, (ROOT / "hazards.html").exists(), "high", "hazards.html is missing")
+    checks += check(issues, (ROOT / "cameras.html").exists(), "high", "cameras.html is missing")
+    checks += check(issues, bool(warnings.get("source")), "medium", "the official warnings file has no source")
+    text = _page_text("weather-alerts.html")
+    checks += check(issues, "no alert is sent" in text.lower(), "medium", "the alert page does not state its send limit")
+    checks += check(issues, "official" in text.lower(), "medium", "the alert page does not put official feeds first")
+    return checks, issues
+
+
+def agriculture_checks():
+    issues = []
+    checks = 0
+    checks += check(issues, (ROOT / "agriculture.html").exists(), "high", "agriculture.html is missing")
+    checks += check(issues, (ROOT / "weather.html").exists(), "high", "the weather board is missing")
+    text = _page_text("agriculture.html")
+    checks += check(issues, "planned" in text.lower(), "medium", "the agriculture page does not label the tier as planned")
+    checks += check(issues, "rain" in text.lower() and "soil" in text.lower(), "medium", "the agriculture page has no rain and soil description")
+    checks += check(issues, "pricing.html" in text, "medium", "the agriculture page does not link pricing")
+    return checks, issues
+
+
+def sports_checks():
+    issues = []
+    checks = 0
+    live = load("sports/gbgb-live.json", {})
+    checks += check(issues, (ROOT / "xiesports.html").exists(), "high", "xiesports.html is missing")
+    checks += check(issues, (ROOT / "greyhounds.html").exists(), "high", "greyhounds.html is missing")
+    checks += check(issues, (ROOT / "pedigrees.html").exists(), "high", "pedigrees.html is missing")
+    checks += check(issues, bool(live.get("source")), "medium", "the greyhound live file has no source")
+    text = _page_text("xiesports.html")
+    checks += check(issues, "no tipster" in text.lower(), "medium", "the sports page has no no-tipster rule")
+    checks += check(issues, "greyhounds.html" in text and "pedigrees.html" in text, "medium", "the sports hub does not link its boards")
+    return checks, issues
+
+
+def brain_checks():
+    issues = []
+    checks = 0
+    brain = load("second-brain.json", {})
+    checks += check(issues, (ROOT / "xiebrain.html").exists(), "high", "xiebrain.html is missing")
+    checks += check(issues, (ROOT / "second-brain.html").exists(), "high", "second-brain.html is missing")
+    checks += check(issues, bool(brain.get("facts")), "high", "the second brain has no facts")
+    checks += check(issues, bool(brain.get("sources")), "medium", "the second brain has no sources")
+    text = _page_text("xiebrain.html")
+    checks += check(issues, "second-brain.html" in text, "medium", "the brain hub does not link the second brain")
+    return checks, issues
+
+
+def research_checks():
+    issues = []
+    checks = 0
+    brain = load("second-brain.json", {})
+    checks += check(issues, (ROOT / "xieresearch.html").exists(), "high", "xieresearch.html is missing")
+    checks += check(issues, len(brain.get("sources", [])) > 0, "medium", "there are no research sources to show")
+    text = _page_text("xieresearch.html")
+    checks += check(issues, "source" in text.lower(), "medium", "the research page does not name sources")
+    checks += check(issues, "xiedata.html" in text, "medium", "the research page does not link the data register")
+    return checks, issues
+
+
+def pricing_checks():
+    issues = []
+    checks = 0
+    checks += check(issues, (ROOT / "pricing.html").exists(), "high", "pricing.html is missing")
+    text = _page_text("pricing.html")
+    for needle in ("£29", "£49", "£129", "agriculture"):
+        checks += check(issues, needle in text.lower(), "medium", f"the pricing page is missing {needle}")
+    checks += check(issues, "not a checkout" in text.lower(), "medium", "the pricing page does not say it is a plan")
+    checks += check(issues, "join.html" in text, "medium", "the pricing page does not link the founder page")
+    return checks, issues
+
+
+def data_register_checks():
+    issues = []
+    checks = 0
+    checks += check(issues, (ROOT / "xiedata.html").exists(), "high", "xiedata.html is missing")
+    text = _page_text("xiedata.html")
+    checks += check(issues, "source" in text.lower(), "medium", "the data register does not name sources")
+    checks += check(issues, "xiecrypto.html" in text and "xieweather.html" in text, "medium", "the data register does not link its boards")
+    checks += check(issues, "unknown" in text.lower(), "medium", "the data register does not explain missing data")
+    return checks, issues
+
+
+def team_checks():
+    issues = []
+    checks = 0
+    workforce = load("ai-workforce.json", {})
+    checks += check(issues, (ROOT / "xie-team.html").exists(), "high", "xie-team.html is missing")
+    checks += check(issues, len(workforce.get("agents", [])) == 7, "high", "the workforce does not have seven roles")
+    checks += check(issues, (ROOT / "ai-tests.html").exists(), "high", "ai-tests.html is missing")
+    text = _page_text("xie-team.html")
+    checks += check(issues, "five workers now" in text.lower(), "medium", "the team page does not state five workers now")
+    checks += check(issues, "seven roles" in text.lower(), "medium", "the team page does not state seven roles planned")
+    return checks, issues
+
+
+def guide_checks():
+    issues = []
+    checks = 0
+    for name in ("xie-roadmap.html", "xie-about.html", "xie-contact.html", "sectors.html"):
+        checks += check(issues, (ROOT / name).exists(), "high", f"{name} is missing")
+    checks += check(issues, "no invented dates" in _page_text("xie-roadmap.html").lower(), "medium", "the roadmap page has no no-invented-dates rule")
+    checks += check(issues, "hello@xiecast.com" in _page_text("xie-contact.html"), "medium", "the contact page has no email")
+    return checks, issues
+
+
+def camera_alerts_checks():
+    issues = []
+    checks = 0
+    checks += check(issues, (ROOT / "xiecamera-alerts.html").exists(), "high", "xiecamera-alerts.html is missing")
+    text = _page_text("xiecamera-alerts.html")
+    checks += check(issues, "no automatic warning" in text.lower(), "medium", "the camera alert page does not state its send limit")
+    checks += check(issues, "cameras.html" in text and "hazards.html" in text, "medium", "the camera alert page does not link its sources")
+    return checks, issues
+
+
+def flight_alerts_checks():
+    issues = []
+    checks = 0
+    checks += check(issues, (ROOT / "xieflight-alerts.html").exists(), "high", "xieflight-alerts.html is missing")
+    text = _page_text("xieflight-alerts.html")
+    checks += check(issues, "official" in text.lower(), "medium", "the flight alert page does not require an official source")
+    checks += check(issues, "cancelled" in text.lower(), "medium", "the flight alert page does not explain cancellation")
+    checks += check(issues, "flight-alerts.html" in text, "medium", "the flight alert page does not link the live alerts")
+    return checks, issues
+
 CHECKS = {
     "camera": camera_checks,
+    "space": space_checks,
+    "space_candidates": space_candidates_checks,
+    "camera_alerts": camera_alerts_checks,
+    "flight_alerts": flight_alerts_checks,
+    "crypto": crypto_checks,
+    "market": market_checks,
+    "weather": weather_checks,
+    "weather_alerts": weather_alerts_checks,
+    "agriculture": agriculture_checks,
+    "sports": sports_checks,
+    "brain": brain_checks,
+    "research": research_checks,
+    "pricing": pricing_checks,
+    "data_register": data_register_checks,
+    "team": team_checks,
+    "guide": guide_checks,
     "xiescan": xiescan_checks,
     "xiesea": xiesea_checks,
     "hazards": hazards_checks,
@@ -304,7 +541,7 @@ def pick_agent(workforce, skill, load_by_agent):
         if agent.get("role") != "worker" and skill != "red_team":
             continue
         skills = set(agent.get("skills", []))
-        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "site") and "site" in skills):
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "site", "crypto", "market", "weather", "weather_alerts", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates") and "site" in skills):
             candidates.append(agent)
     if not candidates:
         return None

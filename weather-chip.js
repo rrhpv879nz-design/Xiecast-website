@@ -91,7 +91,7 @@
     if (!header || header.querySelector(".wc")) return;
     var a = document.createElement("a");
     a.className = "wc";
-    a.href = "index.html#local-weather";
+    a.href = "weather.html#local-weather";
     var at = new Date(v.at);
     a.title = v.place + " — " + v.sky + ", read at " +
       String(at.getHours()).padStart(2, "0") + ":" + String(at.getMinutes()).padStart(2, "0");

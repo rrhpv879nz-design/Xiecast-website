@@ -34,11 +34,15 @@
  * any origin or path the site is served from.
  */
 
-var CACHE_NAME = "xiecast-shell-v12";
+var CACHE_NAME = "xiecast-shell-v13";
 
 var SHELL_FILES = [
   "./",
   "index.html",
+  "weather.html",
+  "sectors.html",
+  "pricing.html",
+  "xieflight.html",
   "xiescan.html",
   "style.css",
   "app.js",

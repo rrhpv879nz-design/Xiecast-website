@@ -1,0 +1,28 @@
+/* Shared sector pages: short, separate pages for each Xie concept. */
+.sector-main { max-width: 1120px; margin: 0 auto; padding: 1.6rem 1.25rem 3rem; }
+.sector-hero { border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.3rem; background: linear-gradient(180deg, rgba(30,24,14,.8), rgba(10,9,7,.8)); }
+.sector-kicker { margin: 0 0 .4rem; color: #c9a25e; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+.sector-hero h1 { margin: 0 0 .55rem; font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.12; }
+.sector-lead { margin: 0; color: var(--muted); max-width: 72ch; }
+.sector-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.sector-badge { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: .12rem .5rem; color: #c9a25e; }
+.sector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .75rem; margin-top: .9rem; }
+.sector-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 14px; padding: .85rem .9rem; background: rgba(255,255,255,.018); transition: border-color .15s, transform .15s; }
+.sector-card:hover, .sector-card:focus-visible { border-color: var(--amber); transform: translateY(-2px); }
+.sector-card h2 { margin: 0 0 .25rem; font-size: 1rem; }
+.sector-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+.sector-card .sector-tag { display: inline-block; margin-top: .5rem; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: #c9a25e; }
+.sector-panel { margin-top: 1rem; border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; background: rgba(255,255,255,.014); }
+.sector-panel h2 { margin: 0 0 .55rem; font-size: 1.05rem; }
+.sector-panel ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.sector-panel li { margin: .25rem 0; }
+.sector-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.sector-links a { display: inline-block; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: .38rem .7rem; font-size: .82rem; background: rgba(255,178,36,.06); }
+.sector-links a:hover, .sector-links a:focus-visible { border-color: var(--amber); }
+.sector-note { margin-top: 1rem; color: var(--muted); font-size: .8rem; }
+.sector-topnav { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.sector-topnav a { color: var(--muted); text-decoration: none; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .6rem; }
+.sector-topnav a:hover, .sector-topnav a:focus-visible { color: var(--text); border-color: var(--amber); }
+.sector-footer { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 2rem; color: var(--muted); font-size: .78rem; }
+.sector-footer a { color: var(--muted); }
+@media (max-width: 620px) { .sector-main { padding-top: 1rem; } .sector-hero { padding: 1.05rem; } }

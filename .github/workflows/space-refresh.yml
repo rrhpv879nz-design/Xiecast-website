@@ -2,7 +2,7 @@ name: Refresh space data
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,10 @@ jobs:
           python-version: "3.11"
       - name: Capture comets, fireballs and orbital debris
         run: python scripts/capture_space_extra.py
+      - name: Capture asteroids, aurora, space weather and deep sky
+        run: python scripts/capture_space_core.py
+      - name: Watch public asteroid candidates
+        run: python scripts/capture_space_candidates.py
       - name: Commit only when something moved
         timeout-minutes: 3
         env:
@@ -26,8 +30,10 @@ jobs:
         run: |
           git config user.name "openhands"
           git config user.email "openhands@all-hands.dev"
-          git add data/comets.json data/fireballs.json data/debris.json data/iss.json
-          git diff --staged --quiet || git commit -m "Refresh comets, fireballs, orbital debris and the station"
+          git add data/comets.json data/fireballs.json data/debris.json data/iss.json \
+            data/asteroids.json data/aurora.json data/space-weather.json data/deep-sky.json \
+            data/space-candidates.json
+          git diff --staged --quiet || git commit -m "Refresh space data every five minutes"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
             git pull --rebase -X ours origin main

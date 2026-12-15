@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T10:56:28Z",
+  "updated_utc": "2026-12-15T11:35:26Z",
   "rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
   "jobs": [
     {
@@ -75,28 +75,156 @@
       "status": "pending"
     },
     {
-      "order": 10,
+      "id": "job-space-data",
+      "concept": "xiespace",
+      "workload": "space-data",
+      "check": "space",
+      "status": "pending",
+      "order": 10
+    },
+    {
+      "id": "job-asteroid-watch",
+      "concept": "xiespace",
+      "workload": "asteroid-watch",
+      "check": "space_candidates",
+      "status": "pending",
+      "order": 11
+    },
+    {
+      "id": "job-crypto-board",
+      "status": "pending",
+      "order": 12,
+      "concept": "xiecrypto",
+      "workload": "coin-board",
+      "check": "crypto"
+    },
+    {
+      "id": "job-market-search",
+      "status": "pending",
+      "order": 13,
+      "concept": "xiemarket",
+      "workload": "market-search",
+      "check": "market"
+    },
+    {
+      "id": "job-weather-board",
+      "status": "pending",
+      "order": 14,
+      "concept": "xieweather",
+      "workload": "weather-board",
+      "check": "weather"
+    },
+    {
+      "id": "job-weather-alerts",
+      "status": "pending",
+      "order": 15,
+      "concept": "weather-alerts",
+      "workload": "alert-plan",
+      "check": "weather_alerts"
+    },
+    {
+      "id": "job-agriculture",
+      "status": "pending",
+      "order": 16,
+      "concept": "agriculture",
+      "workload": "agri-weather",
+      "check": "agriculture"
+    },
+    {
+      "id": "job-sports-results",
+      "status": "pending",
+      "order": 17,
+      "concept": "xiesports",
+      "workload": "sports-results",
+      "check": "sports"
+    },
+    {
+      "id": "job-brain-memory",
+      "status": "pending",
+      "order": 18,
+      "concept": "xiebrain",
+      "workload": "brain-memory",
+      "check": "brain"
+    },
+    {
+      "id": "job-research-notes",
+      "status": "pending",
+      "order": 19,
+      "concept": "xieresearch",
+      "workload": "research-notes",
+      "check": "research"
+    },
+    {
+      "id": "job-pricing-tiers",
+      "status": "pending",
+      "order": 20,
+      "concept": "pricing",
+      "workload": "tier-page",
+      "check": "pricing"
+    },
+    {
+      "id": "job-data-register",
+      "status": "pending",
+      "order": 21,
+      "concept": "xiedata",
+      "workload": "data-register",
+      "check": "data_register"
+    },
+    {
+      "id": "job-team-page",
+      "status": "pending",
+      "order": 22,
+      "concept": "xie-team",
+      "workload": "team-page",
+      "check": "team"
+    },
+    {
+      "id": "job-guide-pages",
+      "status": "pending",
+      "order": 23,
+      "concept": "xie-guide",
+      "workload": "guide-pages",
+      "check": "guide"
+    },
+    {
+      "id": "job-camera-alerts",
+      "status": "pending",
+      "order": 24,
+      "concept": "xiecamera-alerts",
+      "workload": "camera-alert-plan",
+      "check": "camera_alerts"
+    },
+    {
+      "id": "job-flight-alert-rules",
+      "status": "pending",
+      "order": 25,
+      "concept": "xieflight-alerts",
+      "workload": "flight-alert-rules",
+      "check": "flight_alerts"
+    },
+    {
       "id": "job-camera-sample",
+      "status": "pending",
+      "order": 26,
       "concept": "xiecamera",
       "workload": "camera-sample",
-      "check": "camera",
-      "status": "pending"
+      "check": "camera"
     },
     {
-      "order": 11,
       "id": "job-red-team",
+      "status": "pending",
+      "order": 27,
       "concept": "xieflight",
       "workload": "red-team",
-      "check": "red_team",
-      "status": "pending"
+      "check": "red_team"
     },
     {
-      "order": 12,
       "id": "job-alert-writer",
+      "status": "pending",
+      "order": 28,
       "concept": "xieflight",
       "workload": "alert-writer",
-      "check": "none",
-      "status": "pending"
+      "check": "none"
     }
   ]
 }

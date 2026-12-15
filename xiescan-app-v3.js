@@ -505,7 +505,7 @@
         if (r.kind === "contract") {
           state.textContent = "Contract · " + r.codeBytes + " bytes of code · token details on the Crypto Board";
           var tokenLink = el("a", "xs-link", "Token details");
-          tokenLink.href = "index.html#token-explorer";
+          tokenLink.href = "weather.html#token-explorer";
           state.appendChild(document.createTextNode(" · "));
           state.appendChild(tokenLink);
         } else if (r.kind === "wallet") {
