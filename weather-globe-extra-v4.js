@@ -147,7 +147,7 @@
     try {
       var height = map.getCanvas().clientHeight;
       var y = map.project(at).y;
-      if (y > height * 0.5) offset = [0, -Math.min(300, Math.max(120, y - 20))];
+      if (y >= height * 0.5) offset = [0, -Math.min(300, Math.max(120, y - 20))];
     } catch (error) {}
     popup = new maplibregl.Popup({ closeButton: true, offset: offset, anchor: "top", maxWidth: "340px" }).setLngLat(at).setHTML(html).addTo(map);
   }

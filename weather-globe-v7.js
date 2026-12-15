@@ -210,7 +210,7 @@
     try {
       var height = map.getCanvas().clientHeight;
       var y = map.project(lngLat).y;
-      if (y > height * 0.5) return [0, -Math.min(300, Math.max(120, y - 20))];
+      if (y >= height * 0.5) return [0, -Math.min(300, Math.max(120, y - 20))];
     } catch (error) {}
     return [0, 10];
   }
