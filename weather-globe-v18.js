@@ -1140,20 +1140,20 @@
     });
 
     map.addLayer({
-      id: "city-condition", type: "symbol", source: "cities", minzoom: 2.2,
+      id: "city-condition", type: "symbol", source: "cities", minzoom: 3.2,
       layout: {
         "icon-image": ["concat", "cond-", ["coalesce", ["get", "icon_key"], "unknown"]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.42, 5, 0.62, 9, 0.9],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 3.2, 0.5, 6, 0.72, 9, 0.95],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       },
       paint: { "icon-opacity": 0.95 }
     });
     map.addLayer({
-      id: "town-condition", type: "symbol", source: "towns", minzoom: 2.6,
+      id: "town-condition", type: "symbol", source: "towns", minzoom: 3.6,
       layout: {
         "icon-image": ["concat", "cond-", ["coalesce", ["get", "icon_key"], "unknown"]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.34, 5, 0.5, 9, 0.74],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 3.6, 0.42, 6, 0.6, 9, 0.82],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       },
