@@ -1243,7 +1243,7 @@
   }
 
   function loadPowerOutages() {
-    return getJSON("data/power/outages.json").then(function (data) {
+    return getJSON("data/power/outages-europe.json").then(function (data) {
       powerOutages = (data && data.outages) || [];
       var features = powerOutages.filter(function (o) { return o.lat != null && o.lon != null; }).map(function (o) {
         return pointFeature(o.lat, o.lon, {
