@@ -6,6 +6,11 @@
 
   var DEFAULT = { lat: 51.5072, lon: -0.1276, name: "London, United Kingdom" };
   var W3W_KEY = window.XIECAST_W3W_KEY || "";
+  var CAMERAS = [
+    { match: /pattaya/i, name: "Pattaya · Soi Buakhao",
+      embed: "https://www.youtube.com/embed/Mqe-8X70ZNU",
+      page: "https://www.skylinewebcams.com/en/webcam/thailand/eastern-thailand/pattaya/soi-buakhao.html" }
+  ];
   var timer = null;
   var seq = 0;
   var current = DEFAULT;
@@ -266,7 +271,25 @@
       '</div>' +
       '<h3 style="margin:.7rem 0 .2rem">Next 24 hours</h3>' +
       '<div style="display:flex;overflow:auto;gap:.1rem">' + hourlyHtml + '</div>' +
-      '<h3 style="margin:.8rem 0 .2rem">Seven days</h3>' + dailyHtml;
+      '<h3 style="margin:.8rem 0 .2rem">Seven days</h3>' + dailyHtml +
+      cameraBlock(p);
+  }
+
+  function cameraBlock(p) {
+    var cam = null;
+    for (var i = 0; i < CAMERAS.length; i++) {
+      if (CAMERAS[i].match.test(p.name || "")) { cam = CAMERAS[i]; break; }
+    }
+    if (!cam) return "";
+    return '<h3 style="margin:.9rem 0 .2rem">Live camera · ' + esc(cam.name) + '</h3>' +
+      '<p class="cellbox" style="font-size:.72rem">Shown through the provider’s own player. ' +
+      'XieCast does not record or re-serve the frame. ' +
+      '<a href="' + cam.page + '" target="_blank" rel="noopener">Open the provider page</a>.</p>' +
+      '<div style="position:relative;width:100%;max-width:720px;aspect-ratio:16/9;margin:.4rem 0">' +
+      '<iframe src="' + cam.embed + '" title="' + esc(cam.name) + ' live camera" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" ' +
+      'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   }
 
   function loadQuakes(p, mine) {
