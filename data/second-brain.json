@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 15,
-    "lessons": 25,
+    "lessons": 24,
     "notes": 48,
     "pages": 54,
     "sources": 12,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 580 board rows, 328 airborne contacts and 67 aircraft on the ground.",
+      "statement": "The airport view has 648 board rows, 320 airborne contacts and 62 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 328 contacts and 188 with an arrival estimate.",
+      "statement": "The airborne list has 320 contacts and 188 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 449 future departures, 4 high risk and 122 medium risk.",
+      "statement": "The later-day forecast has 510 future departures, 5 high risk and 219 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1335 of 1340 checks with 5 open issues.",
+      "statement": "The last AI test run passed 1336 of 1340 checks with 4 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T15:03:25Z",
+  "generated_utc": "2026-12-15T15:07:58Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -429,8 +429,8 @@
       "first_seen": "2026-12-15T14:21:10Z",
       "id": "lesson:consistency:425a5fa8a8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:03:24Z",
-      "seen_count": 9,
+      "last_seen": "2026-12-15T15:07:58Z",
+      "seen_count": 10,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -441,228 +441,216 @@
       "first_seen": "2026-12-15T13:48:36Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:03:24Z",
-      "seen_count": 15,
+      "last_seen": "2026-12-15T15:07:58Z",
+      "seen_count": 16,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "first_seen": "2026-12-15T13:48:36Z",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T15:07:58Z",
+      "seen_count": 16,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "first_seen": "2026-12-15T13:48:36Z",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T15:07:58Z",
+      "seen_count": 16,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:633d1c5512",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "one or more active worker jobs is failing"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:b5cba351e8",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a scheduled job failed"
+    },
+    {
+      "area": "ai-workforce",
+      "id": "lesson:consistency:eababa4b47",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "a voting worker has no passing workload"
     },
     {
       "area": "airport-status-summary",
-      "first_seen": "2026-12-15T15:03:24Z",
       "id": "lesson:consistency:64f41c714d",
       "lane": "consistency",
-      "last_seen": "2026-12-15T15:03:24Z",
-      "seen_count": 1,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
-      "status": "open",
+      "status": "fixed",
       "title": "board reported errors: [{'airport': 'DUB', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T13:48:36Z",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T15:03:24Z",
-      "seen_count": 15,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "first_seen": "2026-12-15T13:48:36Z",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "last_seen": "2026-12-15T15:03:24Z",
-      "seen_count": 15,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:633d1c5512",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "one or more active worker jobs is failing"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:b5cba351e8",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a scheduled job failed"
-    },
-    {
-      "area": "ai-workforce",
-      "id": "lesson:consistency:eababa4b47",
-      "lane": "consistency",
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "a voting worker has no passing workload"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
