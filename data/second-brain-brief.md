@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T23:25:22Z
+Generated: 2026-12-15T23:28:35Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -34,7 +34,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 
 ## Workloads by concept
 - **XieFlight** (active): flight-reader → flight-evidence-1, official-check → official-board-2, flight-timeline → timeline-3.
-- **XieCamera** (active): camera-registry → camera-4.
+- **XieCamera** (paused): no active workload yet.
 - **XieScan** (planned): no active workload yet.
 - **XieSea** (planned): no active workload yet.
 - **Hazards** (active): hazard-live → camera-4.
@@ -42,10 +42,10 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **Site health** (planned): no active workload yet.
 - **XieCrypto** (planned): no active workload yet.
 - **XieMarket** (planned): no active workload yet.
-- **XieWeather** (active): weather-refresh → camera-4.
+- **XieWeather** (active): weather-refresh → camera-4, globe-towns → camera-4.
 - **Weather alerts** (planned): no active workload yet.
 - **Agriculture weather** (planned): no active workload yet.
-- **XieSports** (active): pedigree-research → memory-5.
+- **XieSports** (active): pedigree-research → memory-5, horse-bloodlines → memory-5, greyhound-bloodlines → flight-evidence-1.
 - **XieBrain** (planned): no active workload yet.
 - **XieResearch** (planned): no active workload yet.
 - **Pricing** (planned): no active workload yet.
@@ -83,10 +83,15 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 23. `job-pricing-tiers` → pricing/tier-page (pricing).
 - 24. `job-data-register` → xiedata/data-register (data_register).
 - 24. `job-pedigree-research` → xiesports/pedigree-research (pedigree).
+- 24. `job-horse-bloodlines` → xiesports/horse-bloodlines (pedigree_horse).
 - 25. `job-team-page` → xie-team/team-page (team).
+- 25. `job-greyhound-bloodlines` → xiesports/greyhound-bloodlines (pedigree_greyhound).
 - 26. `job-guide-pages` → xie-guide/guide-pages (guide).
+- 26. `job-globe-towns` → xieweather/globe-towns (weather_towns).
 - 27. `job-camera-alerts` → xiecamera-alerts/camera-alert-plan (camera_alerts).
+- 27. `job-europe-power` → xieweather/europe-power (power_europe).
 - 28. `job-camera-snapshot` → xiecamera-alerts/camera-snapshot (camera_alert_snapshot).
+- 28. `job-weather-symbols` → xieweather/weather-symbols (weather_symbols).
 - 29. `job-flight-alert-rules` → xieflight-alerts/flight-alert-rules (flight_alerts).
 - 30. `job-camera-sample` → xiecamera/camera-sample (camera).
 - 31. `job-red-team` → xieflight/red-team (red_team).

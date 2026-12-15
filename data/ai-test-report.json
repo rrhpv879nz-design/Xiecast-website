@@ -13,25 +13,10 @@
       "unverified": 2,
       "verified": 0
     },
-    "generated_utc": "2026-12-15T23:22:33Z"
+    "generated_utc": "2026-12-15T23:26:08Z"
   },
-  "generated_utc": "2026-12-15T23:25:22Z",
+  "generated_utc": "2026-12-15T23:28:35Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 1,
-      "known": 1,
-      "new": 0,
-      "passed": {
-        "consistency": 73,
-        "reader": 1636
-      },
-      "resolved": 1,
-      "run_utc": "2026-12-15T22:22:43Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1636
       },
       "failed": 4,
       "known": 4,
       "new": 0,
       "passed": {
-        "consistency": 76,
+        "consistency": 70,
         "reader": 1636
       },
       "resolved": 0,
       "run_utc": "2026-12-15T23:25:22Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1636
+      },
+      "failed": 5,
+      "known": 4,
+      "new": 1,
+      "passed": {
+        "consistency": 75,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T23:28:35Z"
     }
   ],
   "issues": [
@@ -342,6 +342,13 @@
     },
     {
       "area": "ai-workforce",
+      "id": "consistency:bfac9c39dd",
+      "lane": "consistency",
+      "message": "XieFlight and XieCamera are not both active concepts",
+      "severity": "high"
+    },
+    {
+      "area": "ai-workforce",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
       "message": "a scheduled job failed",
@@ -351,14 +358,14 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 4,
-      "passed": 70
+      "failed": 5,
+      "passed": 69
     },
     "learner": {
-      "checks": 4,
-      "failed": 0,
+      "checks": 5,
+      "failed": 1,
       "known": 4,
-      "new": 0,
+      "new": 1,
       "passed": 0,
       "resolved": 0
     },
@@ -399,10 +406,18 @@
         "severity": "high"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "ai-workforce",
+        "id": "consistency:bfac9c39dd",
+        "lane": "consistency",
+        "message": "XieFlight and XieCamera are not both active concepts",
+        "severity": "high"
+      }
+    ],
     "resolved": []
   },
-  "run": 189,
+  "run": 190,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -416,17 +431,17 @@
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-15T23:25:22Z"
+    "generated_utc": "2026-12-15T23:28:35Z"
   },
   "summary": {
     "checks": 1716,
-    "failed": 4,
-    "high": 3,
+    "failed": 5,
+    "high": 4,
     "known": 4,
     "low": 1,
     "medium": 0,
-    "new": 0,
-    "passed": 1712,
+    "new": 1,
+    "passed": 1711,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -438,25 +453,25 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-15T23:25:22Z",
+    "generated_utc": "2026-12-15T23:28:35Z",
     "summary": {
-      "active_concepts": 8,
-      "active_workloads": 12,
+      "active_concepts": 7,
+      "active_workloads": 14,
       "agents": 7,
       "ai_manager": "rules_only",
       "ai_red_team": "rules_only",
-      "assigned": 12,
+      "assigned": 14,
       "challenges": 1,
       "checks": 256,
       "concepts": 23,
-      "failed": 11,
+      "failed": 16,
       "failing": 1,
       "manager": 1,
-      "passing": 11,
-      "picked_up": 22,
+      "passing": 10,
+      "picked_up": 23,
       "red_team": 1,
       "schedule_failed": 1,
-      "schedule_jobs": 36,
+      "schedule_jobs": 41,
       "schedule_passed": 32,
       "workers": 5
     }

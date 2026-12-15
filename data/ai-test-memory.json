@@ -12,21 +12,6 @@
         "consistency": 73,
         "reader": 1636
       },
-      "resolved": 1,
-      "run_utc": "2026-12-15T22:22:43Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 1,
-      "known": 1,
-      "new": 0,
-      "passed": {
-        "consistency": 73,
-        "reader": 1636
-      },
       "resolved": 0,
       "run_utc": "2026-12-15T22:26:02Z"
     },
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-15T23:25:22Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 5,
+      "known": 4,
+      "new": 1,
+      "passed": {
+        "consistency": 69,
+        "reader": 1636
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-15T23:28:35Z"
     }
   ],
   "issues": {
@@ -307,9 +307,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:25:22Z",
+      "last_seen": "2026-12-15T23:28:35Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 2,
+      "seen_count": 3,
       "severity": "high"
     },
     "consistency:b5cba351e8": {
@@ -317,9 +317,19 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:25:22Z",
+      "last_seen": "2026-12-15T23:28:35Z",
       "message": "a scheduled job failed",
-      "seen_count": 2,
+      "seen_count": 3,
+      "severity": "high"
+    },
+    "consistency:bfac9c39dd": {
+      "area": "ai-workforce",
+      "first_seen": "2026-12-15T23:28:35Z",
+      "id": "consistency:bfac9c39dd",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T23:28:35Z",
+      "message": "XieFlight and XieCamera are not both active concepts",
+      "seen_count": 1,
       "severity": "high"
     },
     "consistency:eababa4b47": {
@@ -327,9 +337,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:25:22Z",
+      "last_seen": "2026-12-15T23:28:35Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 2,
+      "seen_count": 3,
       "severity": "high"
     },
     "consistency:f8bbd067df": {
@@ -337,9 +347,9 @@
       "first_seen": "2026-12-15T21:10:56Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-15T23:25:22Z",
+      "last_seen": "2026-12-15T23:28:35Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 43,
+      "seen_count": 44,
       "severity": "low"
     }
   },
@@ -485,6 +495,6 @@
       "severity": "medium"
     }
   ],
-  "runs": 189,
-  "updated_utc": "2026-12-15T23:25:22Z"
+  "runs": 190,
+  "updated_utc": "2026-12-15T23:28:35Z"
 }

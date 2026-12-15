@@ -1,519 +1,519 @@
 {
- "updated_utc": "2026-12-15T15:30:00Z",
- "concepts": [
-  {
-   "id": "xieflight",
-   "name": "XieFlight",
-   "status": "active",
-   "description": "Flight disruption evidence, official checks and passenger alerts.",
-   "workloads": [
+  "updated_utc": "2026-12-15T15:30:00Z",
+  "concepts": [
     {
-     "id": "flight-reader",
-     "name": "Read flight pages and alerts",
-     "check": "flight_reader",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "flight-evidence-1"
+      "id": "xieflight",
+      "name": "XieFlight",
+      "status": "active",
+      "description": "Flight disruption evidence, official checks and passenger alerts.",
+      "workloads": [
+        {
+          "id": "flight-reader",
+          "name": "Read flight pages and alerts",
+          "check": "flight_reader",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "flight-evidence-1"
+        },
+        {
+          "id": "official-check",
+          "name": "Match every alert to the official board",
+          "check": "flight_consistency",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "official-board-2"
+        },
+        {
+          "id": "flight-timeline",
+          "name": "Compare first-seen times with the official board",
+          "check": "flight_timeline",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "timeline-3"
+        },
+        {
+          "id": "alert-writer",
+          "name": "Draft a passenger message after verification",
+          "check": "none",
+          "status": "queued",
+          "priority": 2,
+          "assigned_to": null
+        },
+        {
+          "id": "red-team",
+          "name": "Challenge the result before the manager decides",
+          "check": "red_team",
+          "status": "challenge",
+          "priority": 1,
+          "assigned_to": "red-team-0",
+          "votes": false
+        }
+      ]
     },
     {
-     "id": "official-check",
-     "name": "Match every alert to the official board",
-     "check": "flight_consistency",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "official-board-2"
+      "id": "xiecamera",
+      "name": "XieCamera",
+      "status": "paused",
+      "description": "Public camera registry, observations and honest limits.",
+      "workloads": [
+        {
+          "id": "camera-registry",
+          "name": "Keep the camera registry real and current",
+          "check": "camera",
+          "status": "paused",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "camera-sample",
+          "name": "Measure a rotating camera sample",
+          "check": "camera",
+          "status": "paused",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        }
+      ]
     },
     {
-     "id": "flight-timeline",
-     "name": "Compare first-seen times with the official board",
-     "check": "flight_timeline",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "timeline-3"
+      "id": "xiescan",
+      "name": "XieScan",
+      "status": "planned",
+      "description": "Wallet and transaction reader across chains.",
+      "workloads": [
+        {
+          "id": "wallet-reader",
+          "name": "Read wallets and transactions",
+          "check": "none",
+          "status": "planned",
+          "priority": 3,
+          "assigned_to": "memory-5"
+        }
+      ]
     },
     {
-     "id": "alert-writer",
-     "name": "Draft a passenger message after verification",
-     "check": "none",
-     "status": "queued",
-     "priority": 2,
-     "assigned_to": null
+      "id": "xiesea",
+      "name": "XieSea",
+      "status": "planned",
+      "description": "Multi-chain NFT reader.",
+      "workloads": [
+        {
+          "id": "nft-reader",
+          "name": "Read NFT collections and wallets",
+          "check": "none",
+          "status": "planned",
+          "priority": 3,
+          "assigned_to": "camera-4"
+        }
+      ]
     },
     {
-     "id": "red-team",
-     "name": "Challenge the result before the manager decides",
-     "check": "red_team",
-     "status": "challenge",
-     "priority": 1,
-     "assigned_to": "red-team-0",
-     "votes": false
-    }
-   ]
-  },
-  {
-   "id": "xiecamera",
-   "name": "XieCamera",
-   "status": "paused",
-   "description": "Public camera registry, observations and honest limits.",
-   "workloads": [
-    {
-     "id": "camera-registry",
-     "name": "Keep the camera registry real and current",
-     "check": "camera",
-     "status": "paused",
-     "priority": 1,
-     "assigned_to": "camera-4"
+      "id": "hazards",
+      "name": "Hazards",
+      "status": "active",
+      "description": "Worldwide hazard screening, official feeds, camera evidence and mobile-alert readiness.",
+      "workloads": [
+        {
+          "id": "hazard-live",
+          "name": "Poll the official hazard feeds every 60 seconds",
+          "check": "hazard_live",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "threshold-check",
+          "name": "Check real thresholds and camera sources",
+          "check": "none",
+          "status": "paused",
+          "priority": 3,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "mobile-alert-relay",
+          "name": "Send browser notifications without an app",
+          "check": "none",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        }
+      ]
     },
     {
-     "id": "camera-sample",
-     "name": "Measure a rotating camera sample",
-     "check": "camera",
-     "status": "paused",
-     "priority": 2,
-     "assigned_to": "camera-4"
-    }
-   ]
-  },
-  {
-   "id": "xiescan",
-   "name": "XieScan",
-   "status": "planned",
-   "description": "Wallet and transaction reader across chains.",
-   "workloads": [
-    {
-     "id": "wallet-reader",
-     "name": "Read wallets and transactions",
-     "check": "none",
-     "status": "planned",
-     "priority": 3,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "xiesea",
-   "name": "XieSea",
-   "status": "planned",
-   "description": "Multi-chain NFT reader.",
-   "workloads": [
-    {
-     "id": "nft-reader",
-     "name": "Read NFT collections and wallets",
-     "check": "none",
-     "status": "planned",
-     "priority": 3,
-     "assigned_to": "camera-4"
-    }
-   ]
-  },
-  {
-   "id": "hazards",
-   "name": "Hazards",
-   "status": "active",
-   "description": "Worldwide hazard screening, official feeds, camera evidence and mobile-alert readiness.",
-   "workloads": [
-    {
-     "id": "hazard-live",
-     "name": "Poll the official hazard feeds every 60 seconds",
-     "check": "hazard_live",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "camera-4"
+      "id": "second-brain",
+      "name": "Second brain",
+      "status": "active",
+      "description": "Shared memory for the owner and the AI team.",
+      "workloads": [
+        {
+          "id": "memory-keeper",
+          "name": "Keep the brief, journal and lessons current",
+          "check": "memory",
+          "status": "active",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        }
+      ]
     },
     {
-     "id": "threshold-check",
-     "name": "Check real thresholds and camera sources",
-     "check": "none",
-     "status": "paused",
-     "priority": 3,
-     "assigned_to": "camera-4"
+      "id": "site",
+      "name": "Site health",
+      "status": "planned",
+      "description": "Page assets, honesty labels and the shared status panels.",
+      "workloads": [
+        {
+          "id": "site-health",
+          "name": "Check pages, assets and status panels",
+          "check": "site",
+          "status": "planned",
+          "priority": 3,
+          "assigned_to": "flight-evidence-1"
+        }
+      ]
     },
     {
-     "id": "mobile-alert-relay",
-     "name": "Send browser notifications without an app",
-     "check": "none",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "camera-4"
-    }
-   ]
-  },
-  {
-   "id": "second-brain",
-   "name": "Second brain",
-   "status": "active",
-   "description": "Shared memory for the owner and the AI team.",
-   "workloads": [
-    {
-     "id": "memory-keeper",
-     "name": "Keep the brief, journal and lessons current",
-     "check": "memory",
-     "status": "active",
-     "priority": 2,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "site",
-   "name": "Site health",
-   "status": "planned",
-   "description": "Page assets, honesty labels and the shared status panels.",
-   "workloads": [
-    {
-     "id": "site-health",
-     "name": "Check pages, assets and status panels",
-     "check": "site",
-     "status": "planned",
-     "priority": 3,
-     "assigned_to": "flight-evidence-1"
-    }
-   ]
-  },
-  {
-   "id": "xiecrypto",
-   "name": "XieCrypto",
-   "status": "planned",
-   "description": "Coin board, live prices and chain tools.",
-   "workloads": [
-    {
-     "id": "coin-board",
-     "name": "Read the coin board and chain tools",
-     "check": "crypto",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "flight-evidence-1"
-    }
-   ]
-  },
-  {
-   "id": "xiemarket",
-   "name": "XieMarket",
-   "status": "planned",
-   "description": "Search across coins, DEX pools and market data.",
-   "workloads": [
-    {
-     "id": "market-search",
-     "name": "Search coins, pools and markets",
-     "check": "market",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "xieweather",
-   "name": "XieWeather",
-   "status": "active",
-   "description": "Local weather, rain odds, climate and city boards.",
-   "workloads": [
-    {
-     "id": "weather-refresh",
-     "name": "Refresh the named city forecasts",
-     "check": "weather_refresh",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "camera-4"
+      "id": "xiecrypto",
+      "name": "XieCrypto",
+      "status": "planned",
+      "description": "Coin board, live prices and chain tools.",
+      "workloads": [
+        {
+          "id": "coin-board",
+          "name": "Read the coin board and chain tools",
+          "check": "crypto",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "flight-evidence-1"
+        }
+      ]
     },
     {
-     "id": "weather-board",
-     "name": "Read the weather boards",
-     "check": "weather",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "camera-4"
+      "id": "xiemarket",
+      "name": "XieMarket",
+      "status": "planned",
+      "description": "Search across coins, DEX pools and market data.",
+      "workloads": [
+        {
+          "id": "market-search",
+          "name": "Search coins, pools and markets",
+          "check": "market",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        }
+      ]
     },
     {
-     "id": "globe-towns",
-     "name": "Fill the weather globe with towns and real weather",
-     "check": "weather_towns",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "camera-4"
+      "id": "xieweather",
+      "name": "XieWeather",
+      "status": "active",
+      "description": "Local weather, rain odds, climate and city boards.",
+      "workloads": [
+        {
+          "id": "weather-refresh",
+          "name": "Refresh the named city forecasts",
+          "check": "weather_refresh",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "weather-board",
+          "name": "Read the weather boards",
+          "check": "weather",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "globe-towns",
+          "name": "Fill the weather globe with towns and real weather",
+          "check": "weather_towns",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "europe-power",
+          "name": "Add European power outages with sources",
+          "check": "power_europe",
+          "status": "queued",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "weather-symbols",
+          "name": "Add condition symbols to the weather globe",
+          "check": "weather_symbols",
+          "status": "queued",
+          "priority": 3,
+          "assigned_to": "camera-4"
+        }
+      ]
     },
     {
-     "id": "europe-power",
-     "name": "Add European power outages with sources",
-     "check": "power_europe",
-     "status": "queued",
-     "priority": 2,
-     "assigned_to": "camera-4"
+      "id": "weather-alerts",
+      "name": "Weather alerts",
+      "status": "planned",
+      "description": "Official-feed-first mobile warning plan.",
+      "workloads": [
+        {
+          "id": "alert-plan",
+          "name": "Plan the mobile warning path",
+          "check": "weather_alerts",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        }
+      ]
     },
     {
-     "id": "weather-symbols",
-     "name": "Add condition symbols to the weather globe",
-     "check": "weather_symbols",
-     "status": "queued",
-     "priority": 3,
-     "assigned_to": "camera-4"
-    }
-   ]
-  },
-  {
-   "id": "weather-alerts",
-   "name": "Weather alerts",
-   "status": "planned",
-   "description": "Official-feed-first mobile warning plan.",
-   "workloads": [
-    {
-     "id": "alert-plan",
-     "name": "Plan the mobile warning path",
-     "check": "weather_alerts",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "camera-4"
-    }
-   ]
-  },
-  {
-   "id": "agriculture",
-   "name": "Agriculture weather",
-   "status": "planned",
-   "description": "Rain, soil and growing-season tier.",
-   "workloads": [
-    {
-     "id": "agri-weather",
-     "name": "Read the agriculture weather view",
-     "check": "agriculture",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "camera-4"
-    }
-   ]
-  },
-  {
-   "id": "xiesports",
-   "name": "XieSports",
-   "status": "active",
-   "description": "Greyhound and horse results with scored analysis.",
-   "workloads": [
-    {
-     "id": "sports-results",
-     "name": "Read results and score the analysis",
-     "check": "sports",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "memory-5"
+      "id": "agriculture",
+      "name": "Agriculture weather",
+      "status": "planned",
+      "description": "Rain, soil and growing-season tier.",
+      "workloads": [
+        {
+          "id": "agri-weather",
+          "name": "Read the agriculture weather view",
+          "check": "agriculture",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        }
+      ]
     },
     {
-     "id": "pedigree-research",
-     "name": "Build and check the horse and greyhound family trees",
-     "check": "pedigree",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "memory-5"
+      "id": "xiesports",
+      "name": "XieSports",
+      "status": "active",
+      "description": "Greyhound and horse results with scored analysis.",
+      "workloads": [
+        {
+          "id": "sports-results",
+          "name": "Read results and score the analysis",
+          "check": "sports",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        },
+        {
+          "id": "pedigree-research",
+          "name": "Build and check the horse and greyhound family trees",
+          "check": "pedigree",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "memory-5"
+        },
+        {
+          "id": "horse-bloodlines",
+          "name": "Connect horse winners 1900-2026 by sire and dam",
+          "check": "pedigree_horse",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "memory-5"
+        },
+        {
+          "id": "greyhound-bloodlines",
+          "name": "Connect greyhound winners across generations",
+          "check": "pedigree_greyhound",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "flight-evidence-1"
+        }
+      ]
     },
     {
-     "id": "horse-bloodlines",
-     "name": "Connect horse winners 1900-2026 by sire and dam",
-     "check": "pedigree_horse",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "memory-5"
+      "id": "xiebrain",
+      "name": "XieBrain",
+      "status": "planned",
+      "description": "Shared facts, notes, sources and lessons.",
+      "workloads": [
+        {
+          "id": "brain-memory",
+          "name": "Keep the brain current",
+          "check": "brain",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        }
+      ]
     },
     {
-     "id": "greyhound-bloodlines",
-     "name": "Connect greyhound winners across generations",
-     "check": "pedigree_greyhound",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "flight-evidence-1"
-    }
-   ]
-  },
-  {
-   "id": "xiebrain",
-   "name": "XieBrain",
-   "status": "planned",
-   "description": "Shared facts, notes, sources and lessons.",
-   "workloads": [
-    {
-     "id": "brain-memory",
-     "name": "Keep the brain current",
-     "check": "brain",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "xieresearch",
-   "name": "XieResearch",
-   "status": "planned",
-   "description": "Sources, licence notes and open questions.",
-   "workloads": [
-    {
-     "id": "research-notes",
-     "name": "Read sources and open questions",
-     "check": "research",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "pricing",
-   "name": "Pricing",
-   "status": "planned",
-   "description": "Free, \u00a329, \u00a349, \u00a3129 and agriculture.",
-   "workloads": [
-    {
-     "id": "tier-page",
-     "name": "Check the tier page",
-     "check": "pricing",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "flight-evidence-1"
-    }
-   ]
-  },
-  {
-   "id": "xiedata",
-   "name": "Data register",
-   "status": "planned",
-   "description": "What is free, licensed, limited or missing.",
-   "workloads": [
-    {
-     "id": "data-register",
-     "name": "Check the source register",
-     "check": "data_register",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "official-board-2"
-    }
-   ]
-  },
-  {
-   "id": "xie-team",
-   "name": "AI team",
-   "status": "planned",
-   "description": "Five workers now, seven roles planned.",
-   "workloads": [
-    {
-     "id": "team-page",
-     "name": "Check the team page",
-     "check": "team",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "xie-guide",
-   "name": "Site guide",
-   "status": "planned",
-   "description": "Roadmap, about, contact and sector directory.",
-   "workloads": [
-    {
-     "id": "guide-pages",
-     "name": "Check the guide pages",
-     "check": "guide",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "timeline-3"
-    }
-   ]
-  },
-  {
-   "id": "xiecamera-alerts",
-   "name": "XieCamera alerts",
-   "status": "active",
-   "description": "Camera-assisted warning plan.",
-   "workloads": [
-    {
-     "id": "camera-snapshot",
-     "name": "Take alert-review camera snapshots",
-     "check": "camera_alert_snapshot",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "camera-4"
+      "id": "xieresearch",
+      "name": "XieResearch",
+      "status": "planned",
+      "description": "Sources, licence notes and open questions.",
+      "workloads": [
+        {
+          "id": "research-notes",
+          "name": "Read sources and open questions",
+          "check": "research",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        }
+      ]
     },
     {
-     "id": "camera-alert-plan",
-     "name": "Check the camera alert plan",
-     "check": "camera_alerts",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "camera-4"
+      "id": "pricing",
+      "name": "Pricing",
+      "status": "planned",
+      "description": "Free, \u00a329, \u00a349, \u00a3129 and agriculture.",
+      "workloads": [
+        {
+          "id": "tier-page",
+          "name": "Check the tier page",
+          "check": "pricing",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "flight-evidence-1"
+        }
+      ]
     },
     {
-     "id": "smoke-watch",
-     "name": "Screen a fixed camera sample for possible smoke",
-     "check": "smoke_watch",
-     "status": "active",
-     "priority": 3,
-     "assigned_to": "camera-4"
+      "id": "xiedata",
+      "name": "Data register",
+      "status": "planned",
+      "description": "What is free, licensed, limited or missing.",
+      "workloads": [
+        {
+          "id": "data-register",
+          "name": "Check the source register",
+          "check": "data_register",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "official-board-2"
+        }
+      ]
     },
     {
-     "id": "smoke-live",
-     "name": "Run the one-minute smoke pipeline with model and official gates",
-     "check": "smoke_live",
-     "status": "active",
-     "priority": 4,
-     "assigned_to": "camera-4",
-     "refresh_seconds": 60
-    }
-   ]
-  },
-  {
-   "id": "xieflight-alerts",
-   "name": "XieFlight alerts",
-   "status": "planned",
-   "description": "Evidence versus official confirmation.",
-   "workloads": [
-    {
-     "id": "flight-alert-rules",
-     "name": "Check the flight alert rules",
-     "check": "flight_alerts",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "flight-evidence-1"
-    }
-   ]
-  },
-  {
-   "id": "xiespace",
-   "name": "XieSpace",
-   "status": "planned",
-   "description": "Space weather, asteroids, comets, fireballs, debris, the station and a public asteroid-candidate watch.",
-   "workloads": [
-    {
-     "id": "space-data",
-     "name": "Refresh the space boards",
-     "check": "space",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "camera-4"
+      "id": "xie-team",
+      "name": "AI team",
+      "status": "planned",
+      "description": "Five workers now, seven roles planned.",
+      "workloads": [
+        {
+          "id": "team-page",
+          "name": "Check the team page",
+          "check": "team",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        }
+      ]
     },
     {
-     "id": "asteroid-watch",
-     "name": "Watch public asteroid candidates",
-     "check": "space_candidates",
-     "status": "planned",
-     "priority": 2,
-     "assigned_to": "memory-5"
-    }
-   ]
-  },
-  {
-   "id": "floods",
-   "name": "Floods",
-   "status": "active",
-   "description": "Global flood and rain warnings, the country-source register and the river-flow watch.",
-   "workloads": [
+      "id": "xie-guide",
+      "name": "Site guide",
+      "status": "planned",
+      "description": "Roadmap, about, contact and sector directory.",
+      "workloads": [
+        {
+          "id": "guide-pages",
+          "name": "Check the guide pages",
+          "check": "guide",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "timeline-3"
+        }
+      ]
+    },
     {
-     "id": "source-watch",
-     "name": "Check every country flood source and its timestamp",
-     "check": "flood_sources",
-     "status": "active",
-     "priority": 1,
-     "assigned_to": "camera-4"
+      "id": "xiecamera-alerts",
+      "name": "XieCamera alerts",
+      "status": "active",
+      "description": "Camera-assisted warning plan.",
+      "workloads": [
+        {
+          "id": "camera-snapshot",
+          "name": "Take alert-review camera snapshots",
+          "check": "camera_alert_snapshot",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "camera-alert-plan",
+          "name": "Check the camera alert plan",
+          "check": "camera_alerts",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "smoke-watch",
+          "name": "Screen a fixed camera sample for possible smoke",
+          "check": "smoke_watch",
+          "status": "active",
+          "priority": 3,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "smoke-live",
+          "name": "Run the one-minute smoke pipeline with model and official gates",
+          "check": "smoke_live",
+          "status": "active",
+          "priority": 4,
+          "assigned_to": "camera-4",
+          "refresh_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "xieflight-alerts",
+      "name": "XieFlight alerts",
+      "status": "planned",
+      "description": "Evidence versus official confirmation.",
+      "workloads": [
+        {
+          "id": "flight-alert-rules",
+          "name": "Check the flight alert rules",
+          "check": "flight_alerts",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "flight-evidence-1"
+        }
+      ]
+    },
+    {
+      "id": "xiespace",
+      "name": "XieSpace",
+      "status": "planned",
+      "description": "Space weather, asteroids, comets, fireballs, debris, the station and a public asteroid-candidate watch.",
+      "workloads": [
+        {
+          "id": "space-data",
+          "name": "Refresh the space boards",
+          "check": "space",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "camera-4"
+        },
+        {
+          "id": "asteroid-watch",
+          "name": "Watch public asteroid candidates",
+          "check": "space_candidates",
+          "status": "planned",
+          "priority": 2,
+          "assigned_to": "memory-5"
+        }
+      ]
+    },
+    {
+      "id": "floods",
+      "name": "Floods",
+      "status": "active",
+      "description": "Global flood and rain warnings, the country-source register and the river-flow watch.",
+      "workloads": [
+        {
+          "id": "source-watch",
+          "name": "Check every country flood source and its timestamp",
+          "check": "flood_sources",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

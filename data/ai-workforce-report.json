@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:25:22Z",
+  "generated_utc": "2026-12-15T23:28:35Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -65,17 +65,17 @@
     "manager": 1,
     "red_team": 1,
     "concepts": 23,
-    "active_concepts": 8,
-    "active_workloads": 12,
-    "assigned": 12,
-    "passing": 11,
+    "active_concepts": 7,
+    "active_workloads": 14,
+    "assigned": 14,
+    "passing": 10,
     "failing": 1,
     "checks": 256,
-    "failed": 11,
-    "schedule_jobs": 36,
+    "failed": 16,
+    "schedule_jobs": 41,
     "schedule_passed": 32,
     "schedule_failed": 1,
-    "picked_up": 22,
+    "picked_up": 23,
     "challenges": 1,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
@@ -142,7 +142,7 @@
     {
       "id": "xiecamera",
       "name": "XieCamera",
-      "status": "active",
+      "status": "paused",
       "description": "Public camera registry, observations and honest limits.",
       "workloads": [
         {
@@ -325,6 +325,48 @@
           "checks": 6,
           "failed": 0,
           "issues": []
+        },
+        {
+          "id": "globe-towns",
+          "name": "Fill the weather globe with towns and real weather",
+          "status": "active",
+          "assigned_to": "camera-4",
+          "checks": 0,
+          "failed": 0,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "unknown check weather_towns"
+            }
+          ]
+        },
+        {
+          "id": "europe-power",
+          "name": "Add European power outages with sources",
+          "status": "queued",
+          "assigned_to": "camera-4",
+          "checks": 0,
+          "failed": 0,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "unknown check power_europe"
+            }
+          ]
+        },
+        {
+          "id": "weather-symbols",
+          "name": "Add condition symbols to the weather globe",
+          "status": "queued",
+          "assigned_to": "camera-4",
+          "checks": 0,
+          "failed": 0,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "unknown check weather_symbols"
+            }
+          ]
         }
       ]
     },
@@ -428,6 +470,34 @@
             {
               "severity": "high",
               "message": "the family tree does not carry the no-republication rule"
+            }
+          ]
+        },
+        {
+          "id": "horse-bloodlines",
+          "name": "Connect horse winners 1900-2026 by sire and dam",
+          "status": "active",
+          "assigned_to": "memory-5",
+          "checks": 0,
+          "failed": 0,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "unknown check pedigree_horse"
+            }
+          ]
+        },
+        {
+          "id": "greyhound-bloodlines",
+          "name": "Connect greyhound winners across generations",
+          "status": "active",
+          "assigned_to": "flight-evidence-1",
+          "checks": 0,
+          "failed": 0,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "unknown check pedigree_greyhound"
             }
           ]
         }
@@ -657,10 +727,11 @@
         "xieflight/flight-reader",
         "site/site-health",
         "xiecrypto/coin-board",
+        "xiesports/greyhound-bloodlines",
         "pricing/tier-page",
         "xieflight-alerts/flight-alert-rules"
       ],
-      "load": 5,
+      "load": 6,
       "jobs_done": 5,
       "checks": 29,
       "failed": 0,
@@ -733,6 +804,9 @@
         "hazards/mobile-alert-relay",
         "xieweather/weather-refresh",
         "xieweather/weather-board",
+        "xieweather/globe-towns",
+        "xieweather/europe-power",
+        "xieweather/weather-symbols",
         "weather-alerts/alert-plan",
         "agriculture/agri-weather",
         "xiecamera-alerts/camera-snapshot",
@@ -742,7 +816,7 @@
         "xiespace/space-data",
         "floods/source-watch"
       ],
-      "load": 16,
+      "load": 19,
       "jobs_done": 15,
       "checks": 156,
       "failed": 0,
@@ -765,12 +839,13 @@
         "xiemarket/market-search",
         "xiesports/sports-results",
         "xiesports/pedigree-research",
+        "xiesports/horse-bloodlines",
         "xiebrain/brain-memory",
         "xieresearch/research-notes",
         "xie-team/team-page",
         "xiespace/asteroid-watch"
       ],
-      "load": 9,
+      "load": 10,
       "jobs_done": 9,
       "checks": 42,
       "failed": 11,
@@ -1190,6 +1265,24 @@
         }
       ],
       "status": "fail",
+      "next_job": "job-horse-bloodlines"
+    },
+    {
+      "order": 24,
+      "id": "job-horse-bloodlines",
+      "concept": "xiesports",
+      "workload": "horse-bloodlines",
+      "check": "pedigree_horse",
+      "assigned_to": "memory-5",
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "unknown check pedigree_horse"
+        }
+      ],
+      "status": "missing",
       "next_job": "job-team-page"
     },
     {
@@ -1203,6 +1296,24 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-greyhound-bloodlines"
+    },
+    {
+      "order": 25,
+      "id": "job-greyhound-bloodlines",
+      "concept": "xiesports",
+      "workload": "greyhound-bloodlines",
+      "check": "pedigree_greyhound",
+      "assigned_to": "flight-evidence-1",
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "unknown check pedigree_greyhound"
+        }
+      ],
+      "status": "missing",
       "next_job": "job-guide-pages"
     },
     {
@@ -1216,6 +1327,24 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-globe-towns"
+    },
+    {
+      "order": 26,
+      "id": "job-globe-towns",
+      "concept": "xieweather",
+      "workload": "globe-towns",
+      "check": "weather_towns",
+      "assigned_to": "camera-4",
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "unknown check weather_towns"
+        }
+      ],
+      "status": "missing",
       "next_job": "job-camera-alerts"
     },
     {
@@ -1229,6 +1358,24 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-europe-power"
+    },
+    {
+      "order": 27,
+      "id": "job-europe-power",
+      "concept": "xieweather",
+      "workload": "europe-power",
+      "check": "power_europe",
+      "assigned_to": "camera-4",
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "unknown check power_europe"
+        }
+      ],
+      "status": "missing",
       "next_job": "job-camera-snapshot"
     },
     {
@@ -1242,6 +1389,24 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-weather-symbols"
+    },
+    {
+      "order": 28,
+      "id": "job-weather-symbols",
+      "concept": "xieweather",
+      "workload": "weather-symbols",
+      "check": "weather_symbols",
+      "assigned_to": "camera-4",
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "unknown check weather_symbols"
+        }
+      ],
+      "status": "missing",
       "next_job": "job-flight-alert-rules"
     },
     {
