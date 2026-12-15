@@ -1,7 +1,7 @@
 {
   "counts": {
-    "facts": 20,
-    "lessons": 16,
+    "facts": 19,
+    "lessons": 22,
     "notes": 40,
     "pages": 27,
     "sources": 12,
@@ -99,38 +99,104 @@
       "topic": "Second brain"
     },
     {
-      "id": "fact:board-count",
-      "source": "data/airport-status.json",
-      "statement": "The official board has 876 departure rows across 12 airports.",
-      "topic": "Data"
-    },
-    {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 809 board rows, 279 airborne contacts and 64 aircraft on the ground.",
+      "statement": "The airport view has 809 board rows, 274 airborne contacts and 76 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 279 contacts and 234 with an arrival estimate.",
+      "statement": "The airborne list has 274 contacts and 228 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 647 future departures, 0 high risk and 46 medium risk.",
+      "statement": "The later-day forecast has 642 future departures, 0 high risk and 46 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 615 of 615 checks with 0 open issues.",
+      "statement": "The last AI test run passed 608 of 614 checks with 6 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-15T08:07:55Z",
+  "generated_utc": "2026-12-15T08:08:12Z",
   "lessons": [
+    {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-15T08:08:12Z",
+      "id": "lesson:consistency:4b8454b161",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T08:08:12Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "traffic delayed count does not match the board"
+    },
+    {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-15T08:08:12Z",
+      "id": "lesson:consistency:85151f443b",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T08:08:12Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "traffic cancelled count does not match the board"
+    },
+    {
+      "area": "airport-status-summary",
+      "first_seen": "2026-12-15T08:08:12Z",
+      "id": "lesson:consistency:8da736954a",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T08:08:12Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "summary says 877 board rows but the board has 0"
+    },
+    {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-15T08:08:12Z",
+      "id": "lesson:consistency:bb779c1d52",
+      "lane": "consistency",
+      "last_seen": "2026-12-15T08:08:12Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "traffic board count does not match the deduplicated board"
+    },
+    {
+      "area": "airport-status.json",
+      "first_seen": "2026-12-15T08:08:12Z",
+      "id": "lesson:reader:44a47e9376",
+      "lane": "reader",
+      "last_seen": "2026-12-15T08:08:12Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "airport-status.json is older than one hour or has no timestamp"
+    },
+    {
+      "area": "data",
+      "first_seen": "2026-12-15T08:08:12Z",
+      "id": "lesson:reader:ea3b71babb",
+      "lane": "reader",
+      "last_seen": "2026-12-15T08:08:12Z",
+      "seen_count": 1,
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "required data file airport-status.json is missing"
+    },
     {
       "area": null,
       "id": "lesson:consistency:50dc8946eb",
@@ -279,7 +345,7 @@
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:bcb55729ce",
+      "id": "note:3eb3652eca",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -288,7 +354,7 @@
       "title": "Agents"
     },
     {
-      "id": "note:a1e115b65a",
+      "id": "note:fb00b622d0",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -297,7 +363,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:de922248cf",
+      "id": "note:0bb2450ef5",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -306,7 +372,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:edf8a577ac",
+      "id": "note:33bf1a242e",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -315,7 +381,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:9ff2db03ab",
+      "id": "note:b32007bfe7",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -324,7 +390,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:6c70d3cdbe",
+      "id": "note:50abb64927",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -333,7 +399,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:3f4655fcd0",
+      "id": "note:ea881912f2",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -342,7 +408,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3fdcb7257c",
+      "id": "note:3a9bcca9fb",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -351,7 +417,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:714b608037",
+      "id": "note:597459e797",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -360,7 +426,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:b749b8a39f",
+      "id": "note:38cedfaf22",
       "source": "README.md",
       "tags": [
         "README"
@@ -369,7 +435,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:aab3f7f774",
+      "id": "note:ec0c8e074b",
       "source": "README.md",
       "tags": [
         "README"
@@ -378,7 +444,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:f9ca16fe5e",
+      "id": "note:2cddc628bb",
       "source": "README.md",
       "tags": [
         "README"
@@ -387,7 +453,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:a44bd96a9d",
+      "id": "note:29dbce09da",
       "source": "README.md",
       "tags": [
         "README"
@@ -396,7 +462,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:c4f866d009",
+      "id": "note:65547da6ae",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -406,7 +472,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:30595c855c",
+      "id": "note:a6e3841d06",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -416,7 +482,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:0d5affef0e",
+      "id": "note:66de1b88f0",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -426,7 +492,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:3a1aa7108d",
+      "id": "note:ca866e6b18",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -436,7 +502,7 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:937db923c9",
+      "id": "note:c5476d0823",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -447,7 +513,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:d5adcdfd98",
+      "id": "note:b3af1879ae",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -458,7 +524,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:1f4be25f17",
+      "id": "note:e32252f29e",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -469,7 +535,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:bd02058667",
+      "id": "note:333ed07759",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -480,7 +546,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:2d310cd229",
+      "id": "note:9d62d226f3",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -491,7 +557,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:2afbee22b2",
+      "id": "note:9830f4b5e6",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -502,7 +568,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:82e0d6ebbe",
+      "id": "note:a0dbcc2665",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -513,7 +579,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1e490dc8db",
+      "id": "note:1a32d14751",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -524,7 +590,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:e95cfce989",
+      "id": "note:116001c089",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -535,7 +601,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:1b1c1a02b0",
+      "id": "note:8725d5dd1a",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -546,7 +612,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:69f2167f79",
+      "id": "note:a876e2e452",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -557,7 +623,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:f032e61824",
+      "id": "note:573e27a865",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -568,7 +634,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:de7b7dc985",
+      "id": "note:5db6a92e7a",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -579,7 +645,7 @@
       "title": "Output"
     },
     {
-      "id": "note:10177e9b35",
+      "id": "note:34550d306b",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -590,7 +656,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:85395e019e",
+      "id": "note:c8c7e5c1f3",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -601,7 +667,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:daf86b35c8",
+      "id": "note:6f0363f85c",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -612,7 +678,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:e4028d2edf",
+      "id": "note:3c4e2d796f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -623,7 +689,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:10a314253b",
+      "id": "note:719bec557b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -634,7 +700,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:59d4cb029d",
+      "id": "note:b66578b18c",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -645,7 +711,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:f453fe6e1f",
+      "id": "note:de3fb0ad4f",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -656,7 +722,7 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:63f1c6c9ae",
+      "id": "note:7531abde64",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -667,7 +733,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:987dc2bb7e",
+      "id": "note:b9273fb387",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -678,7 +744,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:8357ef908e",
+      "id": "note:ed7e2df876",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
