@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T21:10:56Z",
+  "generated_utc": "2026-12-15T21:14:09Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,15 +68,15 @@
     "active_concepts": 7,
     "active_workloads": 11,
     "assigned": 11,
-    "passing": 7,
-    "failing": 4,
-    "checks": 241,
-    "failed": 14,
+    "passing": 8,
+    "failing": 3,
+    "checks": 243,
+    "failed": 13,
     "schedule_jobs": 35,
-    "schedule_passed": 24,
-    "schedule_failed": 8,
+    "schedule_passed": 26,
+    "schedule_failed": 7,
     "picked_up": 22,
-    "challenges": 1,
+    "challenges": 0,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
   },
@@ -126,16 +126,11 @@
         {
           "id": "red-team",
           "name": "Challenge the result before the manager decides",
-          "status": "challenge",
+          "status": "pass",
           "assigned_to": "red-team-0",
-          "checks": 5,
+          "checks": 6,
           "failed": 0,
-          "issues": [
-            {
-              "severity": "challenge",
-              "message": "1 alerts have no official match; do not publish them as confirmed"
-            }
-          ]
+          "issues": []
         }
       ]
     },
@@ -636,16 +631,11 @@
         {
           "id": "source-watch",
           "name": "Check every country flood source and its timestamp",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 9,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "high",
-              "message": "flood-watch.json is older than two hours"
-            }
-          ]
+          "checks": 10,
+          "failed": 0,
+          "issues": []
         }
       ]
     }
@@ -754,8 +744,8 @@
       ],
       "load": 16,
       "jobs_done": 15,
-      "checks": 143,
-      "failed": 13,
+      "checks": 144,
+      "failed": 12,
       "status": "fail"
     },
     {
@@ -804,8 +794,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "review",
-      "decision": "review"
+      "status": "propose_publish",
+      "decision": "propose_publish"
     },
     {
       "id": "red-team-0",
@@ -825,9 +815,9 @@
       ],
       "load": 1,
       "jobs_done": 1,
-      "checks": 5,
+      "checks": 6,
       "failed": 0,
-      "status": "challenge"
+      "status": "pass"
     }
   ],
   "schedule": [
@@ -1287,15 +1277,10 @@
       "workload": "red-team",
       "check": "red_team",
       "assigned_to": "red-team-0",
-      "checks": 5,
+      "checks": 6,
       "failed": 0,
-      "issues": [
-        {
-          "severity": "challenge",
-          "message": "1 alerts have no official match; do not publish them as confirmed"
-        }
-      ],
-      "status": "challenge",
+      "issues": [],
+      "status": "pass",
       "next_job": "job-alert-writer"
     },
     {
@@ -1344,15 +1329,10 @@
       "workload": "source-watch",
       "check": "flood_sources",
       "assigned_to": "camera-4",
-      "checks": 9,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "high",
-          "message": "flood-watch.json is older than two hours"
-        }
-      ],
-      "status": "fail",
+      "checks": 10,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": null
     }
   ],
@@ -1398,11 +1378,11 @@
     "result": "5-0",
     "rule": "strong",
     "official_board_pass": true,
-    "red_team": "challenge",
+    "red_team": "pass",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "review",
-    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
+    "decision": "propose_publish",
+    "reason": "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },
