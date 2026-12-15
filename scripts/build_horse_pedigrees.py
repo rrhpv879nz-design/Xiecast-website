@@ -12,7 +12,7 @@ BOOKS = [
     ("generalstudbookc03fair", "The General Stud Book, Vol. III", 1839),
     ("generalstudbookc04fair", "The General Stud Book, Vol. IV", 1839),
 ]
-OWNER_WORDS = r"(?:Ld|L|U|D|Lord|Mr|Mrs|Miss|Col|Colonel|Duke|Earl|Capt|Captain|Hon|Lady|Esq)"
+OWNER_WORDS = r"(?:Ld|L|U|D|Lord|Mr|Mrs|Miss|Col|Colonel|Duke|Earl|Capt|Captain|Hon|Lady|Esq|Jlr|JIr|3Ir|Mv)"
 
 
 def norm(value):
@@ -25,6 +25,9 @@ def clean_name(value):
     value = re.sub(r"\(.*?\)", "", value)
     value = re.sub(r"\b(?:aft|after)\.?\s*$", "", value, flags=re.I)
     value = re.sub(r"\s+" + OWNER_WORDS + r"\s+.*$", "", value)
+    value = re.sub(r"^(?:by|out\s+of|got\s+by)\s+", "", value, flags=re.I)
+    value = re.sub(r"'sdam\b.*$", "", value, flags=re.I)
+    value = value.split(" - ")[0]
     value = value.strip(" .,;:-^\\*_|/")
     value = re.sub(r"\s+", " ", value)
     if len(value) < 2 or len(value) > 50 or not re.match(r"[A-Za-z]", value):
@@ -67,7 +70,7 @@ def parse(text):
             dam = clean_name(match.group(1))
         if not dam:
             match = re.search(
-                r"\bher\s+dam,?\s+([A-Z][A-Za-z0-9'\- ]{1,50}?)(?=,|\.|;|\s+by\b|$)",
+                r"\bher\s+dam,?\s+(?:by\s+)?([A-Z][A-Za-z0-9'\- ]{1,50}?)(?=,|\.|;|\s+by\b|$)",
                 block, re.I)
             if match:
                 dam = clean_name(match.group(1))
