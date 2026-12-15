@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flights in the air · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --warn:#ffb070; --good:#8ef0b0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .wrap { max-width:1350px; margin:0 auto; padding:22px 16px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:28px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.4rem .68rem; color:var(--text); text-decoration:none; font-size:.78rem; }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; }
+  h1 { margin:.25rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.03em; }
+  p { color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card span { display:block; color:var(--muted); font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; }
+  .card strong { font-size:1.45rem; font-variant-numeric:tabular-nums; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; }
+  select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:.45rem .55rem; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.74rem; }
+  th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:0; }
+  .mono { font-variant-numeric:tabular-nums; }
+  .unknown { color:var(--muted); }
+  .empty { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--muted); }
+  .note { font-size:.75rem; margin-top:14px; }
+  @media (max-width:800px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a href="flight-forecast.html">Later-day risk</a>
+    <a href="flight-alerts.html">Alerts</a>
+    <a href="flight-timings.html">Timings</a>
+    <a href="hazards.html">Hazards</a>
+  </nav>
+  <div class="eyebrow">XieFlight airborne list</div>
+  <h1>Every flight we can see in the air</h1>
+  <p>Every visible ADS-B contact over the UK and Ireland, with its route and a straight-line arrival estimate. This is not the airline timetable, and not every aircraft is visible.</p>
+
+  <div class="cards">
+    <div class="card"><span>Airborne contacts</span><strong id="total">—</strong></div>
+    <div class="card"><span>With an ETA</span><strong id="eta">—</strong></div>
+    <div class="card"><span>Departing UK/IE</span><strong id="departing">—</strong></div>
+    <div class="card"><span>Arriving UK/IE</span><strong id="arriving">—</strong></div>
+  </div>
+
+  <div class="controls">
+    <label>Type <select id="kind"><option value="">All</option><option value="departing">Departing UK/IE</option><option value="arriving">Arriving UK/IE</option><option value="domestic">Domestic UK/IE</option><option value="overflight">Overflight</option><option value="unknown">Route unknown</option></select></label>
+  </div>
+
+  <div id="content" class="empty">Loading the latest airborne snapshot…</div>
+  <p class="note">ETAs use the aircraft’s current position and ground speed. “Route mismatch” means the aircraft is far from the route the callsign lookup returned, so no ETA is shown. Wind, routing, air-traffic control and descent will change the rest. ADS-B coverage is incomplete: aircraft without a transponder, military flights, and aircraft outside receiver coverage are not shown.</p>
+</div>
+<script>
+(function () {
+  var all = [];
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function time(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    return isNaN(d) ? value : d.toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  function code(airport) {
+    return airport ? (airport.iata || airport.icao || "?") : "?";
+  }
+  function render() {
+    var kind = document.getElementById("kind").value;
+    var rows = all.filter(function (r) { return !kind || r.flight_kind === kind; });
+    var box = document.getElementById("content");
+    if (!rows.length) {
+      box.className = "empty";
+      box.textContent = "No aircraft match this filter.";
+      return;
+    }
+    var html = "<table><thead><tr><th>Callsign</th><th>Registration</th><th>Type</th><th>From</th><th>To</th><th>Flight</th><th>Altitude</th><th>Speed</th><th>Remaining</th><th>ETA</th><th>In</th></tr></thead><tbody>";
+    rows.forEach(function (r) {
+      var from = r.origin ? code(r.origin) : "—";
+      var to = r.destination ? code(r.destination) : "—";
+      var inText = r.minutes_remaining == null ? "—" : (r.minutes_remaining < 1 ? "now" : r.minutes_remaining + " min");
+      var etaText = r.route_suspect ? "route mismatch" : time(r.eta_utc);
+      html += "<tr><td class=\"mono\">" + esc(r.callsign || "—") + "</td><td>" + esc(r.registration || "—") + "</td><td>" + esc(r.type || "—") + "</td><td>" + esc(from) + "</td><td>" + esc(to) + "</td><td>" + esc(r.flight_kind || "unknown") + "</td><td class=\"mono\">" + (typeof r.alt_ft === "number" ? r.alt_ft.toLocaleString() + " ft" : "—") + "</td><td class=\"mono\">" + (r.ground_speed_kts == null ? "—" : Math.round(r.ground_speed_kts) + " kt") + "</td><td class=\"mono\">" + (r.remaining_nm == null ? "—" : r.remaining_nm.toLocaleString() + " nm") + "</td><td>" + esc(etaText) + "</td><td class=\"mono\">" + esc(inText) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    box.className = "";
+    box.innerHTML = html;
+  }
+  fetch("data/flight-eta-list.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var c = data.counts || {};
+      document.getElementById("total").textContent = c.airborne || 0;
+      document.getElementById("eta").textContent = c.with_eta || 0;
+      document.getElementById("departing").textContent = c.departing || 0;
+      document.getElementById("arriving").textContent = c.arriving || 0;
+      all = data.aircraft || [];
+      document.getElementById("kind").addEventListener("change", render);
+      render();
+    })
+    .catch(function () {
+      document.getElementById("content").textContent = "The airborne list is not available yet.";
+    });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>

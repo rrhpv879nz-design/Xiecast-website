@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Later-day delay risk · XieCast</title>
+<style>
+  :root { --bg:#040b12; --panel:#081926; --line:rgba(125,211,252,.18); --text:#eaf7ff; --muted:#8fb0c4; --warn:#ffb070; --good:#8ef0b0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% 0%,#0a2235,#040b12 55%); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .wrap { max-width:1250px; margin:0 auto; padding:22px 16px 60px; }
+  nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:28px; }
+  nav a { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.4rem .68rem; color:var(--text); text-decoration:none; font-size:.78rem; }
+  .eyebrow { color:var(--warn); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; }
+  h1 { margin:.25rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.03em; }
+  p { color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card span { display:block; color:var(--muted); font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; }
+  .card strong { font-size:1.45rem; font-variant-numeric:tabular-nums; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 12px; }
+  select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:.45rem .55rem; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.76rem; }
+  th, td { text-align:left; padding:.5rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:0; }
+  .high { color:var(--warn); font-weight:700; }
+  .medium { color:#ffd479; font-weight:600; }
+  .low { color:var(--good); }
+  .why { color:var(--muted); font-size:.72rem; }
+  .empty { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--muted); }
+  .note { font-size:.75rem; margin-top:14px; }
+  @media (max-width:800px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="index.html">XieCast</a>
+    <a href="xieflight-uk-hd.html">Flight board</a>
+    <a href="flight-eta.html">In the air</a>
+    <a href="flight-alerts.html">Alerts</a>
+    <a href="flight-timings.html">Timings</a>
+    <a href="hazards.html">Hazards</a>
+  </nav>
+  <div class="eyebrow">XieFlight later-day risk</div>
+  <h1>What might be late next</h1>
+  <p>Upcoming departures scored from what is already happening: airline and airport delay rates, earlier-flight cascade, regular-route history, time of day and live aircraft state.</p>
+
+  <div class="cards">
+    <div class="card"><span>Future departures</span><strong id="future">—</strong></div>
+    <div class="card"><span>High risk</span><strong id="high">—</strong></div>
+    <div class="card"><span>Medium risk</span><strong id="medium">—</strong></div>
+    <div class="card"><span>Observed so far</span><strong id="observed">—</strong></div>
+  </div>
+
+  <div class="controls">
+    <label>Airport <select id="airport"><option value="">All</option></select></label>
+    <label>Risk <select id="risk"><option value="">All</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+  </div>
+
+  <div id="content" class="empty">Loading the latest forecast…</div>
+  <p class="note">This is a risk estimate, not an official delay. A morning delay can follow the same airline and crew into later flights, but the airport board remains the official source. The model uses only current public data.</p>
+</div>
+<script>
+(function () {
+  var all = [];
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function time(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    return isNaN(d) ? value : d.toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  function render() {
+    var airport = document.getElementById("airport").value;
+    var risk = document.getElementById("risk").value;
+    var rows = all.filter(function (r) {
+      return (!airport || r.airport === airport) && (!risk || r.risk_label === risk);
+    });
+    var box = document.getElementById("content");
+    if (!rows.length) {
+      box.className = "empty";
+      box.textContent = "No flights match this filter.";
+      return;
+    }
+    var html = "<table><thead><tr><th>Risk</th><th>Flight</th><th>Airline</th><th>Airport</th><th>To</th><th>Scheduled</th><th>Expected delay</th><th>Confidence</th><th>Why</th></tr></thead><tbody>";
+    rows.forEach(function (r) {
+      html += "<tr><td class=\"" + esc(r.risk_label) + "\">" + r.risk_score + "%</td><td>" + esc(r.flight_id) + "</td><td>" + esc(r.airline) + "</td><td>" + esc(r.airport) + "</td><td>" + esc(r.destination) + (r.destination_name ? " · " + esc(r.destination_name) : "") + "</td><td>" + esc(time(r.scheduled_local)) + "</td><td>" + (r.expected_delay_min == null ? "—" : "~" + r.expected_delay_min + " min") + "</td><td>" + esc(r.confidence) + "</td><td class=\"why\">" + esc((r.factors || []).join(" · ")) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    box.className = "";
+    box.innerHTML = html;
+  }
+  fetch("data/flight-forecast.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var c = data.counts || {};
+      document.getElementById("future").textContent = c.future || 0;
+      document.getElementById("high").textContent = c.high || 0;
+      document.getElementById("medium").textContent = c.medium || 0;
+      document.getElementById("observed").textContent = c.observed || 0;
+      all = data.flights || [];
+      var airports = {};
+      all.forEach(function (r) { airports[r.airport] = true; });
+      var select = document.getElementById("airport");
+      Object.keys(airports).sort().forEach(function (code) {
+        var option = document.createElement("option");
+        option.value = code;
+        option.textContent = code;
+        select.appendChild(option);
+      });
+      select.addEventListener("change", render);
+      document.getElementById("risk").addEventListener("change", render);
+      render();
+    })
+    .catch(function () {
+      document.getElementById("content").textContent = "The later-day forecast is not available yet.";
+    });
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>
