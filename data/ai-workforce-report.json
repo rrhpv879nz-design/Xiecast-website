@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T11:45:37Z",
+  "generated_utc": "2026-12-15T11:50:59Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,13 +70,13 @@
     "assigned": 5,
     "passing": 5,
     "failing": 0,
-    "checks": 175,
+    "checks": 176,
     "failed": 0,
     "schedule_jobs": 28,
-    "schedule_passed": 26,
+    "schedule_passed": 27,
     "schedule_failed": 0,
     "picked_up": 22,
-    "challenges": 1,
+    "challenges": 0,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
   },
@@ -126,16 +126,11 @@
         {
           "id": "red-team",
           "name": "Challenge the result before the manager decides",
-          "status": "challenge",
+          "status": "pass",
           "assigned_to": "red-team-0",
-          "checks": 5,
+          "checks": 6,
           "failed": 0,
-          "issues": [
-            {
-              "severity": "challenge",
-              "message": "1 alerts have no official match; do not publish them as confirmed"
-            }
-          ]
+          "issues": []
         }
       ]
     },
@@ -662,8 +657,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "review",
-      "decision": "review"
+      "status": "propose_publish",
+      "decision": "propose_publish"
     },
     {
       "id": "red-team-0",
@@ -683,9 +678,9 @@
       ],
       "load": 1,
       "jobs_done": 1,
-      "checks": 5,
+      "checks": 6,
       "failed": 0,
-      "status": "challenge"
+      "status": "pass"
     }
   ],
   "schedule": [
@@ -1034,15 +1029,10 @@
       "workload": "red-team",
       "check": "red_team",
       "assigned_to": "red-team-0",
-      "checks": 5,
+      "checks": 6,
       "failed": 0,
-      "issues": [
-        {
-          "severity": "challenge",
-          "message": "1 alerts have no official match; do not publish them as confirmed"
-        }
-      ],
-      "status": "challenge",
+      "issues": [],
+      "status": "pass",
       "next_job": "job-alert-writer"
     },
     {
@@ -1101,11 +1091,11 @@
     "result": "5-0",
     "rule": "strong",
     "official_board_pass": true,
-    "red_team": "challenge",
+    "red_team": "pass",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "review",
-    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
+    "decision": "propose_publish",
+    "reason": "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },
