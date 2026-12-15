@@ -62,16 +62,17 @@
     <h1 class="ped-title">Pedigrees from the General Stud Book</h1>
     <div class="ped-stats">
       <div class="ped-stat"><span class="ped-num" id="ped-total">12,346</span><span class="ped-lab">named horses</span></div>
-      <div class="ped-stat"><span class="ped-num">2,092</span><span class="ped-lab">sires</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-sires">2,092</span><span class="ped-lab">sires</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-dams">2,951</span><span class="ped-lab">dams</span></div>
       <div class="ped-stat"><span class="ped-num">4</span><span class="ped-lab">volumes</span></div>
-      <div class="ped-stat"><span class="ped-num" id="ped-lines-stat">12,346</span><span class="ped-lab">descent lines</span></div>
     </div>
     <p class="cellbox xs-explainer">The General Stud Book is the oldest record
     of the thoroughbred: every entry names a horse, its sire and its dam.
     XieCast has read the first four volumes from the Internet Archive, covering
     the earliest accounts to 1835, and pulled out
-    <strong id="ped-total-copy">12,346</strong> named horses and
-    <strong id="ped-lines">12,346</strong> descent lines.</p>
+    <strong id="ped-total-copy">12,346</strong> named horses, with
+    <strong id="ped-sires-copy">2,092</strong> sires and
+    <strong id="ped-dams-copy">2,951</strong> dams named.</p>
     <p class="cellbox">Type a name to see its sire and dam. Where the books
     record a horse as a sire or dam, the entry also lists the offspring they
     name.</p>
@@ -85,6 +86,8 @@
     <p class="ped-note" id="ped-foot">Names are as the books' scanned text
     reads, so a few carry printing or scanning slips. Nothing here is a
     pedigree certificate — it is what the public record says, quoted.</p>
+    <p class="ped-note">Source: <a href="https://archive.org/details/generalstudbookc04fair">The General Stud Book</a>,
+    Vols. I–IV, Internet Archive. Public domain.</p>
   </section>
 </main>
 
@@ -103,8 +106,14 @@
           if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
         });
         var total = d.horses.length.toLocaleString("en-GB");
+        var sires = d.counts.sires.toLocaleString("en-GB");
+        var dams = d.counts.dams.toLocaleString("en-GB");
         document.getElementById("ped-total").textContent = total;
         document.getElementById("ped-total-copy").textContent = total;
+        document.getElementById("ped-sires").textContent = sires;
+        document.getElementById("ped-sires-copy").textContent = sires;
+        document.getElementById("ped-dams").textContent = dams;
+        document.getElementById("ped-dams-copy").textContent = dams;
         document.getElementById("ped-count").textContent = total + " horses in the index";
         return d;
       });
