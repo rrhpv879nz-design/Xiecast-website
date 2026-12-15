@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T09:39:42Z",
+  "generated_utc": "2026-12-15T09:40:32Z",
   "mode": "supervised",
   "supervisor": "human owner + assistant",
   "rule": "Five workers vote. The manager runs the process at tier 2 but does not vote. The red team challenges the result and does not vote. A human approves any deploy or passenger alert.",
@@ -47,7 +47,7 @@
       "red_team_file": "/workspace/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
       "red_team_url": "http://127.0.0.1:8082/v1/chat/completions",
       "total_gib": 9.27,
-      "runtime": "not started; no GPU on this host"
+      "runtime": "tested with llama.cpp on this CPU; one model at a time"
     }
   },
   "schedule_rule": "Run the five worker jobs, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
@@ -77,7 +77,7 @@
     "picked_up": 2,
     "challenges": 1,
     "ai_manager": "rules_only",
-    "ai_red_team": "ok"
+    "ai_red_team": "rules_only"
   },
   "concepts": [
     {
@@ -551,16 +551,8 @@
       "message": "No manager model configured; the deterministic manager rules ran."
     },
     "red_team": {
-      "status": "ok",
-      "provider": "openai",
-      "model": "llama-3.1-8b-red-team",
-      "challenge": true,
-      "summary": "Lack of official matches in alert data",
-      "questions": [
-        "Why do 4 alerts lack official matches?",
-        "What measures are in place to ensure accurate data matching?"
-      ],
-      "guardrail": ""
+      "status": "rules_only",
+      "message": "No red-team model configured; the deterministic red-team checks ran."
     }
   }
 }
