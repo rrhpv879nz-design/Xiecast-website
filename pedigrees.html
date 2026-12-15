@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pedigrees — General Stud Book, sire and dam | XieCast</title>
-<meta name="description" content="Search 12,346 named horses from the public-domain General Stud Book. Each entry gives the sire and dam, and the offspring the books record.">
+<meta name="description" content="Search 12,216 named horses from the public-domain General Stud Book. Each entry gives the sire and dam, and the offspring the books record.">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
@@ -61,18 +61,18 @@
     </svg>
     <h1 class="ped-title">Pedigrees from the General Stud Book</h1>
     <div class="ped-stats">
-      <div class="ped-stat"><span class="ped-num" id="ped-total">12,346</span><span class="ped-lab">named horses</span></div>
-      <div class="ped-stat"><span class="ped-num" id="ped-sires">2,092</span><span class="ped-lab">sires</span></div>
-      <div class="ped-stat"><span class="ped-num" id="ped-dams">2,951</span><span class="ped-lab">dams</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-total">12,216</span><span class="ped-lab">named horses</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-sires">2,051</span><span class="ped-lab">sires</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-dams">2,911</span><span class="ped-lab">dams</span></div>
       <div class="ped-stat"><span class="ped-num">4</span><span class="ped-lab">volumes</span></div>
     </div>
     <p class="cellbox xs-explainer">The General Stud Book is the oldest record
     of the thoroughbred: every entry names a horse, its sire and its dam.
     XieCast has read the first four volumes from the Internet Archive, covering
     the earliest accounts to 1835, and pulled out
-    <strong id="ped-total-copy">12,346</strong> named horses, with
-    <strong id="ped-sires-copy">2,092</strong> sires and
-    <strong id="ped-dams-copy">2,951</strong> dams named.</p>
+    <strong id="ped-total-copy">12,216</strong> named horses, with
+    <strong id="ped-sires-copy">2,051</strong> sires and
+    <strong id="ped-dams-copy">2,911</strong> dams named.</p>
     <p class="cellbox">Type a name to see its sire and dam. Where the books
     record a horse as a sire or dam, the entry also lists the offspring they
     name.</p>
@@ -96,7 +96,7 @@
   var INDEX = null, BY_SIRE = null, BY_DAM = null, MAX = 40;
 
   function load() {
-    return fetch("data/sports/horse-pedigree-index.json?v=20261215", { cache: "force-cache" })
+    return fetch("data/sports/horse-pedigree-index.json?v=20261215b", { cache: "force-cache" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         INDEX = d;

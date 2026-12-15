@@ -32,7 +32,7 @@ def clean_name(value):
     value = re.sub(r"\s+", " ", value)
     if len(value) < 2 or len(value) > 50 or not re.match(r"[A-Za-z]", value):
         return ""
-    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9' .\-]*", value):
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9' .\-]*", value) or re.search(r"\d", value):
         return ""
     if sum(c.isalpha() for c in value) / len(value) < 0.7:
         return ""
