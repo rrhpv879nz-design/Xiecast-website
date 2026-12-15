@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-day forecast — one city | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="weather.html">Weather</a><a href="xiepower.html">XiePower</a><a href="pricing.html">Pricing</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieWeather · seven days</p>
+  <h1>Seven days, one city.</h1>
+  <p class="sector-lead">One row per day. The forecast comes from Open-Meteo for the selected city. It is a forecast, not an official warning, and a missing row is not filled with a made-up value.</p>
+  <div class="sector-badges"><span class="sector-badge">Seven rows</span><span class="sector-badge">One city</span><span class="sector-badge">Open-Meteo</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="weather-now.html">Now</a><a href="weather-forecast.html" aria-current="page">7-day</a><a href="weather-globe.html">3D globe</a><a href="weather-cities.html">Cities</a><a href="weather-radar.html">Radar</a><a href="weather-alerts.html">Alerts</a><a href="weather-climate.html">Climate</a><a href="weather-board.html">Full board</a></div>
+  <div class="board-tools">
+    <label for="city-select">City</label>
+    <select id="city-select"></select>
+    <span id="board-status" class="board-status">Reading the city snapshot…</span>
+  </div>
+  <div id="board-body"></div>
+  <p class="board-note">Source: Open-Meteo forecast API. Daily values are for the city’s local day. Rain probability is a forecast probability, not a warning.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="weather-city-common.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var C = window.XIE_CITY;
+  var select = document.getElementById("city-select");
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  var cities = [];
+  var requestId = 0;
+
+  var codes = { 0:"Clear", 1:"Mainly clear", 2:"Partly cloudy", 3:"Overcast", 45:"Fog", 48:"Freezing fog", 51:"Light drizzle", 53:"Drizzle", 55:"Heavy drizzle", 56:"Freezing drizzle", 57:"Freezing drizzle", 61:"Light rain", 63:"Rain", 65:"Heavy rain", 66:"Freezing rain", 67:"Freezing rain", 71:"Light snow", 73:"Snow", 75:"Heavy snow", 77:"Snow grains", 80:"Light showers", 81:"Showers", 82:"Heavy showers", 85:"Snow showers", 86:"Heavy snow showers", 95:"Thunderstorm", 96:"Thunderstorm with hail", 99:"Thunderstorm with hail" };
+
+  function condition(code) { return codes[Number(code)] || (code == null ? "—" : "Code " + code); }
+  function num(value, suffix) { return value == null ? "—" : value + (suffix || ""); }
+  function day(value) {
+    var date = new Date(value + "T12:00:00");
+    return isNaN(date.getTime()) ? value : date.toLocaleDateString("en-GB", { weekday:"short", day:"2-digit", month:"short" });
+  }
+
+  function render(city, data) {
+    var daily = data.daily || {};
+    var times = daily.time || [];
+    var rows = times.slice(0, 7).map(function (date, i) {
+      return "<tr>" +
+        "<td>" + C.esc(day(date)) + "</td>" +
+        "<td>" + C.esc(condition(daily.weather_code && daily.weather_code[i])) + "</td>" +
+        "<td class=\"num\">" + C.esc(num(daily.temperature_2m_max && daily.temperature_2m_max[i], " °C")) + "</td>" +
+        "<td class=\"num\">" + C.esc(num(daily.temperature_2m_min && daily.temperature_2m_min[i], " °C")) + "</td>" +
+        "<td class=\"num\">" + C.esc(num(daily.precipitation_sum && daily.precipitation_sum[i], " mm")) + "</td>" +
+        "<td class=\"num\">" + C.esc(num(daily.precipitation_probability_max && daily.precipitation_probability_max[i], " %")) + "</td>" +
+        "<td class=\"num\">" + C.esc(num(daily.wind_gusts_10m_max && daily.wind_gusts_10m_max[i], " km/h")) + "</td>" +
+        "</tr>";
+    }).join("");
+    body.innerHTML = '<div class="board-scroll"><table class="board-table"><thead><tr><th>Day</th><th>Condition</th><th>High</th><th>Low</th><th>Rain</th><th>Rain chance</th><th>Gust</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    status.textContent = city.name + ", " + city.country + " · Open-Meteo · " + (data.timezone || "local time");
+    status.className = "board-status";
+  }
+
+  function load(city) {
+    var id = ++requestId;
+    status.textContent = "Loading the seven-day forecast for " + city.name + "…";
+    status.className = "board-status";
+    body.innerHTML = "";
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(city.lat) +
+      "&longitude=" + encodeURIComponent(city.lon) +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max" +
+      "&timezone=auto&forecast_days=7";
+    fetch(url, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (id !== requestId) return;
+      if (!data.daily || !data.daily.time || !data.daily.time.length) throw new Error("no daily rows");
+      render(city, data);
+    }).catch(function (error) {
+      if (id !== requestId) return;
+      status.textContent = "The forecast failed: " + error.message + ". The page will not invent rows.";
+      status.className = "board-status bad";
+    });
+  }
+
+  function choose(id) {
+    var city = C.find(cities, id) || C.find(cities, C.param("city")) || cities[0];
+    if (!city) return;
+    select.value = city.id;
+    load(city);
+    try { history.replaceState(null, "", "weather-forecast.html?city=" + encodeURIComponent(city.id)); } catch (e) {}
+  }
+
+  select.addEventListener("change", function () { choose(select.value); });
+  C.load().then(function (result) {
+    cities = result.cities;
+    C.fillSelect(select, cities, null);
+    choose(C.param("city"));
+  }).catch(function (error) {
+    status.textContent = "The city snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No city snapshot is available, so the forecast page has no city to use.</div>';
+  });
+})();
+</script>
+</body>
+</html>

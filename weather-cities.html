@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City weather — ten rows per page | XieCast</title>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="weather.html">Weather</a><a href="xiepower.html">XiePower</a><a href="pricing.html">Pricing</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieWeather · cities</p>
+  <h1>City weather, ten rows at a time.</h1>
+  <p class="sector-lead">The city table is split into pages of ten rows. Search filters the whole named-city snapshot, then the pager shows the next ten. Choose a city to open its own now and seven-day pages.</p>
+  <div class="sector-badges"><span class="sector-badge">129 cities</span><span class="sector-badge">10 rows per page</span><span class="sector-badge">Search</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="weather-now.html">Now</a><a href="weather-forecast.html">7-day</a><a href="weather-globe.html">3D globe</a><a href="weather-cities.html" aria-current="page">Cities</a><a href="weather-radar.html">Radar</a><a href="weather-alerts.html">Alerts</a><a href="weather-climate.html">Climate</a><a href="weather-board.html">Full board</a></div>
+  <div class="board-tools">
+    <label for="city-search">Search</label>
+    <input id="city-search" type="search" autocomplete="off" placeholder="City, country or region…">
+    <span id="board-status" class="board-status">Reading the city snapshot…</span>
+  </div>
+  <div id="board-body"></div>
+  <div id="pager" class="pager"></div>
+  <p class="board-note">Source: Open-Meteo through the XieCast city snapshot. A city with no snapshot says so. This is not a live warning map.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="weather-city-common.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var C = window.XIE_CITY;
+  var search = document.getElementById("city-search");
+  var status = document.getElementById("board-status");
+  var body = document.getElementById("board-body");
+  var pager = document.getElementById("pager");
+  var all = [];
+  var filtered = [];
+  var page = 1;
+  var perPage = 10;
+
+  function value(n, suffix) { return n == null ? "—" : n + (suffix || ""); }
+  function pages() { return Math.max(1, Math.ceil(filtered.length / perPage)); }
+
+  function render() {
+    page = Math.min(page, pages());
+    var start = (page - 1) * perPage;
+    var rows = filtered.slice(start, start + perPage).map(function (city) {
+      var now = city.now || {};
+      var today = (city.days || [])[0] || {};
+      return "<tr>" +
+        '<td><a href="weather-forecast.html?city=' + encodeURIComponent(city.id) + '">' + C.esc(city.name) + "</a></td>" +
+        "<td>" + C.esc(city.country) + "</td>" +
+        '<td class="num">' + C.esc(value(now.temperature_c, " °C")) + "</td>" +
+        '<td class="num">' + C.esc(value(now.rain_mm, " mm")) + "</td>" +
+        '<td class="num">' + C.esc(value(now.next_60m_mm, " mm")) + "</td>" +
+        '<td class="num">' + C.esc(value(today.tmax_c, " °C")) + " / " + C.esc(value(today.tmin_c, " °C")) + "</td>" +
+        "<td>" + C.esc(now.condition || today.condition || "—") + "</td>" +
+        "</tr>";
+    }).join("");
+    body.innerHTML = rows ? '<div class="board-scroll"><table class="board-table"><thead><tr><th>City</th><th>Country</th><th>Now</th><th>Rain now</th><th>Next 60m</th><th>High / low</th><th>Condition</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<div class="board-empty">No city matches that search.</div>';
+    pager.innerHTML = "";
+    if (filtered.length > perPage) {
+      var prev = document.createElement("button");
+      prev.textContent = "← Previous";
+      prev.disabled = page === 1;
+      prev.addEventListener("click", function () { page -= 1; render(); });
+      pager.appendChild(prev);
+      for (var i = 1; i <= pages(); i += 1) {
+        (function (number) {
+          var button = document.createElement("button");
+          button.textContent = String(number);
+          if (number === page) button.setAttribute("aria-current", "page");
+          button.addEventListener("click", function () { page = number; render(); });
+          pager.appendChild(button);
+        })(i);
+      }
+      var next = document.createElement("button");
+      next.textContent = "Next →";
+      next.disabled = page === pages();
+      next.addEventListener("click", function () { page += 1; render(); });
+      pager.appendChild(next);
+      var count = document.createElement("span");
+      count.className = "pager-count";
+      count.textContent = filtered.length + " cities · page " + page + " of " + pages();
+      pager.appendChild(count);
+    } else {
+      var only = document.createElement("span");
+      only.className = "pager-count";
+      only.textContent = filtered.length + " cities";
+      pager.appendChild(only);
+    }
+  }
+
+  function filter() {
+    var query = search.value.trim().toLowerCase();
+    filtered = all.filter(function (city) {
+      return !query || (city.name + " " + city.country).toLowerCase().indexOf(query) !== -1;
+    });
+    page = 1;
+    render();
+    status.textContent = filtered.length + " matching cities · 10 rows per page";
+    status.className = "board-status";
+  }
+
+  search.addEventListener("input", filter);
+  C.load().then(function (result) {
+    all = result.cities.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    filtered = all.slice();
+    filter();
+    status.textContent += " · snapshot " + (result.meta.generated_utc ? C.time(result.meta.generated_utc) : "unknown time");
+  }).catch(function (error) {
+    status.textContent = "The city snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No city snapshot is available. The table will not invent cities.</div>';
+  });
+})();
+</script>
+</body>
+</html>
