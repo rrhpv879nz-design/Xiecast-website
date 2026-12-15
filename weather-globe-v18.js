@@ -18,6 +18,7 @@
     events: ["events", "event-labels"],
     cities: ["city-temp", "city-labels"],
     towns: ["town-temp", "town-labels"],
+    conditions: ["city-condition", "town-condition"],
     rain: ["city-rain"],
     snow: ["city-snow"],
     iss: ["iss", "iss-label"]
@@ -119,6 +120,237 @@
     return "";
   }
 
+  function conditionKey(code) {
+    if (code === null || code === undefined || code === "") return "unknown";
+    var value = Number(code);
+    if (value === 0) return "clear";
+    if (value === 1) return "mainly_clear";
+    if (value === 2) return "partly_cloudy";
+    if (value === 3) return "overcast";
+    if (value === 45 || value === 48) return "fog";
+    if (value === 51 || value === 53 || value === 55) return "drizzle";
+    if (value === 56 || value === 57) return "freezing_drizzle";
+    if (value === 61 || value === 63 || value === 65) return "rain";
+    if (value === 66 || value === 67) return "freezing_rain";
+    if (value === 71 || value === 73 || value === 75) return "snow";
+    if (value === 77) return "snow_grains";
+    if (value === 80 || value === 81 || value === 82) return "showers";
+    if (value === 85 || value === 86) return "snow_showers";
+    if (value === 95) return "storm";
+    if (value === 96 || value === 99) return "storm_hail";
+    return "unknown";
+  }
+
+  function iconKeyFor(key, gust) {
+    var g = Number(gust);
+    if (!isNaN(g) && g >= 60 && ["clear", "mainly_clear", "partly_cloudy", "overcast", "fog"].indexOf(key) !== -1) return "wind";
+    return key || "unknown";
+  }
+
+  var CONDITION_ICON_KEYS = ["clear", "mainly_clear", "partly_cloudy", "overcast", "fog", "drizzle", "freezing_drizzle", "rain", "freezing_rain", "snow", "snow_grains", "showers", "snow_showers", "storm", "storm_hail", "wind", "unknown"];
+  var conditionIconCache = {};
+
+  function condCloud(ctx, cx, cy, scale, fill, stroke) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.beginPath();
+    ctx.moveTo(-17, 9);
+    ctx.bezierCurveTo(-25, 9, -24, -3, -14, -5);
+    ctx.bezierCurveTo(-12, -16, 2, -18, 7, -10);
+    ctx.bezierCurveTo(17, -14, 25, -5, 20, 4);
+    ctx.bezierCurveTo(25, 11, 16, 15, 8, 15);
+    ctx.lineTo(-10, 15);
+    ctx.bezierCurveTo(-18, 15, -21, 11, -17, 9);
+    ctx.closePath();
+    ctx.fillStyle = fill || "#dbeafe";
+    ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function condSun(ctx, cx, cy, r) {
+    ctx.save();
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#fde68a";
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    for (var i = 0; i < 8; i += 1) {
+      var a = i * Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (r + 4), cy + Math.sin(a) * (r + 4));
+      ctx.lineTo(cx + Math.cos(a) * (r + 9), cy + Math.sin(a) * (r + 9));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function condDrops(ctx, xs, y, len) {
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    xs.forEach(function (x) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 2, y + len);
+      ctx.stroke();
+    });
+  }
+
+  function condFlake(ctx, x, y, r) {
+    ctx.strokeStyle = "#e0f2fe";
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = "round";
+    for (var i = 0; i < 3; i += 1) {
+      var a = i * Math.PI / 3;
+      ctx.beginPath();
+      ctx.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r);
+      ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      ctx.stroke();
+    }
+  }
+
+  function condBolt(ctx, x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale || 1, scale || 1);
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.moveTo(5, 0);
+    ctx.lineTo(-8, 15);
+    ctx.lineTo(-1, 15);
+    ctx.lineTo(-7, 28);
+    ctx.lineTo(11, 10);
+    ctx.lineTo(3, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function condWind(ctx) {
+    ctx.strokeStyle = "#7dd3fc";
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = "round";
+    [[9, 17, 31, 17], [7, 25, 24, 25], [13, 33, 35, 33]].forEach(function (line) {
+      ctx.beginPath();
+      ctx.moveTo(line[0], line[1]);
+      ctx.quadraticCurveTo((line[0] + line[2]) / 2, line[1] - 5, line[2], line[3]);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.arc(33, 24, 5, Math.PI * 0.2, Math.PI * 1.5);
+    ctx.stroke();
+  }
+
+  function drawConditionIcon(ctx, key) {
+    ctx.clearRect(0, 0, 48, 48);
+    ctx.fillStyle = "rgba(4,10,20,.58)";
+    ctx.beginPath();
+    ctx.arc(24, 24, 22, 0, Math.PI * 2);
+    ctx.fill();
+    if (key === "clear") {
+      condSun(ctx, 24, 24, 11);
+    } else if (key === "mainly_clear") {
+      condSun(ctx, 16, 16, 7);
+      condCloud(ctx, 30, 29, 0.62, "#dbeafe", "#93c5fd");
+    } else if (key === "partly_cloudy") {
+      condSun(ctx, 16, 16, 7);
+      condCloud(ctx, 28, 28, 0.72, "#e2e8f0", "#94a3b8");
+    } else if (key === "overcast") {
+      condCloud(ctx, 25, 21, 0.88, "#cbd5e1", "#64748b");
+      condCloud(ctx, 29, 30, 0.52, "#94a3b8", "#475569");
+    } else if (key === "fog") {
+      condCloud(ctx, 24, 18, 0.72, "#e2e8f0", "#94a3b8");
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      [32, 38, 44].forEach(function (y) {
+        ctx.beginPath();
+        ctx.moveTo(10, y);
+        ctx.lineTo(38, y);
+        ctx.stroke();
+      });
+    } else if (key === "drizzle" || key === "freezing_drizzle") {
+      condCloud(ctx, 24, 18, 0.76, "#e2e8f0", "#94a3b8");
+      condDrops(ctx, [17, 24, 31], 32, 5);
+      if (key === "freezing_drizzle") {
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.moveTo(39, 33);
+        ctx.lineTo(43, 37);
+        ctx.lineTo(39, 41);
+        ctx.lineTo(35, 37);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (key === "rain" || key === "freezing_rain") {
+      condCloud(ctx, 24, 18, 0.76, "#dbeafe", "#93c5fd");
+      condDrops(ctx, [16, 24, 32], 31, 9);
+      if (key === "freezing_rain") {
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.moveTo(39, 33);
+        ctx.lineTo(43, 37);
+        ctx.lineTo(39, 41);
+        ctx.lineTo(35, 37);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (key === "snow" || key === "snow_grains") {
+      condCloud(ctx, 24, 18, 0.76, "#f1f5f9", "#bae6fd");
+      if (key === "snow") {
+        condFlake(ctx, 16, 36, 4);
+        condFlake(ctx, 24, 39, 4);
+        condFlake(ctx, 32, 36, 4);
+      } else {
+        ctx.fillStyle = "#e0f2fe";
+        [[16, 36], [24, 39], [32, 36], [38, 42]].forEach(function (p) {
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    } else if (key === "showers" || key === "snow_showers") {
+      condSun(ctx, 15, 15, 6);
+      condCloud(ctx, 29, 24, 0.6, "#e2e8f0", "#94a3b8");
+      if (key === "showers") condDrops(ctx, [23, 31, 37], 34, 7);
+      else { condFlake(ctx, 23, 38, 3.2); condFlake(ctx, 32, 40, 3.2); condFlake(ctx, 39, 37, 3.2); }
+    } else if (key === "storm" || key === "storm_hail") {
+      condCloud(ctx, 24, 17, 0.8, "#cbd5e1", "#64748b");
+      condBolt(ctx, 19, 27, 0.95);
+      if (key === "storm_hail") {
+        ctx.fillStyle = "#bae6fd";
+        [[35, 37], [40, 42]].forEach(function (p) {
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    } else if (key === "wind") {
+      condWind(ctx);
+    } else {
+      condCloud(ctx, 24, 18, 0.7, "#e2e8f0", "#94a3b8");
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("?", 24, 40);
+    }
+  }
+
+  function conditionIconDataUrl(key) {
+    key = key || "unknown";
+    if (conditionIconCache[key]) return conditionIconCache[key];
+    var canvas = document.createElement("canvas");
+    canvas.width = 48;
+    canvas.height = 48;
+    drawConditionIcon(canvas.getContext("2d"), key);
+    conditionIconCache[key] = canvas.toDataURL();
+    return conditionIconCache[key];
+  }
+
   function compass(degrees) {
     if (degrees === null || degrees === undefined || isNaN(Number(degrees))) return "";
     var names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -214,10 +446,12 @@
     if (snow !== null && Number(snow) > 0) rainText += " · snow " + numberText(snow, 1, " cm");
     var hasForecast = (live.hourlyRows && live.hourlyRows.length) || (live.dailyRows && live.dailyRows.length);
     var hasTabs = hasForecast || (cameras && cameras.length);
+    var iconKey = pick(props.icon_key, conditionKey(code));
+    var iconUrl = conditionIconDataUrl(iconKey);
     var html = "<div class='xie-popup'>";
     html += "<div class='xie-popup-kicker'>" + (props.kind === "town" ? "Town weather" : "City weather") + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
-    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + esc(condition || "Conditions unavailable") + "</span></div>";
+    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + (iconUrl ? "<img class='xie-popup-cond-icon' src='" + iconUrl + "' alt=''>" : "") + esc(condition || "Conditions unavailable") + "</span></div>";
     if (hasTabs) {
       html += "<div class='xie-popup-tabs' role='tablist'>";
       html += "<button type='button' class='xie-popup-tab is-on' data-popup-tab='now'>Now</button>";
@@ -557,7 +791,7 @@
     var feature = event.features[0];
     var props = feature.properties || {};
     var layerId = feature.layer && feature.layer.id;
-    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain" || layerId === "town-temp" || layerId === "town-labels") {
+    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain" || layerId === "city-condition" || layerId === "town-temp" || layerId === "town-labels" || layerId === "town-condition") {
       cityPopup(props, event.lngLat);
       return;
     }
@@ -693,6 +927,9 @@
         ctx.lineTo(drop[2], drop[3]);
         ctx.stroke();
       });
+    });
+    CONDITION_ICON_KEYS.forEach(function (key) {
+      addMapIcon("cond-" + key, 48, function (ctx) { drawConditionIcon(ctx, key); });
     });
     ["unplanned", "planned", "large"].forEach(function (type) {
       addMapIcon("power-bolt-" + type, 48, function (ctx) {
@@ -903,6 +1140,27 @@
     });
 
     map.addLayer({
+      id: "city-condition", type: "symbol", source: "cities", minzoom: 2.2,
+      layout: {
+        "icon-image": ["concat", "cond-", ["coalesce", ["get", "icon_key"], "unknown"]],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.42, 5, 0.62, 9, 0.9],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      },
+      paint: { "icon-opacity": 0.95 }
+    });
+    map.addLayer({
+      id: "town-condition", type: "symbol", source: "towns", minzoom: 2.6,
+      layout: {
+        "icon-image": ["concat", "cond-", ["coalesce", ["get", "icon_key"], "unknown"]],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.34, 5, 0.5, 9, 0.74],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      },
+      paint: { "icon-opacity": 0.95 }
+    });
+
+    map.addLayer({
       id: "iss", type: "circle", source: "iss",
       paint: { "circle-radius": 4, "circle-color": "#f5d0fe", "circle-stroke-color": "#ffffff", "circle-stroke-width": 1 }
     });
@@ -912,7 +1170,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "town-temp", "town-labels", "iss", "power-ring", "power-symbol"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "iss", "power-ring", "power-symbol"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
@@ -1103,12 +1361,13 @@
       (data.cities || []).forEach(function (city) {
         if (!city.now || city.lat == null || city.lon == null) return;
         var rain = Number(city.now.next_60m_mm || 0);
+        var cityKey = conditionKey(city.now.weather_code);
         var cityDay = (city.days || [])[0];
         var cityShort = cityDay ? [cityDay.condition, numberText(cityDay.tmax_c, 1, "°") + " / " + numberText(cityDay.tmin_c, 1, "°"), "rain " + numberText(cityDay.rain_mm, 1, " mm") + " (" + numberText(cityDay.rain_probability_pct, 0, "%") + ")"].join(" · ") : "";
         features.push(pointFeature(city.lat, city.lon, {
           kind: "city", headline: city.name + ", " + city.country,
           name: city.name, country: city.country, region: city.region || "", temp: city.now.temperature_c,
-          condition: city.now.condition, rain60: rain, weather_code: city.now.weather_code, gust_kmh: city.now.gust_kmh, when: city.now.time,
+          condition: city.now.condition, condition_key: cityKey, icon_key: iconKeyFor(cityKey, city.now.gust_kmh), rain60: rain, weather_code: city.now.weather_code, gust_kmh: city.now.gust_kmh, when: city.now.time,
           forecast_short: cityShort,
           camera_network: city.camera && city.camera.network, camera_label: city.camera && city.camera.label,
           camera_checked: city.camera && city.camera.checked_utc,
@@ -1136,12 +1395,14 @@
         if (!data) return;
         (data.towns || []).forEach(function (town) {
           if (!town.now || town.lat == null || town.lon == null) return;
+          var townKey = town.now.condition_key || conditionKey(town.now.weather_code);
+          var townIcon = town.now.icon_key || iconKeyFor(townKey, town.now.gust_kmh);
           features.push(pointFeature(town.lat, town.lon, {
             kind: "town", id: town.id,
             headline: town.name + ", " + town.country,
             name: town.name, country: town.country, country_code: town.country_code, region: town.region || "",
             population: town.population, temp: town.now.temperature_c,
-            condition: town.now.condition, rain60: Number(town.now.precipitation_mm || 0),
+            condition: town.now.condition, condition_key: townKey, icon_key: townIcon, rain60: Number(town.now.precipitation_mm || 0),
             weather_code: town.now.weather_code, gust_kmh: town.now.gust_kmh, wind_kmh: town.now.wind_kmh, when: town.now.time,
             forecast_short: town.short || "",
             lat: Number(town.lat), lon: Number(town.lon), night_alpha: 0, power_out: false
