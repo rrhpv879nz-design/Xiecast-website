@@ -166,6 +166,18 @@ CITIES = [
     ("Lisbon", "Portugal", 38.7223, -9.1393),
 ]
 
+HIGH_RISK = {
+    "Manila", "Cebu", "Jakarta", "Dhaka", "Kolkata", "Chennai", "Karachi",
+    "Beira", "Maputo", "Nairobi", "Addis Ababa", "Brisbane", "Rockhampton",
+    "Cairns", "Chiclayo", "Iquitos", "Belem", "Macapa", "Santa Cruz",
+    "New Orleans", "Tampa", "San Juan", "Port-au-Prince", "Santo Domingo",
+    "Havana", "Guatemala City", "San Salvador", "Tegucigalpa", "Managua",
+    "San Jose", "Panama City", "Sacramento", "San Diego", "Fresno",
+    "Santa Barbara", "Napa", "Santa Rosa", "Victoria", "Kelowna", "Kamloops",
+    "Prince George", "Piura", "Guayaquil", "Lima", "Trujillo", "Houston",
+    "Miami", "Auckland",
+}
+
 WMO = {
     0: "Clear", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
     45: "Fog", 48: "Rime fog", 51: "Light drizzle", 53: "Drizzle",
@@ -289,6 +301,7 @@ def main() -> int:
                 "lat": lat,
                 "lon": lon,
                 "in_main_snapshot": (name.lower(), country.lower()) in main_names,
+                "focus": "high" if name in HIGH_RISK else "standard",
                 "status": "ok" if days else "no forecast returned",
                 "now": live,
                 "days": days[:1],
@@ -364,6 +377,7 @@ def main() -> int:
             "with_forecast": len(with_data),
             "without_forecast": len(results) - len(with_data),
             "not_in_main_snapshot": sum(1 for r in results if not r["in_main_snapshot"]),
+            "high_risk": sum(1 for r in results if r.get("focus") == "high"),
             "with_camera": sum(1 for r in results if r.get("camera")),
             "with_now": sum(1 for r in results if (r.get("now") or {}).get("time")),
             "with_nasa": sum(1 for r in results if r.get("nasa")),

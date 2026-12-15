@@ -337,11 +337,14 @@ def weather_refresh_checks():
     checks += check(issues, coverage.get("without_forecast") == coverage.get("selected", 0) - coverage.get("with_forecast", 0), "medium", "the city coverage counts do not add up")
     checks += check(issues, len(data.get("cities", [])) == coverage.get("selected", 0), "medium", "the city list does not match the coverage count")
     checks += check(issues, coverage.get("with_now", 0) > 0, "high", "the city refresh has no live current reading")
+    checks += check(issues, coverage.get("high_risk", 0) >= 40, "medium", "the high-risk city focus is missing or too small")
     checks += check(issues, coverage.get("with_camera", 0) > 0, "medium", "no city carries a camera check")
     checks += check(issues, bool((data.get("nasa") or {}).get("source")), "medium", "the city refresh has no NASA context")
     text = _page_text("weather.html")
     checks += check(issues, "city refresh" in text.lower(), "medium", "the weather page has no city refresh panel")
     checks += check(issues, "no forecast" in text.lower(), "medium", "the weather page does not mark a missing city")
+    script = (ROOT / "weather-refresh-v2.js").read_text(errors="replace") if (ROOT / "weather-refresh-v2.js").exists() else ""
+    checks += check(issues, "High risk" in script and "city.focus" in script, "medium", "the city table has no high-risk tab")
     return checks, issues
 
 

@@ -3,7 +3,7 @@
   "use strict";
 
   var PER_PAGE = 10;
-  var region = "UK & Ireland";
+  var region = "High risk";
   var page = 1;
   var data = null;
 
@@ -26,6 +26,7 @@
   }
 
   function regionOf(city) {
+    if (city.focus === "high") return "High risk";
     var c = city.country || "";
     if (c === "United Kingdom" || c === "Ireland") return "UK & Ireland";
     if (["Thailand", "Vietnam", "Malaysia", "Indonesia", "Philippines", "Singapore"].indexOf(c) >= 0) return "Thailand & nearby";
@@ -114,7 +115,7 @@
   function controls() {
     var box = document.getElementById("city-refresh-controls");
     if (!box || !data) return;
-    var regions = ["UK & Ireland", "Thailand & nearby", "China & Hong Kong", "South America", "Global"];
+    var regions = ["High risk", "UK & Ireland", "Thailand & nearby", "China & Hong Kong", "South America", "Global"];
     box.innerHTML = "";
     regions.forEach(function (name) {
       var b = el("button", "city-tab" + (name === region ? " active" : ""), name);
