@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T15:28:01Z",
+  "generated_utc": "2026-12-15T15:30:28Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -64,16 +64,16 @@
     "workers": 5,
     "manager": 1,
     "red_team": 1,
-    "concepts": 22,
-    "active_concepts": 6,
-    "active_workloads": 10,
-    "assigned": 10,
-    "passing": 5,
+    "concepts": 23,
+    "active_concepts": 7,
+    "active_workloads": 11,
+    "assigned": 11,
+    "passing": 6,
     "failing": 5,
-    "checks": 239,
+    "checks": 249,
     "failed": 6,
-    "schedule_jobs": 34,
-    "schedule_passed": 25,
+    "schedule_jobs": 35,
+    "schedule_passed": 26,
     "schedule_failed": 6,
     "picked_up": 22,
     "challenges": 1,
@@ -597,6 +597,23 @@
           "issues": []
         }
       ]
+    },
+    {
+      "id": "floods",
+      "name": "Floods",
+      "status": "active",
+      "description": "Global flood and rain warnings, the country-source register and the river-flow watch.",
+      "workloads": [
+        {
+          "id": "source-watch",
+          "name": "Check every country flood source and its timestamp",
+          "status": "pass",
+          "assigned_to": "camera-4",
+          "checks": 10,
+          "failed": 0,
+          "issues": []
+        }
+      ]
     }
   ],
   "agents": [
@@ -698,11 +715,12 @@
         "xiecamera-alerts/camera-alert-plan",
         "xiecamera-alerts/smoke-watch",
         "xiecamera-alerts/smoke-live",
-        "xiespace/space-data"
+        "xiespace/space-data",
+        "floods/source-watch"
       ],
-      "load": 15,
-      "jobs_done": 14,
-      "checks": 140,
+      "load": 16,
+      "jobs_done": 15,
+      "checks": 150,
       "failed": 6,
       "status": "fail"
     },
@@ -1251,6 +1269,19 @@
       "check": "smoke_live",
       "assigned_to": "camera-4",
       "checks": 18,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-flood-sources"
+    },
+    {
+      "order": 35,
+      "id": "job-flood-sources",
+      "concept": "floods",
+      "workload": "source-watch",
+      "check": "flood_sources",
+      "assigned_to": "camera-4",
+      "checks": 10,
       "failed": 0,
       "issues": [],
       "status": "pass",
