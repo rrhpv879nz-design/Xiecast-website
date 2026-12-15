@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T23:35:06Z",
+  "generated_utc": "2026-12-15T23:38:19Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -69,13 +69,13 @@
     "active_workloads": 14,
     "assigned": 14,
     "passing": 10,
-    "failing": 1,
-    "checks": 256,
-    "failed": 16,
-    "schedule_jobs": 41,
-    "schedule_passed": 32,
-    "schedule_failed": 1,
-    "picked_up": 23,
+    "failing": 4,
+    "checks": 274,
+    "failed": 20,
+    "schedule_jobs": 42,
+    "schedule_passed": 33,
+    "schedule_failed": 5,
+    "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
@@ -329,44 +329,51 @@
         {
           "id": "globe-towns",
           "name": "Fill the weather globe with towns and real weather",
-          "status": "active",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 0,
-          "failed": 0,
+          "checks": 4,
+          "failed": 1,
           "issues": [
             {
               "severity": "high",
-              "message": "unknown check weather_towns"
+              "message": "fewer than 50 towns have weather"
             }
           ]
         },
         {
           "id": "europe-power",
           "name": "Add European power outages with sources",
-          "status": "queued",
+          "status": "fail",
           "assigned_to": "camera-4",
           "checks": 0,
-          "failed": 0,
+          "failed": 4,
           "issues": [
             {
               "severity": "high",
-              "message": "unknown check power_europe"
+              "message": "the European outage file is missing"
+            },
+            {
+              "severity": "high",
+              "message": "fewer than three European countries have outage data"
+            },
+            {
+              "severity": "medium",
+              "message": "fewer than three outage sources are named"
+            },
+            {
+              "severity": "medium",
+              "message": "the outage file has no honest coverage note"
             }
           ]
         },
         {
           "id": "weather-symbols",
           "name": "Add condition symbols to the weather globe",
-          "status": "queued",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 0,
+          "checks": 9,
           "failed": 0,
-          "issues": [
-            {
-              "severity": "high",
-              "message": "unknown check weather_symbols"
-            }
-          ]
+          "issues": []
         }
       ]
     },
@@ -476,28 +483,32 @@
         {
           "id": "horse-bloodlines",
           "name": "Connect horse winners 1900-2026 by sire and dam",
-          "status": "active",
+          "status": "fail",
           "assigned_to": "memory-5",
-          "checks": 0,
-          "failed": 0,
+          "checks": 2,
+          "failed": 2,
           "issues": [
             {
               "severity": "high",
-              "message": "unknown check pedigree_horse"
+              "message": "the horse bloodline file is missing"
+            },
+            {
+              "severity": "high",
+              "message": "fewer than five horse bloodline chains"
             }
           ]
         },
         {
           "id": "greyhound-bloodlines",
           "name": "Connect greyhound winners across generations",
-          "status": "active",
+          "status": "fail",
           "assigned_to": "flight-evidence-1",
-          "checks": 0,
-          "failed": 0,
+          "checks": 3,
+          "failed": 1,
           "issues": [
             {
-              "severity": "high",
-              "message": "unknown check pedigree_greyhound"
+              "severity": "medium",
+              "message": "the greyhound tree is shallower than three generations"
             }
           ]
         }
@@ -732,10 +743,10 @@
         "xieflight-alerts/flight-alert-rules"
       ],
       "load": 6,
-      "jobs_done": 5,
-      "checks": 29,
-      "failed": 0,
-      "status": "pass"
+      "jobs_done": 6,
+      "checks": 32,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "official-board-2",
@@ -817,10 +828,10 @@
         "floods/source-watch"
       ],
       "load": 19,
-      "jobs_done": 15,
-      "checks": 156,
-      "failed": 0,
-      "status": "pass"
+      "jobs_done": 18,
+      "checks": 169,
+      "failed": 5,
+      "status": "fail"
     },
     {
       "id": "memory-5",
@@ -846,9 +857,9 @@
         "xiespace/asteroid-watch"
       ],
       "load": 10,
-      "jobs_done": 9,
-      "checks": 42,
-      "failed": 11,
+      "jobs_done": 10,
+      "checks": 44,
+      "failed": 13,
       "status": "fail"
     },
     {
@@ -1274,15 +1285,19 @@
       "workload": "horse-bloodlines",
       "check": "pedigree_horse",
       "assigned_to": "memory-5",
-      "checks": 0,
-      "failed": 0,
+      "checks": 2,
+      "failed": 2,
       "issues": [
         {
           "severity": "high",
-          "message": "unknown check pedigree_horse"
+          "message": "the horse bloodline file is missing"
+        },
+        {
+          "severity": "high",
+          "message": "fewer than five horse bloodline chains"
         }
       ],
-      "status": "missing",
+      "status": "fail",
       "next_job": "job-team-page"
     },
     {
@@ -1305,15 +1320,15 @@
       "workload": "greyhound-bloodlines",
       "check": "pedigree_greyhound",
       "assigned_to": "flight-evidence-1",
-      "checks": 0,
-      "failed": 0,
+      "checks": 3,
+      "failed": 1,
       "issues": [
         {
-          "severity": "high",
-          "message": "unknown check pedigree_greyhound"
+          "severity": "medium",
+          "message": "the greyhound tree is shallower than three generations"
         }
       ],
-      "status": "missing",
+      "status": "fail",
       "next_job": "job-guide-pages"
     },
     {
@@ -1336,15 +1351,15 @@
       "workload": "globe-towns",
       "check": "weather_towns",
       "assigned_to": "camera-4",
-      "checks": 0,
-      "failed": 0,
+      "checks": 4,
+      "failed": 1,
       "issues": [
         {
           "severity": "high",
-          "message": "unknown check weather_towns"
+          "message": "fewer than 50 towns have weather"
         }
       ],
-      "status": "missing",
+      "status": "fail",
       "next_job": "job-camera-alerts"
     },
     {
@@ -1368,14 +1383,26 @@
       "check": "power_europe",
       "assigned_to": "camera-4",
       "checks": 0,
-      "failed": 0,
+      "failed": 4,
       "issues": [
         {
           "severity": "high",
-          "message": "unknown check power_europe"
+          "message": "the European outage file is missing"
+        },
+        {
+          "severity": "high",
+          "message": "fewer than three European countries have outage data"
+        },
+        {
+          "severity": "medium",
+          "message": "fewer than three outage sources are named"
+        },
+        {
+          "severity": "medium",
+          "message": "the outage file has no honest coverage note"
         }
       ],
-      "status": "missing",
+      "status": "fail",
       "next_job": "job-camera-snapshot"
     },
     {
@@ -1398,15 +1425,10 @@
       "workload": "weather-symbols",
       "check": "weather_symbols",
       "assigned_to": "camera-4",
-      "checks": 0,
+      "checks": 9,
       "failed": 0,
-      "issues": [
-        {
-          "severity": "high",
-          "message": "unknown check weather_symbols"
-        }
-      ],
-      "status": "missing",
+      "issues": [],
+      "status": "pass",
       "next_job": "job-flight-alert-rules"
     },
     {
@@ -1420,6 +1442,24 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-multichain-wallets"
+    },
+    {
+      "order": 29,
+      "id": "job-multichain-wallets",
+      "concept": "xiescan",
+      "workload": "multichain-wallets",
+      "check": "multichain_wallets",
+      "assigned_to": null,
+      "checks": 0,
+      "failed": 0,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "schedule job points at a missing workload"
+        }
+      ],
+      "status": "missing",
       "next_job": "job-camera-sample"
     },
     {

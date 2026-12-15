@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-15T23:35:06Z
+Generated: 2026-12-15T23:38:19Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -93,6 +93,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 28. `job-camera-snapshot` → xiecamera-alerts/camera-snapshot (camera_alert_snapshot).
 - 28. `job-weather-symbols` → xieweather/weather-symbols (weather_symbols).
 - 29. `job-flight-alert-rules` → xieflight-alerts/flight-alert-rules (flight_alerts).
+- 29. `job-multichain-wallets` → xiescan/multichain-wallets (multichain_wallets).
 - 30. `job-camera-sample` → xiecamera/camera-sample (camera).
 - 31. `job-red-team` → xieflight/red-team (red_team).
 - 32. `job-alert-writer` → xieflight/alert-writer (none).
