@@ -110,9 +110,14 @@
       box.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden";
       document.body.appendChild(box);
     }
+    var tries = 0;
     function apply() {
       var combo = document.querySelector(".goog-te-combo");
-      if (!combo) { setTimeout(apply, 400); return; }
+      if (!combo) {
+        tries += 1;
+        if (tries < 30) setTimeout(apply, 400);
+        return;
+      }
       combo.value = code;
       combo.dispatchEvent(new Event("change"));
     }
@@ -130,6 +135,12 @@
       var s = document.createElement("script");
       s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       s.async = true;
+      s.onerror = function () {
+        var retry = document.createElement("script");
+        retry.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit&retry=1";
+        retry.async = true;
+        document.body.appendChild(retry);
+      };
       document.body.appendChild(s);
     } else {
       window.googleTranslateElementInit();
@@ -137,6 +148,7 @@
   }
 
   function load(code) {
+    try { localStorage.setItem(STORE, code); } catch (e) {}
     Promise.all([
       fetch("i18n/" + code + ".json").then(function (r) { return r.ok ? r.json() : fetch("i18n/en.json").then(function (x) { return x.json(); }); }),
       fetch("i18n/languages.json").then(function (r) { return r.json(); })
