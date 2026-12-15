@@ -75,8 +75,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl -sS -f -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ai-test.yml/dispatches" \
-            -d '{"ref":"main"}' || echo "AI team dispatch failed"
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ai-test.yml/dispatches" \
+              -d '{"ref":"main"}')
+            if [ "$code" = "204" ]; then echo "AI team queued"; exit 0; fi
+            echo "dispatch attempt $attempt returned $code"; sleep 10
+          done
+          echo "AI team dispatch failed after retries"; exit 0
