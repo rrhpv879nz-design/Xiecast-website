@@ -1,0 +1,41 @@
+name: Hazard feed refresh
+# GitHub Actions cannot schedule faster than 5 minutes. The page itself
+# polls the same USGS and NASA EONET feeds every 60 seconds in the browser.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hazard-feed-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the official hazard feeds
+        run: python3 scripts/refresh_hazard_live.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast hazard bot"
+          git config user.email "hello@xiecast.com"
+          git add data/hazard-live.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh the live hazard feed"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

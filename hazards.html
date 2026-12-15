@@ -87,6 +87,14 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
 .subject-link { background:#0d1624; border:1px solid #1e2c42; border-radius:10px; padding:14px; }
 .subject-link h3 { margin:0 0 5px; }
 .subject-link p { margin:0 0 10px; color:#a9b8cf; }
+
+.live-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin:10px 0; }
+.live-block { background:#0d1624; border:1px solid #1e2c42; border-radius:10px; padding:12px; }
+.live-block h3 { margin:0 0 8px; color:#b9c9e3; }
+.live-item { border-top:1px solid #172235; padding:7px 0; display:flex; flex-direction:column; gap:2px; }
+.live-item:first-of-type { border-top:0; }
+.live-detail { color:#8fa0b8; font-size:12px; }
+.live-item a { font-size:12px; }
 </style>
 </head>
 <body>
@@ -116,6 +124,14 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
   <p class="summary"><strong>0</strong> <span data-i18n="level_alert">alert</span> &middot; <strong>3</strong> <span data-i18n="level_watch">watch</span> &middot; <strong>31</strong> <span data-i18n="level_quiet">quiet</span> &middot; <strong>0</strong> <span data-i18n="level_unknown">unknown</span></p>
   <p class="cellbox">Rain is sampled over a 1 km box around each city. The threshold history is ERA5 (~25 km); a free 1 km global archive does not exist, so the page does not claim one.</p>
   <p class="honest" data-i18n-html="honesty">This page is a screening and relay page. It does not issue warnings. Every alert carries the name of the agency that issued it. Missing data is shown as <strong>unknown</strong>, never as a reassuring zero. Free for smallholders; commercial and enterprise use requires the paid tier.</p>
+
+  <section id="hazard-live" class="card" style="margin:16px 0;padding:14px" aria-live="polite">
+    <h2 style="margin:0 0 6px">Live hazard feed — checked every 60 seconds</h2>
+    <p class="status" id="hazard-live-status">Starting the official-feed check…</p>
+    <div id="hazard-live-body" class="live-grid"></div>
+    <p class="fineprint">USGS earthquakes and NASA EONET events are read directly by this browser every 60 seconds. The page is a feed reader, not a warning service. Mobile alerts use the browser notification permission, not an app. The public alert view is free; commercial and enterprise use needs the paid tier. The push relay is not enabled yet, so no alert is sent automatically from this panel.</p>
+  </section>
+
 
   <section class="subject-links">
     <div class="subject-link"><h3>Watch list</h3><p>34 places compared with their own rain history, 10 cards per page.</p><a class="button" href="hazards-watch.html">Open watch list</a></div>
@@ -180,6 +196,7 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
     <p class="fineprint" data-i18n="paid_gate">Paid tier is enabled only in markets verified as legally permitted. Where it is not enabled, the free tier remains available.</p>
     <p class="fineprint" data-i18n="lang_note">Interface language. Source names, alert text and detailed notes remain in English.</p>
   </footer>
+  <script src="hazard-live.js" defer></script>
 </main>
 <script>
 (function () {

@@ -42,7 +42,7 @@
     "pages": 52,
     "sources": 12,
     "team": 7,
-    "tools": 28
+    "tools": 29
   },
   "facts": [
     {
@@ -174,7 +174,7 @@
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 22 concepts; 7 of 7 active workloads pass. The schedule has 30 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 22 concepts; 8 of 8 active workloads pass. The schedule has 31 jobs and the team picked up 22 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -635,7 +635,7 @@
       "title": "Page layout"
     },
     {
-      "id": "note:7bf6b10399",
+      "id": "note:41930654c3",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -644,7 +644,16 @@
       "title": "Weather refresh and alert camera snapshots"
     },
     {
-      "id": "note:1b4384fa50",
+      "id": "note:8d214c1fa6",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `hazard-live.js` is the one-minute layer. It reads USGS `all_hour.geojson` and NASA EONET directly in the browser every 60 seconds and fills the `#hazard-live` panel on `hazards.html`. The panel shows M2.5+ earthquakes and open natural events, with the official source link for each row.\n- `.github/workflows/hazards-refresh.yml` runs every 5 minutes (GitHub's minimum) and writes `data/hazard-live.json` as the server-side fallback and audit trail. The browser still checks every 60 seconds, so the visible panel is fresher than the committed snapshot.\n- The workload is `hazard-live` under the `hazards` concept. The job is `job-hazard-live` (check `hazard_live`). It is a feed reader, not a warning service; every row names the official agency.\n- Mobile alerts are planned as browser notifications through the service worker, not a native app. The public alert view is free; commercial and enter",
+      "title": "Live hazard feed and mobile alerts"
+    },
+    {
+      "id": "note:5e050fcb43",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -653,7 +662,7 @@
       "title": "XieSpace"
     },
     {
-      "id": "note:55c15e89cb",
+      "id": "note:6d481eafbd",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -662,7 +671,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:a1d4814683",
+      "id": "note:da9fb35e67",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -1776,6 +1785,12 @@
       "name": "predict_flight_delays.py",
       "path": "scripts/predict_flight_delays.py",
       "purpose": "Flag departures whose aircraft is still on the ground after scheduled time."
+    },
+    {
+      "id": "tool:7ca2985abc",
+      "name": "refresh_hazard_live.py",
+      "path": "scripts/refresh_hazard_live.py",
+      "purpose": "Write the official-feed snapshot used by the live hazard panel."
     },
     {
       "id": "tool:3be7385c04",

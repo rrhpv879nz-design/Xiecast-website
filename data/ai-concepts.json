@@ -109,9 +109,17 @@
     {
       "id": "hazards",
       "name": "Hazards",
-      "status": "planned",
-      "description": "Worldwide rainfall, flood and landslide thresholds with real cameras.",
+      "status": "active",
+      "description": "Worldwide hazard screening, official feeds, camera evidence and mobile-alert readiness.",
       "workloads": [
+        {
+          "id": "hazard-live",
+          "name": "Poll the official hazard feeds every 60 seconds",
+          "check": "hazard_live",
+          "status": "active",
+          "priority": 1,
+          "assigned_to": "camera-4"
+        },
         {
           "id": "threshold-check",
           "name": "Check real thresholds and camera sources",

@@ -345,6 +345,24 @@ def weather_refresh_checks():
     return checks, issues
 
 
+def hazard_live_checks():
+    issues = []
+    checks = 0
+    data = load("hazard-live.json", {})
+    checks += check(issues, data.get("status") in ("ok", "partial"), "high", "the live hazard snapshot is unavailable")
+    checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 900, "medium", "the live hazard snapshot is older than 15 minutes")
+    checks += check(issues, "USGS" in data.get("sources", []) and "NASA EONET" in data.get("sources", []), "medium", "the live hazard snapshot does not name both official sources")
+    checks += check(issues, (data.get("counts") or {}).get("earthquakes_last_hour", 0) >= 0, "low", "the live hazard snapshot has no earthquake count")
+    checks += check(issues, "not a warning service" in data.get("limits", ""), "medium", "the live hazard snapshot does not limit the warning claim")
+    page = _page_text("hazards.html")
+    checks += check(issues, 'id="hazard-live"' in page, "medium", "the hazards page has no live hazard panel")
+    checks += check(issues, "checked every 60 seconds" in page.lower(), "medium", "the live hazard panel does not state the 60-second check")
+    checks += check(issues, "not a warning service" in page.lower(), "medium", "the live hazard panel does not separate the feed from a warning")
+    script = (ROOT / "hazard-live.js").read_text(errors="replace") if (ROOT / "hazard-live.js").exists() else ""
+    checks += check(issues, "60000" in script and "earthquake.usgs.gov" in script and "eonet.gsfc.nasa.gov" in script, "medium", "the browser feed reader is missing or does not use the official feeds")
+    return checks, issues
+
+
 def camera_alert_snapshot_checks():
     issues = []
     checks = 0
@@ -500,6 +518,7 @@ CHECKS = {
     "market": market_checks,
     "weather": weather_checks,
     "weather_refresh": weather_refresh_checks,
+    "hazard_live": hazard_live_checks,
     "weather_alerts": weather_alerts_checks,
     "camera_alert_snapshot": camera_alert_snapshot_checks,
     "agriculture": agriculture_checks,
@@ -584,7 +603,7 @@ def pick_agent(workforce, skill, load_by_agent):
         if agent.get("role") != "worker" and skill != "red_team":
             continue
         skills = set(agent.get("skills", []))
-        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates") and "site" in skills):
+        if skill in skills or (skill == "flight_reader" and "flight" in skills) or (skill == "flight_consistency" and "consistency" in skills) or (skill in ("xiescan", "xiesea", "hazards", "hazard_live", "site", "crypto", "market", "weather", "weather_refresh", "weather_alerts", "camera_alert_snapshot", "agriculture", "sports", "brain", "research", "pricing", "data_register", "team", "guide", "camera_alerts", "flight_alerts", "space", "space_candidates") and "site" in skills):
             candidates.append(agent)
     if not candidates:
         return None
