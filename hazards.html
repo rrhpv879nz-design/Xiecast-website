@@ -129,7 +129,7 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
     <h2 style="margin:0 0 6px">Live hazard feed — checked every 60 seconds</h2>
     <p class="status" id="hazard-live-status">Starting the official-feed check…</p>
     <div id="hazard-live-body" class="live-grid"></div>
-    <p class="fineprint">USGS earthquakes and NASA EONET events are read directly by this browser every 60 seconds. The page is a feed reader, not a warning service. Mobile alerts use the browser notification permission, not an app. The public alert view is free; commercial and enterprise use needs the paid tier. The push relay is not enabled yet, so no alert is sent automatically from this panel.</p>
+    <p class="fineprint">USGS earthquakes, NASA EONET events and the ISS position are read directly by this browser every 60 seconds. The page is a feed reader, not a warning service. The ISS block is position context, not a hazard sensor. Mobile alerts use the browser notification permission, not an app. The public alert view is free; commercial and enterprise use needs the paid tier. The push relay is not enabled yet, so no alert is sent automatically from this panel.</p>
   </section>
 
 
@@ -148,6 +148,14 @@ footer.page { margin-top: 36px; padding-top: 14px; border-top: 1px solid #1e2c42
     <p style="margin:0 0 6px"><strong>Camera gaps:</strong> no keyless camera image API is wired yet for the Philippines, Bangladesh, Peru or Indonesia. Those places stay as forecast rows and official warning links until a licensed feed is found; they are not shown as fake camera cards.</p>
     <p style="margin:0 0 6px"><strong>Data sources:</strong> Met Office warnings for the UK winter, NASA EONET for worldwide events, GDACS for global alerts, and USGS for earthquakes. Each source is named on the row or panel that uses it.</p>
     <p style="margin:0"><a href="weather.html#city-refresh">Open the city rows</a> &middot; <a href="hazards-cameras.html">Open the camera pages</a></p>
+  </section>
+
+  <section class="card" id="wildfire-cues" style="margin:16px 0;padding:14px">
+    <h2 style="margin:0 0 6px">Wildfire: camera, satellite and ISS cues</h2>
+    <p style="margin:0 0 6px"><strong>Camera:</strong> a warm orange patch or a grey, low-contrast frame can be smoke, flame, sunset, fog, spray or artificial light. The camera page marks it as a cue for human review, never as a fire confirmation.</p>
+    <p style="margin:0 0 6px"><strong>NASA satellites:</strong> NASA EONET lists satellite-detected wildfire events. NASA FIRMS shows thermal anomalies, but its API needs a free MAP_KEY. NASA Worldview shows smoke plumes in satellite imagery. A thermal dot is a detection, not a confirmed fire; smoke can also be cloud or dust.</p>
+    <p style="margin:0 0 6px"><strong>ISS:</strong> the space station block is a live position, not an Earth-observation alert feed. It does not confirm a fire, flood or storm.</p>
+    <p style="margin:0"><a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">NASA FIRMS fire map</a> &middot; <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Worldview</a> &middot; <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET</a></p>
   </section>
 
   <section class="subject-links">

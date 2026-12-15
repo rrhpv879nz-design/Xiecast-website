@@ -53,6 +53,9 @@ def measure(raw: bytes) -> dict:
     r, g, b = (ImageStat.Stat(ch).mean[0] for ch in small.split())
     hist = grey.histogram()
     total = sum(hist) or 1
+    pixels = list(small.getdata())
+    orange = sum(1 for r, g, b in pixels if r > 140 and r > g * 1.25 and g >= b * 0.9)
+    warm_bright = sum(1 for r, g, b in pixels if r > 175 and g > 95 and b < 120 and r - b > 45)
     return {
         "width": im.size[0],
         "height": im.size[1],
@@ -63,6 +66,8 @@ def measure(raw: bytes) -> dict:
         "warmth": round(r - b, 1),
         "dark_share": round(sum(hist[:25]) / total, 3),
         "bright_share": round(sum(hist[201:]) / total, 3),
+        "orange_share": round(orange / total, 3),
+        "warm_bright_share": round(warm_bright / total, 3),
     }
 
 
@@ -96,13 +101,24 @@ def reading(m: dict, base: dict | None) -> tuple[str, str]:
         return ("flatter than usual",
                 f"Less edge detail and contrast than this camera normally shows "
                 f"(edge {m['edge_detail']:.1f} against {base['edge_detail']:.1f}). "
-                "Rain on the lens, spray, fog or low cloud all look like this.")
+                "Rain on the lens, spray, fog, smoke or low cloud all look like this.")
     if edge_ratio > 1.35 and m["contrast"] > base["contrast"] * 1.2:
         return ("sharper than usual",
                 "Sharper and more contrasty than this camera normally shows, which "
                 "usually means dry air and good visibility.")
     return ("about normal",
             "Close to this camera's own normal, so nothing in the frame stands out.")
+
+
+def fire_cue(m: dict) -> str:
+    """Absolute colour cue only; a warm patch is not a fire confirmation."""
+    if m.get("orange_share", 0) >= 0.04:
+        return "Warm orange patch: possible fire, sunset or artificial light. Not proof."
+    if m.get("warm_bright_share", 0) >= 0.03:
+        return "Bright warm patch: possible fire or artificial light. Not proof."
+    if m.get("brightness", 0) > 45 and m.get("contrast", 99) < 22 and m.get("colour", 99) < 28:
+        return "Grey, low-contrast frame: possible smoke, fog or haze. Not proof."
+    return ""
 
 
 def main() -> int:

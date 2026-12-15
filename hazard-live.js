@@ -4,6 +4,7 @@
   var REFRESH_MS = 60000;
   var USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson";
   var EONET = "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=30";
+  var ISS = "https://api.wheretheiss.at/v1/satellites/25544";
   var statusEl = document.getElementById("hazard-live-status");
   var body = document.getElementById("hazard-live-body");
   if (!statusEl || !body) return;
@@ -86,6 +87,26 @@
     return box;
   }
 
+  function renderISS(payload) {
+    var box = el("div", "live-block");
+    box.appendChild(el("h3", null, "Space station · context"));
+    if (!payload || payload.latitude == null || payload.longitude == null) {
+      box.appendChild(el("p", "muted", "The space-station position did not answer."));
+      return box;
+    }
+    var lat = Number(payload.latitude).toFixed(1);
+    var lon = Number(payload.longitude).toFixed(1);
+    var altitude = payload.altitude == null ? "unknown" : Math.round(payload.altitude) + " km";
+    box.appendChild(row(
+      "ISS at " + lat + ", " + lon,
+      "Altitude " + altitude + " · " + (payload.visibility || "visibility unknown") +
+        " · position only, not a hazard sensor",
+      "https://spotthestation.nasa.gov/"
+    ));
+    box.appendChild(el("p", "muted", "The station carries instruments, but this is a position feed. It does not confirm a fire, flood or storm."));
+    return box;
+  }
+
   function getJSON(url) {
     return fetch(url, { cache: "no-store" }).then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
@@ -96,17 +117,19 @@
   function tick() {
     var started = new Date();
     setStatus("Checking the official feeds…");
-    Promise.allSettled([getJSON(USGS), getJSON(EONET)]).then(function (results) {
+    Promise.allSettled([getJSON(USGS), getJSON(EONET), getJSON(ISS)]).then(function (results) {
       var quakes = results[0].status === "fulfilled" ? results[0].value : null;
       var events = results[1].status === "fulfilled" ? results[1].value : null;
+      var iss = results[2].status === "fulfilled" ? results[2].value : null;
       body.innerHTML = "";
       if (quakes) body.appendChild(renderQuakes(quakes));
       if (events) body.appendChild(renderEvents(events));
+      if (iss) body.appendChild(renderISS(iss));
       if (!quakes && !events) {
         body.appendChild(el("p", "feed-error", "Neither official feed answered. Nothing is shown as quiet; try again in 60 seconds."));
       }
       var checked = started.toISOString().replace("T", " ").slice(0, 19) + " UTC";
-      setStatus("Checked " + checked + " · next check in 60 seconds · official feeds only");
+      setStatus("Checked " + checked + " · next check in 60 seconds · official feeds plus ISS context");
     });
   }
 

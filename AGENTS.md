@@ -50,6 +50,8 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Mobile alerts are planned as browser notifications through the service worker, not a native app. The public alert view is free; commercial and enterprise use needs the paid tier. The push relay is not enabled yet, and the page says so.
 - The first high-risk wave is in `scripts/refresh_weather_cities.py` (129 cities, 50 flagged `focus: high`): El Niño and flood belts in Peru, Ecuador, Brazil, Bolivia, the Philippines, Indonesia, Bangladesh, India, Pakistan, Mozambique, Kenya, Ethiopia and Australia; Atlantic/Gulf/Caribbean cities; and UK/Ireland winter cities. `hazards.html#high-risk-focus` names the groups, and the city table opens on a `High risk` tab. The script is `weather-refresh-v2.js` because this host caches static files by path.
 - Camera coverage is honest: London TfL, California Caltrans and British Columbia DriveBC are wired. Manila, Dhaka, Lima and Jakarta have city rows but no keyless camera image API wired yet; the page says camera gap rather than inventing one.
+- Alert-review snapshots carry a `cue`: warm orange patch (possible fire/sunset/lights) or grey low-contrast frame (possible smoke/fog/haze). Neither is a fire confirmation; `weather-alerts.html` shows the cue.
+- Wildfire sources: NASA EONET lists satellite-detected wildfires; NASA FIRMS shows thermal anomalies but its API needs a free `MAP_KEY`; NASA Worldview shows smoke plumes. The ISS block is live position only, not a hazard sensor. The wildfire panel states all of this.
 - UK winter warnings use the Met Office feed; worldwide events use NASA EONET and GDACS, and earthquakes use USGS. The sources are named where they are used.
 
 

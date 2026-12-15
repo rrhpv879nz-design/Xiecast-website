@@ -361,8 +361,11 @@ def hazard_live_checks():
     checks += check(issues, 'id="hazard-live"' in page, "medium", "the hazards page has no live hazard panel")
     checks += check(issues, "checked every 60 seconds" in page.lower(), "medium", "the live hazard panel does not state the 60-second check")
     checks += check(issues, "not a warning service" in page.lower(), "medium", "the live hazard panel does not separate the feed from a warning")
+    checks += check(issues, "NASA FIRMS" in page and "NASA Worldview" in page, "medium", "the wildfire panel does not link the NASA satellite products")
+    checks += check(issues, "not an Earth-observation alert feed" in page, "medium", "the wildfire panel overstates what the ISS can detect")
     script = (ROOT / "hazard-live.js").read_text(errors="replace") if (ROOT / "hazard-live.js").exists() else ""
     checks += check(issues, "60000" in script and "earthquake.usgs.gov" in script and "eonet.gsfc.nasa.gov" in script, "medium", "the browser feed reader is missing or does not use the official feeds")
+    checks += check(issues, "wheretheiss.at" in script and "not a hazard sensor" in script, "medium", "the browser feed reader has no bounded ISS context")
     return checks, issues
 
 
@@ -374,9 +377,13 @@ def camera_alert_snapshot_checks():
     checks += check(issues, age(data.get("generated_utc")) is not None and age(data.get("generated_utc")) <= 1200, "medium", "the alert camera snapshot is older than 20 minutes")
     checks += check(issues, data.get("sampled", 0) > 0 and len(data.get("cameras", [])) > 0, "high", "the alert camera snapshot has no cameras")
     checks += check(issues, "cannot measure rainfall" in data.get("limits", ""), "medium", "the alert camera snapshot does not limit the rainfall claim")
+    checks += check(issues, "not a fire confirmation" in data.get("limits", ""), "medium", "the alert camera snapshot does not limit the fire cue")
+    checks += check(issues, all("cue" in c for c in data.get("cameras", [])), "medium", "a camera row has no warm-patch cue field")
     text = _page_text("weather-alerts.html")
     checks += check(issues, "camera snapshots" in text.lower(), "medium", "the alert page has no camera snapshot panel")
     checks += check(issues, "not an alert" in text.lower(), "medium", "the alert page does not limit the camera claim")
+    script = (ROOT / "camera-alert-snapshots.js").read_text(errors="replace") if (ROOT / "camera-alert-snapshots.js").exists() else ""
+    checks += check(issues, "Cue" in script and "c.cue" in script, "medium", "the alert page does not show the camera cue")
     return checks, issues
 
 def weather_alerts_checks():

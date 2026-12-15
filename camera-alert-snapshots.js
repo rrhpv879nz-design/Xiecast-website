@@ -33,7 +33,7 @@
     var table = el("table", "space-table");
     var thead = el("thead");
     var head = el("tr");
-    ["Camera", "Network", "Place", "State", "Reading", "Image"].forEach(function (h) {
+    ["Camera", "Network", "Place", "State", "Reading", "Cue", "Image"].forEach(function (h) {
       head.appendChild(el("th", null, h));
     });
     thead.appendChild(head);
@@ -46,6 +46,7 @@
       tr.appendChild(el("td", null, c.place || "\u2014"));
       tr.appendChild(el("td", null, c.state === "ok" ? (c.band || "measured") : "unavailable"));
       tr.appendChild(el("td", null, c.text || "\u2014"));
+      tr.appendChild(el("td", null, c.cue || "\u2014"));
       var link = el("td");
       var a = el("a", null, "Open");
       a.href = c.image_url;

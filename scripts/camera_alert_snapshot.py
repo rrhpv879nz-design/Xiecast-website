@@ -12,7 +12,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from camera_watch import baseline, fetch, measure, reading
+from camera_watch import baseline, fetch, fire_cue, measure, reading
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -57,7 +57,7 @@ def main() -> int:
                 cameras.append({
                     "id": cam["id"], "name": cam["name"], "network": net["name"],
                     "place": net.get("place"), "image_url": cam["image_url"],
-                    "state": "ok", "band": band, "text": text, "measured": m,
+                    "state": "ok", "band": band, "text": text, "cue": fire_cue(m), "measured": m,
                     "checked_utc": stamp, "server_last_modified": last_modified,
                     "bytes": len(raw),
                 })
@@ -113,8 +113,9 @@ def main() -> int:
         "cameras": cameras,
         "limits": ("A still shows one direction at one moment. It cannot measure rainfall, wind, "
                    "temperature or road state. The band compares this frame with the camera's own "
-                   "recent history where available. This is evidence for a human alert review, "
-                   "not an alert and not a rainfall measurement."),
+                   "recent history where available. A warm-patch or grey-haze cue can be a fire, smoke, "
+                   "sunset, fog or artificial light; it is not a fire confirmation. This is evidence for a human "
+                   "alert review, not an alert and not a rainfall measurement."),
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"{OUT} written: {len(cameras)} cameras, {sum(1 for c in cameras if c['state'] == 'ok')} answered")
