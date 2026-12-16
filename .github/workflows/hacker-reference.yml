@@ -20,7 +20,7 @@ jobs:
       - name: Refresh MITRE, CISA and country names
         run: python scripts/build_hacker_reference.py .
       - name: Rebuild the combined reference file
-        run: python scripts/build_hacker_tracker.py . --files 1
+        run: python scripts/build_hacker_tracker.py . --files 12
       - name: Commit if changed
         timeout-minutes: 4
         env:
