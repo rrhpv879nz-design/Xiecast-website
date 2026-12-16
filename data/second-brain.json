@@ -37,8 +37,8 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 26,
-    "notes": 60,
+    "lessons": 25,
+    "notes": 61,
     "pages": 71,
     "sources": 21,
     "team": 7,
@@ -150,25 +150,25 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 845 board rows, 417 airborne contacts and 63 aircraft on the ground.",
+      "statement": "The airport view has 865 board rows, 406 airborne contacts and 56 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 417 contacts and 249 with an arrival estimate.",
+      "statement": "The airborne list has 406 contacts and 243 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 643 future departures, 57 high risk and 131 medium risk.",
+      "statement": "The later-day forecast has 652 future departures, 71 high risk and 178 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
+      "statement": "The official check covers 0 ADS-B alerts: 0 official cancellations, 0 official delays and 0 unverified.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1801 of 1807 checks with 6 open issues.",
+      "statement": "The last AI test run passed 1802 of 1807 checks with 5 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T11:20:04Z",
+  "generated_utc": "2026-12-16T11:23:22Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,32 +448,20 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:20:04Z",
-      "seen_count": 211,
+      "last_seen": "2026-12-16T11:23:22Z",
+      "seen_count": 212,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
     },
     {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-16T11:13:32Z",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T11:20:04Z",
-      "seen_count": 3,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "board reported errors: [{'airport': 'SOU', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'ABZ', 'error': 'HTTP Error 500: Internal Server Error'}]"
-    },
-    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:20:04Z",
-      "seen_count": 211,
+      "last_seen": "2026-12-16T11:23:22Z",
+      "seen_count": 212,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +472,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:20:04Z",
-      "seen_count": 209,
+      "last_seen": "2026-12-16T11:23:22Z",
+      "seen_count": 210,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +484,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:20:04Z",
-      "seen_count": 204,
+      "last_seen": "2026-12-16T11:23:22Z",
+      "seen_count": 205,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -508,21 +496,12 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:20:04Z",
-      "seen_count": 211,
+      "last_seen": "2026-12-16T11:23:22Z",
+      "seen_count": 212,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
     },
     {
       "area": "flight-forecast",
@@ -694,6 +673,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "board reported errors: [{'airport': 'SOU', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'ABZ', 'error': 'HTTP Error 500: Internal Server Error'}]"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -877,6 +865,15 @@
       ],
       "text": "- `scripts/build_rain_watch.py` checks 102 towns across South America, Thailand\n (including Lom Sak and Phetchabun), the Philippines, Indonesia, Africa,\n Central America, the UK and Ireland, and other flood belts. It uses the\n Open-Meteo multi-location forecast (CC BY 4.0) and fixed thresholds:\n watch at 24 h >= 50 mm, 3 h >= 30 mm or 1 h >= 15 mm; alert at 24 h >= 100 mm,\n 3 h >= 60 mm or 1 h >= 30 mm. The 3 h and 1 h maxima cover the next 48 hours.\n- `data/globe/rain-watch.json` holds the points. `hazards-flood-watch.html`\n shows them in a third table with the county or province. The globe draws\n them as `rain-point` circles inside the existing `flood` layer group, so the\n Flood & rain toggle shows them.\n- `.github/workflows/rain-watch.yml` refreshes it every three hours.\n- This is a rain watch, not a flood or landslide prediction. Fixed thresholds\n are not local climatology. South Ame",
       "title": "Rain watch and South America (2026-12-16)"
+    },
+    {
+      "id": "note:e7ee9887a3",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `weather-globe-extra-v7.js` samples the RainViewer radar on a 15 km grid at\n zoom 5.2 and closer, caps the result at 220 symbols and thins them to at\n least 26 screen pixels apart. It refreshes the radar frame and the symbols\n every 60 seconds; the other globe feeds stay on the five-minute cycle.\n- Radar symbols are small cloud-and-rain icons, blue for light, yellow for\n moderate and red for heavy. They sit below earthquakes, fires and city\n labels, so they do not cover the hazard symbols. The Radar toggle controls\n both the raster and the symbols.\n- `weather-globe-v20.js` changes city and town names to black text with a\n white halo (10.5 px cities, 9\u201312 px towns) so they stand out.\n- `weather.html` loads `weather-globe-v20.js` and `weather-globe-extra-v7.js`.\n Keep the old v19/v6 files in place for cache safety; rename again on the\n next change.\n- The radar symbols are a visual guide,",
+      "title": "Radar symbols and label contrast (2026-12-16)"
     },
     {
       "id": "note:33bf1a242e",
