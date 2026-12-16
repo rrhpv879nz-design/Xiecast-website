@@ -13,21 +13,6 @@
         "reader": 1753
       },
       "resolved": 0,
-      "run_utc": "2026-12-16T14:36:08Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1753
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1753
-      },
-      "resolved": 0,
       "run_utc": "2026-12-16T14:39:31Z"
     },
     {
@@ -299,17 +284,62 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-16T15:39:01Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1754
+      },
+      "failed": 11,
+      "known": 5,
+      "new": 6,
+      "passed": {
+        "consistency": 63,
+        "reader": 1754
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T15:42:15Z"
     }
   ],
   "issues": {
+    "consistency:3580a03b6e": {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-16T15:42:15Z",
+      "id": "consistency:3580a03b6e",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T15:42:15Z",
+      "message": "traffic inbound 64 does not match ETA routes 62",
+      "seen_count": 1,
+      "severity": "medium"
+    },
     "consistency:633d1c5512": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:39:01Z",
+      "last_seen": "2026-12-16T15:42:15Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 288,
+      "seen_count": 289,
+      "severity": "high"
+    },
+    "consistency:926aa4f025": {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-16T15:42:15Z",
+      "id": "consistency:926aa4f025",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T15:42:15Z",
+      "message": "traffic outbound 65 does not match ETA routes 66",
+      "seen_count": 1,
+      "severity": "medium"
+    },
+    "consistency:96773418f1": {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-16T15:42:15Z",
+      "id": "consistency:96773418f1",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T15:42:15Z",
+      "message": "traffic airborne count does not match the ETA list",
+      "seen_count": 1,
       "severity": "high"
     },
     "consistency:b5cba351e8": {
@@ -317,9 +347,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:39:01Z",
+      "last_seen": "2026-12-16T15:42:15Z",
       "message": "a scheduled job failed",
-      "seen_count": 288,
+      "seen_count": 289,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -327,9 +357,29 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:39:01Z",
+      "last_seen": "2026-12-16T15:42:15Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 286,
+      "seen_count": 287,
+      "severity": "high"
+    },
+    "consistency:cc289b9368": {
+      "area": "flight-eta",
+      "first_seen": "2026-12-16T15:42:15Z",
+      "id": "consistency:cc289b9368",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T15:42:15Z",
+      "message": "with_eta count does not match the aircraft list",
+      "seen_count": 1,
+      "severity": "medium"
+    },
+    "consistency:dce76dc13e": {
+      "area": "flight-eta",
+      "first_seen": "2026-12-16T15:42:15Z",
+      "id": "consistency:dce76dc13e",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T15:42:15Z",
+      "message": "airborne count does not match the aircraft list",
+      "seen_count": 1,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -337,9 +387,9 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:39:01Z",
+      "last_seen": "2026-12-16T15:42:15Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 281,
+      "seen_count": 282,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -347,10 +397,20 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:39:01Z",
+      "last_seen": "2026-12-16T15:42:15Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 288,
+      "seen_count": 289,
       "severity": "high"
+    },
+    "consistency:f915f7100c": {
+      "area": "flight-forecast",
+      "first_seen": "2026-12-16T15:42:15Z",
+      "id": "consistency:f915f7100c",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T15:42:15Z",
+      "message": "forecast future count does not match its rows",
+      "seen_count": 1,
+      "severity": "low"
     }
   },
   "resolved": [
@@ -495,6 +555,6 @@
       "severity": "medium"
     }
   ],
-  "runs": 475,
-  "updated_utc": "2026-12-16T15:39:01Z"
+  "runs": 476,
+  "updated_utc": "2026-12-16T15:42:15Z"
 }
