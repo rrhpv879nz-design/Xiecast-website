@@ -15,23 +15,8 @@
     },
     "generated_utc": "2026-12-16T00:51:07Z"
   },
-  "generated_utc": "2026-12-16T03:04:39Z",
+  "generated_utc": "2026-12-16T03:11:13Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1636
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T01:42:46Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1636
       },
       "failed": 11,
       "known": 11,
       "new": 0,
       "passed": {
-        "consistency": 73,
+        "consistency": 68,
         "reader": 1631
       },
       "resolved": 0,
       "run_utc": "2026-12-16T03:04:39Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1636
+      },
+      "failed": 12,
+      "known": 11,
+      "new": 1,
+      "passed": {
+        "consistency": 72,
+        "reader": 1631
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T03:11:13Z"
     }
   ],
   "issues": [
@@ -369,6 +369,13 @@
       "severity": "medium"
     },
     {
+      "area": "cameras",
+      "id": "consistency:425a5fa8a8",
+      "lane": "consistency",
+      "message": "camera observations are older than six hours or have no timestamp",
+      "severity": "medium"
+    },
+    {
       "area": "ai-workforce",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
@@ -407,14 +414,14 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 6,
-      "passed": 68
+      "failed": 7,
+      "passed": 67
     },
     "learner": {
-      "checks": 11,
-      "failed": 0,
+      "checks": 12,
+      "failed": 1,
       "known": 11,
-      "new": 0,
+      "new": 1,
       "passed": 0,
       "resolved": 0
     },
@@ -504,10 +511,18 @@
         "severity": "high"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "cameras",
+        "id": "consistency:425a5fa8a8",
+        "lane": "consistency",
+        "message": "camera observations are older than six hours or have no timestamp",
+        "severity": "medium"
+      }
+    ],
     "resolved": []
   },
-  "run": 249,
+  "run": 250,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -521,17 +536,17 @@
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-16T03:04:39Z"
+    "generated_utc": "2026-12-16T03:11:13Z"
   },
   "summary": {
     "checks": 1716,
-    "failed": 12,
+    "failed": 13,
     "high": 4,
     "known": 11,
     "low": 0,
-    "medium": 7,
-    "new": 0,
-    "passed": 1704,
+    "medium": 8,
+    "new": 1,
+    "passed": 1703,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -543,7 +558,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T03:04:39Z",
+    "generated_utc": "2026-12-16T03:11:13Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 17,
@@ -552,17 +567,17 @@
       "ai_red_team": "rules_only",
       "assigned": 17,
       "challenges": 1,
-      "checks": 281,
+      "checks": 279,
       "concepts": 24,
-      "failed": 27,
+      "failed": 29,
       "failing": 8,
       "manager": 1,
       "passing": 9,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 9,
+      "schedule_failed": 11,
       "schedule_jobs": 44,
-      "schedule_passed": 32,
+      "schedule_passed": 30,
       "workers": 5
     }
   }
