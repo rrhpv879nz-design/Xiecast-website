@@ -926,7 +926,7 @@
     var feature = event.features[0];
     var props = feature.properties || {};
     var layerId = feature.layer && feature.layer.id;
-    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain" || layerId === "city-condition" || layerId === "town-temp" || layerId === "town-labels" || layerId === "town-condition") {
+    if (layerId === "city-temp" || layerId === "city-labels" || layerId === "city-snow" || layerId === "city-rain" || layerId === "city-condition" || layerId === "town-temp" || layerId === "town-labels" || layerId === "town-condition" || layerId === "town-hit") {
       cityPopup(props, event.lngLat);
       return;
     }
@@ -1273,11 +1273,27 @@
     });
 
     map.addLayer({
-      id: "town-temp", type: "circle", source: "towns",
+      id: "town-hit", type: "circle", source: "towns", minzoom: 3,
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 4, 3.2, 8, 4.8],
-        "circle-color": ["interpolate", ["linear"], ["get", "temp"], -20, "#7dd3fc", 0, "#67e8f9", 10, "#facc15", 20, "#fb923c", 30, "#ef4444", 40, "#b91c1c"],
-        "circle-stroke-color": "rgba(255,255,255,.55)", "circle-stroke-width": 0.5, "circle-opacity": 0.82
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 5, 8, 8, 14, 10],
+        "circle-color": "#000000", "circle-opacity": 0.01, "circle-stroke-width": 0
+      }
+    });
+    map.addLayer({
+      id: "town-temp", type: "symbol", source: "towns",
+      layout: {
+        "text-field": "●",
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 5, 8, 8, 12, 11],
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-padding": 1,
+        "symbol-sort-key": ["-", ["coalesce", ["get", "population"], 0]]
+      },
+      paint: {
+        "text-color": ["interpolate", ["linear"], ["coalesce", ["get", "temp"], 0], -20, "#7dd3fc", 0, "#67e8f9", 10, "#facc15", 20, "#fb923c", 30, "#ef4444", 40, "#b91c1c"],
+        "text-halo-color": "rgba(2,8,14,.9)",
+        "text-halo-width": 0.5,
+        "text-opacity": 0.9
       }
     });
     map.addLayer({
@@ -1294,19 +1310,23 @@
       id: "city-condition", type: "symbol", source: "cities", minzoom: 3.2,
       layout: {
         "icon-image": ["concat", "cond-", ["coalesce", ["get", "icon_key"], "unknown"]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 3.2, 0.5, 6, 0.72, 9, 0.95],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 3.2, 0.38, 6, 0.5, 9, 0.66],
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-padding": 2,
+        "symbol-sort-key": ["-", ["coalesce", ["get", "population"], 0]]
       },
       paint: { "icon-opacity": 0.95 }
     });
     map.addLayer({
-      id: "town-condition", type: "symbol", source: "towns", minzoom: 4.4,
+      id: "town-condition", type: "symbol", source: "towns", minzoom: 5.4,
       layout: {
         "icon-image": ["concat", "cond-", ["coalesce", ["get", "icon_key"], "unknown"]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 3.6, 0.42, 6, 0.6, 9, 0.82],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 5.4, 0.3, 7, 0.4, 9, 0.52, 12, 0.64],
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-padding": 2,
+        "symbol-sort-key": ["-", ["coalesce", ["get", "population"], 0]]
       },
       paint: { "icon-opacity": 0.95 }
     });
@@ -1321,7 +1341,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "iss", "power-ring", "power-symbol"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
