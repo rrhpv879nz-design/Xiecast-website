@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 16,
-    "lessons": 25,
+    "lessons": 26,
     "notes": 52,
     "pages": 68,
     "sources": 21,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 904 board rows, 210 airborne contacts and 66 aircraft on the ground.",
+      "statement": "The airport view has 849 board rows, 219 airborne contacts and 58 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 210 contacts and 175 with an arrival estimate.",
+      "statement": "The airborne list has 219 contacts and 182 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 747 future departures, 7 high risk and 38 medium risk.",
+      "statement": "The later-day forecast has 682 future departures, 7 high risk and 45 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1711 of 1716 checks with 5 open issues.",
+      "statement": "The last AI test run passed 1710 of 1716 checks with 6 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T06:54:00Z",
+  "generated_utc": "2026-12-16T06:57:22Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,20 +448,32 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T06:54:00Z",
-      "seen_count": 130,
+      "last_seen": "2026-12-16T06:57:22Z",
+      "seen_count": 131,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
     },
     {
+      "area": "airport-status-summary",
+      "first_seen": "2026-12-16T06:57:22Z",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T06:57:22Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
+    },
+    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T06:54:00Z",
-      "seen_count": 130,
+      "last_seen": "2026-12-16T06:57:22Z",
+      "seen_count": 131,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +484,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T06:54:00Z",
-      "seen_count": 128,
+      "last_seen": "2026-12-16T06:57:22Z",
+      "seen_count": 129,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +496,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T06:54:00Z",
-      "seen_count": 123,
+      "last_seen": "2026-12-16T06:57:22Z",
+      "seen_count": 124,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +508,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T06:54:00Z",
-      "seen_count": 130,
+      "last_seen": "2026-12-16T06:57:22Z",
+      "seen_count": 131,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
