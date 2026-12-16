@@ -1,30 +1,25 @@
 {
-  "generated_utc": "2026-12-16T23:42:16Z",
+  "generated_utc": "2026-12-16T23:45:33Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 4,
+    "future": 5,
     "high": 0,
     "medium": 3,
-    "low": 1,
-    "observed": 18,
+    "low": 2,
+    "observed": 15,
     "tail_known": 0
   },
   "airline_stats": {
-    "Aegean Airlines": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "Aeromexico": {
       "n": 1,
       "late": 0,
       "rate": 0
     },
     "British Airways": {
-      "n": 5,
+      "n": 4,
       "late": 2,
-      "rate": 40
+      "rate": 50
     },
     "JET2.COM": {
       "n": 1,
@@ -65,28 +60,18 @@
       "n": 2,
       "late": 0,
       "rate": 0
-    },
-    "easyJet": {
-      "n": 1,
-      "late": 1,
-      "rate": 100
     }
   },
   "airport_stats": {
-    "BFS": {
-      "n": 1,
-      "late": 1,
-      "rate": 100
-    },
     "EMA": {
       "n": 1,
       "late": 1,
       "rate": 100
     },
     "LHR": {
-      "n": 11,
+      "n": 9,
       "late": 3,
-      "rate": 27
+      "rate": 33
     },
     "MAN": {
       "n": 2,
@@ -109,15 +94,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 12,
-      "risk_score": 40,
+      "minutes_until": 9,
+      "risk_score": 39,
       "risk_label": "medium",
       "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/18 late",
-        "airport 6/18 late",
-        "network 6/18 late",
+        "airline 5/15 late",
+        "airport 5/15 late",
+        "network 5/15 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -127,7 +112,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 18,
+      "route_sample": 15,
       "regular_route": true
     },
     {
@@ -139,15 +124,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 12,
-      "risk_score": 40,
+      "minutes_until": 9,
+      "risk_score": 39,
       "risk_label": "medium",
       "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/18 late",
-        "airport 6/18 late",
-        "network 6/18 late",
+        "airline 5/15 late",
+        "airport 5/15 late",
+        "network 5/15 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -157,7 +142,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 18,
+      "route_sample": 15,
       "regular_route": true
     },
     {
@@ -169,15 +154,15 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 12,
-      "risk_score": 40,
+      "minutes_until": 9,
+      "risk_score": 39,
       "risk_label": "medium",
       "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/18 late",
-        "airport 6/18 late",
-        "network 6/18 late",
+        "airline 5/15 late",
+        "airport 5/15 late",
+        "network 5/15 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -187,7 +172,7 @@
       "tail_label": "fleet EI-/SP-/9H-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 18,
+      "route_sample": 15,
       "regular_route": true
     },
     {
@@ -199,15 +184,15 @@
       "destination_name": "Amsterdam",
       "scheduled_local": "2026-12-17T05:40:00",
       "scheduled_utc": "2026-12-17T05:40:00Z",
-      "minutes_until": 357,
-      "risk_score": 22,
+      "minutes_until": 354,
+      "risk_score": 21,
       "risk_label": "low",
       "expected_delay_min": 17,
       "confidence": "high",
       "factors": [
-        "airline 6/18 late",
-        "airport 6/18 late",
-        "network 6/18 late",
+        "airline 5/15 late",
+        "airport 5/15 late",
+        "network 5/15 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -217,7 +202,37 @@
       "tail_label": "fleet PH-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 18,
+      "route_sample": 15,
+      "regular_route": true
+    },
+    {
+      "airport": "ABZ",
+      "airport_name": "Aberdeen",
+      "flight_id": "BA1323",
+      "airline": "British Airways",
+      "destination": "LHR",
+      "destination_name": "London Heathrow",
+      "scheduled_local": "2026-12-17T05:45:00",
+      "scheduled_utc": "2026-12-17T05:45:00Z",
+      "minutes_until": 359,
+      "risk_score": 21,
+      "risk_label": "low",
+      "expected_delay_min": 17,
+      "confidence": "low",
+      "factors": [
+        "airline 2/4 late",
+        "airport 5/15 late",
+        "network 5/15 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 15,
       "regular_route": true
     }
   ]
