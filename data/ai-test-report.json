@@ -7,31 +7,16 @@
   },
   "flight_verifications": {
     "counts": {
-      "alerts": 1,
+      "alerts": 0,
       "official_cancelled": 0,
       "official_delayed": 0,
-      "unverified": 1,
+      "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T22:46:09Z"
+    "generated_utc": "2026-12-16T22:49:59Z"
   },
-  "generated_utc": "2026-12-16T22:48:17Z",
+  "generated_utc": "2026-12-16T22:51:35Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 6,
-      "known": 6,
-      "new": 0,
-      "passed": {
-        "consistency": 68,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T21:45:29Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1780
       },
       "failed": 6,
       "known": 5,
       "new": 1,
       "passed": {
-        "consistency": 74,
+        "consistency": 68,
         "reader": 1780
       },
       "resolved": 0,
       "run_utc": "2026-12-16T22:48:17Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1780
+      },
+      "failed": 6,
+      "known": 6,
+      "new": 0,
+      "passed": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T22:51:35Z"
     }
   ],
   "issues": [
@@ -370,9 +370,9 @@
     },
     "learner": {
       "checks": 6,
-      "failed": 1,
-      "known": 5,
-      "new": 1,
+      "failed": 0,
+      "known": 6,
+      "new": 0,
       "passed": 0,
       "resolved": 0
     },
@@ -384,6 +384,13 @@
   },
   "learning": {
     "known": [
+      {
+        "area": "airport-traffic",
+        "id": "consistency:e7c21a8835",
+        "lane": "consistency",
+        "message": "per-airport board totals do not add up",
+        "severity": "medium"
+      },
       {
         "area": "flight-forecast",
         "id": "consistency:f8bbd067df",
@@ -420,41 +427,33 @@
         "severity": "high"
       }
     ],
-    "new": [
-      {
-        "area": "airport-traffic",
-        "id": "consistency:e7c21a8835",
-        "lane": "consistency",
-        "message": "per-airport board totals do not add up",
-        "severity": "medium"
-      }
-    ],
+    "new": [],
     "resolved": []
   },
-  "run": 604,
+  "run": 605,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 18,
-      "lessons": 25,
+      "lessons": 26,
       "notes": 83,
       "pages": 73,
       "sources": 21,
       "team": 7,
       "tools": 48
     },
-    "generated_utc": "2026-12-16T22:48:17Z"
+    "generated_utc": "2026-12-16T22:51:34Z"
   },
   "summary": {
     "checks": 1860,
     "failed": 6,
     "high": 4,
-    "known": 5,
+    "known": 6,
     "low": 1,
     "medium": 1,
-    "new": 1,
+    "new": 0,
     "passed": 1854,
     "resolved": 0
   },
@@ -467,7 +466,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T22:48:17Z",
+    "generated_utc": "2026-12-16T22:51:34Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -475,8 +474,8 @@
       "ai_manager": "rules_only",
       "ai_red_team": "rules_only",
       "assigned": 22,
-      "challenges": 1,
-      "checks": 324,
+      "challenges": 0,
+      "checks": 325,
       "concepts": 24,
       "failed": 15,
       "failing": 4,
@@ -486,7 +485,7 @@
       "red_team": 1,
       "schedule_failed": 4,
       "schedule_jobs": 49,
-      "schedule_passed": 42,
+      "schedule_passed": 43,
       "workers": 5
     }
   }
