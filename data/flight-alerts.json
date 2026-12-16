@@ -1,6 +1,27 @@
 {
-  "generated_utc": "2026-12-16T17:30:16Z",
+  "generated_utc": "2026-12-16T17:37:17Z",
   "source": "ADS-B state comparison",
   "note": "Possible disruption evidence from two ADS-B snapshots. Not an official delay, cancellation or gate status. Verify with the airline or airport.",
-  "alerts": []
+  "alerts": [
+    {
+      "id": "grounded-407bf5",
+      "kind": "possible_ground_delay",
+      "callsign": "FLJ63T",
+      "hex": "407bf5",
+      "message": "On the ground for 20 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-16T17:16:47Z",
+      "last_seen_utc": "2026-12-16T17:37:17Z",
+      "evidence": {
+        "hex": "407bf5",
+        "callsign": "FLJ63T",
+        "registration": "G-FTFX",
+        "alt_ft": "ground",
+        "ground_speed_kts": 0.1,
+        "lat": 50.95367,
+        "lon": -1.358166
+      },
+      "verify_url": "https://www.google.com/search?q=FLJ63T+flight+status"
+    }
+  ]
 }
