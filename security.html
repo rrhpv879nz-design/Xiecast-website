@@ -64,6 +64,7 @@
     <li><strong>Dependency inventory — Testing.</strong> Workflow packages and action pins are listed; all are pinned to exact versions or commit SHAs.</li>
     <li><strong>Pinned install smoke test — Testing.</strong> A weekly clean-environment job installs the pinned workflow packages and imports them; the result is reported.</li>
     <li><strong>Vulnerability scan — Testing.</strong> pip-audit checks the pinned package set; known issues are reported, not hidden.</li>
+    <li><strong>Dependency updates — Plan.</strong> Dependabot opens weekly pull requests for pinned actions and Python packages; nothing auto-merges.</li>
     <li><strong>Repo tool runner — Testing.</strong> Read, list and search tools go through the broker; path traversal and symlink escape are rejected.</li>
     <li><strong>Site launch security gate — Plan.</strong> Live security waits for the real site launch, domain/HTTPS/email, production network identities, a managed telemetry key and owner approval.</li>
     <li><strong>Pre-launch checks — Plan.</strong> A read-only checker verifies public pages, the launch wording, the site-launch gate, secret patterns and, once the domain is live, HTTPS and email DNS. It deploys nothing.</li>
