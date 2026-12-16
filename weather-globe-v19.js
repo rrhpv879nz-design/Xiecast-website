@@ -562,17 +562,12 @@
     var humidity = pick(live.humidity, props.humidity_pct);
     var rainNow = pick(live.rain, props.rain_1h, props.rain60);
     var rain24 = pick(live.rain24, props.rain_24h);
-    var uv = pick(live.uv, props.uv_cached);
+    var uv = live.uv;
     var aqi = pick(live.aqi, props.us_aqi);
     var pm25 = pick(live.pm25, props.pm2_5);
     var pm10 = pick(live.pm10, props.pm10);
-    var cloud = pick(live.cloud, props.cloud_pct);
-    var pressure = pick(live.pressure, props.pressure_hpa);
-    var dew = pick(live.dew, props.dew_c);
-    var high = pick(live.high, props.high, props.tmax_c);
-    var low = pick(live.low, props.low, props.tmin_c);
-    var rainChance = pick(live.rainChance, props.rain_chance_pct);
-    var cachedDays = (props.days || []).filter(function (day) { return day && day.date; });
+    var cloud = live.cloud;
+    var pressure = live.pressure;
     var snow = live.snow;
     var updated = pick(live.time, props.when);
     var windText = numberText(wind, 0, " km/h");
@@ -580,27 +575,19 @@
     if (gust !== null) windText += " · gust " + numberText(gust, 0, " km/h");
     var rainText = numberText(rainNow, 1, " mm");
     if (snow !== null && Number(snow) > 0) rainText += " · snow " + numberText(snow, 1, " cm");
-    var hasForecast = (live.hourlyRows && live.hourlyRows.length) || (live.dailyRows && live.dailyRows.length) || cachedDays.length;
-    var forecastShort = props.forecast_short;
-    if (live.dailyRows && live.dailyRows.length) {
-      var liveDay = live.dailyRows[0];
-      forecastShort = [weatherShort(liveDay.code), numberText(liveDay.high, 0, "°") + " / " + numberText(liveDay.low, 0, "°"), "rain " + numberText(liveDay.rain, 1, " mm") + (liveDay.chance != null ? " (" + numberText(liveDay.chance, 0, "%") + ")" : "")].join(" · ");
-    }
+    var hasForecast = (live.hourlyRows && live.hourlyRows.length) || (live.dailyRows && live.dailyRows.length);
     var hasTabs = hasForecast || (cameras && cameras.length);
-    var isNight = !isDayAt(Number(props.lat), Number(props.lon), solarPosition(new Date()));
     var iconKey = pick(props.icon_key, conditionKey(code));
-    if (code != null) iconKey = iconKeyFor(conditionKey(code), live.gust, isNight ? 0 : 1);
     var iconUrl = conditionIconDataUrl(iconKey);
-    var conditionText = (isNight && (condition === "Sunny" || condition === "Clear")) ? "Clear night" : condition;
     var html = "<div class='xie-popup'>";
     html += "<div class='xie-popup-kicker'>" + (props.kind === "town" ? "Town weather" : "City weather") + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
-    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + (iconUrl ? "<img class='xie-popup-cond-icon' src='" + iconUrl + "' alt=''>" : "") + esc(conditionText || "Conditions unavailable") + "</span></div>";
+    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + (iconUrl ? "<img class='xie-popup-cond-icon' src='" + iconUrl + "' alt=''>" : "") + esc(condition || "Conditions unavailable") + "</span></div>";
     if (hasTabs) {
       html += "<div class='xie-popup-tabs' role='tablist'>";
       html += "<button type='button' class='xie-popup-tab is-on' data-popup-tab='now'>Now</button>";
       if (hasForecast) {
-        if (live.hourlyRows && live.hourlyRows.length) html += "<button type='button' class='xie-popup-tab' data-popup-tab='hourly'>24 hours</button>";
+        html += "<button type='button' class='xie-popup-tab' data-popup-tab='hourly'>24 hours</button>";
         html += "<button type='button' class='xie-popup-tab' data-popup-tab='daily'>7 days</button>";
       }
       if (cameras && cameras.length) html += "<button type='button' class='xie-popup-tab' data-popup-tab='cameras'>Cameras</button>";
@@ -608,7 +595,7 @@
       html += "<div data-popup-panel='now'>";
     }
     html += "<div class='xie-popup-grid'>";
-    if (forecastShort) html += popupRow(live.temp != null ? "Forecast" : "Cached forecast", forecastShort);
+    if (props.forecast_short) html += popupRow("Forecast", props.forecast_short);
     html += popupRow("Feels like", numberText(feels, 0, "°C"));
     html += popupRow("Wind", windText);
     html += popupRow("Rain now", rainText);
@@ -619,29 +606,26 @@
     html += popupRow("PM2.5 / PM10", numberText(pm25, 1, " / ") + numberText(pm10, 1, " µg/m³"));
     html += popupRow("Cloud cover", numberText(cloud, 0, "%"));
     html += popupRow("Pressure", numberText(pressure, 0, " hPa"));
-    html += popupRow("Dew point", numberText(dew, 0, "°C"));
-    html += popupRow("Today high / low", numberText(high, 0, "°C") + " / " + numberText(low, 0, "°C"));
-    html += popupRow("Rain chance", numberText(rainChance, 0, "%"));
+    html += popupRow("Dew point", numberText(live.dew, 0, "°C"));
+    html += popupRow("Today high / low", numberText(live.high, 0, "°C") + " / " + numberText(live.low, 0, "°C"));
+    html += popupRow("Rain chance", numberText(live.rainChance, 0, "%"));
     html += popupRow("Sunrise / sunset", shortTime(live.sunrise) + " / " + shortTime(live.sunset));
     if (props.camera_label) html += popupRow("Camera", props.camera_label);
     if (props.camera_checked) html += popupRow("Camera check", when(props.camera_checked));
     html += "</div>";
     if (hasTabs) html += "</div>";
     if (hasForecast) {
-      if (live.hourlyRows && live.hourlyRows.length) {
-        html += "<div data-popup-panel='hourly' hidden>";
-        html += popupTable(["Time", "Temp", "Rain", "Wind", "UV", "Sky"], (live.hourlyRows || []).map(function (row) {
-          return [shortTime(row.time), numberText(row.temp, 0, "°"), numberText(row.rain, 1, " mm"), numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
-        }));
-        html += "<div class='xie-popup-note'>Next 24 hours, UTC. Rain in mm; wind in km/h; UV index.</div>";
-        html += "</div>";
-      }
-      var dailyRows = (live.dailyRows && live.dailyRows.length) ? live.dailyRows : cachedDays;
+      html += "<div data-popup-panel='hourly' hidden>";
+      html += popupTable(["Time", "Temp", "Rain", "Wind", "UV", "Sky"], (live.hourlyRows || []).map(function (row) {
+        return [shortTime(row.time), numberText(row.temp, 0, "°"), numberText(row.rain, 1, " mm"), numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
+      }));
+      html += "<div class='xie-popup-note'>Next 24 hours, UTC. Rain in mm; wind in km/h; UV index.</div>";
+      html += "</div>";
       html += "<div data-popup-panel='daily' hidden>";
-      html += popupTable(["Day", "High / low", "Rain", "Wind", "UV", "Sky"], dailyRows.map(function (row) {
+      html += popupTable(["Day", "High / low", "Rain", "Wind", "UV", "Sky"], (live.dailyRows || []).map(function (row) {
         var rain = numberText(row.rain, 1, " mm");
         if (row.chance != null) rain += " (" + numberText(row.chance, 0, "%") + ")";
-        return [dayLabel(row.date), numberText(row.high, 0, "°") + " / " + numberText(row.low, 0, "°"), rain, numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), row.condition || weatherShort(row.code)];
+        return [dayLabel(row.date), numberText(row.high, 0, "°") + " / " + numberText(row.low, 0, "°"), rain, numberText(row.wind, 0, " km/h"), numberText(row.uv, 1, ""), weatherShort(row.code)];
       }));
       html += "<div class='xie-popup-note'>Next 7 days, UTC. Rain total in mm; chance in brackets.</div>";
       html += "</div>";
@@ -663,7 +647,7 @@
       html += "</div>";
     }
     if (updated) html += "<div class='xie-popup-note'>Updated " + esc(when(updated)) + ".</div>";
-    html += "<div class='xie-popup-note'>" + (live.temp != null ? "Live Open-Meteo reading and forecast for this point." : (cachedDays.length ? "Cached forecast for this point. Live reading is unavailable; the big number is today's high." : "Fetching live temperature, wind, UV and forecast…")) + "</div>";
+    html += "<div class='xie-popup-note'>" + (live.temp != null ? "Live Open-Meteo reading and forecast for this point." : "Fetching live temperature, wind, UV and forecast…") + "</div>";
     html += "</div>";
     return html;
   }
