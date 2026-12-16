@@ -305,5 +305,9 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Horse win percentages are not available: there is no runner-level horse
   card, UK/Ireland runner data is on rights hold, the French PMU fetch was
   not run, and the horse model predicts speed, not winners.
+- The builder preserves every issued race and stamps `issued_utc`; a later
+  morning run cannot rewrite the pick. The scorer reads the current results
+  file plus every dated `results-archive/*.json`, writes `result`/`won` back
+  into the ledger, and accumulates the scorecard.
 - The four sports AI jobs remain pending. The three-model racing panel is
   not run and must not generate production win probabilities.
