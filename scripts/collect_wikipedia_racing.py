@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Collect race winners and published breeding from Wikipedia race pages.
+
+Wikipedia prose and tables are CC BY-SA 4.0.  This script stores the race
+facts and the page URL, not article prose.  Each row can be checked against the
+linked page.  Missing sire/dam stays blank; nothing is inferred.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "sports" / "wiki-race-winners.json"
+UA = {"User-Agent": "XieCast racing research (hello@xiecast.com)"}
+API = "https://en.wikipedia.org/w/api.php"
+
+RACES = [
+    ("horse", "2000 Guineas Stakes"),
+    ("horse", "1000 Guineas Stakes"),
+    ("horse", "Epsom Oaks"),
+    ("horse", "Epsom Derby"),
+    ("horse", "St Leger Stakes"),
+    ("horse", "Kentucky Derby"),
+    ("horse", "Preakness Stakes"),
+    ("horse", "Belmont Stakes"),
+    ("horse", "Melbourne Cup"),
+    ("horse", "Prix de l'Arc de Triomphe"),
+    ("horse", "Cheltenham Gold Cup"),
+    ("horse", "Grand National"),
+    ("greyhound", "English Greyhound Derby"),
+    ("greyhound", "Irish Greyhound Derby"),
+    ("greyhound", "Welsh Greyhound Derby"),
+    ("greyhound", "Scottish Greyhound Derby"),
+    ("greyhound", "Golden Jacket"),
+    ("greyhound", "Cesarewitch (greyhound)"),
+    ("greyhound", "St Leger (greyhound)"),
+    ("greyhound", "Puppy Derby (greyhound racing)"),
+]
+
+HEADER_ALIASES = {
+    "year": ("year",),
+    "winner": ("winner", "winning greyhound", "horse", "winning horse"),
+    "sire": ("sire", "father"),
+    "dam": ("dam", "mother"),
+    "breeding": ("breeding", "pedigree"),
+    "trainer": ("trainer",),
+    "owner": ("owner",),
+    "jockey": ("jockey",),
+    "breeder": ("breeder",),
+    "time": ("time", "winning time"),
+    "sp": ("sp", "starting price"),
+}
+
+
+def fetch_wikitext(title: str) -> str:
+    query = urllib.parse.urlencode({
+        "action": "parse",
+        "page": title,
+        "prop": "wikitext",
+        "format": "json",
+        "formatversion": "2",
+    })
+    request = urllib.request.Request(f"{API}?{query}", headers=UA)
+    with urllib.request.urlopen(request, timeout=45) as response:
+        payload = json.load(response)
+    if "parse" not in payload:
+        raise RuntimeError(payload.get("error", {}).get("info", "page not found"))
+    return payload["parse"]["wikitext"]
+
+
+def strip_templates(text: str) -> str:
+    previous = None
+    while previous != text:
+        previous = text
+        text = re.sub(r"\{\{[^{}]*\}\}", "", text)
+    return text
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"<ref[^>]*/>", "", text, flags=re.I)
+    text = re.sub(r"<ref[^>]*>.*?</ref>", "", text, flags=re.I | re.S)
+    text = strip_templates(text)
+    text = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", r"\2", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
+    text = re.sub(r"''+", "", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = text.replace("[[", "").replace("]]", "")
+    text = re.sub(r"\b(?:alt|access-date|archive-date|archive-url|url|title|work|publisher|date|page|pages|isbn|ref|name|last|first)\s*=\s*[^|}]*", "", text, flags=re.I)
+    text = text.replace("{{", "").replace("}}", "")
+    text = html.unescape(text)
+    text = text.replace("&nbsp;", " ")
+    return re.sub(r"\s+", " ", text).strip(" |!-")
+
+
+def table_blocks(text: str):
+    start = 0
+    while True:
+        start = text.find("{|", start)
+        if start < 0:
+            return
+        end = text.find("|}", start)
+        if end < 0:
+            return
+        yield text[start:end + 2]
+        start = end + 2
+
+
+def row_cells(row: str) -> list[str]:
+    cells = []
+    for line in row.splitlines():
+        line = line.strip()
+        if not line or line.startswith("|-") or line.startswith("{|") or line.startswith("|}"):
+            continue
+        if line.startswith("!") or line.startswith("|"):
+            line = line[1:]
+            for part in line.split("||"):
+                part = part.strip()
+                if part.startswith("|"):
+                    part = part[1:]
+                if "|" in part:
+                    # Drop cell attributes such as width=...|value.
+                    part = part.split("|")[-1]
+                cells.append(clean(part))
+    return cells
+
+
+def parse_table(table: str) -> tuple[list[str], list[list[str]]]:
+    rows = [row_cells(row) for row in re.split(r"\n\|-", table)]
+    rows = [row for row in rows if row]
+    if not rows:
+        return [], []
+    header_index = 0
+    for index, row in enumerate(rows):
+        if any(cell.strip().lower() == "year" for cell in row):
+            header_index = index
+            break
+    header = rows[header_index]
+    body = rows[header_index + 1:]
+    return header, body
+
+
+def column_map(header: list[str]) -> dict[str, int]:
+    result = {}
+    for index, name in enumerate(header):
+        lower = name.lower().strip()
+        for key, aliases in HEADER_ALIASES.items():
+            if any(alias == lower or alias in lower for alias in aliases):
+                result.setdefault(key, index)
+    return result
+
+
+def split_breeding(value: str) -> tuple[str, str]:
+    value = clean(value)
+    for separator in ("–", "—", " - ", " – "):
+        if separator in value:
+            sire, dam = value.split(separator, 1)
+            return clean(sire), clean(dam)
+    return "", ""
+
+
+def parse_race(kind: str, title: str) -> dict:
+    text = fetch_wikitext(title)
+    candidates = []
+    for table in table_blocks(text):
+        header, body = parse_table(table)
+        columns = column_map(header)
+        if "year" not in columns or "winner" not in columns:
+            continue
+        parsed = []
+        for cells in body:
+            if len(cells) <= max(columns["year"], columns["winner"]):
+                continue
+            year = re.search(r"\b(1[6-9]\d{2}|20\d{2})\b", cells[columns["year"]])
+            if not year:
+                continue
+            winner = cells[columns["winner"]]
+            if (not winner or len(winner) < 2 or len(winner) > 80 or "=" in winner or "}}" in winner
+                    or re.search(r"\b(?:cancelled|canceled|not run|no race|covid|pandemic)\b", winner, re.I)):
+                continue
+            row = {"year": int(year.group(1)), "winner": winner}
+            for key in ("sire", "dam", "trainer", "owner", "jockey", "breeder", "time", "sp"):
+                if key in columns and columns[key] < len(cells):
+                    row[key] = cells[columns[key]]
+            if "breeding" in columns and columns["breeding"] < len(cells):
+                sire, dam = split_breeding(cells[columns["breeding"]])
+                row["sire"] = row.get("sire") or sire
+                row["dam"] = row.get("dam") or dam
+            if row.get("sire") or row.get("dam"):
+                row["bloodline_source"] = "published on the race table"
+            parsed.append(row)
+        if parsed:
+            candidates.append((len(parsed), header, parsed))
+    if not candidates:
+        return {"name": title, "kind": kind, "page_url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")), "rows": [], "error": "no winner table with a year and winner column found"}
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    _, header, rows = candidates[0]
+    rows.sort(key=lambda row: row["year"], reverse=True)
+    return {
+        "name": title,
+        "kind": kind,
+        "page_url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+        "columns": header,
+        "rows": rows,
+    }
+
+
+def fetch_page_contents(titles: list[str]) -> dict[str, dict]:
+    pages: dict[str, dict] = {}
+    unique = sorted({title for title in titles if title})
+    for start in range(0, len(unique), 50):
+        batch = unique[start:start + 50]
+        query = urllib.parse.urlencode({
+            "action": "query",
+            "prop": "revisions",
+            "rvprop": "content",
+            "rvslots": "main",
+            "titles": "|".join(batch),
+            "redirects": "1",
+            "format": "json",
+            "formatversion": "2",
+        })
+        request = urllib.request.Request(f"{API}?{query}", headers=UA)
+        with urllib.request.urlopen(request, timeout=60) as response:
+            payload = json.load(response)
+        for page in payload.get("query", {}).get("pages", []):
+            title = page.get("title") or ""
+            content = ""
+            revisions = page.get("revisions") or []
+            if revisions:
+                content = revisions[0].get("slots", {}).get("main", {}).get("content", "")
+            if title and content:
+                pages[title.lower()] = {"title": title, "content": content}
+    return pages
+
+
+def infobox_value(content: str, field: str) -> str:
+    match = re.search(r"\|\s*" + re.escape(field) + r"\s*=\s*(.*?)(?=\s*\||\n\}\})", content, re.I | re.S)
+    return clean(match.group(1)) if match else ""
+
+
+def enrich_bloodlines(races: list[dict]) -> int:
+    wanted = []
+    for race in races:
+        for row in race.get("rows", []):
+            if not row.get("sire") and not row.get("dam") and row.get("winner"):
+                wanted.append(row["winner"])
+    pages = fetch_page_contents(wanted)
+    enriched = 0
+    for race in races:
+        for row in race.get("rows", []):
+            if row.get("sire") or row.get("dam"):
+                continue
+            page = pages.get(str(row.get("winner", "")).lower())
+            if not page:
+                continue
+            sire = infobox_value(page["content"], "sire")
+            dam = infobox_value(page["content"], "dam")
+            foaled = infobox_value(page["content"], "foaled")
+            if sire or dam:
+                row["sire"] = sire
+                row["dam"] = dam
+                if foaled:
+                    row["foaled"] = foaled
+                row["winner_url"] = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_"))
+                row["bloodline_source"] = "Wikipedia infobox"
+                enriched += 1
+    return enriched
+
+
+def main() -> int:
+    races = []
+    errors = []
+    for kind, title in RACES:
+        try:
+            race = parse_race(kind, title)
+            races.append(race)
+            print(f"{title}: {len(race.get('rows', []))} rows")
+        except Exception as exc:
+            errors.append(f"{title}: {exc}")
+            print(f"{title}: ERROR {exc}")
+    enriched = enrich_bloodlines(races)
+    all_rows = [row for race in races for row in race.get("rows", [])]
+    bloodline_rows = [row for row in all_rows if row.get("sire") or row.get("dam")]
+    payload = {
+        "schema": 1,
+        "kind": "sports-wikipedia-race-winners",
+        "generated_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "source": "English Wikipedia race pages",
+        "source_api": API,
+        "licence": "CC BY-SA 4.0",
+        "attribution": "Race facts extracted from English Wikipedia race pages. Each race object links to its source page. Wikipedia text is CC BY-SA 4.0; this file stores facts and links, not article prose.",
+        "note": "A blank sire or dam means the source page did not publish it. No parent, date or winner is inferred.",
+        "counts": {
+            "races": len(races),
+            "rows": len(all_rows),
+            "rows_with_sire_or_dam": len(bloodline_rows),
+            "bloodlines_enriched_from_infobox": enriched,
+            "horse_rows": sum(len(race.get("rows", [])) for race in races if race.get("kind") == "horse"),
+            "greyhound_rows": sum(len(race.get("rows", [])) for race in races if race.get("kind") == "greyhound"),
+        },
+        "races": races,
+        "errors": errors,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
+    print(f"wrote {OUT}: {payload['counts']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

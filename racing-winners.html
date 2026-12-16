@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race winners and published bloodlines | XieCast</title>
+<meta name="description" content="Race winners from Wikipedia race pages, with the sire and dam the source published. Horse and greyhound records are separate. Blank means the source did not publish it.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+.rw-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.rw-controls input,.rw-controls select{font:inherit;padding:.55rem .7rem;border:1px solid #c8d0dc;border-radius:8px;background:#fff;color:#111}
+.rw-controls input{min-width:18rem;max-width:100%}
+.rw-count{font-size:.9rem;color:#4a5568}
+.rw-wrap{overflow-x:auto;border:1px solid #d8dee8;border-radius:10px}
+.rw-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.rw-table th,.rw-table td{padding:.55rem .6rem;border-bottom:1px solid #e4e9f0;text-align:left;vertical-align:top}
+.rw-table th{background:#f4f7fb;position:sticky;top:0}
+.rw-table tr:last-child td{border-bottom:0}
+.rw-kind{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#5b6575}
+.rw-empty{padding:1rem;color:#5b6575}
+.rw-note{font-size:.9rem;color:#4a5568}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </a>
+  <nav class="sector-topnav" aria-label="Sector links">
+    <a href="sectors.html">All sectors</a>
+    <a href="xiesports.html">XieSports</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="ai-tests.html">AI tests</a>
+  </nav>
+</header>
+
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieSports · race records</p>
+  <h1>Winners, and the parents the source published.</h1>
+  <p class="sector-lead">This board collects race winners from Wikipedia race pages and shows the sire and dam only when that page published them. Horse and greyhound records are kept separate. A blank cell means the source did not publish it; it is not a missing dog or an invented parent.</p>
+  <div class="sector-badges">
+    <span class="sector-badge">Testing</span>
+    <span class="sector-badge">Wikipedia CC BY-SA 4.0</span>
+    <span class="sector-badge">Facts only</span>
+    <span class="sector-badge">No tipster claim</span>
+  </div>
+</section>
+
+<section class="sector-panel">
+  <h2>Search the winners</h2>
+  <div class="rw-controls">
+    <input id="rw-search" type="search" placeholder="Winner, sire, dam or race" aria-label="Search winners">
+    <select id="rw-kind" aria-label="Horse or greyhound">
+      <option value="all">Horse and greyhound</option>
+      <option value="horse">Horse</option>
+      <option value="greyhound">Greyhound</option>
+    </select>
+    <span class="rw-count" id="rw-count">Loading…</span>
+  </div>
+  <div class="rw-wrap"><table class="rw-table"><thead><tr><th>Year</th><th>Race</th><th>Winner</th><th>Sire</th><th>Dam</th><th>Trainer</th><th>Source</th></tr></thead><tbody id="rw-body"><tr><td colspan="7" class="rw-empty">Loading the race records…</td></tr></tbody></table></div>
+  <p class="rw-note" id="rw-note">Source: English Wikipedia race pages, CC BY-SA 4.0. The table stores facts and links, not article prose. Always check the linked page before using a record.</p>
+</section>
+
+<section class="sector-panel">
+  <h2>What this is not</h2>
+  <ul>
+    <li>It is not a complete stud book. It is the winners and breeding published on the named race pages.</li>
+    <li>It does not infer a sire or dam from a name, a year or a similar horse.</li>
+    <li>It is not a betting product and does not claim to beat the market.</li>
+    <li>Horse and greyhound records are separate lanes. This page does not mix them.</li>
+  </ul>
+  <p class="rw-note">Open the related pages: <a href="pedigrees.html">Horse pedigrees</a> · <a href="greyhound-pedigrees.html">Greyhound pedigrees</a> · <a href="xiesports.html">XieSports</a> · <a href="xiedata.html">Data sources</a></p>
+</section>
+</main>
+
+<footer class="sector-footer">
+  <p>XieCast — <a href="index.html">Home</a> · <a href="sectors.html">All sectors</a> · <a href="pricing.html">Pricing</a> · <a href="legal.html">Terms</a> · <a href="mailto:hello@xiecast.com">hello@xiecast.com</a></p>
+</footer>
+<script src="weather-chip-v2.js" defer></script>
+<script src="i18n/i18n-v2.js" defer></script>
+<script>
+(function () {
+  var rows = [];
+  var body = document.getElementById("rw-body");
+  var count = document.getElementById("rw-count");
+  var search = document.getElementById("rw-search");
+  var kind = document.getElementById("rw-kind");
+  var note = document.getElementById("rw-note");
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function render() {
+    var q = search.value.trim().toLowerCase();
+    var chosen = kind.value;
+    var shown = rows.filter(function (row) {
+      if (chosen !== "all" && row.kind !== chosen) return false;
+      if (!q) return true;
+      return [row.winner, row.sire, row.dam, row.race, row.trainer].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    var limit = shown.slice(0, 300);
+    count.textContent = shown.length + " matching rows" + (shown.length > limit.length ? " · showing the newest 300" : "");
+    if (!limit.length) {
+      body.innerHTML = '<tr><td colspan="7" class="rw-empty">No matching record. Try a shorter search.</td></tr>';
+      return;
+    }
+    body.innerHTML = limit.map(function (row) {
+      var source = row.winner_url || row.page_url || "";
+      return "<tr><td>" + esc(row.year) + "</td><td>" + esc(row.race) + "<br><span class=\"rw-kind\">" + esc(row.kind) + "</span></td><td>" + esc(row.winner) + "</td><td>" + esc(row.sire || "—") + "</td><td>" + esc(row.dam || "—") + "</td><td>" + esc(row.trainer || "—") + "</td><td>" + (source ? '<a href="' + esc(source) + '" target="_blank" rel="noopener">Open source</a>' : "—") + "</td></tr>";
+    }).join("");
+  }
+
+  fetch("data/sports/wiki-race-winners.json", { cache: "no-store" }).then(function (response) {
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+  }).then(function (data) {
+    (data.races || []).forEach(function (race) {
+      (race.rows || []).forEach(function (row) {
+        rows.push({
+          year: row.year,
+          race: race.name,
+          kind: race.kind,
+          winner: row.winner,
+          sire: row.sire,
+          dam: row.dam,
+          trainer: row.trainer,
+          winner_url: row.winner_url,
+          page_url: race.page_url
+        });
+      });
+    });
+    rows.sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    note.textContent = "Source: English Wikipedia race pages, CC BY-SA 4.0. " + rows.length + " winner rows, " + (data.counts && data.counts.rows_with_sire_or_dam ? data.counts.rows_with_sire_or_dam : 0) + " with a published sire or dam. Facts only; blank means the source did not publish it.";
+    render();
+  }).catch(function (error) {
+    body.innerHTML = '<tr><td colspan="7" class="rw-empty">The race record did not load. ' + esc(error.message) + "</td></tr>";
+    count.textContent = "Not loaded";
+  });
+
+  search.addEventListener("input", render);
+  kind.addEventListener("change", render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+name: Wikipedia race winners refresh
+# Race winners and published breeding from English Wikipedia race pages.
+# Facts and links only; the source page is named in the data.
+on:
+  schedule:
+    - cron: '20 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wiki-racing-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect the public race pages
+        run: python3 scripts/collect_wikipedia_racing.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast racing bot"
+          git config user.email "hello@xiecast.com"
+          git add data/sports/wiki-race-winners.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh Wikipedia race winners and published bloodlines"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi
