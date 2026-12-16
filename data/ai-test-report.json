@@ -1,8 +1,8 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-15T21:07:13Z",
-    "registry_generated_utc": "2026-12-15T21:06:48Z",
+    "observations_generated_utc": "2026-12-16T03:08:32Z",
+    "registry_generated_utc": "2026-12-16T03:08:10Z",
     "total": 5587
   },
   "flight_verifications": {
@@ -15,23 +15,8 @@
     },
     "generated_utc": "2026-12-16T00:51:07Z"
   },
-  "generated_utc": "2026-12-16T03:11:13Z",
+  "generated_utc": "2026-12-16T03:14:27Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1636
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T01:46:01Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1636
       },
       "failed": 12,
       "known": 11,
       "new": 1,
       "passed": {
-        "consistency": 72,
+        "consistency": 67,
         "reader": 1631
       },
       "resolved": 0,
       "run_utc": "2026-12-16T03:11:13Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1636
+      },
+      "failed": 11,
+      "known": 11,
+      "new": 0,
+      "passed": {
+        "consistency": 73,
+        "reader": 1631
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T03:14:27Z"
     }
   ],
   "issues": [
@@ -369,13 +369,6 @@
       "severity": "medium"
     },
     {
-      "area": "cameras",
-      "id": "consistency:425a5fa8a8",
-      "lane": "consistency",
-      "message": "camera observations are older than six hours or have no timestamp",
-      "severity": "medium"
-    },
-    {
       "area": "ai-workforce",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
@@ -414,16 +407,16 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 7,
-      "passed": 67
+      "failed": 6,
+      "passed": 68
     },
     "learner": {
       "checks": 12,
-      "failed": 1,
+      "failed": 0,
       "known": 11,
-      "new": 1,
-      "passed": 0,
-      "resolved": 0
+      "new": 0,
+      "passed": 1,
+      "resolved": 1
     },
     "reader": {
       "checks": 1636,
@@ -511,7 +504,8 @@
         "severity": "high"
       }
     ],
-    "new": [
+    "new": [],
+    "resolved": [
       {
         "area": "cameras",
         "id": "consistency:425a5fa8a8",
@@ -519,35 +513,34 @@
         "message": "camera observations are older than six hours or have no timestamp",
         "severity": "medium"
       }
-    ],
-    "resolved": []
+    ]
   },
-  "run": 250,
+  "run": 251,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 31,
+      "lessons": 32,
       "notes": 52,
       "pages": 68,
       "sources": 21,
       "team": 7,
       "tools": 40
     },
-    "generated_utc": "2026-12-16T03:11:13Z"
+    "generated_utc": "2026-12-16T03:14:27Z"
   },
   "summary": {
     "checks": 1716,
-    "failed": 13,
+    "failed": 12,
     "high": 4,
     "known": 11,
     "low": 0,
-    "medium": 8,
-    "new": 1,
-    "passed": 1703,
-    "resolved": 0
+    "medium": 7,
+    "new": 0,
+    "passed": 1704,
+    "resolved": 1
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -558,7 +551,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T03:11:13Z",
+    "generated_utc": "2026-12-16T03:14:27Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 17,
@@ -567,17 +560,17 @@
       "ai_red_team": "rules_only",
       "assigned": 17,
       "challenges": 1,
-      "checks": 279,
+      "checks": 281,
       "concepts": 24,
-      "failed": 29,
+      "failed": 27,
       "failing": 8,
       "manager": 1,
       "passing": 9,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 11,
+      "schedule_failed": 9,
       "schedule_jobs": 44,
-      "schedule_passed": 30,
+      "schedule_passed": 32,
       "workers": 5
     }
   }
