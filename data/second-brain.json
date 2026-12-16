@@ -38,7 +38,7 @@
     "facts": 24,
     "journal": 16,
     "lessons": 25,
-    "notes": 61,
+    "notes": 62,
     "pages": 71,
     "sources": 21,
     "team": 7,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 861 board rows, 397 airborne contacts and 60 aircraft on the ground.",
+      "statement": "The airport view has 850 board rows, 386 airborne contacts and 70 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 397 contacts and 241 with an arrival estimate.",
+      "statement": "The airborne list has 386 contacts and 237 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 660 future departures, 75 high risk and 189 medium risk.",
+      "statement": "The later-day forecast has 653 future departures, 73 high risk and 203 medium risk.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T11:39:59Z",
+  "generated_utc": "2026-12-16T11:43:15Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,8 +448,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:39:59Z",
-      "seen_count": 217,
+      "last_seen": "2026-12-16T11:43:15Z",
+      "seen_count": 218,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -460,8 +460,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:39:59Z",
-      "seen_count": 217,
+      "last_seen": "2026-12-16T11:43:15Z",
+      "seen_count": 218,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +472,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:39:59Z",
-      "seen_count": 215,
+      "last_seen": "2026-12-16T11:43:15Z",
+      "seen_count": 216,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +484,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:39:59Z",
-      "seen_count": 210,
+      "last_seen": "2026-12-16T11:43:15Z",
+      "seen_count": 211,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +496,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:39:59Z",
-      "seen_count": 217,
+      "last_seen": "2026-12-16T11:43:15Z",
+      "seen_count": 218,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -874,6 +874,15 @@
       ],
       "text": "- `weather-globe-extra-v8.js` samples the RainViewer radar on a 15 km grid at\n zoom 5.2 and closer, caps the result at 220 symbols and thins them to at\n least 26 screen pixels apart. It refreshes the radar frame and the symbols\n every 60 seconds; the other globe feeds stay on the five-minute cycle.\n- Radar symbols are small cloud icons: blue rain for light, yellow for\n moderate, red for heavy, pale blue for snow and violet for ice. They sit\n below earthquakes, fires and city labels, so they do not cover the hazard\n symbols. The Radar toggle controls the raster only; a separate Weather\n symbols toggle, on by default, controls the 15 km symbols, so they show\n whether the radar raster is on or not.\n- The symbol type uses the nearest city or town condition and temperature:\n freezing conditions or ice give the ice icon, snow or 1 \u00b0C or below gives\n the snow icon. Radar gives the location; the",
       "title": "Radar symbols and label contrast (2026-12-16)"
+    },
+    {
+      "id": "note:47e1249ae9",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `sportsignal/scripts/build_racing_predictions.py` builds\n `data/sports/racing-predictions.json` from `gri-cards.json` and\n `gri-form.json`. Method `recent_sp_form_baseline_v0`: 65% most recent\n starting price, 35% last-five finishing positions. No pedigree, trap,\n going or today's market. It is a baseline, not the validated GBGB model.\n- 44 races and 264 runners were issued at 2026-12-16T11:39Z; 14 past races\n were excluded; one race with no price and no form has no top pick.\n- `sportsignal/scripts/score_racing_predictions.py` settles only a race\n with exactly one published first-place runner, skips dead heats, and\n writes `data/sports/racing-prediction-scorecard.json`.\n- `uk-ireland-v2.js` shows the Model % column on the Irish cards;\n `uk-ireland.html` loads v2. The page says the column is a baseline.\n- Horse win percentages are not available: there is no runner-level horse\n card, UK/",
+      "title": "Racing prediction ledger (2026-12-16)"
     },
     {
       "id": "note:33bf1a242e",
