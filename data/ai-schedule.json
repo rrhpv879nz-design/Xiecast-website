@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-15T15:30:00Z",
+ "updated_utc": "2026-12-16T11:53:37Z",
  "rule": "Run every concept job in order, then the red-team challenge, then the next queued job. After each job the scheduler looks at the next pending job and runs it. A job with check none waits for a human.",
  "jobs": [
   {
@@ -171,6 +171,24 @@
    "check": "brain"
   },
   {
+   "id": "job-racing-predictions",
+   "concept": "xiesports",
+   "workload": "racing-predictions",
+   "check": "sports",
+   "status": "pending",
+   "order": 21,
+   "window": "before 10:00 Europe/London"
+  },
+  {
+   "id": "job-racing-odds",
+   "concept": "xiesports",
+   "workload": "racing-odds",
+   "check": "sports",
+   "status": "pending",
+   "order": 22,
+   "window": "before the first race"
+  },
+  {
    "id": "job-research-notes",
    "status": "pending",
    "order": 22,
@@ -187,12 +205,45 @@
    "check": "pricing"
   },
   {
+   "id": "job-racing-results",
+   "concept": "xiesports",
+   "workload": "racing-results",
+   "check": "sports",
+   "status": "pending",
+   "order": 23,
+   "window": "after the last race"
+  },
+  {
    "id": "job-data-register",
    "status": "pending",
    "order": 24,
    "concept": "xiedata",
    "workload": "data-register",
    "check": "data_register"
+  },
+  {
+   "id": "job-horse-bloodlines",
+   "concept": "xiesports",
+   "workload": "horse-bloodlines",
+   "check": "pedigree_horse",
+   "status": "pending",
+   "order": 24
+  },
+  {
+   "id": "job-pedigree-research",
+   "concept": "xiesports",
+   "workload": "pedigree-research",
+   "check": "pedigree",
+   "status": "pending",
+   "order": 24
+  },
+  {
+   "id": "job-greyhound-bloodlines",
+   "concept": "xiesports",
+   "workload": "greyhound-bloodlines",
+   "check": "pedigree_greyhound",
+   "status": "pending",
+   "order": 25
   },
   {
    "id": "job-team-page",
@@ -203,12 +254,29 @@
    "check": "team"
   },
   {
+   "id": "job-globe-towns",
+   "concept": "xieweather",
+   "workload": "globe-towns",
+   "check": "weather_towns",
+   "status": "pending",
+   "order": 26
+  },
+  {
    "id": "job-guide-pages",
    "status": "pending",
    "order": 26,
    "concept": "xie-guide",
    "workload": "guide-pages",
    "check": "guide"
+  },
+  {
+   "id": "job-racing-database",
+   "concept": "xiesports",
+   "workload": "racing-database",
+   "check": "sports",
+   "status": "pending",
+   "order": 26,
+   "window": "monthly"
   },
   {
    "id": "job-camera-alerts",
@@ -219,10 +287,35 @@
    "check": "camera_alerts"
   },
   {
+   "id": "job-europe-power",
+   "concept": "xieweather",
+   "workload": "europe-power",
+   "check": "power_europe",
+   "status": "pending",
+   "order": 27
+  },
+  {
+   "id": "job-racing-ai-review",
+   "concept": "xiesports",
+   "workload": "racing-ai-review",
+   "check": "sports",
+   "status": "pending",
+   "order": 27,
+   "window": "daily"
+  },
+  {
    "id": "job-camera-snapshot",
    "concept": "xiecamera-alerts",
    "workload": "camera-snapshot",
    "check": "camera_alert_snapshot",
+   "status": "pending",
+   "order": 28
+  },
+  {
+   "id": "job-weather-symbols",
+   "concept": "xieweather",
+   "workload": "weather-symbols",
+   "check": "weather_symbols",
    "status": "pending",
    "order": 28
   },
@@ -235,12 +328,36 @@
    "check": "flight_alerts"
   },
   {
+   "id": "job-multichain-wallets",
+   "concept": "xiescan",
+   "workload": "multichain-wallets",
+   "check": "multichain_wallets",
+   "status": "pending",
+   "order": 29
+  },
+  {
    "id": "job-camera-sample",
    "status": "paused",
    "order": 30,
    "concept": "xiecamera",
    "workload": "camera-sample",
    "check": "camera"
+  },
+  {
+   "id": "job-world-power-outages",
+   "concept": "xiepower",
+   "workload": "world-outages",
+   "check": "power_world",
+   "status": "pending",
+   "order": 30
+  },
+  {
+   "id": "job-globe-power-layer",
+   "concept": "xiepower",
+   "workload": "globe-power-layer",
+   "check": "power_globe",
+   "status": "pending",
+   "order": 31
   },
   {
    "id": "job-red-team",
@@ -282,78 +399,6 @@
    "workload": "source-watch",
    "check": "flood_sources",
    "status": "pending"
-  },
-  {
-   "id": "job-pedigree-research",
-   "concept": "xiesports",
-   "workload": "pedigree-research",
-   "check": "pedigree",
-   "status": "pending",
-   "order": 24
-  },
-  {
-   "id": "job-horse-bloodlines",
-   "concept": "xiesports",
-   "workload": "horse-bloodlines",
-   "check": "pedigree_horse",
-   "status": "pending",
-   "order": 24
-  },
-  {
-   "id": "job-greyhound-bloodlines",
-   "concept": "xiesports",
-   "workload": "greyhound-bloodlines",
-   "check": "pedigree_greyhound",
-   "status": "pending",
-   "order": 25
-  },
-  {
-   "id": "job-globe-towns",
-   "concept": "xieweather",
-   "workload": "globe-towns",
-   "check": "weather_towns",
-   "status": "pending",
-   "order": 26
-  },
-  {
-   "id": "job-europe-power",
-   "concept": "xieweather",
-   "workload": "europe-power",
-   "check": "power_europe",
-   "status": "pending",
-   "order": 27
-  },
-  {
-   "id": "job-weather-symbols",
-   "concept": "xieweather",
-   "workload": "weather-symbols",
-   "check": "weather_symbols",
-   "status": "pending",
-   "order": 28
-  },
-  {
-   "id": "job-multichain-wallets",
-   "concept": "xiescan",
-   "workload": "multichain-wallets",
-   "check": "multichain_wallets",
-   "status": "pending",
-   "order": 29
-  },
-  {
-   "id": "job-world-power-outages",
-   "concept": "xiepower",
-   "workload": "world-outages",
-   "check": "power_world",
-   "status": "pending",
-   "order": 30
-  },
-  {
-   "id": "job-globe-power-layer",
-   "concept": "xiepower",
-   "workload": "globe-power-layer",
-   "check": "power_globe",
-   "status": "pending",
-   "order": 31
   }
  ]
 }
