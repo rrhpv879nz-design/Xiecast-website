@@ -1253,7 +1253,7 @@
     map.addLayer({
       id: "hacker-glow", type: "circle", source: "hackers",
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 12, 5, 18, 9, 28],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 6, 5, 9, 9, 14],
         "circle-color": "#c084fc",
         "circle-opacity": 0.14,
         "circle-blur": 0.7
@@ -1263,7 +1263,7 @@
       id: "hacker-spy", type: "symbol", source: "hackers",
       layout: {
         "icon-image": "hacker-spy",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.55, 5, 0.75, 9, 0.95],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.28, 5, 0.38, 9, 0.48],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -1272,8 +1272,8 @@
       id: "hacker-count", type: "symbol", source: "hackers",
       layout: {
         "text-field": ["to-string", ["get", "count"]],
-        "text-size": 10,
-        "text-offset": [0, 1.35],
+        "text-size": 8,
+        "text-offset": [0, 0.95],
         "text-allow-overlap": true,
         "text-ignore-placement": true
       },
