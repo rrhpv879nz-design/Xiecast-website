@@ -13,25 +13,10 @@
       "unverified": 2,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T10:29:07Z"
+    "generated_utc": "2026-12-16T10:32:44Z"
   },
-  "generated_utc": "2026-12-16T10:30:45Z",
+  "generated_utc": "2026-12-16T10:34:03Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1636
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T09:28:13Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,28 +289,36 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1727
       },
       "failed": 6,
       "known": 5,
       "new": 1,
       "passed": {
-        "consistency": 74,
+        "consistency": 68,
         "reader": 1727
       },
       "resolved": 0,
       "run_utc": "2026-12-16T10:30:45Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1727
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 75,
+        "reader": 1727
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T10:34:03Z"
     }
   ],
   "issues": [
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'SNN', 'error': \"'NoneType' object is not iterable\"}]",
-      "severity": "medium"
-    },
     {
       "area": "airport-traffic",
       "id": "consistency:e7c21a8835",
@@ -365,16 +358,16 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 6,
-      "passed": 68
+      "failed": 5,
+      "passed": 69
     },
     "learner": {
       "checks": 6,
-      "failed": 1,
+      "failed": 0,
       "known": 5,
-      "new": 1,
-      "passed": 0,
-      "resolved": 0
+      "new": 0,
+      "passed": 1,
+      "resolved": 1
     },
     "reader": {
       "checks": 1727,
@@ -420,7 +413,8 @@
         "severity": "high"
       }
     ],
-    "new": [
+    "new": [],
+    "resolved": [
       {
         "area": "airport-status-summary",
         "id": "consistency:64f41c714d",
@@ -428,35 +422,34 @@
         "message": "board reported errors: [{'airport': 'SNN', 'error': \"'NoneType' object is not iterable\"}]",
         "severity": "medium"
       }
-    ],
-    "resolved": []
+    ]
   },
-  "run": 383,
+  "run": 384,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 25,
+      "lessons": 26,
       "notes": 58,
       "pages": 71,
       "sources": 21,
       "team": 7,
       "tools": 43
     },
-    "generated_utc": "2026-12-16T10:30:45Z"
+    "generated_utc": "2026-12-16T10:34:03Z"
   },
   "summary": {
     "checks": 1807,
-    "failed": 6,
+    "failed": 5,
     "high": 4,
     "known": 5,
     "low": 0,
-    "medium": 2,
-    "new": 1,
-    "passed": 1801,
-    "resolved": 0
+    "medium": 1,
+    "new": 0,
+    "passed": 1802,
+    "resolved": 1
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -467,7 +460,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T10:30:45Z",
+    "generated_utc": "2026-12-16T10:34:03Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 17,
