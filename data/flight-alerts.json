@@ -1,6 +1,27 @@
 {
-  "generated_utc": "2026-12-16T07:04:22Z",
+  "generated_utc": "2026-12-16T07:07:51Z",
   "source": "ADS-B state comparison",
   "note": "Possible disruption evidence from two ADS-B snapshots. Not an official delay, cancellation or gate status. Verify with the airline or airport.",
-  "alerts": []
+  "alerts": [
+    {
+      "id": "grounded-406a35",
+      "kind": "possible_ground_delay",
+      "callsign": "BAW54",
+      "hex": "406a35",
+      "message": "On the ground for 22 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-16T06:44:53Z",
+      "last_seen_utc": "2026-12-16T07:07:51Z",
+      "evidence": {
+        "hex": "406a35",
+        "callsign": "BAW54",
+        "registration": "G-STBJ",
+        "alt_ft": "ground",
+        "ground_speed_kts": 3.2,
+        "lat": 51.473705,
+        "lon": -0.473537
+      },
+      "verify_url": "https://www.google.com/search?q=BAW54+flight+status"
+    }
+  ]
 }
