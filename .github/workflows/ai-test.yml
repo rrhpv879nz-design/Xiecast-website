@@ -2,11 +2,8 @@ name: AI test team
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/45 * * * *'
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Flight refresh"]
-    types: [completed]
 
 permissions:
   contents: write
