@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T02:54:40Z",
+  "generated_utc": "2026-12-16T02:58:00Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 9,
     "active_workloads": 17,
     "assigned": 17,
-    "passing": 10,
-    "failing": 7,
-    "checks": 282,
-    "failed": 26,
+    "passing": 9,
+    "failing": 8,
+    "checks": 281,
+    "failed": 27,
     "schedule_jobs": 44,
-    "schedule_passed": 33,
-    "schedule_failed": 8,
+    "schedule_passed": 32,
+    "schedule_failed": 9,
     "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -751,11 +751,16 @@
         {
           "id": "source-watch",
           "name": "Check every country flood source and its timestamp",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 0,
-          "issues": []
+          "checks": 9,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "high",
+              "message": "the US NWS flood source is not working"
+            }
+          ]
         }
       ]
     },
@@ -901,8 +906,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 175,
-      "failed": 9,
+      "checks": 174,
+      "failed": 10,
       "status": "fail"
     },
     {
@@ -1670,10 +1675,15 @@
       "workload": "source-watch",
       "check": "flood_sources",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 9,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "the US NWS flood source is not working"
+        }
+      ],
+      "status": "fail",
       "next_job": null
     }
   ],
