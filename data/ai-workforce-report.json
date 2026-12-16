@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T15:02:35Z",
+  "generated_utc": "2026-12-16T15:05:54Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -91,7 +91,7 @@
           "id": "flight-reader",
           "name": "Read flight pages and alerts",
           "status": "pass",
-          "assigned_to": "flight-evidence-1",
+          "assigned_to": "official-board-2",
           "checks": 7,
           "failed": 0,
           "issues": []
@@ -109,7 +109,7 @@
           "id": "flight-timeline",
           "name": "Compare first-seen times with the official board",
           "status": "pass",
-          "assigned_to": "timeline-3",
+          "assigned_to": "official-board-2",
           "checks": 7,
           "failed": 0,
           "issues": []
@@ -503,7 +503,7 @@
           "id": "racing-predictions",
           "name": "Build pre-race racing percentages before 10:00 UK",
           "status": "pass",
-          "assigned_to": "memory-5",
+          "assigned_to": "flight-evidence-1",
           "checks": 6,
           "failed": 0,
           "issues": []
@@ -512,7 +512,7 @@
           "id": "racing-odds",
           "name": "Capture free live odds before the off",
           "status": "pass",
-          "assigned_to": "memory-5",
+          "assigned_to": "flight-evidence-1",
           "checks": 6,
           "failed": 0,
           "issues": []
@@ -521,7 +521,7 @@
           "id": "racing-results",
           "name": "Settle predictions and update the scorecard",
           "status": "pass",
-          "assigned_to": "memory-5",
+          "assigned_to": "timeline-3",
           "checks": 6,
           "failed": 0,
           "issues": []
@@ -530,7 +530,7 @@
           "id": "racing-database",
           "name": "Backfill and grow the racing database",
           "status": "pass",
-          "assigned_to": "memory-5",
+          "assigned_to": "timeline-3",
           "checks": 6,
           "failed": 0,
           "issues": []
@@ -793,21 +793,23 @@
       "skills": [
         "flight",
         "site",
-        "memory"
+        "memory",
+        "sports"
       ],
-      "preferred": "xieflight",
+      "preferred": "xiesports",
       "tier": 2,
       "assigned": [
-        "xieflight/flight-reader",
         "site/site-health",
         "xiecrypto/coin-board",
         "xiesports/greyhound-bloodlines",
+        "xiesports/racing-predictions",
+        "xiesports/racing-odds",
         "pricing/tier-page",
         "xieflight-alerts/flight-alert-rules"
       ],
-      "load": 6,
-      "jobs_done": 6,
-      "checks": 32,
+      "load": 7,
+      "jobs_done": 7,
+      "checks": 37,
       "failed": 1,
       "status": "fail"
     },
@@ -825,12 +827,14 @@
       "preferred": "xieflight",
       "tier": 2,
       "assigned": [
+        "xieflight/flight-reader",
         "xieflight/official-check",
+        "xieflight/flight-timeline",
         "xiedata/data-register"
       ],
-      "load": 2,
-      "jobs_done": 2,
-      "checks": 11,
+      "load": 4,
+      "jobs_done": 4,
+      "checks": 25,
       "failed": 0,
       "status": "pass"
     },
@@ -843,17 +847,19 @@
         "flight",
         "timeline",
         "memory",
-        "site"
+        "site",
+        "sports"
       ],
-      "preferred": "xieflight",
+      "preferred": "xiesports",
       "tier": 2,
       "assigned": [
-        "xieflight/flight-timeline",
+        "xiesports/racing-results",
+        "xiesports/racing-database",
         "xie-guide/guide-pages"
       ],
-      "load": 2,
-      "jobs_done": 2,
-      "checks": 13,
+      "load": 3,
+      "jobs_done": 3,
+      "checks": 18,
       "failed": 0,
       "status": "pass"
     },
@@ -919,18 +925,14 @@
         "xiesports/sports-results",
         "xiesports/pedigree-research",
         "xiesports/horse-bloodlines",
-        "xiesports/racing-predictions",
-        "xiesports/racing-odds",
-        "xiesports/racing-results",
-        "xiesports/racing-database",
         "xiebrain/brain-memory",
         "xieresearch/research-notes",
         "xie-team/team-page",
         "xiespace/asteroid-watch"
       ],
-      "load": 15,
-      "jobs_done": 15,
-      "checks": 74,
+      "load": 11,
+      "jobs_done": 11,
+      "checks": 50,
       "failed": 13,
       "status": "fail"
     },
@@ -987,7 +989,7 @@
       "concept": "xieflight",
       "workload": "flight-reader",
       "check": "flight_reader",
-      "assigned_to": "flight-evidence-1",
+      "assigned_to": "official-board-2",
       "checks": 7,
       "failed": 0,
       "issues": [],
@@ -1013,7 +1015,7 @@
       "concept": "xieflight",
       "workload": "flight-timeline",
       "check": "flight_timeline",
-      "assigned_to": "timeline-3",
+      "assigned_to": "official-board-2",
       "checks": 7,
       "failed": 0,
       "issues": [],
@@ -1260,7 +1262,7 @@
       "concept": "xiesports",
       "workload": "racing-predictions",
       "check": "sports",
-      "assigned_to": "memory-5",
+      "assigned_to": "flight-evidence-1",
       "checks": 6,
       "failed": 0,
       "issues": [],
@@ -1273,7 +1275,7 @@
       "concept": "xiesports",
       "workload": "racing-odds",
       "check": "sports",
-      "assigned_to": "memory-5",
+      "assigned_to": "flight-evidence-1",
       "checks": 6,
       "failed": 0,
       "issues": [],
@@ -1312,7 +1314,7 @@
       "concept": "xiesports",
       "workload": "racing-results",
       "check": "sports",
-      "assigned_to": "memory-5",
+      "assigned_to": "timeline-3",
       "checks": 6,
       "failed": 0,
       "issues": [],
@@ -1475,7 +1477,7 @@
       "concept": "xiesports",
       "workload": "racing-database",
       "check": "sports",
-      "assigned_to": "memory-5",
+      "assigned_to": "timeline-3",
       "checks": 6,
       "failed": 0,
       "issues": [],
@@ -1694,19 +1696,19 @@
       {
         "agent": "flight-evidence-1",
         "name": "Flight Evidence",
-        "job": "job-flight-reader",
+        "job": "job-site-health",
         "vote": "yes"
       },
       {
         "agent": "official-board-2",
         "name": "Official Board",
-        "job": "job-official-check",
+        "job": "job-flight-reader",
         "vote": "yes"
       },
       {
         "agent": "timeline-3",
         "name": "Timeline",
-        "job": "job-flight-timeline",
+        "job": "job-racing-results",
         "vote": "yes"
       },
       {
