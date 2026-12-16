@@ -13,21 +13,6 @@
         "reader": 1636
       },
       "resolved": 0,
-      "run_utc": "2026-12-16T00:44:00Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1636
-      },
-      "resolved": 0,
       "run_utc": "2026-12-16T00:47:13Z"
     },
     {
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-16T01:49:14Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1636
+      },
+      "failed": 11,
+      "known": 5,
+      "new": 6,
+      "passed": {
+        "consistency": 68,
+        "reader": 1631
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T01:52:29Z"
     }
   ],
   "issues": {
@@ -307,19 +307,29 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T01:49:14Z",
+      "last_seen": "2026-12-16T01:52:29Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 45,
+      "seen_count": 46,
       "severity": "high"
+    },
+    "consistency:a74a740e21": {
+      "area": "flight-verifications",
+      "first_seen": "2026-12-16T01:52:29Z",
+      "id": "consistency:a74a740e21",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T01:52:29Z",
+      "message": "the official check is older than one hour or has no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
     },
     "consistency:b5cba351e8": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T01:49:14Z",
+      "last_seen": "2026-12-16T01:52:29Z",
       "message": "a scheduled job failed",
-      "seen_count": 45,
+      "seen_count": 46,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -327,9 +337,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T01:49:14Z",
+      "last_seen": "2026-12-16T01:52:29Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 43,
+      "seen_count": 44,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -337,9 +347,9 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T01:49:14Z",
+      "last_seen": "2026-12-16T01:52:29Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 38,
+      "seen_count": 39,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -347,10 +357,60 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T01:49:14Z",
+      "last_seen": "2026-12-16T01:52:29Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 45,
+      "seen_count": 46,
       "severity": "high"
+    },
+    "reader:1da83b7020": {
+      "area": "airport-status-summary.json",
+      "first_seen": "2026-12-16T01:52:29Z",
+      "id": "reader:1da83b7020",
+      "lane": "reader",
+      "last_seen": "2026-12-16T01:52:29Z",
+      "message": "airport-status-summary.json is older than one hour or has no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
+    },
+    "reader:265796392b": {
+      "area": "flight-eta-list.json",
+      "first_seen": "2026-12-16T01:52:29Z",
+      "id": "reader:265796392b",
+      "lane": "reader",
+      "last_seen": "2026-12-16T01:52:29Z",
+      "message": "flight-eta-list.json is older than one hour or has no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
+    },
+    "reader:4376aa6b61": {
+      "area": "flight-forecast.json",
+      "first_seen": "2026-12-16T01:52:29Z",
+      "id": "reader:4376aa6b61",
+      "lane": "reader",
+      "last_seen": "2026-12-16T01:52:29Z",
+      "message": "flight-forecast.json is older than one hour or has no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
+    },
+    "reader:917e1912da": {
+      "area": "flight-verifications.json",
+      "first_seen": "2026-12-16T01:52:29Z",
+      "id": "reader:917e1912da",
+      "lane": "reader",
+      "last_seen": "2026-12-16T01:52:29Z",
+      "message": "flight-verifications.json is older than one hour or has no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
+    },
+    "reader:b820741ee3": {
+      "area": "airport-traffic.json",
+      "first_seen": "2026-12-16T01:52:29Z",
+      "id": "reader:b820741ee3",
+      "lane": "reader",
+      "last_seen": "2026-12-16T01:52:29Z",
+      "message": "airport-traffic.json is older than one hour or has no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
     }
   },
   "resolved": [
@@ -495,6 +555,6 @@
       "severity": "low"
     }
   ],
-  "runs": 232,
-  "updated_utc": "2026-12-16T01:49:14Z"
+  "runs": 233,
+  "updated_utc": "2026-12-16T01:52:29Z"
 }

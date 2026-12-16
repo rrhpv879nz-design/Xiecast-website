@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T01:49:14Z",
+  "generated_utc": "2026-12-16T01:52:28Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 9,
     "active_workloads": 17,
     "assigned": 17,
-    "passing": 13,
-    "failing": 4,
-    "checks": 294,
-    "failed": 15,
+    "passing": 10,
+    "failing": 7,
+    "checks": 282,
+    "failed": 26,
     "schedule_jobs": 44,
-    "schedule_passed": 37,
-    "schedule_failed": 4,
+    "schedule_passed": 33,
+    "schedule_failed": 8,
     "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -90,29 +90,44 @@
         {
           "id": "flight-reader",
           "name": "Read flight pages and alerts",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "flight-evidence-1",
-          "checks": 7,
-          "failed": 0,
-          "issues": []
+          "checks": 6,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "flight alerts are older than one hour"
+            }
+          ]
         },
         {
           "id": "official-check",
           "name": "Match every alert to the official board",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "official-board-2",
-          "checks": 7,
-          "failed": 0,
-          "issues": []
+          "checks": 6,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "official check is older than one hour"
+            }
+          ]
         },
         {
           "id": "flight-timeline",
           "name": "Compare first-seen times with the official board",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "timeline-3",
-          "checks": 7,
-          "failed": 0,
-          "issues": []
+          "checks": 6,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the first-seen comparison is older than one hour"
+            }
+          ]
         },
         {
           "id": "alert-writer",
@@ -128,12 +143,16 @@
           "name": "Challenge the result before the manager decides",
           "status": "challenge",
           "assigned_to": "red-team-0",
-          "checks": 5,
+          "checks": 4,
           "failed": 0,
           "issues": [
             {
               "severity": "challenge",
               "message": "1 alerts have no official match; do not publish them as confirmed"
+            },
+            {
+              "severity": "challenge",
+              "message": "the official check is stale"
             }
           ]
         }
@@ -673,11 +692,44 @@
         {
           "id": "space-data",
           "name": "Refresh the space boards",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 20,
-          "failed": 0,
-          "issues": []
+          "checks": 12,
+          "failed": 8,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "data/comets.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/fireballs.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/debris.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/iss.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/asteroids.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/aurora.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/space-weather.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/deep-sky.json is older than one hour"
+            }
+          ]
         },
         {
           "id": "asteroid-watch",
@@ -762,8 +814,8 @@
       ],
       "load": 6,
       "jobs_done": 6,
-      "checks": 32,
-      "failed": 1,
+      "checks": 31,
+      "failed": 2,
       "status": "fail"
     },
     {
@@ -785,9 +837,9 @@
       ],
       "load": 2,
       "jobs_done": 2,
-      "checks": 11,
-      "failed": 0,
-      "status": "pass"
+      "checks": 10,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "timeline-3",
@@ -808,9 +860,9 @@
       ],
       "load": 2,
       "jobs_done": 2,
-      "checks": 13,
-      "failed": 0,
-      "status": "pass"
+      "checks": 12,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "camera-4",
@@ -849,8 +901,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 183,
-      "failed": 1,
+      "checks": 175,
+      "failed": 9,
       "status": "fail"
     },
     {
@@ -904,8 +956,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "review",
-      "decision": "review"
+      "status": "block",
+      "decision": "block"
     },
     {
       "id": "red-team-0",
@@ -925,7 +977,7 @@
       ],
       "load": 1,
       "jobs_done": 1,
-      "checks": 5,
+      "checks": 4,
       "failed": 0,
       "status": "challenge"
     }
@@ -938,10 +990,15 @@
       "workload": "flight-reader",
       "check": "flight_reader",
       "assigned_to": "flight-evidence-1",
-      "checks": 7,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 6,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "flight alerts are older than one hour"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-official-check"
     },
     {
@@ -951,10 +1008,15 @@
       "workload": "official-check",
       "check": "flight_consistency",
       "assigned_to": "official-board-2",
-      "checks": 7,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 6,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "official check is older than one hour"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-flight-timeline"
     },
     {
@@ -964,10 +1026,15 @@
       "workload": "flight-timeline",
       "check": "flight_timeline",
       "assigned_to": "timeline-3",
-      "checks": 7,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 6,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the first-seen comparison is older than one hour"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-camera-registry"
     },
     {
@@ -1081,10 +1148,43 @@
       "workload": "space-data",
       "check": "space",
       "assigned_to": "camera-4",
-      "checks": 20,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 12,
+      "failed": 8,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "data/comets.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/fireballs.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/debris.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/iss.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/asteroids.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/aurora.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/space-weather.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/deep-sky.json is older than one hour"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-asteroid-watch"
     },
     {
@@ -1496,12 +1596,16 @@
       "workload": "red-team",
       "check": "red_team",
       "assigned_to": "red-team-0",
-      "checks": 5,
+      "checks": 4,
       "failed": 0,
       "issues": [
         {
           "severity": "challenge",
           "message": "1 alerts have no official match; do not publish them as confirmed"
+        },
+        {
+          "severity": "challenge",
+          "message": "the official check is stale"
         }
       ],
       "status": "challenge",
@@ -1580,19 +1684,19 @@
         "agent": "flight-evidence-1",
         "name": "Flight Evidence",
         "job": "job-flight-reader",
-        "vote": "yes"
+        "vote": "no"
       },
       {
         "agent": "official-board-2",
         "name": "Official Board",
         "job": "job-official-check",
-        "vote": "yes"
+        "vote": "no"
       },
       {
         "agent": "timeline-3",
         "name": "Timeline",
         "job": "job-flight-timeline",
-        "vote": "yes"
+        "vote": "no"
       },
       {
         "agent": "camera-4",
@@ -1608,18 +1712,18 @@
       }
     ],
     "counts": {
-      "yes": 5,
-      "no": 0,
+      "yes": 2,
+      "no": 3,
       "abstain": 0
     },
-    "result": "5-0",
-    "rule": "strong",
-    "official_board_pass": true,
+    "result": "2-3",
+    "rule": "blocked",
+    "official_board_pass": false,
     "red_team": "challenge",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "review",
-    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
+    "decision": "block",
+    "reason": "The official board job did not pass. No claim can be published.",
     "manager_review_required": true,
     "autonomous_send": false
   },
