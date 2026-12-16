@@ -36,13 +36,13 @@
   "counts": {
     "brand": 8,
     "facts": 24,
-    "journal": 17,
-    "lessons": 31,
-    "notes": 72,
-    "pages": 72,
+    "journal": 18,
+    "lessons": 25,
+    "notes": 83,
+    "pages": 73,
     "sources": 21,
     "team": 7,
-    "tools": 46
+    "tools": 48
   },
   "facts": [
     {
@@ -150,31 +150,31 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 739 board rows, 298 airborne contacts and 72 aircraft on the ground.",
+      "statement": "The airport view has 730 board rows, 291 airborne contacts and 67 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 298 contacts and 179 with an arrival estimate.",
+      "statement": "The airborne list has 291 contacts and 178 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 553 future departures, 5 high risk and 331 medium risk.",
+      "statement": "The later-day forecast has 546 future departures, 9 high risk and 328 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 2 ADS-B alerts: 0 official cancellations, 0 official delays and 2 unverified.",
+      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
       "topic": "Data"
     },
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 24 concepts; 18 of 22 active workloads pass. The schedule has 49 jobs and the team picked up 25 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 24 concepts; 17 of 22 active workloads pass. The schedule has 49 jobs and the team picked up 25 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1823 of 1834 checks with 11 open issues.",
+      "statement": "The last AI test run passed 1855 of 1860 checks with 5 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T15:42:15Z",
+  "generated_utc": "2026-12-16T15:45:44Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -456,64 +456,44 @@
       ],
       "text": "Owner correction: the target is 7 agents (5 voting workers, one manager above them, one separate red team). We are testing 3 first and add number 4 only after the first three are stable. Flight Evidence is XieFlight only and must never be assigned under xiesports. Horse racing and greyhound racing are separate lanes and separate pages. The current data still gives five workers jobs, so the three-person test cohort must be marked explicitly. The three are pending owner confirmation; proposed: Flight Evidence (XieFlight), Memory Keeper (horse racing), Timeline (greyhound racing). The workers are rule checks, not models; manager and red team are rules_only.",
       "title": "AI team: 7 target, 3 in test, separate horse and greyhound"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "journal:2026-12-16-xiesports-power-winners",
+      "source": "owner conversation, 2026-12-16",
+      "tags": [
+        "xiesports",
+        "xiepower",
+        "wikipedia",
+        "race-winners",
+        "bloodlines",
+        "licence",
+        "correction"
+      ],
+      "text": "Owner correction: the racing lane is xiesports. XieFlight is flight only and must never be used for horse or greyhound work. Horse racing and greyhound racing stay separate. XiePower now has a world builder that refreshes the country blocks from UK Power Networks, ESB Networks, E-Redes, Elia, Western Power (Western Australia) and Vector (Auckland); the other 69 country blocks are honest no-open-feed blocks, not invented outages. The Vector shape feed has no customer count or restoration time and says so. Race winners and published breeding are collected from named English Wikipedia race pages under CC BY-SA 4.0 into data/sports/wiki-race-winners.json and shown on racing-winners.html. The first pass has 1,981 winner rows, 860 with a published sire or dam, and 623 enriched from winner infoboxes. Images are a separate rights decision; use Wikimedia Commons with a free licence and credit, not Getty or copied news photos.",
+      "title": "Racing lane is xiesports; XiePower world builder; Wikipedia winners"
     }
   ],
   "lessons": [
-    {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-16T15:42:15Z",
-      "id": "lesson:consistency:3580a03b6e",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "traffic inbound 64 does not match ETA routes 62"
-    },
     {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 289,
+      "last_seen": "2026-12-16T15:45:44Z",
+      "seen_count": 290,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
     },
     {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-16T15:42:15Z",
-      "id": "lesson:consistency:926aa4f025",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "traffic outbound 65 does not match ETA routes 66"
-    },
-    {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-16T15:42:15Z",
-      "id": "lesson:consistency:96773418f1",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 1,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "traffic airborne count does not match the ETA list"
-    },
-    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 289,
+      "last_seen": "2026-12-16T15:45:44Z",
+      "seen_count": 290,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -524,44 +504,20 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 287,
+      "last_seen": "2026-12-16T15:45:44Z",
+      "seen_count": 288,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "XieFlight and XieCamera are not both active concepts"
     },
     {
-      "area": "flight-eta",
-      "first_seen": "2026-12-16T15:42:15Z",
-      "id": "lesson:consistency:cc289b9368",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "with_eta count does not match the aircraft list"
-    },
-    {
-      "area": "flight-eta",
-      "first_seen": "2026-12-16T15:42:15Z",
-      "id": "lesson:consistency:dce76dc13e",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 1,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "airborne count does not match the aircraft list"
-    },
-    {
       "area": "airport-traffic",
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 282,
+      "last_seen": "2026-12-16T15:45:44Z",
+      "seen_count": 283,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -572,78 +528,12 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 289,
+      "last_seen": "2026-12-16T15:45:44Z",
+      "seen_count": 290,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "flight-forecast",
-      "first_seen": "2026-12-16T15:42:15Z",
-      "id": "lesson:consistency:f915f7100c",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T15:42:15Z",
-      "seen_count": 1,
-      "severity": "low",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "forecast future count does not match its rows"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'LHR', 'error': 'HTTP Error 504: Gateway Timeout'}]"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
     },
     {
       "area": "airport-status-summary",
@@ -770,6 +660,60 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:3580a03b6e",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic inbound 64 does not match ETA routes 62"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:926aa4f025",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic outbound 65 does not match ETA routes 66"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:96773418f1",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic airborne count does not match the ETA list"
+    },
+    {
+      "area": "flight-eta",
+      "id": "lesson:consistency:cc289b9368",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "with_eta count does not match the aircraft list"
+    },
+    {
+      "area": "flight-eta",
+      "id": "lesson:consistency:dce76dc13e",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "airborne count does not match the aircraft list"
+    },
+    {
+      "area": "flight-forecast",
+      "id": "lesson:consistency:f915f7100c",
+      "lane": "consistency",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "forecast future count does not match its rows"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
@@ -789,7 +733,7 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- Target: **7 agents** \u2014 5 voting workers, 1 manager, 1 separate red team. Manager and red team do not vote.\n- We are **testing 3 first**; number 4 is added only after the first three are stable. The three are **pending owner confirmation**; proposed: Flight Evidence (XieFlight), Memory Keeper (horse racing), Timeline (greyhound racing).\n- **Flight Evidence is XieFlight only.** Never assign it under `xiesports`.\n- **Horse racing and greyhound racing are separate lanes and pages.** Never mix their records.\n- The five workers are rule checks, not models. Manager and red team are currently `rules_only`; no model keys or local model files are present here.\n- Full current state: `docs/AI_TEAM_STATE.md`.",
+      "text": "- Target: **7 agents** \u2014 5 voting workers, 1 manager, 1 separate red team. Manager and red team do not vote.\n- We are **testing 3 first**; number 4 is added only after the first three are stable. The three are **pending owner confirmation**; proposed: Flight Evidence (XieFlight), Memory Keeper (horse racing), Timeline (greyhound racing).\n- **Flight Evidence is XieFlight only.** Never assign it under `xiesports`.\n- **The racing lane is `xiesports`.** XieFlight is flight only; never label horse or greyhound work as XieFlight.\n- **Horse racing and greyhound racing are separate lanes and pages.** Never mix their records.\n- The five workers are rule checks, not models. Manager and red team are currently `rules_only`; no model keys or local model files are present here.\n- Full current state: `docs/AI_TEAM_STATE.md`.",
       "title": "AI TEAM STATE \u2014 READ FIRST (2026-12-16)"
     },
     {
@@ -1495,6 +1439,123 @@
       ],
       "text": "- [x] Full UK and Ireland ADS-B snapshot, refreshed every five minutes\n- [x] State comparison and possible-disruption JSON\n- [x] Alert panel on the flight board\n- [x] Official check for every possible ADS-B disruption, with unverified alerts kept unverified\n- [x] Persistent architecture note in GitHub\n- [ ] Official schedule and status feed\n- [ ] SMS and email delivery with consent\n- [ ] Payment and monthly plan\n- [ ] Alert delivery log and audit page\n- [x] Read official Heathrow and Gatwick departure boards\n- [x] Record airport first-seen times and our first-seen times\n- [x] Predict departure delay from ground state\n- [ ] Backtest against a week of snapshots\n- [ ] Human review queue for cancellation claims",
       "title": "Build checklist"
+    },
+    {
+      "id": "note:be1e0e36d2",
+      "source": "docs/POWER_SOURCES.md",
+      "tags": [
+        "POWER",
+        "SOURCES"
+      ],
+      "text": "# XiePower source register\n\nLast checked: 2026-12-16.\n\nXiePower writes `data/power/outages-world.json` from public utility feeds.\n`scripts/build_power_world.py` runs from `.github/workflows/power-refresh.yml`\nevery five minutes, after the UK and Ireland flat file is refreshed.",
+      "title": "Power_Sources"
+    },
+    {
+      "id": "note:6da9ca84ce",
+      "source": "docs/POWER_SOURCES.md",
+      "tags": [
+        "POWER",
+        "SOURCES"
+      ],
+      "text": "| Country | Utility | What it publishes | Feed |\n|---|---|---|---|\n| GB | UK Power Networks | Live faults for London, the South East and East of England | Existing `outages.json` feed |\n| IE | ESB Networks | PowerCheck outages affecting more than ten properties | Existing `outages.json` feed |\n| PT | E-Redes | Scheduled distribution works in mainland Portugal; parish and postcode, no coordinates or customer counts | OpenDataSoft `network-scheduling-work` |\n| BE | Elia | Transmission-grid component unavailabilities; not a customer cut list and no coordinates | OpenDataSoft `ods203` |\n| AU | Western Power | Live outage areas in Western Australia, with customer counts and restoration estimates | ArcGIS FeatureServer `WP_Outage_Prod` |\n| NZ | Vector | Unplanned and planned outage area shapes for the Auckland network; no customer count or restoration time in the shape feed | Vector public map",
+      "title": "Verified feeds"
+    },
+    {
+      "id": "note:5035796e7e",
+      "source": "docs/POWER_SOURCES.md",
+      "tags": [
+        "POWER",
+        "SOURCES"
+      ],
+      "text": "- A country block is written as `has_feed: true` only when a reader returns\n rows or an empty but successful answer from that utility.\n- A failed reader is recorded in `errors`; it does not become a fake outage.\n- A country with no verified machine-readable feed is a `has_feed: false`\n block. It is not blank and it is not filled with an invented cut.\n- Planned works are marked `planned`. A transmission-grid component is not a\n customer power cut and says so.\n- No paid or scraped feed is used.",
+      "title": "Rules"
+    },
+    {
+      "id": "note:4804043b56",
+      "source": "docs/POWER_SOURCES.md",
+      "tags": [
+        "POWER",
+        "SOURCES"
+      ],
+      "text": "69 country blocks have no public machine-readable feed verified from this\nhost. The main reasons are:\n\n- the utility publishes only a JavaScript map or an address search;\n- the national operator publishes generation or price data, not outages;\n- the page blocks automated access (for example Incapsula on SA Power\n Networks);\n- a commercial data licence is required.\n\nThe page must keep those blocks as no-feed. Adding a map link is allowed;\ninventing a row is not.",
+      "title": "Remaining gaps"
+    },
+    {
+      "id": "note:a1da8933b9",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "# Sports source register\n\nLast checked: 2026-12-16.\n\nThis is the rights and coverage record for horse and greyhound records. Horse\nracing and greyhound racing are separate lanes and separate pages.",
+      "title": "Sports_Source_Register"
+    },
+    {
+      "id": "note:aa87a81e62",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "| Source | What it gives | Licence | Where it is used |\n|---|---|---|---|\n| English Wikipedia race pages | Winners, year, trainer, owner, jockey and sometimes sire/dam | CC BY-SA 4.0 | `data/sports/wiki-race-winners.json`, `racing-winners.html` |\n| Wikidata | Horse identity and parent links where present | CC0 | Not collected yet |\n| GBGB race-level deposit, Cobb & Coghlan, Zenodo 19842376 | 1,225,957 runner rows, 216,972 races, 30,992 dogs, 22 tracks, 2022-01-01 to 2026-03-31 | CC-BY-4.0 | `data/sports/gbgb.json`, `greyhounds.html` |\n| Queensland greyhound open data (PandaVision) | Sectionals, weights, results | ODC-BY 1.0 | `data/sports/greyhounds.json` |\n| Sharman & Wilson race archive, Zenodo 7245845 | 906,027 British horse runs, 1996-2019 | CC0 | `data/sports/horses.json` |\n| American Kennel Club stud book registers, Internet Archive | All-breed dog registers, 1878-1935 | Public dom",
+      "title": "Safe to use now"
+    },
+    {
+      "id": "note:4345096554",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "News pages are copyrighted. This project may use a published fact, such as\n\"the 2024 winner was X\", with a link to the page. It must not copy the article\ntext, a paywalled table or a photograph. Wikipedia is different: its text and\ntables are CC BY-SA 4.0, so the source page is named and the data keeps the\nlicence and attribution. The race table stores facts and links, not prose.",
+      "title": "Facts, not copied articles"
+    },
+    {
+      "id": "note:c14c08a435",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "`scripts/collect_wikipedia_racing.py` reads named race pages and stores:\n\n- 17 race pages;\n- 1,981 winner rows;\n- 860 rows with a sire or dam published by the source;\n- 623 rows enriched from the winner's Wikipedia infobox.\n\nThe 17 pages are the five British Classics, the US Triple Crown, the Prix de\nl'Arc de Triomphe, the Grand National, the English and Irish Greyhound Derbies,\nthe Welsh and Scottish Greyhound Derbies, the Golden Jacket, and the races that\nwere found. `Melbourne Cup` and `Cheltenham Gold Cup` returned no table with the\ncurrent parser; that is a parser gap, not a claim that no winners exist.",
+      "title": "What was collected"
+    },
+    {
+      "id": "note:992e0ffc1f",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "- The English Greyhound Derby table publishes the winner and trainer, not the\n breeding. The winner page is read for sire/dam where it exists.\n- The Irish Greyhound Derby table publishes breeding directly.\n- The Wikipedia pages do not cover every track, every year or every winner.\n- The horse winners' parents are only filled when the winner has a Wikipedia\n page with a `sire` or `dam` field.\n- `book-pedigree-index.json` and `horse-pedigree-index.json` are excluded by\n `.gitignore` because the site owner marked the full pedigree indexes as\n internal-only. Do not remove that rule without a fresh rights decision.\n- GRI, PMU and GBGB live pages still need a written commercial-rights check.\n The GBGB live API was returning HTTP 503 from this host.",
+      "title": "Gaps that remain"
+    },
+    {
+      "id": "note:66dbfc6a1f",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "The race table does not publish photos. A photo is a separate rights decision.\n\n- **Wikimedia Commons:** usable when the file page names a free licence (CC0, CC BY, CC BY-SA). Credit the photographer and link the file page. Some named winners have no free image.\n- **Pexels and Unsplash:** useful for generic racing scenes. Their licence is not a model or property release; do not use a recognisable jockey, owner or sponsor to imply endorsement.\n- **Getty and other stock archives:** editorial or paid. Do not scrape or re-serve them.\n- **News photos:** copyrighted. Do not copy them. A link to the article is allowed; the image is not.\n- A named winner needs a free image of that animal, not a generic finish-line picture labelled as the winner.",
+      "title": "Images"
+    },
+    {
+      "id": "note:ebdf3d8260",
+      "source": "docs/SPORTS_SOURCE_REGISTER.md",
+      "tags": [
+        "SPORTS",
+        "SOURCE",
+        "REGISTER"
+      ],
+      "text": "1. Never invent a dog, horse, date, sire or dam.\n2. A blank parent is a gap in the source, not permission to guess.\n3. Keep horse and greyhound records in separate files and pages.\n4. Name the source and licence on the page that shows the record.\n5. A winner is not a prediction and is not a betting claim.",
+      "title": "Rules"
     }
   ],
   "pages": [
@@ -1817,6 +1878,15 @@
     },
     {
       "data": [
+        "data/sports/wiki-race-winners.json"
+      ],
+      "id": "page:41d4838078",
+      "path": "racing-winners.html",
+      "purpose": "Race winners from Wikipedia race pages, with the sire and dam the source published. Horse and greyhound records are separate. Blank means the source did not publish it.",
+      "title": "Race winners and published bloodlines | XieCast"
+    },
+    {
+      "data": [
         "data/second-brain.json"
       ],
       "id": "page:d175b00445",
@@ -2003,7 +2073,7 @@
       "data": [],
       "id": "page:d28b64c101",
       "path": "xiepower.html",
-      "purpose": "XiePower reads live power-cut feeds from UK Power Networks, ESB Networks, E-Redes and Elia, names each utility and shows the source time. Countries with no public feed get an honest no-open-feed block. It is not a national warning service.",
+      "purpose": "XiePower reads live power-cut feeds from UK Power Networks, ESB Networks, E-Redes, Elia, Western Power and Vector, names each utility and shows the source time. Countries with no public feed get an honest no-open-feed block. It is not a national warning service.",
       "title": "XiePower \u2014 live power outages | XieCast"
     },
     {
@@ -2345,6 +2415,12 @@
       "purpose": "Build the compact place index and the county map from GeoNames."
     },
     {
+      "id": "tool:e7ab460936",
+      "name": "build_power_world.py",
+      "path": "scripts/build_power_world.py",
+      "purpose": "Build the XiePower world outage snapshot."
+    },
+    {
       "id": "tool:2738b8f07d",
       "name": "build_rain_watch.py",
       "path": "scripts/build_rain_watch.py",
@@ -2397,6 +2473,12 @@
       "name": "check_translation.py",
       "path": "scripts/check_translation.py",
       "purpose": "Fail if a page loses the language layer or the forced-English flag returns."
+    },
+    {
+      "id": "tool:da6dec4f1d",
+      "name": "collect_wikipedia_racing.py",
+      "path": "scripts/collect_wikipedia_racing.py",
+      "purpose": "Collect race winners and published breeding from Wikipedia race pages."
     },
     {
       "id": "tool:ab4cb8c7f3",

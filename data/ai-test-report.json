@@ -7,31 +7,16 @@
   },
   "flight_verifications": {
     "counts": {
-      "alerts": 2,
+      "alerts": 1,
       "official_cancelled": 0,
       "official_delayed": 0,
-      "unverified": 2,
+      "unverified": 1,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T15:38:05Z"
+    "generated_utc": "2026-12-16T15:44:01Z"
   },
-  "generated_utc": "2026-12-16T15:42:15Z",
+  "generated_utc": "2026-12-16T15:45:44Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1753
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1753
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T14:39:31Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,69 +289,42 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1754
       },
       "failed": 11,
       "known": 5,
       "new": 6,
       "passed": {
-        "consistency": 69,
+        "consistency": 63,
         "reader": 1754
       },
       "resolved": 0,
       "run_utc": "2026-12-16T15:42:15Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1780
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 75,
+        "reader": 1780
+      },
+      "resolved": 6,
+      "run_utc": "2026-12-16T15:45:44Z"
     }
   ],
   "issues": [
-    {
-      "area": "flight-eta",
-      "id": "consistency:dce76dc13e",
-      "lane": "consistency",
-      "message": "airborne count does not match the aircraft list",
-      "severity": "high"
-    },
-    {
-      "area": "flight-eta",
-      "id": "consistency:cc289b9368",
-      "lane": "consistency",
-      "message": "with_eta count does not match the aircraft list",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "consistency:96773418f1",
-      "lane": "consistency",
-      "message": "traffic airborne count does not match the ETA list",
-      "severity": "high"
-    },
     {
       "area": "airport-traffic",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
       "message": "per-airport board totals do not add up",
       "severity": "medium"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "consistency:3580a03b6e",
-      "lane": "consistency",
-      "message": "traffic inbound 64 does not match ETA routes 62",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "consistency:926aa4f025",
-      "lane": "consistency",
-      "message": "traffic outbound 65 does not match ETA routes 66",
-      "severity": "medium"
-    },
-    {
-      "area": "flight-forecast",
-      "id": "consistency:f915f7100c",
-      "lane": "consistency",
-      "message": "forecast future count does not match its rows",
-      "severity": "low"
     },
     {
       "area": "ai-workforce",
@@ -400,21 +358,21 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 11,
-      "passed": 63
+      "failed": 5,
+      "passed": 69
     },
     "learner": {
       "checks": 11,
-      "failed": 6,
+      "failed": 0,
       "known": 5,
-      "new": 6,
-      "passed": 0,
-      "resolved": 0
+      "new": 0,
+      "passed": 6,
+      "resolved": 6
     },
     "reader": {
-      "checks": 1754,
+      "checks": 1780,
       "failed": 0,
-      "passed": 1754
+      "passed": 1780
     }
   },
   "learning": {
@@ -455,28 +413,8 @@
         "severity": "high"
       }
     ],
-    "new": [
-      {
-        "area": "flight-eta",
-        "id": "consistency:dce76dc13e",
-        "lane": "consistency",
-        "message": "airborne count does not match the aircraft list",
-        "severity": "high"
-      },
-      {
-        "area": "flight-eta",
-        "id": "consistency:cc289b9368",
-        "lane": "consistency",
-        "message": "with_eta count does not match the aircraft list",
-        "severity": "medium"
-      },
-      {
-        "area": "airport-traffic",
-        "id": "consistency:96773418f1",
-        "lane": "consistency",
-        "message": "traffic airborne count does not match the ETA list",
-        "severity": "high"
-      },
+    "new": [],
+    "resolved": [
       {
         "area": "airport-traffic",
         "id": "consistency:3580a03b6e",
@@ -492,41 +430,61 @@
         "severity": "medium"
       },
       {
+        "area": "airport-traffic",
+        "id": "consistency:96773418f1",
+        "lane": "consistency",
+        "message": "traffic airborne count does not match the ETA list",
+        "severity": "high"
+      },
+      {
+        "area": "flight-eta",
+        "id": "consistency:cc289b9368",
+        "lane": "consistency",
+        "message": "with_eta count does not match the aircraft list",
+        "severity": "medium"
+      },
+      {
+        "area": "flight-eta",
+        "id": "consistency:dce76dc13e",
+        "lane": "consistency",
+        "message": "airborne count does not match the aircraft list",
+        "severity": "high"
+      },
+      {
         "area": "flight-forecast",
         "id": "consistency:f915f7100c",
         "lane": "consistency",
         "message": "forecast future count does not match its rows",
         "severity": "low"
       }
-    ],
-    "resolved": []
+    ]
   },
-  "run": 476,
+  "run": 477,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
-      "journal": 17,
-      "lessons": 25,
-      "notes": 72,
-      "pages": 72,
+      "journal": 18,
+      "lessons": 31,
+      "notes": 83,
+      "pages": 73,
       "sources": 21,
       "team": 7,
-      "tools": 46
+      "tools": 48
     },
-    "generated_utc": "2026-12-16T15:42:15Z"
+    "generated_utc": "2026-12-16T15:45:44Z"
   },
   "summary": {
-    "checks": 1834,
-    "failed": 11,
-    "high": 6,
+    "checks": 1860,
+    "failed": 5,
+    "high": 4,
     "known": 5,
-    "low": 1,
-    "medium": 4,
-    "new": 6,
-    "passed": 1823,
-    "resolved": 0
+    "low": 0,
+    "medium": 1,
+    "new": 0,
+    "passed": 1855,
+    "resolved": 6
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -537,7 +495,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T15:42:15Z",
+    "generated_utc": "2026-12-16T15:45:44Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -546,17 +504,17 @@
       "ai_red_team": "rules_only",
       "assigned": 22,
       "challenges": 1,
-      "checks": 324,
+      "checks": 323,
       "concepts": 24,
-      "failed": 15,
-      "failing": 4,
+      "failed": 16,
+      "failing": 5,
       "manager": 1,
-      "passing": 18,
+      "passing": 17,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 4,
+      "schedule_failed": 5,
       "schedule_jobs": 49,
-      "schedule_passed": 42,
+      "schedule_passed": 41,
       "workers": 5
     }
   }
