@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agriculture weather — rain, soil and growing season | XieCast</title>
-<meta name="description" content="The agriculture tier of XieWeather: local rain, soil and growing-season context for smallholders and commercial farms.">
+<title>XieAgricultural — spray windows, satellite crop stress and water search | XieCast</title>
+<meta name="description" content="XieAgricultural is a planned farm decision-support product: lower-risk spray windows, satellite crop-water stress, drought and a free water view for smallholders. No payment is taken by this page.">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="agriculture.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04060c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,38 +21,183 @@
   </a>
   <nav class="sector-topnav" aria-label="Sector links">
     <a href="sectors.html">All sectors</a>
+    <a href="weather.html">Weather globe</a>
+    <a href="hazards.html">Hazards</a>
     <a href="pricing.html">Pricing</a>
-    <a href="ai-tests.html">AI tests</a>
-    <a href="second-brain.html">Second brain</a>
+    <a href="join.html">Join</a>
   </nav>
 </header>
 
 <main class="sector-main">
-<section class="sector-hero"><p class="sector-kicker">XieWeather · agriculture tier</p><h1>Rain and soil context for the growing season.</h1><p class="sector-lead">The agriculture tier is a planned paid view. It will use the same public weather and climate data as the free board, with local rain totals, soil context and a farm-scale history. It is not an official irrigation or crop-loss advice service.</p><div class="sector-badges">
-<span class="sector-badge">Planned tier</span>
-<span class="sector-badge">Rain history</span>
-<span class="sector-badge">Soil context</span>
-<span class="sector-badge">Farm scale</span>
-</div></section>
-<section class="sector-panel"><h2>What is live now</h2><ul>
-<li>The free weather board and hazard relay.</li>
-<li>Public rain, climate and soil data where the licence allows.</li>
-</ul></section>
-<section class="sector-panel"><h2>What the team is building next</h2><ul>
-<li>A farm-scale view with a clear data source and timestamp.</li>
-<li>Commercial use requires the paid tier.</li>
-</ul></section>
-<section class="sector-panel"><h2>Open the working pages</h2><div class="sector-links">
-<a href="xieweather.html">Weather hub</a>
-<a href="hazards.html">Hazards</a>
-<a href="pricing.html">Pricing</a>
-<a href="join.html">Join</a>
-</div></section>
-<p class="sector-note">The agriculture tier is planned. No farm-specific recommendation is live.</p></main>
+<section class="sector-hero ag-hero">
+  <div class="ag-hero-grid">
+    <div>
+      <p class="sector-kicker">XieAgricultural · farm decision support</p>
+      <h1>Spray when the window is right, not when the calendar says so.</h1>
+      <p class="sector-lead">XieAgricultural is a separate farm product from XieWeather. It ranks lower-risk spray windows, watches crop-water stress and drought, and gives smallholders a free water view. It is decision support, not a pesticide label and not a guarantee.</p>
+      <div class="sector-badges">
+        <span class="sector-badge">Two paid tiers</span>
+        <span class="sector-badge">Free water &amp; safety tier</span>
+        <span class="sector-badge">No payment taken</span>
+        <span class="sector-badge">Pilot stage</span>
+      </div>
+    </div>
+    <div class="ag-orbit" aria-hidden="true">
+      <span class="ag-orbit-core"></span>
+      <span class="ag-orbit-dot a"></span>
+      <span class="ag-orbit-dot b"></span>
+      <span class="ag-orbit-dot c"></span>
+    </div>
+  </div>
+</section>
+
+<section class="ag-demo" id="spray-demo">
+  <div class="ag-demo-head">
+    <div>
+      <p class="sector-kicker">Working demo</p>
+      <h2>48-hour spray-window check</h2>
+      <p>Pick a pilot region. The demo reads a public hourly forecast, with a MET Norway fallback if Open-Meteo is rate-limited, and ranks 3-hour blocks. It is a demonstration, not the paid production feed.</p>
+    </div>
+    <span class="ag-chip">Demo data</span>
+  </div>
+  <div class="ag-controls">
+    <label for="ag-location">Pilot region
+      <select id="ag-location">
+        <option value="iowa">Iowa, USA</option>
+        <option value="california">California, USA</option>
+        <option value="kenya">Nairobi, Kenya</option>
+        <option value="punjab">Punjab, India</option>
+        <option value="queensland">Queensland, Australia</option>
+        <option value="brazil">São Paulo, Brazil</option>
+        <option value="france">Beauce, France</option>
+        <option value="southafrica">Free State, South Africa</option>
+      </select>
+    </label>
+    <button type="button" id="ag-run">Check next 48 hours</button>
+    <span class="ag-demo-status" id="ag-demo-status" role="status">Loading the demo forecast…</span>
+  </div>
+  <div class="ag-best" id="ag-best" hidden></div>
+  <div class="ag-timeline" id="ag-timeline" aria-live="polite"></div>
+  <p class="ag-note">Generic demo rule: Delta T 2–8 °C, wind 3–15 km/h, no rain in the next 6 hours, no inversion proxy, humidity below 90%. The real product uses the product label, local rules, a farm sensor and satellite layers. Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>; demo fallback by <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a>.</p>
+</section>
+
+<section class="sector-panel">
+  <div class="ag-section-head"><h2>The indicators we will sell</h2><span>Every value shows source, time and confidence.</span></div>
+  <div class="ag-indicators">
+    <article class="ag-indicator"><h3>Delta T</h3><p>Is the air too dry or too humid for the droplet? The core of the short spray window.</p><span class="ag-source">Demo now · forecast temperature and humidity</span></article>
+    <article class="ag-indicator"><h3>Wind and gust</h3><p>Will the spray drift, or fail to land on the target?</p><span class="ag-source">Demo now · forecast; farm sensor later</span></article>
+    <article class="ag-indicator"><h3>Inversion proxy</h3><p>Is the air too stable near the ground? A proxy only, not a measured profile.</p><span class="ag-source">Demo now · wind, cloud and night; model/sensor later</span></article>
+    <article class="ag-indicator"><h3>Rain-fast window</h3><p>Will rain wash the product off before it works?</p><span class="ag-source">Demo now · generic 6 h rule; label interval later</span></article>
+    <article class="ag-indicator"><h3>Canopy temperature</h3><p>Is the crop hotter than the air, and is it short of water?</p><span class="ag-source">Planned · Sentinel-3 SLSTR, Landsat TIRS, ECOSTRESS</span></article>
+    <article class="ag-indicator"><h3>ET and soil moisture</h3><p>Is the field drying out, and when should it be irrigated?</p><span class="ag-source">Planned · ECOSTRESS, SMAP, WaPOR, model</span></article>
+    <article class="ag-indicator"><h3>Surface water</h3><p>Where is water standing, missing or seasonal?</p><span class="ag-source">Free tier · Sentinel-1, Sentinel-2, JRC</span></article>
+    <article class="ag-indicator"><h3>Drought and groundwater</h3><p>Is this season unusually dry, and is the deep store falling?</p><span class="ag-source">Free tier · GPM, SMAP, GRACE-FO</span></article>
+  </div>
+</section>
+
+<section class="sector-panel">
+  <div class="ag-section-head"><h2>Two paid tiers and one free safety tier</h2><span>Planning ranges. No card is charged by this page.</span></div>
+  <div class="ag-tier-grid">
+    <article class="ag-tier free">
+      <span class="ag-chip good">Free</span>
+      <h3>Water &amp; Safety</h3>
+      <p class="ag-price">£0 · no card</p>
+      <p>For eligible smallholders in low-income and lower-middle-income countries.</p>
+      <ul>
+        <li>3-day lower-risk spray view</li>
+        <li>Rain, soil-moisture context and drought links</li>
+        <li>Surface-water and water-point links</li>
+        <li>One field; local language later</li>
+        <li>Never degraded to sell the paid tier</li>
+      </ul>
+      <a href="mailto:hello@xiecast.com?subject=XieAgricultural%20free%20water%20tier">Ask about eligibility</a>
+    </article>
+    <article class="ag-tier paid">
+      <span class="ag-chip caution">Small Farm</span>
+      <h3>Small Farm</h3>
+      <p class="ag-price">£12/month or £60/season · planning range</p>
+      <p>For small commercial farms and co-operatives.</p>
+      <ul>
+        <li>Three fields and a 7-day window</li>
+        <li>Alerts before the window opens</li>
+        <li>Field notes and spray records</li>
+        <li>Offline/SMS later; local language</li>
+        <li>Email support in the pilot</li>
+      </ul>
+      <a href="mailto:hello@xiecast.com?subject=XieAgricultural%20small%20farm%20waitlist">Join the small-farm waitlist</a>
+    </article>
+    <article class="ag-tier enterprise">
+      <span class="ag-chip">Commercial</span>
+      <h3>Commercial / Industrial</h3>
+      <p class="ag-price">Quoted · planning range from £250/month</p>
+      <p>For larger farms, agronomists, co-operatives and integrators.</p>
+      <ul>
+        <li>Unlimited fields and a 14-day window</li>
+        <li>API, agronomist seats and audit trail</li>
+        <li>Satellite crop-stress and irrigation layers</li>
+        <li>Integration with farm software later</li>
+        <li>Service level and onboarding</li>
+      </ul>
+      <a href="mailto:hello@xiecast.com?subject=XieAgricultural%20commercial%20pilot">Talk about a commercial pilot</a>
+    </article>
+  </div>
+  <p class="ag-note">Prices are planning ranges, not an offer. Paid launch happens only in legally verified markets, after the commercial data rights and terms are signed. The free tier is funded by the paid tiers and partners, not by selling farm data.</p>
+</section>
+
+<section class="sector-panel ag-water" id="water">
+  <div class="ag-section-head"><h2>Free water search for smallholders</h2><span>Free tier · no card · no adverts</span></div>
+  <p class="sector-lead">Satellites cannot find an underground well or guarantee drinking water. They can show surface water, rainfall, soil moisture and a slow groundwater trend. The free tier shows where water is likely and where drought stress is high, and points to local services. A local partner must verify any drinking-water decision.</p>
+  <div class="ag-water-links">
+    <a href="https://browser.dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Browser</a>
+    <a href="https://global-surface-water.appspot.com/" target="_blank" rel="noopener">JRC surface water</a>
+    <a href="https://www.waterpointdata.org/" target="_blank" rel="noopener">Water point data</a>
+    <a href="https://www.fao.org/wapor" target="_blank" rel="noopener">FAO WaPOR</a>
+    <a href="https://gpm.nasa.gov/" target="_blank" rel="noopener">NASA GPM rain</a>
+  </div>
+  <p class="ag-note">The free view is a safety and water service, not a lead-capture advert. No personal farm data is sold.</p>
+</section>
+
+<section class="sector-panel">
+  <div class="ag-section-head"><h2>Data rights gate</h2><span>No paid launch until every source is cleared.</span></div>
+  <div class="ag-table-wrap">
+    <table class="ag-table">
+      <thead><tr><th>Source</th><th>What it gives</th><th>Status</th><th>Action before paid launch</th></tr></thead>
+      <tbody>
+        <tr><td>Open-Meteo free API</td><td>Hourly forecast for this demo</td><td>Demo only; free API is non-commercial</td><td>Paid plan or ECMWF Open Data in writing</td></tr>
+        <tr><td>MET Norway (demo fallback)</td><td>Hourly forecast when Open-Meteo is rate-limited</td><td>Free with attribution; check commercial terms</td><td>Demo only until paid terms are confirmed</td></tr>
+        <tr><td>Copernicus Sentinel-1/2/3</td><td>Surface water, optical, thermal</td><td>Open, commercial use with attribution</td><td>Confirm the exact legal notice and credit</td></tr>
+        <tr><td>Landsat 8/9</td><td>Thermal and optical</td><td>USGS public domain</td><td>Attribution line</td></tr>
+        <tr><td>NASA MODIS, VIIRS, ECOSTRESS, SMAP, GRACE-FO, GPM</td><td>Thermal, ET, soil moisture, groundwater, rain</td><td>Open data; verify each dataset</td><td>Dataset-level citation and terms</td></tr>
+        <tr><td>FAO WaPOR</td><td>ET and soil moisture</td><td>Free; commercial terms need checking</td><td>Free tier only until written clearance</td></tr>
+        <tr><td>JRC surface water, WPDx</td><td>Water history and water points</td><td>Check licence and attribution</td><td>Free tier only until cleared</td></tr>
+        <tr><td>Farm weather station</td><td>Local wind, leaf wetness, temperature</td><td>Customer-owned</td><td>Written customer permission</td></tr>
+        <tr><td>Pesticide label</td><td>Rain-fast interval, buffer, dose</td><td>Manufacturer and regulator</td><td>Farmer/agronomist enters; product never overrides</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sector-panel">
+  <div class="ag-section-head"><h2>What happens next</h2><span>Pilot first; sell second.</span></div>
+  <div class="ag-roadmap">
+    <div><h3>0–30 days</h3><p>Publish this design and demo. Confirm the paid weather and satellite rights. Appoint an agronomist reviewer. Start five farm pilots.</p></div>
+    <div><h3>30–90 days</h3><p>Add one thermal satellite layer and one ET/soil-moisture layer. Validate the score against 100 spray events. Test the free water tier with a local partner.</p></div>
+    <div><h3>90–180 days</h3><p>Open the small-farm tier, then the commercial API. Publish false-alarm and missed-window rates. Measure water trips avoided and farmer feedback.</p></div>
+  </div>
+</section>
+
+<section class="ag-disclaimer">
+  <strong>Important:</strong> XieAgricultural is decision support, not a pesticide label, agronomic prescription or guarantee. Always follow the product label, the local regulator and a qualified agronomist. Infrared satellites measure surface temperature, not the air at the sprayer or the near-surface inversion. The demo uses a generic rule and public forecast data. The free tier is for eligible smallholders and does not promise a well or drinking water. No payment is taken by this page.
+</section>
+
+<p class="sector-note">Read the product design: <a href="docs/agriculture/XIE_AGRICULTURAL_PRODUCT_001.md">XIE_AGRICULTURAL_PRODUCT_001.md</a>. Open the weather globe: <a href="weather.html">weather.html</a>. See the plan: <a href="pricing.html">pricing.html</a>.</p>
+</main>
+
 <footer class="sector-footer">
   <p>XieCast — <a href="index.html">Home</a> · <a href="sectors.html">All sectors</a> · <a href="pricing.html">Pricing</a> · <a href="legal.html">Terms</a> · <a href="mailto:hello@xiecast.com">hello@xiecast.com</a></p>
 </footer>
 <script src="weather-chip-v2.js" defer></script>
 <script src="i18n/i18n-v2.js" defer></script>
+<script src="agriculture-app.js" defer></script>
 </body>
 </html>
