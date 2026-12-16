@@ -231,9 +231,14 @@ The compact brief is regenerated on every build and is committed. The full searc
 - GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.
   The enrichment writes a `center` `[lon, lat]`; the wildfire page and the
   globe use that. Never read the raw GDACS geometry as `[lon, lat]`.
-- `hazards-wildfires.html` shows nearest place and distance, a 200-row
-  satellite-hotspot table, and a watch area (place plus 25/50/100 km).
-  Alerts only fire inside the watch area; with no watch area, no alerts.
-- The watch area is a circle around a named place, not a legal county
-  boundary. True county boundaries need an admin-2 boundary dataset, which
-  the repo does not have yet. Say so on the page.
+- `data/weather/place-counties.json` maps each GeoNames place to its admin-2
+  county or district, built from GeoNames `cities15000` and `admin2Codes`
+  (CC BY 4.0). `scripts/enrich_fire_locations.py` adds `nearest_county` and
+  `nearest_county_country` only when the nearest named place is within 100 km;
+  a remote fire has no county.
+- `hazards-wildfires.html` shows nearest place, county and distance, a 200-row
+  satellite-hotspot table, and a county watch. Alerts only fire for rows whose
+  county matches the chosen county; with no county, no alerts.
+- The county is the admin-2 name of the nearest named place, not a boundary
+  polygon. A true boundary needs an admin-2 polygon dataset, which the repo
+  does not have. The page says so.
