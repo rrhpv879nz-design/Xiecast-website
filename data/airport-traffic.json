@@ -7,7 +7,7 @@
           "name": "Loganair"
         },
         {
-          "count": 2,
+          "count": 3,
           "name": "British Airways"
         },
         {
@@ -24,13 +24,13 @@
         }
       ],
       "board": {
-        "boarding": 1,
+        "boarding": 0,
         "cancelled": 0,
         "delayed": 0,
-        "departed": 1,
-        "on_time": 9,
-        "total": 13,
-        "unknown": 2
+        "departed": 3,
+        "on_time": 10,
+        "total": 14,
+        "unknown": 1
       },
       "code": "ABZ",
       "delayed_flights": [],
@@ -38,17 +38,29 @@
       "ground_aircraft": [],
       "name": "Aberdeen",
       "next_inbound": [],
-      "next_outbound": [],
+      "next_outbound": [
+        {
+          "airline": "Ryanair",
+          "alt_ft": 5500,
+          "callsign": "RYR70SQ",
+          "destination": "ALC",
+          "destination_name": "Alicante",
+          "eta_utc": "2026-12-16T15:30:23Z",
+          "minutes_remaining": 290,
+          "registration": "9H-VUT",
+          "route_suspect": false
+        }
+      ],
       "sky": {
         "domestic": 0,
         "inbound": 0,
-        "outbound": 0
+        "outbound": 1
       }
     },
     "BRS": {
       "airlines": [
         {
-          "count": 18,
+          "count": 19,
           "name": "easyJet"
         },
         {
@@ -60,12 +72,12 @@
           "name": "TUI"
         },
         {
-          "count": 3,
-          "name": "Jet2.COM"
+          "count": 2,
+          "name": "Aer Lingus"
         },
         {
           "count": 2,
-          "name": "Aer Lingus"
+          "name": "Jet2.COM"
         }
       ],
       "board": {
@@ -87,8 +99,8 @@
           "airline": "easyJet",
           "alt_ft": 27000,
           "callsign": "EZY35CB",
-          "eta_utc": "2026-12-16T10:58:40Z",
-          "minutes_remaining": 21,
+          "eta_utc": "2026-12-16T10:59:10Z",
+          "minutes_remaining": 19,
           "origin": "GLA",
           "origin_name": "Paisley, Renfrewshire",
           "registration": "G-UZHH",
@@ -96,10 +108,10 @@
         },
         {
           "airline": "easyJet",
-          "alt_ft": 32025,
+          "alt_ft": 31975,
           "callsign": "EZY85BZ",
-          "eta_utc": "2026-12-16T11:04:10Z",
-          "minutes_remaining": 27,
+          "eta_utc": "2026-12-16T11:04:05Z",
+          "minutes_remaining": 23,
           "origin": "EDI",
           "origin_name": "Edinburgh",
           "registration": "G-UZLD",
@@ -107,10 +119,10 @@
         },
         {
           "airline": "Elite Air",
-          "alt_ft": 17000,
+          "alt_ft": 16975,
           "callsign": "EAI4RA",
-          "eta_utc": "2026-12-16T11:05:47Z",
-          "minutes_remaining": 28,
+          "eta_utc": "2026-12-16T11:06:08Z",
+          "minutes_remaining": 25,
           "origin": "ORK",
           "origin_name": "Cork",
           "registration": "EI-FAV",
@@ -120,12 +132,12 @@
       "next_outbound": [
         {
           "airline": "easyJet",
-          "alt_ft": 32025,
+          "alt_ft": 31975,
           "callsign": "EZY82WR",
           "destination": "MXP",
           "destination_name": "Milan",
-          "eta_utc": "2026-12-16T11:30:59Z",
-          "minutes_remaining": 54,
+          "eta_utc": "2026-12-16T11:37:16Z",
+          "minutes_remaining": 57,
           "registration": null,
           "route_suspect": false
         }
@@ -143,28 +155,28 @@
           "name": "Aer Lingus"
         },
         {
-          "count": 25,
+          "count": 27,
           "name": "Ryanair"
         },
         {
-          "count": 5,
+          "count": 4,
           "name": "British Airways"
-        },
-        {
-          "count": 3,
-          "name": "United Airlines"
         },
         {
           "count": 2,
           "name": "Delta Air Lines"
+        },
+        {
+          "count": 2,
+          "name": "SAS"
         }
       ],
       "board": {
-        "boarding": 10,
-        "cancelled": 1,
-        "delayed": 7,
+        "boarding": 11,
+        "cancelled": 0,
+        "delayed": 6,
         "departed": 0,
-        "on_time": 73,
+        "on_time": 74,
         "total": 100,
         "unknown": 9
       },
@@ -177,14 +189,6 @@
           "flight_id": "FR1023",
           "scheduled_local": "2026-12-16T10:35:00",
           "status": "NOW BOARDING \u00b7 delayed to 11:25"
-        },
-        {
-          "airline": "British Airways",
-          "delay_minutes": 25,
-          "destination": "LHR",
-          "flight_id": "BA829",
-          "scheduled_local": "2026-12-16T10:30:00",
-          "status": "GATE CLOSED \u00b7 delayed to 10:55"
         },
         {
           "airline": "Aer Lingus",
@@ -209,15 +213,18 @@
           "flight_id": "DL155",
           "scheduled_local": "2026-12-16T11:55:00",
           "status": "DELAYED"
+        },
+        {
+          "airline": "United Airlines",
+          "delay_minutes": null,
+          "destination": "IAD",
+          "flight_id": "UA229",
+          "scheduled_local": "2026-12-16T12:05:00",
+          "status": "DELAYED"
         }
       ],
-      "ground": 16,
+      "ground": 14,
       "ground_aircraft": [
-        {
-          "callsign": "RYR89QK",
-          "registration": "EI-EFE",
-          "type": "B738"
-        },
         {
           "callsign": "DAA R15",
           "registration": null,
@@ -234,19 +241,24 @@
           "type": "E550"
         },
         {
-          "callsign": "RYR6245",
-          "registration": "SP-RNP",
+          "callsign": "RYR89QK",
+          "registration": "EI-EFE",
           "type": "B738"
-        },
-        {
-          "callsign": "VJT972",
-          "registration": "9H-VJX",
-          "type": "GLEX"
         },
         {
           "callsign": "DAA E3",
           "registration": null,
           "type": null
+        },
+        {
+          "callsign": "FIN30T",
+          "registration": "OY-JYH",
+          "type": "B738"
+        },
+        {
+          "callsign": "RYR36NZ",
+          "registration": "EI-IGF",
+          "type": "B38M"
         },
         {
           "callsign": "DAA OPS2",
@@ -258,10 +270,10 @@
       "next_inbound": [
         {
           "airline": "Pegasus Airlines",
-          "alt_ft": 3975,
+          "alt_ft": 2300,
           "callsign": "PGT1157",
-          "eta_utc": "2026-12-16T10:42:10Z",
-          "minutes_remaining": 5,
+          "eta_utc": "2026-12-16T10:43:22Z",
+          "minutes_remaining": 3,
           "origin": "SAW",
           "origin_name": "Pendik, Istanbul",
           "registration": "TC-RFD",
@@ -269,10 +281,10 @@
         },
         {
           "airline": "Elite Air",
-          "alt_ft": 5450,
+          "alt_ft": 3525,
           "callsign": "EAI30M",
-          "eta_utc": "2026-12-16T10:42:49Z",
-          "minutes_remaining": 5,
+          "eta_utc": "2026-12-16T10:44:35Z",
+          "minutes_remaining": 4,
           "origin": "SOU",
           "origin_name": "Southampton",
           "registration": "EI-HPK",
@@ -280,10 +292,10 @@
         },
         {
           "airline": "Aer Lingus",
-          "alt_ft": 17225,
+          "alt_ft": 8800,
           "callsign": "EIN52X",
-          "eta_utc": "2026-12-16T10:46:19Z",
-          "minutes_remaining": 9,
+          "eta_utc": "2026-12-16T10:46:52Z",
+          "minutes_remaining": 6,
           "origin": "CDG",
           "origin_name": "Paris",
           "registration": "EI-LRC",
@@ -291,10 +303,10 @@
         },
         {
           "airline": "Scandinavian Airlines System",
-          "alt_ft": 23075,
+          "alt_ft": 16600,
           "callsign": "SAS31B",
-          "eta_utc": "2026-12-16T10:51:10Z",
-          "minutes_remaining": 14,
+          "eta_utc": "2026-12-16T10:49:07Z",
+          "minutes_remaining": 8,
           "origin": "ARN",
           "origin_name": "Stockholm",
           "registration": "EI-SCI",
@@ -302,10 +314,10 @@
         },
         {
           "airline": "Aer Lingus",
-          "alt_ft": 27325,
+          "alt_ft": 20025,
           "callsign": "EIN6AP",
-          "eta_utc": "2026-12-16T10:51:23Z",
-          "minutes_remaining": 14,
+          "eta_utc": "2026-12-16T10:52:39Z",
+          "minutes_remaining": 12,
           "origin": "BRU",
           "origin_name": "Brussels",
           "registration": "EI-DEM",
@@ -315,12 +327,12 @@
       "next_outbound": [
         {
           "airline": "Aer Lingus",
-          "alt_ft": 32975,
+          "alt_ft": 29075,
           "callsign": "EIN15C",
           "destination": "LHR",
           "destination_name": "London",
-          "eta_utc": "2026-12-16T10:53:57Z",
-          "minutes_remaining": 17,
+          "eta_utc": "2026-12-16T10:54:31Z",
+          "minutes_remaining": 14,
           "registration": "EI-NSD",
           "route_suspect": false
         },
@@ -330,8 +342,8 @@
           "callsign": "EIN524",
           "destination": "CDG",
           "destination_name": "Paris",
-          "eta_utc": "2026-12-16T11:11:53Z",
-          "minutes_remaining": 35,
+          "eta_utc": "2026-12-16T11:12:11Z",
+          "minutes_remaining": 32,
           "registration": "EI-DVE",
           "route_suspect": false
         },
@@ -341,38 +353,38 @@
           "callsign": "AFR15KD",
           "destination": "CDG",
           "destination_name": "Paris",
-          "eta_utc": "2026-12-16T11:17:23Z",
-          "minutes_remaining": 40,
+          "eta_utc": "2026-12-16T11:16:46Z",
+          "minutes_remaining": 36,
           "registration": "F-HZUI",
           "route_suspect": false
         },
         {
           "airline": "Elite Air",
-          "alt_ft": 7800,
+          "alt_ft": 11725,
           "callsign": "EAI22MW",
           "destination": "GLA",
           "destination_name": "Paisley, Renfrewshire",
-          "eta_utc": "2026-12-16T11:19:04Z",
-          "minutes_remaining": 42,
+          "eta_utc": "2026-12-16T11:17:31Z",
+          "minutes_remaining": 37,
           "registration": "EI-HDK",
           "route_suspect": false
         },
         {
           "airline": "Aer Lingus",
-          "alt_ft": 21150,
+          "alt_ft": 26800,
           "callsign": "EIN60T",
           "destination": "AMS",
           "destination_name": "Amsterdam",
-          "eta_utc": "2026-12-16T11:26:58Z",
-          "minutes_remaining": 50,
+          "eta_utc": "2026-12-16T11:23:29Z",
+          "minutes_remaining": 43,
           "registration": "EI-EDS",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 12,
-        "outbound": 9
+        "inbound": 13,
+        "outbound": 11
       }
     },
     "EMA": {
@@ -393,14 +405,8 @@
       },
       "code": "EMA",
       "delayed_flights": [],
-      "ground": 1,
-      "ground_aircraft": [
-        {
-          "callsign": "00000000",
-          "registration": "TWR",
-          "type": "TWR"
-        }
-      ],
+      "ground": 0,
+      "ground_aircraft": [],
       "name": "East Midlands",
       "next_inbound": [],
       "next_outbound": [],
@@ -418,13 +424,13 @@
         }
       ],
       "board": {
-        "boarding": 29,
+        "boarding": 28,
         "cancelled": 0,
         "delayed": 1,
         "departed": 11,
         "on_time": 0,
         "total": 50,
-        "unknown": 9
+        "unknown": 10
       },
       "code": "LGW",
       "delayed_flights": [
@@ -440,14 +446,19 @@
       "ground": 18,
       "ground_aircraft": [
         {
-          "callsign": "RYR30RU",
-          "registration": "EI-IKN",
-          "type": "B38M"
+          "callsign": "EZY12MX",
+          "registration": "G-EZGH",
+          "type": "A319"
         },
         {
-          "callsign": "EZY816K",
-          "registration": "G-EZFI",
-          "type": "A319"
+          "callsign": "LEADER 9",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "OPS 2",
+          "registration": null,
+          "type": null
         },
         {
           "callsign": "WORKS 25",
@@ -455,9 +466,9 @@
           "type": null
         },
         {
-          "callsign": "RYR8QJ",
-          "registration": "EI-HMW",
-          "type": "B38M"
+          "callsign": "GFA008",
+          "registration": "A9C-FI",
+          "type": "B789"
         },
         {
           "callsign": "CES202",
@@ -465,14 +476,9 @@
           "type": "B789"
         },
         {
-          "callsign": "WORKS 29",
-          "registration": null,
-          "type": null
-        },
-        {
-          "callsign": "LEADER 3",
-          "registration": null,
-          "type": null
+          "callsign": "MAC102",
+          "registration": "CN-NMT",
+          "type": "A320"
         },
         {
           "callsign": "AHY108",
@@ -483,128 +489,128 @@
       "name": "Gatwick",
       "next_inbound": [
         {
-          "airline": "easyJet",
-          "alt_ft": 825,
-          "callsign": "EZY12MX",
-          "eta_utc": "2026-12-16T10:38:33Z",
-          "minutes_remaining": 1,
-          "origin": "LCA",
-          "origin_name": "Larnaca",
-          "registration": "G-EZGH",
-          "route_suspect": false
-        },
-        {
-          "airline": "Icelandair",
-          "alt_ft": 12275,
-          "callsign": "ICE6H",
-          "eta_utc": "2026-12-16T10:39:31Z",
-          "minutes_remaining": 2,
-          "origin": "KEF",
-          "origin_name": "Reykjav\u00edk",
-          "registration": "TF-ICC",
-          "route_suspect": false
-        },
-        {
           "airline": "Aegean Airlines",
-          "alt_ft": 2475,
+          "alt_ft": 150,
           "callsign": "AEE6LW",
-          "eta_utc": "2026-12-16T10:40:51Z",
-          "minutes_remaining": 3,
+          "eta_utc": "2026-12-16T10:40:44Z",
+          "minutes_remaining": 0,
           "origin": "ATH",
           "origin_name": "Athens",
           "registration": "SX-NAP",
           "route_suspect": false
         },
         {
+          "airline": "Icelandair",
+          "alt_ft": 7525,
+          "callsign": "ICE6H",
+          "eta_utc": "2026-12-16T10:41:55Z",
+          "minutes_remaining": 1,
+          "origin": "KEF",
+          "origin_name": "Reykjav\u00edk",
+          "registration": "TF-ICC",
+          "route_suspect": false
+        },
+        {
+          "airline": "Norwegian Air Shuttle AOC AS",
+          "alt_ft": 1725,
+          "callsign": "NOZ14X",
+          "eta_utc": "2026-12-16T10:43:06Z",
+          "minutes_remaining": 2,
+          "origin": "BGO",
+          "origin_name": "Bergen",
+          "registration": "LN-ENO",
+          "route_suspect": false
+        },
+        {
           "airline": "easyJet",
-          "alt_ft": 8875,
+          "alt_ft": 5475,
           "callsign": "EZY68JM",
-          "eta_utc": "2026-12-16T10:42:44Z",
-          "minutes_remaining": 5,
+          "eta_utc": "2026-12-16T10:44:46Z",
+          "minutes_remaining": 4,
           "origin": "LIN",
           "origin_name": "Milan",
           "registration": "G-EZDJ",
           "route_suspect": false
         },
         {
-          "airline": "Norwegian Air Shuttle AOC AS",
-          "alt_ft": 3450,
-          "callsign": "NOZ14X",
-          "eta_utc": "2026-12-16T10:42:59Z",
-          "minutes_remaining": 6,
-          "origin": "BGO",
-          "origin_name": "Bergen",
-          "registration": "LN-ENO",
+          "airline": "Iberia Airlines",
+          "alt_ft": 3125,
+          "callsign": "IBE09VP",
+          "eta_utc": "2026-12-16T10:44:54Z",
+          "minutes_remaining": 4,
+          "origin": "MAD",
+          "origin_name": "Madrid",
+          "registration": "EC-NEA",
           "route_suspect": false
         }
       ],
       "next_outbound": [
         {
-          "airline": "Air France",
-          "alt_ft": 13225,
-          "callsign": "AFR27SZ",
-          "destination": "CDG",
-          "destination_name": "Paris",
-          "eta_utc": "2026-12-16T10:40:33Z",
-          "minutes_remaining": 3,
-          "registration": "F-HOZC",
-          "route_suspect": false
-        },
-        {
-          "airline": "Vueling Airlines",
-          "alt_ft": 37000,
-          "callsign": "VLG81TJ",
-          "destination": "BCN",
-          "destination_name": "Barcelona",
-          "eta_utc": "2026-12-16T11:47:33Z",
-          "minutes_remaining": 70,
-          "registration": "EC-MBE",
-          "route_suspect": false
-        },
-        {
           "airline": "easyJet",
-          "alt_ft": 36375,
+          "alt_ft": 31150,
           "callsign": "EZY63TU",
           "destination": "RMU",
           "destination_name": "Corvera",
-          "eta_utc": "2026-12-16T12:26:43Z",
-          "minutes_remaining": 109,
+          "eta_utc": "2026-12-16T12:38:09Z",
+          "minutes_remaining": 117,
           "registration": "G-UZHV",
           "route_suspect": false
         },
         {
           "airline": "Air Europa",
-          "alt_ft": 4450,
+          "alt_ft": 8000,
           "callsign": "AEA79LG",
           "destination": "MAD",
           "destination_name": "Madrid",
-          "eta_utc": "2026-12-16T13:32:31Z",
-          "minutes_remaining": 175,
+          "eta_utc": "2026-12-16T13:20:01Z",
+          "minutes_remaining": 159,
           "registration": "EC-OPY",
           "route_suspect": false
         },
         {
           "airline": "easyJet",
-          "alt_ft": 32825,
+          "alt_ft": 35000,
           "callsign": "EZY92XR",
           "destination": "TFS",
           "destination_name": "Tenerife",
-          "eta_utc": "2026-12-16T14:39:22Z",
-          "minutes_remaining": 242,
+          "eta_utc": "2026-12-16T14:35:10Z",
+          "minutes_remaining": 235,
           "registration": "G-UZMK",
+          "route_suspect": false
+        },
+        {
+          "airline": "easyJet",
+          "alt_ft": 17900,
+          "callsign": "EZY78JR",
+          "destination": "SSH",
+          "destination_name": "Sharm el-Sheikh",
+          "eta_utc": "2026-12-16T15:51:28Z",
+          "minutes_remaining": 311,
+          "registration": null,
+          "route_suspect": false
+        },
+        {
+          "airline": "Emirates",
+          "alt_ft": 22500,
+          "callsign": "UAE74W",
+          "destination": "DXB",
+          "destination_name": "Dubai",
+          "eta_utc": "2026-12-16T16:40:33Z",
+          "minutes_remaining": 360,
+          "registration": "A6-EUO",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
         "inbound": 14,
-        "outbound": 9
+        "outbound": 8
       }
     },
     "LHR": {
       "airlines": [
         {
-          "count": 162,
+          "count": 165,
           "name": "British Airways"
         },
         {
@@ -616,7 +622,7 @@
           "name": "American Airlines"
         },
         {
-          "count": 14,
+          "count": 13,
           "name": "United Airlines"
         },
         {
@@ -625,13 +631,13 @@
         }
       ],
       "board": {
-        "boarding": 44,
+        "boarding": 40,
         "cancelled": 2,
-        "delayed": 8,
-        "departed": 52,
-        "on_time": 195,
-        "total": 313,
-        "unknown": 12
+        "delayed": 11,
+        "departed": 48,
+        "on_time": 197,
+        "total": 314,
+        "unknown": 16
       },
       "code": "LHR",
       "delayed_flights": [
@@ -653,6 +659,14 @@
         },
         {
           "airline": "British Airways",
+          "delay_minutes": 86,
+          "destination": "AMS",
+          "flight_id": "BA438",
+          "scheduled_local": "2026-12-16T12:40:00",
+          "status": "Delayed 14:06, check-in Zone C"
+        },
+        {
+          "airline": "British Airways",
           "delay_minutes": 73,
           "destination": "PRG",
           "flight_id": "BA856",
@@ -666,99 +680,91 @@
           "flight_id": "VS093",
           "scheduled_local": "2026-12-16T13:00:00",
           "status": "Delayed 14:05, check-in Zone A"
-        },
-        {
-          "airline": "British Airways",
-          "delay_minutes": 62,
-          "destination": "CPT",
-          "flight_id": "BA059",
-          "scheduled_local": "2026-12-16T22:20:00",
-          "status": "Delayed 23:22, check-in Zone D"
         }
       ],
-      "ground": 19,
+      "ground": 21,
       "ground_aircraft": [
+        {
+          "callsign": "BAW830D",
+          "registration": "G-TTSH",
+          "type": "A20N"
+        },
+        {
+          "callsign": "BAW75X",
+          "registration": "G-ZBLI",
+          "type": "B78X"
+        },
+        {
+          "callsign": "G-ZBKI",
+          "registration": "G-ZBKI",
+          "type": "B789"
+        },
+        {
+          "callsign": "VIR132K",
+          "registration": "G-VSRB",
+          "type": "A339"
+        },
+        {
+          "callsign": "SHT3R",
+          "registration": "G-EUUG",
+          "type": "A320"
+        },
+        {
+          "callsign": "DAL3",
+          "registration": "N836MH",
+          "type": "B764"
+        },
         {
           "callsign": "BAW342N",
           "registration": "G-EUYP",
           "type": "A320"
         },
         {
-          "callsign": "BAW142",
-          "registration": "G-XWBB",
-          "type": "A35K"
-        },
-        {
           "callsign": "BAW252N",
           "registration": "G-VIIV",
           "type": "B772"
-        },
-        {
-          "callsign": "AAL729",
-          "registration": "N843AN",
-          "type": "B789"
-        },
-        {
-          "callsign": "AAL21",
-          "registration": "N717AN",
-          "type": "B77W"
-        },
-        {
-          "callsign": "VIR20V",
-          "registration": "G-VBOW",
-          "type": "B789"
-        },
-        {
-          "callsign": "DAL20",
-          "registration": "N857NW",
-          "type": "A332"
-        },
-        {
-          "callsign": "SHT3R",
-          "registration": "G-EUUG",
-          "type": "A320"
         }
       ],
       "name": "Heathrow",
       "next_inbound": [
         {
-          "airline": "Delta Air Lines",
-          "alt_ft": 325,
-          "callsign": "DAL3",
-          "eta_utc": "2026-12-16T10:38:05Z",
+          "airline": "Icelandair",
+          "alt_ft": 8700,
+          "callsign": "ICE450",
+          "eta_utc": "2026-12-16T10:41:59Z",
           "minutes_remaining": 1,
-          "origin": "JFK",
-          "origin_name": "New York",
-          "registration": "N836MH",
+          "origin": "KEF",
+          "origin_name": "Reykjav\u00edk",
+          "registration": "TF-FIN",
           "route_suspect": false
         },
         {
-          "airline": "Virgin Atlantic Airways",
-          "alt_ft": 1275,
-          "callsign": "VIR132K",
-          "eta_utc": "2026-12-16T10:39:22Z",
+          "airline": "Unknown",
+          "alt_ft": 1075,
+          "callsign": "SHT5X",
+          "eta_utc": "2026-12-16T10:42:46Z",
           "minutes_remaining": 2,
-          "origin": "BGI",
-          "origin_name": "Bridgetown",
-          "registration": "G-VSRB",
+          "origin": "BHD",
+          "origin_name": "Belfast",
+          "registration": "G-TTNC",
           "route_suspect": false
         },
         {
-          "airline": "Virgin Atlantic Airways",
-          "alt_ft": 7200,
-          "callsign": "VIR166G",
-          "eta_utc": "2026-12-16T10:39:23Z",
-          "minutes_remaining": 2,
-          "origin": "MBJ",
-          "origin_name": "Montego Bay",
-          "registration": null,
+          "airline": "Air Canada",
+          "alt_ft": 2150,
+          "callsign": "ACA858",
+          "eta_utc": "2026-12-16T10:43:42Z",
+          "minutes_remaining": 3,
+          "origin": "YYZ",
+          "origin_name": "Toronto",
+          "registration": "C-FIUR",
           "route_suspect": false
         },
         {
           "airline": "United Airlines",
-          "alt_ft": 7375,
+          "alt_ft": 5600,
           "callsign": "UAL930",
-          "eta_utc": "2026-12-16T10:40:24Z",
+          "eta_utc": "2026-12-16T10:44:08Z",
           "minutes_remaining": 3,
           "origin": "SFO",
           "origin_name": "San Francisco",
@@ -766,38 +772,27 @@
           "route_suspect": false
         },
         {
-          "airline": "Icelandair",
-          "alt_ft": 9025,
-          "callsign": "ICE450",
-          "eta_utc": "2026-12-16T10:41:06Z",
+          "airline": "British Airways",
+          "alt_ft": 10800,
+          "callsign": "BAW18A",
+          "eta_utc": "2026-12-16T10:44:35Z",
           "minutes_remaining": 4,
-          "origin": "KEF",
-          "origin_name": "Reykjav\u00edk",
-          "registration": "TF-FIN",
+          "origin": "JFK",
+          "origin_name": "New York",
+          "registration": "G-VIIH",
           "route_suspect": false
         }
       ],
       "next_outbound": [
         {
           "airline": "Aer Lingus",
-          "alt_ft": 23975,
+          "alt_ft": 17175,
           "callsign": "EIN7HL",
           "destination": "ORK",
           "destination_name": "Cork",
-          "eta_utc": "2026-12-16T10:46:54Z",
-          "minutes_remaining": 10,
+          "eta_utc": "2026-12-16T10:47:11Z",
+          "minutes_remaining": 7,
           "registration": "EI-NSC",
-          "route_suspect": false
-        },
-        {
-          "airline": "KLM Royal Dutch Airlines",
-          "alt_ft": 22025,
-          "callsign": "KLM30V",
-          "destination": "AMS",
-          "destination_name": "Amsterdam",
-          "eta_utc": "2026-12-16T10:49:56Z",
-          "minutes_remaining": 13,
-          "registration": null,
           "route_suspect": false
         },
         {
@@ -806,38 +801,49 @@
           "callsign": "LOG29XM",
           "destination": "IOM",
           "destination_name": "Castletown",
-          "eta_utc": "2026-12-16T10:59:38Z",
-          "minutes_remaining": 22,
+          "eta_utc": "2026-12-16T10:59:31Z",
+          "minutes_remaining": 19,
           "registration": "G-LMTG",
           "route_suspect": false
         },
         {
-          "airline": "British Airways",
-          "alt_ft": 32750,
-          "callsign": "BAW7GV",
-          "destination": "GVA",
-          "destination_name": "Geneva",
-          "eta_utc": "2026-12-16T11:16:23Z",
-          "minutes_remaining": 39,
-          "registration": "G-EUUH",
-          "route_suspect": false
-        },
-        {
           "airline": "Lufthansa",
-          "alt_ft": 17375,
+          "alt_ft": 24025,
           "callsign": "DLH9U",
           "destination": "FRA",
           "destination_name": "Frankfurt am Main",
-          "eta_utc": "2026-12-16T11:17:45Z",
-          "minutes_remaining": 40,
+          "eta_utc": "2026-12-16T11:14:21Z",
+          "minutes_remaining": 34,
           "registration": "D-AINC",
+          "route_suspect": false
+        },
+        {
+          "airline": "Aer Lingus",
+          "alt_ft": 14800,
+          "callsign": "EIN1LK",
+          "destination": "DUB",
+          "destination_name": "Dublin",
+          "eta_utc": "2026-12-16T11:16:23Z",
+          "minutes_remaining": 36,
+          "registration": "EI-XLR",
+          "route_suspect": false
+        },
+        {
+          "airline": "British Airways",
+          "alt_ft": 33025,
+          "callsign": "BAW7GV",
+          "destination": "GVA",
+          "destination_name": "Geneva",
+          "eta_utc": "2026-12-16T11:16:50Z",
+          "minutes_remaining": 36,
+          "registration": "G-EUUH",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 28,
-        "outbound": 22
+        "inbound": 29,
+        "outbound": 23
       }
     },
     "LPL": {
@@ -922,12 +928,12 @@
       "next_outbound": [
         {
           "airline": "Ryanair",
-          "alt_ft": 25550,
+          "alt_ft": 29900,
           "callsign": "RYR66WA",
           "destination": "KRK",
           "destination_name": "Krak\u00f3w",
-          "eta_utc": "2026-12-16T12:26:35Z",
-          "minutes_remaining": 109,
+          "eta_utc": "2026-12-16T12:17:50Z",
+          "minutes_remaining": 97,
           "registration": "SP-RZE",
           "route_suspect": false
         }
@@ -941,86 +947,87 @@
     "LTN": {
       "airlines": [
         {
-          "count": 50,
+          "count": 51,
           "name": "Unknown"
         }
       ],
       "board": {
-        "boarding": 6,
+        "boarding": 5,
         "cancelled": 0,
         "delayed": 0,
-        "departed": 6,
-        "on_time": 38,
-        "total": 50,
-        "unknown": 0
+        "departed": 5,
+        "on_time": 40,
+        "total": 51,
+        "unknown": 1
       },
       "code": "LTN",
       "delayed_flights": [],
       "ground": 0,
       "ground_aircraft": [],
       "name": "Luton",
-      "next_inbound": [],
+      "next_inbound": [
+        {
+          "airline": "easyJet",
+          "alt_ft": 1175,
+          "callsign": "EZY37GA",
+          "eta_utc": "2026-12-16T12:34:28Z",
+          "minutes_remaining": 114,
+          "origin": "BFS",
+          "origin_name": "Belfast",
+          "registration": "G-EZBT",
+          "route_suspect": false
+        }
+      ],
       "next_outbound": [
         {
           "airline": "easyJet",
-          "alt_ft": 1300,
-          "callsign": "EZY608P",
-          "destination": "EDI",
-          "destination_name": "Edinburgh",
-          "eta_utc": "2026-12-16T10:39:08Z",
-          "minutes_remaining": 2,
-          "registration": "G-EZUS",
-          "route_suspect": false
-        },
-        {
-          "airline": "easyJet",
-          "alt_ft": 14025,
+          "alt_ft": 7250,
           "callsign": "EZY582B",
           "destination": "BHD",
           "destination_name": "Belfast",
-          "eta_utc": "2026-12-16T10:43:00Z",
-          "minutes_remaining": 6,
+          "eta_utc": "2026-12-16T10:43:59Z",
+          "minutes_remaining": 3,
           "registration": "G-EZGK",
           "route_suspect": false
         },
         {
           "airline": "Ryanair",
-          "alt_ft": 20500,
+          "alt_ft": 12950,
           "callsign": "RYR126Y",
           "destination": "NOC",
           "destination_name": "Charlestown",
-          "eta_utc": "2026-12-16T10:48:14Z",
-          "minutes_remaining": 11,
+          "eta_utc": "2026-12-16T10:48:55Z",
+          "minutes_remaining": 8,
           "registration": "EI-EMK",
           "route_suspect": false
         },
         {
           "airline": "easyJet",
-          "alt_ft": 38000,
+          "alt_ft": 37975,
           "callsign": "EZY27QH",
           "destination": "KEF",
           "destination_name": "Reykjav\u00edk",
-          "eta_utc": "2026-12-16T12:01:37Z",
-          "minutes_remaining": 84,
+          "eta_utc": "2026-12-16T12:02:31Z",
+          "minutes_remaining": 82,
           "registration": "G-UJEB",
           "route_suspect": false
         },
         {
           "airline": "El Al Israel Airlines",
-          "alt_ft": 5025,
+          "alt_ft": 11025,
           "callsign": "ELY312",
           "destination": "TLV",
           "destination_name": "Tel Aviv",
-          "eta_utc": "2026-12-16T19:22:48Z",
-          "minutes_remaining": 525,
+          "eta_utc": "2026-12-16T16:00:38Z",
+          "minutes_remaining": 320,
           "registration": "4X-EKH",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 0,
-        "outbound": 5
+        "inbound": 1,
+        "outbound": 4
       }
     },
     "MAN": {
@@ -1090,7 +1097,7 @@
           "status": "Final Call - Gate C5"
         }
       ],
-      "ground": 9,
+      "ground": 10,
       "ground_aircraft": [
         {
           "callsign": null,
@@ -1113,33 +1120,33 @@
           "type": "TWR"
         },
         {
-          "callsign": "NOZ8EN",
-          "registration": "LN-ENQ",
-          "type": "B738"
-        },
-        {
-          "callsign": "TAP1310",
-          "registration": "CS-TPQ",
-          "type": "E190"
-        },
-        {
           "callsign": null,
           "registration": "TWR",
           "type": "TWR"
         },
         {
-          "callsign": "FIN1BA",
-          "registration": "OH-LXI",
-          "type": "A320"
+          "callsign": null,
+          "registration": "B-LRU",
+          "type": "A359"
+        },
+        {
+          "callsign": "NOZ8EN",
+          "registration": "LN-ENQ",
+          "type": "B738"
+        },
+        {
+          "callsign": "TOM914P",
+          "registration": "EI-NEW",
+          "type": "B789"
         }
       ],
       "name": "Manchester",
       "next_inbound": [
         {
           "airline": "easyJet",
-          "alt_ft": 9150,
+          "alt_ft": 5300,
           "callsign": "EZY16QK",
-          "eta_utc": "2026-12-16T10:40:54Z",
+          "eta_utc": "2026-12-16T10:44:47Z",
           "minutes_remaining": 4,
           "origin": "BSL",
           "origin_name": "B\u00e2le/Mulhouse",
@@ -1147,22 +1154,11 @@
           "route_suspect": false
         },
         {
-          "airline": "Jet2.com",
-          "alt_ft": 21850,
-          "callsign": "EXS69U",
-          "eta_utc": "2026-12-16T10:45:19Z",
-          "minutes_remaining": 8,
-          "origin": "FCO",
-          "origin_name": "Rome",
-          "registration": "G-DRTM",
-          "route_suspect": false
-        },
-        {
           "airline": "SunExpress",
-          "alt_ft": 21450,
+          "alt_ft": 16250,
           "callsign": "SXS9WH",
-          "eta_utc": "2026-12-16T10:47:00Z",
-          "minutes_remaining": 10,
+          "eta_utc": "2026-12-16T10:47:59Z",
+          "minutes_remaining": 7,
           "origin": "ADB",
           "origin_name": "\u0130zmir",
           "registration": "TC-SMA",
@@ -1170,21 +1166,32 @@
         },
         {
           "airline": "Icelandair",
-          "alt_ft": 22075,
+          "alt_ft": 16275,
           "callsign": "ICE28T",
-          "eta_utc": "2026-12-16T10:49:22Z",
-          "minutes_remaining": 12,
+          "eta_utc": "2026-12-16T10:49:29Z",
+          "minutes_remaining": 9,
           "origin": "KEF",
           "origin_name": "Reykjav\u00edk",
           "registration": "TF-ICL",
           "route_suspect": false
         },
         {
+          "airline": "Jet2.com",
+          "alt_ft": 27650,
+          "callsign": "EXS69U",
+          "eta_utc": "2026-12-16T10:51:07Z",
+          "minutes_remaining": 10,
+          "origin": "FCO",
+          "origin_name": "Rome",
+          "registration": "G-DRTM",
+          "route_suspect": false
+        },
+        {
           "airline": "easyJet",
-          "alt_ft": 25000,
+          "alt_ft": 24375,
           "callsign": "EZY706",
-          "eta_utc": "2026-12-16T10:54:45Z",
-          "minutes_remaining": 17,
+          "eta_utc": "2026-12-16T10:55:17Z",
+          "minutes_remaining": 15,
           "origin": "BFS",
           "origin_name": "Belfast",
           "registration": "G-EZWY",
@@ -1194,64 +1201,64 @@
       "next_outbound": [
         {
           "airline": "Aer Lingus",
-          "alt_ft": 19825,
+          "alt_ft": 23600,
           "callsign": "EIN205",
           "destination": "DUB",
           "destination_name": "Dublin",
-          "eta_utc": "2026-12-16T10:55:09Z",
-          "minutes_remaining": 18,
+          "eta_utc": "2026-12-16T10:53:55Z",
+          "minutes_remaining": 13,
           "registration": "EI-EDP",
           "route_suspect": false
         },
         {
-          "airline": "Jet2.com",
-          "alt_ft": 32500,
-          "callsign": "EXS33FU",
-          "destination": "BUD",
-          "destination_name": "Budapest",
-          "eta_utc": "2026-12-16T12:19:29Z",
-          "minutes_remaining": 102,
-          "registration": "G-JZDC",
-          "route_suspect": false
-        },
-        {
           "airline": "Loganair",
-          "alt_ft": 1750,
+          "alt_ft": 6550,
           "callsign": "LOG28CG",
           "destination": "NQY",
           "destination_name": "Newquay",
-          "eta_utc": "2026-12-16T12:30:51Z",
-          "minutes_remaining": 113,
+          "eta_utc": "2026-12-16T11:47:39Z",
+          "minutes_remaining": 67,
           "registration": "G-LMTL",
           "route_suspect": false
         },
         {
-          "airline": "easyJet",
-          "alt_ft": 15150,
-          "callsign": "EZY21GL",
-          "destination": "HRG",
-          "destination_name": "Hurghada",
-          "eta_utc": "2026-12-16T16:36:45Z",
-          "minutes_remaining": 359,
-          "registration": "G-UZEF",
+          "airline": "Jet2.com",
+          "alt_ft": 36525,
+          "callsign": "EXS33FU",
+          "destination": "BUD",
+          "destination_name": "Budapest",
+          "eta_utc": "2026-12-16T12:19:48Z",
+          "minutes_remaining": 99,
+          "registration": "G-JZDC",
           "route_suspect": false
         },
         {
-          "airline": "TUI Airways",
-          "alt_ft": 27575,
-          "callsign": "TOM556",
-          "destination": "SID",
-          "destination_name": "Espargos",
-          "eta_utc": "2026-12-16T17:01:34Z",
-          "minutes_remaining": 384,
-          "registration": "G-TUOA",
+          "airline": "Scandinavian Airlines System",
+          "alt_ft": 1500,
+          "callsign": "SAS540",
+          "destination": "CPH",
+          "destination_name": "Copenhagen",
+          "eta_utc": "2026-12-16T14:14:51Z",
+          "minutes_remaining": 214,
+          "registration": "EI-SIV",
+          "route_suspect": false
+        },
+        {
+          "airline": "easyJet",
+          "alt_ft": 22600,
+          "callsign": "EZY21GL",
+          "destination": "HRG",
+          "destination_name": "Hurghada",
+          "eta_utc": "2026-12-16T15:57:30Z",
+          "minutes_remaining": 317,
+          "registration": "G-UZEF",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 6,
-        "outbound": 7
+        "inbound": 8,
+        "outbound": 8
       }
     },
     "SNN": {
@@ -1279,23 +1286,35 @@
       "ground": 0,
       "ground_aircraft": [],
       "name": "Shannon",
-      "next_inbound": [],
+      "next_inbound": [
+        {
+          "airline": "Aer Lingus",
+          "alt_ft": 4625,
+          "callsign": "EIN381",
+          "eta_utc": "2026-12-16T12:03:13Z",
+          "minutes_remaining": 83,
+          "origin": "LHR",
+          "origin_name": "London",
+          "registration": "EI-LRA",
+          "route_suspect": false
+        }
+      ],
       "next_outbound": [
         {
           "airline": "Ryanair",
-          "alt_ft": 35000,
+          "alt_ft": 33325,
           "callsign": "RYR14ZV",
           "destination": "STN",
           "destination_name": "London",
-          "eta_utc": "2026-12-16T11:04:18Z",
-          "minutes_remaining": 27,
+          "eta_utc": "2026-12-16T11:05:44Z",
+          "minutes_remaining": 25,
           "registration": "EI-HEY",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 0,
+        "inbound": 1,
         "outbound": 1
       }
     },
@@ -1328,12 +1347,12 @@
       "next_outbound": [
         {
           "airline": "Elite Air",
-          "alt_ft": 5450,
+          "alt_ft": 3525,
           "callsign": "EAI30M",
           "destination": "DUB",
           "destination_name": "Dublin",
-          "eta_utc": "2026-12-16T10:42:49Z",
-          "minutes_remaining": 5,
+          "eta_utc": "2026-12-16T10:44:35Z",
+          "minutes_remaining": 4,
           "registration": "EI-HPK",
           "route_suspect": false
         }
@@ -1368,10 +1387,10 @@
         }
       ],
       "board": {
-        "boarding": 42,
+        "boarding": 44,
         "cancelled": 1,
         "delayed": 2,
-        "departed": 21,
+        "departed": 19,
         "on_time": 17,
         "total": 83,
         "unknown": 0
@@ -1388,18 +1407,23 @@
         },
         {
           "airline": "RYANAIR",
-          "delay_minutes": 20,
+          "delay_minutes": 25,
           "destination": "ARN",
           "flight_id": "FR1401",
           "scheduled_local": "2026-12-16T11:35:00",
-          "status": "Departing at 11:55"
+          "status": "Departing at 12:00"
         }
       ],
-      "ground": 3,
+      "ground": 5,
       "ground_aircraft": [
         {
-          "callsign": "RYR3HR",
-          "registration": "SP-RSW",
+          "callsign": "RANGER",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "RYR71JK",
+          "registration": "EI-EBR",
           "type": "B738"
         },
         {
@@ -1411,27 +1435,21 @@
           "callsign": "RYR24VR",
           "registration": "EI-GXM",
           "type": "B738"
+        },
+        {
+          "callsign": "RYR3HR",
+          "registration": "SP-RSW",
+          "type": "B738"
         }
       ],
       "name": "Stansted",
       "next_inbound": [
         {
           "airline": "Ryanair",
-          "alt_ft": 1375,
-          "callsign": "RYR71JK",
-          "eta_utc": "2026-12-16T10:39:21Z",
-          "minutes_remaining": 2,
-          "origin": "ACE",
-          "origin_name": "Lanzarote Island",
-          "registration": "EI-EBR",
-          "route_suspect": false
-        },
-        {
-          "airline": "Ryanair",
-          "alt_ft": 35000,
+          "alt_ft": 33325,
           "callsign": "RYR14ZV",
-          "eta_utc": "2026-12-16T11:04:18Z",
-          "minutes_remaining": 27,
+          "eta_utc": "2026-12-16T11:05:44Z",
+          "minutes_remaining": 25,
           "origin": "SNN",
           "origin_name": "Shannon",
           "registration": "EI-HEY",
@@ -1441,130 +1459,130 @@
       "next_outbound": [
         {
           "airline": "Ryanair",
-          "alt_ft": 10700,
+          "alt_ft": 6275,
           "callsign": "RYR48FD",
           "destination": "ORK",
           "destination_name": "Cork",
-          "eta_utc": "2026-12-16T10:42:10Z",
-          "minutes_remaining": 5,
+          "eta_utc": "2026-12-16T10:44:13Z",
+          "minutes_remaining": 4,
           "registration": "9H-QAL",
           "route_suspect": false
         },
         {
-          "airline": "Ryanair",
-          "alt_ft": 27950,
-          "callsign": "RYR21VK",
-          "destination": "BER",
-          "destination_name": "Berlin",
-          "eta_utc": "2026-12-16T11:29:35Z",
-          "minutes_remaining": 52,
-          "registration": "EI-IGH",
-          "route_suspect": false
-        },
-        {
           "airline": "Unknown",
-          "alt_ft": 32775,
+          "alt_ft": 37425,
           "callsign": "VXS3",
           "destination": "AGP",
           "destination_name": "M\u00e1laga",
-          "eta_utc": "2026-12-16T12:43:18Z",
-          "minutes_remaining": 126,
+          "eta_utc": "2026-12-16T12:55:41Z",
+          "minutes_remaining": 135,
           "registration": "G-HAPA",
           "route_suspect": false
         },
         {
           "airline": "Jet2.com",
-          "alt_ft": 36000,
+          "alt_ft": 35975,
           "callsign": "EXS6MA",
           "destination": "TFS",
           "destination_name": "Tenerife",
-          "eta_utc": "2026-12-16T14:39:52Z",
-          "minutes_remaining": 242,
+          "eta_utc": "2026-12-16T14:45:32Z",
+          "minutes_remaining": 245,
           "registration": "G-SUNV",
           "route_suspect": false
+        },
+        {
+          "airline": "Ryanair",
+          "alt_ft": 2900,
+          "callsign": "RYR1FW",
+          "destination": "BER",
+          "destination_name": "Berlin",
+          "eta_utc": null,
+          "minutes_remaining": null,
+          "registration": "EI-HMX",
+          "route_suspect": true
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 2,
+        "inbound": 1,
         "outbound": 4
       }
     }
   },
   "counts": {
-    "airborne": 378,
-    "airborne_routed": 239,
+    "airborne": 394,
+    "airborne_routed": 245,
     "airports": 12,
-    "board_cancelled": 4,
-    "board_delayed": 25,
-    "board_departures": 850,
-    "ground": 69,
-    "route_suspect": 13,
-    "route_unknown": 140
+    "board_cancelled": 3,
+    "board_delayed": 27,
+    "board_departures": 853,
+    "ground": 71,
+    "route_suspect": 16,
+    "route_unknown": 151
   },
-  "generated_utc": "2026-12-16T10:38:46Z",
+  "generated_utc": "2026-12-16T10:42:41Z",
   "note": "Official airport boards grouped with visible ADS-B traffic. Ground counts are aircraft within 10 nautical miles of the airport and transmitting on the ground. Sky groups use the callsign route lookup; route mismatch is shown.",
   "sky_groups": {
     "by_airline": [
       {
-        "count": 156,
+        "count": 165,
         "inbound": 3,
         "name": "Unknown",
         "outbound": 1
       },
       {
         "count": 24,
-        "inbound": 11,
+        "inbound": 12,
         "name": "easyJet",
-        "outbound": 9
-      },
-      {
-        "count": 19,
-        "inbound": 3,
-        "name": "Ryanair",
         "outbound": 8
       },
       {
-        "count": 16,
-        "inbound": 2,
+        "count": 20,
+        "inbound": 3,
+        "name": "Ryanair",
+        "outbound": 9
+      },
+      {
+        "count": 15,
+        "inbound": 9,
+        "name": "British Airways",
+        "outbound": 6
+      },
+      {
+        "count": 15,
+        "inbound": 1,
         "name": "Delta Air Lines",
         "outbound": 1
       },
       {
-        "count": 16,
+        "count": 14,
         "inbound": 3,
         "name": "United Airlines",
         "outbound": 4
       },
       {
-        "count": 13,
-        "inbound": 7,
-        "name": "British Airways",
-        "outbound": 6
+        "count": 11,
+        "inbound": 8,
+        "name": "Aer Lingus",
+        "outbound": 7
       },
       {
-        "count": 12,
+        "count": 11,
         "inbound": 0,
         "name": "Air France",
-        "outbound": 2
-      },
-      {
-        "count": 9,
-        "inbound": 6,
-        "name": "Aer Lingus",
-        "outbound": 6
-      },
-      {
-        "count": 7,
-        "inbound": 1,
-        "name": "Emirates",
         "outbound": 1
       },
       {
         "count": 6,
-        "inbound": 0,
-        "name": "KLM Royal Dutch Airlines",
-        "outbound": 1
+        "inbound": 3,
+        "name": "American Airlines",
+        "outbound": 2
+      },
+      {
+        "count": 6,
+        "inbound": 1,
+        "name": "Jet2.com",
+        "outbound": 3
       },
       {
         "count": 6,
@@ -1573,28 +1591,28 @@
         "outbound": 1
       },
       {
-        "count": 5,
-        "inbound": 4,
-        "name": "Virgin Atlantic Airways",
+        "count": 6,
+        "inbound": 1,
+        "name": "Emirates",
         "outbound": 1
       },
       {
         "count": 5,
-        "inbound": 1,
-        "name": "Air Canada",
+        "inbound": 0,
+        "name": "Loganair",
+        "outbound": 2
+      },
+      {
+        "count": 5,
+        "inbound": 3,
+        "name": "Elite Air",
+        "outbound": 4
+      },
+      {
+        "count": 5,
+        "inbound": 0,
+        "name": "KLM Royal Dutch Airlines",
         "outbound": 0
-      },
-      {
-        "count": 5,
-        "inbound": 1,
-        "name": "Jet2.com",
-        "outbound": 2
-      },
-      {
-        "count": 5,
-        "inbound": 2,
-        "name": "American Airlines",
-        "outbound": 2
       },
       {
         "count": 4,
@@ -1604,15 +1622,21 @@
       },
       {
         "count": 4,
-        "inbound": 0,
-        "name": "Loganair",
-        "outbound": 2
+        "inbound": 1,
+        "name": "Air Canada",
+        "outbound": 0
+      },
+      {
+        "count": 4,
+        "inbound": 3,
+        "name": "Virgin Atlantic Airways",
+        "outbound": 1
       },
       {
         "count": 4,
         "inbound": 2,
         "name": "Scandinavian Airlines System",
-        "outbound": 1
+        "outbound": 2
       },
       {
         "count": 4,
@@ -1622,9 +1646,9 @@
       },
       {
         "count": 3,
-        "inbound": 2,
-        "name": "Elite Air",
-        "outbound": 2
+        "inbound": 0,
+        "name": "KLM Cityhopper",
+        "outbound": 0
       },
       {
         "count": 3,
@@ -1639,28 +1663,22 @@
         "outbound": 0
       },
       {
-        "count": 2,
+        "count": 3,
         "inbound": 0,
-        "name": "KLM Cityhopper",
+        "name": "O Air",
         "outbound": 0
       },
       {
-        "count": 2,
-        "inbound": 1,
-        "name": "Pegasus Airlines",
-        "outbound": 0
-      },
-      {
-        "count": 2,
-        "inbound": 1,
-        "name": "Iberia Airlines",
+        "count": 3,
+        "inbound": 0,
+        "name": "LOT Polish Airlines",
         "outbound": 0
       }
     ],
     "by_destination": [
       {
         "code": "LHR",
-        "count": 28
+        "count": 29
       },
       {
         "code": "LGW",
@@ -1668,34 +1686,38 @@
       },
       {
         "code": "DUB",
+        "count": 13
+      },
+      {
+        "code": "AMS",
         "count": 12
       },
       {
         "code": "CDG",
-        "count": 11
-      },
-      {
-        "code": "AMS",
-        "count": 11
-      },
-      {
-        "code": "EWR",
-        "count": 7
+        "count": 10
       },
       {
         "code": "MAN",
-        "count": 6
+        "count": 8
       },
       {
         "code": "EDI",
         "count": 5
       },
       {
-        "code": "MXP",
+        "code": "EWR",
+        "count": 5
+      },
+      {
+        "code": "WAW",
         "count": 4
       },
       {
         "code": "YUL",
+        "count": 4
+      },
+      {
+        "code": "JFK",
         "count": 4
       },
       {
@@ -1711,19 +1733,27 @@
         "count": 3
       },
       {
+        "code": "GLA",
+        "count": 3
+      },
+      {
+        "code": "MXP",
+        "count": 3
+      },
+      {
         "code": "KEF",
         "count": 3
       },
       {
-        "code": "BUD",
-        "count": 3
-      },
-      {
-        "code": "WAW",
+        "code": "ARN",
         "count": 3
       },
       {
         "code": "MAD",
+        "count": 3
+      },
+      {
+        "code": "TFS",
         "count": 3
       },
       {
@@ -1735,66 +1765,46 @@
         "count": 3
       },
       {
-        "code": "JFK",
-        "count": 3
-      },
-      {
         "code": "ATL",
         "count": 3
       },
       {
-        "code": "STN",
-        "count": 2
+        "code": "LAX",
+        "count": 3
       },
       {
         "code": "BFS",
-        "count": 2
-      },
-      {
-        "code": "GLA",
-        "count": 2
-      },
-      {
-        "code": "GVA",
         "count": 2
       }
     ],
     "by_origin": [
       {
         "code": "LHR",
-        "count": 22
+        "count": 23
       },
       {
         "code": "CDG",
-        "count": 14
+        "count": 15
       },
       {
-        "code": "LGW",
-        "count": 9
+        "code": "DUB",
+        "count": 11
       },
       {
         "code": "FRA",
         "count": 9
       },
       {
-        "code": "DUB",
-        "count": 9
+        "code": "MAN",
+        "count": 8
+      },
+      {
+        "code": "LGW",
+        "count": 8
       },
       {
         "code": "JFK",
-        "count": 7
-      },
-      {
-        "code": "MAN",
-        "count": 7
-      },
-      {
-        "code": "EDI",
         "count": 6
-      },
-      {
-        "code": "LTN",
-        "count": 5
       },
       {
         "code": "KEF",
@@ -1805,8 +1815,16 @@
         "count": 5
       },
       {
+        "code": "EDI",
+        "count": 5
+      },
+      {
         "code": "GLA",
         "count": 5
+      },
+      {
+        "code": "LTN",
+        "count": 4
       },
       {
         "code": "STN",
@@ -1829,7 +1847,15 @@
         "count": 3
       },
       {
+        "code": "LAX",
+        "count": 3
+      },
+      {
         "code": "BRU",
+        "count": 3
+      },
+      {
+        "code": "BFS",
         "count": 3
       },
       {
@@ -1837,27 +1863,19 @@
         "count": 3
       },
       {
-        "code": "LPA",
+        "code": "ZRH",
         "count": 3
       },
       {
-        "code": "SFO",
-        "count": 2
+        "code": "LPA",
+        "count": 3
       },
       {
         "code": "SAW",
         "count": 2
       },
       {
-        "code": "LIN",
-        "count": 2
-      },
-      {
-        "code": "MAD",
-        "count": 2
-      },
-      {
-        "code": "FCO",
+        "code": "SFO",
         "count": 2
       }
     ]
