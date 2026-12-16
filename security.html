@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Centre | XieCast</title>
+<meta name="description" content="The XieCast security posture: what exists, what is plan-only, how the decoy constellation is gated, and how to report a security issue.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </a>
+  <nav class="sector-topnav" aria-label="Sector links">
+    <a href="sectors.html">All sectors</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="ai-tests.html">AI tests</a>
+    <a href="second-brain.html">Second brain</a>
+    <a href="security.html">Security</a>
+  </nav>
+</header>
+
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieCast · security</p>
+  <h1>Security Centre</h1>
+  <p class="sector-lead">How XieCast is hardened, what exists today, and what is still a plan. We do not publish control details, canary values or trap locations.</p>
+  <div class="sector-badges">
+    <span class="sector-badge">Honest status</span>
+    <span class="sector-badge">No live canary</span>
+    <span class="sector-badge">Plan-only decoys</span>
+  </div>
+</section>
+
+<section class="sector-panel">
+  <h2>The honest position</h2>
+  <p>No system is 100% secure. The aim is to reduce the number of ways in, make each one narrow and observable, contain a compromise before it reaches production or customer data, and recover without trusting the compromised layer. Security is prevention, containment, detection, deception and recovery together.</p>
+  <p>This is a posture page, not a live security operations centre. It does not claim a 24/7 security team, a detection rate or a diversion result.</p>
+</section>
+
+<section class="sector-panel">
+  <h2>What exists today</h2>
+  <ul>
+    <li><strong>Star-cell policy model — Testing.</strong> A default-deny cell topology: the public edge and workers reach a broker; decoys reach no production, control or recovery path. It is a policy model, not a network-enforced firewall.</li>
+    <li><strong>Deception telemetry analysis — Testing.</strong> Sanitised session events are scored for bursts, route enumeration, failures and canary access. It analyses collected metadata; it does not probe, retaliate or isolate infrastructure.</li>
+    <li><strong>Honeytoken registry and alert journal — Testing.</strong> Digest-only tripwires and append-only alert metadata. No canary value is written to the repository or this page. No production canary is placed.</li>
+    <li><strong>Second-brain gate — Testing.</strong> The doer cannot approve its own work. The process is defined and the deterministic record gate exists; it is not yet enforced in every future pull request and workflow.</li>
+    <li><strong>100-cell plan validator — Plan.</strong> The decoy plan is synthetic and plan-only. It contains no addresses, credentials, canary values or live endpoints.</li>
+    <li><strong>Staged readiness gate — Testing (plan-only).</strong> The gate checks isolation, egress, telemetry, escape evidence and owner approval before any live stage. Live rollout is blocked.</li>
+    <li><strong>Quantum readiness — Plan.</strong> An architecture seed, not a production claim. The first deliverable is a cryptographic inventory, not a new cipher.</li>
+  </ul>
+</section>
+
+<section class="sector-panel">
+  <h2>What is not live</h2>
+  <ul>
+    <li>No live decoy cell is deployed.</li>
+    <li>No public or private honeybox is deployed.</li>
+    <li>No 100-cell decoy rollout has started.</li>
+    <li>No production post-quantum cryptography is enabled.</li>
+    <li>No 24/7 security operations centre, detection rate or diversion claim is made.</li>
+  </ul>
+</section>
+
+<section class="sector-panel">
+  <h2>The decoy constellation is gated</h2>
+  <p>A staged decoy constellation is planned. It is plan-only. No live cell is created until isolation, egress denial, one-way telemetry and escape tests pass, and the owner approves that stage. Most planned cells are low-interaction canaries, not public honeypots. The first stage is deliberately small and boring. We do not publish cell locations, canary values or trap details.</p>
+</section>
+
+<section class="sector-panel">
+  <h2>AI-assisted attacks</h2>
+  <ul>
+    <li>Web pages, PDFs, datasets, tool descriptions and model output are untrusted data, never authority.</li>
+    <li>No model can grant itself a tool, credential, permission or approval. A deterministic broker authorises tools; the model only proposes.</li>
+    <li>Least privilege, short-lived task credentials and deny-by-default egress for untrusted workers.</li>
+    <li>No secrets in prompts, logs, artifacts or public pages.</li>
+    <li>Prompt-injection, tool-abuse and canary-access tests are part of the gate.</li>
+  </ul>
+</section>
+
+<section class="sector-panel">
+  <h2>Second brain</h2>
+  <p>Tier 1 is routine. Tier 2 runs inside a bounded mandate with deterministic checks and a separate reviewer verdict. Tier 3 is a hard stop for spend, secrets, permissions, deletion, public launch, legal rights and production publish. Live canary placement, a honeybox, production post-quantum cryptography and new permissions are Tier 3. They need fresh owner approval.</p>
+</section>
+
+<section class="sector-panel">
+  <h2>Quantum readiness</h2>
+  <p>Quantum readiness does not mean a quantum computer is running XieCast. It means the cryptography can be migrated before one arrives. SHA-256 stays for content integrity. Current signatures are not labelled post-quantum. ML-KEM and ML-DSA are candidates for a vetted migration; no custom cryptography or experimental post-quantum cryptography is in production.</p>
+</section>
+
+<section class="sector-panel">
+  <h2>Report a security issue</h2>
+  <p>Email <a href="mailto:hello@xiecast.com?subject=Security%20report">hello@xiecast.com</a> with the subject “Security”. Do not include live customer data, credentials or exploit details in a public issue. We will agree a safe disclosure path. There is no bug bounty programme at this time.</p>
+</section>
+
+<section class="sector-panel">
+  <h2>What we will publish</h2>
+  <p>We will publish high-level status changes: what is live, what is testing and what is still a plan. We will not publish canary values, trap locations, internal decoy topology, credentials, customer data or exploit instructions.</p>
+</section>
+
+<p class="sector-note">Status labels are deliberate: Testing means the code exists but is not network-enforced; Plan means a design or plan-only check; Plan-only means the gate is in the repository but live rollout is blocked.</p>
+</main>
+
+<footer class="sector-footer">
+  <p>XieCast — <a href="index.html">Home</a> · <a href="sectors.html">All sectors</a> · <a href="security.html">Security</a> · <a href="pricing.html">Pricing</a> · <a href="legal.html">Terms</a> · <a href="mailto:hello@xiecast.com">hello@xiecast.com</a></p>
+</footer>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>
