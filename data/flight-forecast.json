@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T22:22:34Z",
+  "generated_utc": "2026-12-16T22:26:03Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 10,
+    "future": 7,
     "high": 0,
-    "medium": 8,
-    "low": 2,
-    "observed": 56,
+    "medium": 6,
+    "low": 1,
+    "observed": 53,
     "tail_known": 0
   },
   "airline_stats": {
@@ -32,9 +32,9 @@
       "rate": 0
     },
     "British Airways": {
-      "n": 11,
+      "n": 10,
       "late": 2,
-      "rate": 18
+      "rate": 20
     },
     "Cathay Pacific Airways": {
       "n": 1,
@@ -76,11 +76,6 @@
       "late": 0,
       "rate": 0
     },
-    "Etihad Airways": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "Gulf Air": {
       "n": 1,
       "late": 0,
@@ -102,7 +97,7 @@
       "rate": 0
     },
     "PEGASUS AIRLINES": {
-      "n": 1,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
@@ -122,7 +117,7 @@
       "rate": 100
     },
     "RYANAIR": {
-      "n": 3,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -172,7 +167,7 @@
       "rate": 0
     },
     "Virgin Atlantic": {
-      "n": 1,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
@@ -187,23 +182,18 @@
       "rate": 0
     },
     "easyJet": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     }
   },
   "airport_stats": {
-    "ABZ": {
+    "DUB": {
       "n": 1,
       "late": 0,
       "rate": 0
     },
-    "BFS": {
-      "n": 2,
-      "late": 0,
-      "rate": 0
-    },
-    "DUB": {
+    "EDI": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -234,42 +224,12 @@
       "rate": 0
     },
     "STN": {
-      "n": 5,
+      "n": 4,
       "late": 1,
-      "rate": 20
+      "rate": 25
     }
   },
   "flights": [
-    {
-      "airport": "LHR",
-      "airport_name": "Heathrow",
-      "flight_id": "BA083",
-      "airline": "British Airways",
-      "destination": "ABV",
-      "destination_name": "Nnamdi Azikiwe International Airport",
-      "scheduled_local": "2026-12-16T22:30:00",
-      "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 7,
-      "risk_score": 32,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "medium",
-      "factors": [
-        "airline 2/11 late",
-        "airport 3/37 late",
-        "network 5/56 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet G-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 56,
-      "regular_route": true
-    },
     {
       "airport": "STN",
       "airport_name": "STN",
@@ -279,15 +239,15 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 57,
+      "minutes_until": 53,
       "risk_score": 32,
       "risk_label": "medium",
-      "expected_delay_min": 23,
+      "expected_delay_min": 22,
       "confidence": "low",
       "factors": [
-        "airline 0/1 late",
-        "airport 1/5 late",
-        "destination 0/1 late",
+        "airline 0/2 late",
+        "airport 1/4 late",
+        "route 0/2 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -297,8 +257,8 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 1,
-      "regular_route": false
+      "route_sample": 2,
+      "regular_route": true
     },
     {
       "airport": "LPL",
@@ -309,7 +269,7 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 92,
+      "minutes_until": 88,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -331,66 +291,6 @@
       "regular_route": false
     },
     {
-      "airport": "LHR",
-      "airport_name": "Heathrow",
-      "flight_id": "VS478",
-      "airline": "Virgin Atlantic",
-      "destination": "CPT",
-      "destination_name": "Cape Town International Airport",
-      "scheduled_local": "2026-12-16T22:30:00",
-      "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 7,
-      "risk_score": 31,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "low",
-      "factors": [
-        "airline 0/1 late",
-        "airport 3/37 late",
-        "destination 0/1 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet G-V",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 1,
-      "regular_route": false
-    },
-    {
-      "airport": "LHR",
-      "airport_name": "Heathrow",
-      "flight_id": "VS411",
-      "airline": "Virgin Atlantic",
-      "destination": "LOS",
-      "destination_name": "Murtala Muhammed International Airport",
-      "scheduled_local": "2026-12-16T22:30:00",
-      "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 7,
-      "risk_score": 31,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "low",
-      "factors": [
-        "airline 0/1 late",
-        "airport 3/37 late",
-        "network 5/56 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet G-V",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 56,
-      "regular_route": true
-    },
-    {
       "airport": "MAN",
       "airport_name": "MAN",
       "flight_id": "SV128",
@@ -399,13 +299,13 @@
       "destination_name": "JEDDAH",
       "scheduled_local": "2026-12-16T22:35:00",
       "scheduled_utc": "2026-12-16T22:35:00Z",
-      "minutes_until": 12,
+      "minutes_until": 8,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "medium",
       "factors": [
-        "airline 5/56 late",
+        "airline 5/53 late",
         "airport 0/2 late",
         "destination 0/1 late",
         "time pressure 18%"
@@ -429,13 +329,13 @@
       "destination_name": "Istanbul Airport",
       "scheduled_local": "2026-12-16T22:40:00",
       "scheduled_utc": "2026-12-16T22:40:00",
-      "minutes_until": 17,
+      "minutes_until": 13,
       "risk_score": 30,
-      "risk_label": "low",
-      "expected_delay_min": 21,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
       "confidence": "medium",
       "factors": [
-        "airline 5/56 late",
+        "airline 5/53 late",
         "airport 3/37 late",
         "destination 0/1 late",
         "time pressure 18%"
@@ -459,15 +359,15 @@
       "destination_name": "Bucharest",
       "scheduled_local": "2026-12-16T22:50:00",
       "scheduled_utc": "2026-12-16T22:50:00.000Z",
-      "minutes_until": 27,
+      "minutes_until": 23,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "high",
       "factors": [
-        "airline 5/56 late",
+        "airline 5/53 late",
         "airport 0/1 late",
-        "network 5/56 late",
+        "network 5/53 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -477,7 +377,37 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 56,
+      "route_sample": 53,
+      "regular_route": true
+    },
+    {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "EK070",
+      "airline": "EK",
+      "destination": "Dubai",
+      "destination_name": "Dubai",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 88,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "high",
+      "factors": [
+        "airline 5/53 late",
+        "airport 5/53 late",
+        "network 5/53 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 53,
       "regular_route": true
     },
     {
@@ -489,15 +419,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 92,
+      "minutes_until": 88,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "high",
       "factors": [
-        "airline 5/56 late",
+        "airline 5/53 late",
         "airport 0/1 late",
-        "network 5/56 late",
+        "network 5/53 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -507,37 +437,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 56,
-      "regular_route": true
-    },
-    {
-      "airport": "LHR",
-      "airport_name": "Heathrow",
-      "flight_id": "AM008",
-      "airline": "Aeromexico",
-      "destination": "MEX",
-      "destination_name": "Benito Juarez International Airport",
-      "scheduled_local": "2026-12-16T22:30:00",
-      "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 7,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/56 late",
-        "airport 3/37 late",
-        "network 5/56 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 56,
+      "route_sample": 53,
       "regular_route": true
     }
   ]
