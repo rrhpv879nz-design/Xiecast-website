@@ -13,25 +13,10 @@
       "unverified": 1,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T13:21:08Z"
+    "generated_utc": "2026-12-16T13:24:26Z"
   },
-  "generated_utc": "2026-12-16T13:22:41Z",
+  "generated_utc": "2026-12-16T13:25:56Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1753
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1753
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T12:19:53Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,6 +289,21 @@
     },
     {
       "checks": {
+        "consistency": 74,
+        "reader": 1753
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 69,
+        "reader": 1753
+      },
+      "resolved": 7,
+      "run_utc": "2026-12-16T13:22:41Z"
+    },
+    {
+      "checks": {
         "consistency": 80,
         "reader": 1753
       },
@@ -314,8 +314,8 @@
         "consistency": 75,
         "reader": 1753
       },
-      "resolved": 7,
-      "run_utc": "2026-12-16T13:22:41Z"
+      "resolved": 0,
+      "run_utc": "2026-12-16T13:25:56Z"
     }
   ],
   "issues": [
@@ -362,12 +362,12 @@
       "passed": 69
     },
     "learner": {
-      "checks": 12,
+      "checks": 5,
       "failed": 0,
       "known": 5,
       "new": 0,
-      "passed": 7,
-      "resolved": 7
+      "passed": 0,
+      "resolved": 0
     },
     "reader": {
       "checks": 1753,
@@ -414,73 +414,23 @@
       }
     ],
     "new": [],
-    "resolved": [
-      {
-        "area": "airport-traffic",
-        "id": "consistency:3580a03b6e",
-        "lane": "consistency",
-        "message": "traffic inbound 71 does not match ETA routes 77",
-        "severity": "medium"
-      },
-      {
-        "area": "airport-status-summary",
-        "id": "consistency:64f41c714d",
-        "lane": "consistency",
-        "message": "board reported errors: [{'airport': 'BOH', 'error': 'The read operation timed out'}]",
-        "severity": "medium"
-      },
-      {
-        "area": "airport-traffic",
-        "id": "consistency:926aa4f025",
-        "lane": "consistency",
-        "message": "traffic outbound 74 does not match ETA routes 71",
-        "severity": "medium"
-      },
-      {
-        "area": "airport-traffic",
-        "id": "consistency:96773418f1",
-        "lane": "consistency",
-        "message": "traffic airborne count does not match the ETA list",
-        "severity": "high"
-      },
-      {
-        "area": "flight-eta",
-        "id": "consistency:cc289b9368",
-        "lane": "consistency",
-        "message": "with_eta count does not match the aircraft list",
-        "severity": "medium"
-      },
-      {
-        "area": "flight-eta",
-        "id": "consistency:dce76dc13e",
-        "lane": "consistency",
-        "message": "airborne count does not match the aircraft list",
-        "severity": "high"
-      },
-      {
-        "area": "flight-forecast",
-        "id": "consistency:f915f7100c",
-        "lane": "consistency",
-        "message": "forecast future count does not match its rows",
-        "severity": "low"
-      }
-    ]
+    "resolved": []
   },
-  "run": 435,
+  "run": 436,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 32,
+      "lessons": 25,
       "notes": 62,
       "pages": 72,
       "sources": 21,
       "team": 7,
       "tools": 46
     },
-    "generated_utc": "2026-12-16T13:22:41Z"
+    "generated_utc": "2026-12-16T13:25:56Z"
   },
   "summary": {
     "checks": 1833,
@@ -491,7 +441,7 @@
     "medium": 1,
     "new": 0,
     "passed": 1828,
-    "resolved": 7
+    "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -502,7 +452,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T13:22:41Z",
+    "generated_utc": "2026-12-16T13:25:56Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
