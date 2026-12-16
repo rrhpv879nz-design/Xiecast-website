@@ -184,3 +184,9 @@ The compact brief is regenerated on every build and is committed. The full searc
 ## Globe symbol declutter (16 Dec 2026)
 - Town symbols are decluttered in `weather-globe-v19.js`. `town-hit` is a transparent circle over every town for clicks; `town-temp` is a colliding text dot; `town-condition` and `city-condition` use collision and population sort keys. Every town stays searchable and its weather data is unchanged.
 - Do not restore `icon-allow-overlap: true` or `icon-ignore-placement: true` on town layers. That recreates the London icon pile-up.
+
+## Launch timing (16 Dec 2026)
+- Company setup cannot happen before 23 Dec 2026. No paid tier, checkout or payment before the company, legal terms, data rights and Stripe are ready.
+- Boxing Day 26 Dec 2026 target: free-first concept launches for crypto, greyhounds and horse racing. Switch on paid tiers only when the gates pass; do not hold the free launch for payment.
+- Xie Markets is parked until after the Boxing Day launch, first revenue and a data sufficiency check.
+- Keep building, testing and improving; no production paid launch without owner approval.
