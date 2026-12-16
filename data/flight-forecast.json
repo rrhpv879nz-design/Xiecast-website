@@ -101,6 +101,11 @@
       "late": 0,
       "rate": 0
     },
+    "Etihad Airways": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
     "Eurowings": {
       "n": 3,
       "late": 0,
@@ -177,7 +182,7 @@
       "rate": 0
     },
     "Ryanair": {
-      "n": 4,
+      "n": 3,
       "late": 0,
       "rate": 0
     },
@@ -210,6 +215,11 @@
       "n": 2,
       "late": 1,
       "rate": 50
+    },
+    "U2": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
     },
     "VY": {
       "n": 1,
@@ -247,9 +257,9 @@
       "rate": 0
     },
     "easyJet": {
-      "n": 12,
-      "late": 2,
-      "rate": 17
+      "n": 11,
+      "late": 1,
+      "rate": 9
     }
   },
   "airport_stats": {
@@ -259,12 +269,17 @@
       "rate": 0
     },
     "BFS": {
-      "n": 5,
-      "late": 2,
-      "rate": 40
+      "n": 4,
+      "late": 1,
+      "rate": 25
+    },
+    "BHD": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
     },
     "BRS": {
-      "n": 3,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
@@ -363,11 +378,11 @@
       "minutes_until": 102,
       "risk_score": 38,
       "risk_label": "medium",
-      "expected_delay_min": 26,
+      "expected_delay_min": 25,
       "confidence": "medium",
       "factors": [
-        "airline 2/12 late",
-        "airport 2/5 late",
+        "airline 1/11 late",
+        "airport 1/4 late",
         "destination 0/2 late",
         "airline cascade from EZY634 (15 min)",
         "time pressure 18%"
@@ -630,9 +645,9 @@
       "regular_route": true
     },
     {
-      "airport": "EDI",
-      "airport_name": "EDI",
-      "flight_id": "EZY606",
+      "airport": "BFS",
+      "airport_name": "BFS",
+      "flight_id": "EZY508",
       "airline": "easyJet",
       "destination": null,
       "destination_name": "Luton",
@@ -1229,8 +1244,8 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 3,
-      "regular_route": true
+      "route_sample": 1,
+      "regular_route": false
     },
     {
       "airport": "BFS",
@@ -1245,7 +1260,7 @@
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
-      "confidence": "medium",
+      "confidence": "low",
       "factors": [
         "airline 10/136 late",
         "airport 2/5 late",
@@ -1653,12 +1668,12 @@
       "regular_route": true
     },
     {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EZY837",
-      "airline": "easyJet",
-      "destination": "Belfast",
-      "destination_name": "Belfast",
+      "airport": "DUB",
+      "airport_name": "Dublin",
+      "flight_id": "BA4473",
+      "airline": "British Airways",
+      "destination": "LCY",
+      "destination_name": "London LCY",
       "scheduled_local": "2026-12-16T20:05:00",
       "scheduled_utc": null,
       "minutes_until": 22,
@@ -1801,6 +1816,36 @@
       "live_callsign": null,
       "route_sample": 1,
       "regular_route": false
+    },
+    {
+      "airport": "EDI",
+      "airport_name": "EDI",
+      "flight_id": "EZY606",
+      "airline": "easyJet",
+      "destination": null,
+      "destination_name": "Luton",
+      "scheduled_local": "2026-12-16T20:15:00",
+      "scheduled_utc": "2026-12-16T20:15:00Z",
+      "minutes_until": 30,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "medium",
+      "factors": [
+        "airline 1/11 late",
+        "airport 0/9 late",
+        "route 0/5 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-EZ/G-UZ",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 5,
+      "regular_route": true
     },
     {
       "airport": "LHR",
@@ -2352,6 +2397,336 @@
       "scheduled_local": "2026-12-16T21:30:00",
       "scheduled_utc": null,
       "minutes_until": 107,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "low",
+      "factors": [
+        "airline 0/2 late",
+        "airport 0/9 late",
+        "destination 0/9 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 9,
+      "regular_route": true
+    },
+    {
+      "airport": "ABZ",
+      "airport_name": "Aberdeen",
+      "flight_id": "BA1321",
+      "airline": "British Airways",
+      "destination": "LHR",
+      "destination_name": "London Heathrow",
+      "scheduled_local": "2026-12-16T20:55:00",
+      "scheduled_utc": "2026-12-16T20:55:00Z",
+      "minutes_until": 70,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "medium",
+      "factors": [
+        "airline 3/32 late",
+        "airport 0/4 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
+      "airport": "STN",
+      "airport_name": "STN",
+      "flight_id": "FR1882",
+      "airline": "RYANAIR",
+      "destination": "LIS",
+      "destination_name": "LISBON",
+      "scheduled_local": "2026-12-16T20:55:00",
+      "scheduled_utc": "2026-12-16T20:55:00Z",
+      "minutes_until": 70,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "medium",
+      "factors": [
+        "airline 0/12 late",
+        "airport 1/13 late",
+        "destination 1/3 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet EI-/SP-/9H-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 3,
+      "regular_route": true
+    },
+    {
+      "airport": "BRS",
+      "airport_name": "BRS",
+      "flight_id": "EZY106",
+      "airline": "easyJet",
+      "destination": "Belfast Intl",
+      "destination_name": "Belfast Intl",
+      "scheduled_local": "2026-12-16T20:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 70,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "medium",
+      "factors": [
+        "airline 1/11 late",
+        "airport 0/2 late",
+        "network 9/138 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-EZ/G-UZ",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 138,
+      "regular_route": true
+    },
+    {
+      "airport": "LHR",
+      "airport_name": "Heathrow",
+      "flight_id": "BA1322",
+      "airline": "British Airways",
+      "destination": "ABZ",
+      "destination_name": "Dyce Airport",
+      "scheduled_local": "2026-12-16T21:00:00",
+      "scheduled_utc": "2026-12-16T21:00:00",
+      "minutes_until": 75,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "medium",
+      "factors": [
+        "airline 3/32 late",
+        "airport 4/60 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
+      "airport": "LHR",
+      "airport_name": "Heathrow",
+      "flight_id": "BA1498",
+      "airline": "British Airways",
+      "destination": "GLA",
+      "destination_name": "Glasgow International Airport",
+      "scheduled_local": "2026-12-16T21:00:00",
+      "scheduled_utc": "2026-12-16T21:00:00",
+      "minutes_until": 75,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "high",
+      "factors": [
+        "airline 3/32 late",
+        "airport 4/60 late",
+        "destination 0/3 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 3,
+      "regular_route": true
+    },
+    {
+      "airport": "EDI",
+      "airport_name": "EDI",
+      "flight_id": "EZY218",
+      "airline": "easyJet",
+      "destination": null,
+      "destination_name": "Bristol",
+      "scheduled_local": "2026-12-16T21:00:00",
+      "scheduled_utc": "2026-12-16T21:00:00Z",
+      "minutes_until": 75,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "medium",
+      "factors": [
+        "airline 1/11 late",
+        "airport 0/9 late",
+        "route 0/5 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-EZ/G-UZ",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 5,
+      "regular_route": true
+    },
+    {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "FR119",
+      "airline": "Ryanair",
+      "destination": "Dublin",
+      "destination_name": "Dublin",
+      "scheduled_local": "2026-12-16T21:05:00",
+      "scheduled_utc": null,
+      "minutes_until": 80,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "medium",
+      "factors": [
+        "airline 9/138 late",
+        "airport 1/8 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet EI-/SP-/9H-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
+      "airport": "LHR",
+      "airport_name": "Heathrow",
+      "flight_id": "BA057",
+      "airline": "British Airways",
+      "destination": "JNB",
+      "destination_name": "O.R. Tambo International Airport",
+      "scheduled_local": "2026-12-16T21:15:00",
+      "scheduled_utc": "2026-12-16T21:15:00",
+      "minutes_until": 90,
+      "risk_score": 30,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "medium",
+      "factors": [
+        "airline 3/32 late",
+        "airport 4/60 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet G-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
+      "airport": "BFS",
+      "airport_name": "BFS",
+      "flight_id": "RK192",
+      "airline": "Ryanair UK",
+      "destination": "MAN",
+      "destination_name": "Manchester Airport",
+      "scheduled_local": "2026-12-16T21:20:00",
+      "scheduled_utc": "2026-12-16T21:20:00Z",
+      "minutes_until": 95,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "medium",
+      "factors": [
+        "airline 9/138 late",
+        "airport 1/4 late",
+        "destination 0/2 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 2,
+      "regular_route": true
+    },
+    {
+      "airport": "LHR",
+      "airport_name": "Heathrow",
+      "flight_id": "QR016",
+      "airline": "Qatar Airways",
+      "destination": "DOH",
+      "destination_name": "Hamad International Airport",
+      "scheduled_local": "2026-12-16T21:30:00",
+      "scheduled_utc": "2026-12-16T21:30:00",
+      "minutes_until": 105,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "medium",
+      "factors": [
+        "airline 9/138 late",
+        "airport 4/60 late",
+        "destination 1/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A7-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
+      "airport": "LTN",
+      "airport_name": "Luton",
+      "flight_id": "W45373",
+      "airline": "Wizz Air Malta",
+      "destination": "Madrid",
+      "destination_name": "Madrid",
+      "scheduled_local": "2026-12-16T21:30:00",
+      "scheduled_utc": null,
+      "minutes_until": 105,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -3735,7 +4110,7 @@
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
-      "confidence": "medium",
+      "confidence": "high",
       "factors": [
         "airline 10/136 late",
         "airport 4/58 late",
@@ -3749,8 +4124,8 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 1,
-      "regular_route": false
+      "route_sample": 138,
+      "regular_route": true
     },
     {
       "airport": "LHR",
@@ -3776,8 +4151,8 @@
       "cascade_minutes": 0,
       "cascade_kind": null,
       "registration": null,
-      "tail_label": "fleet G-",
-      "tail_confidence": "fleet",
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
       "live_callsign": null,
       "route_sample": 136,
       "regular_route": true
@@ -4334,7 +4709,7 @@
       "minutes_until": 12,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4514,7 +4889,7 @@
       "minutes_until": 22,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4574,7 +4949,7 @@
       "minutes_until": 27,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4604,7 +4979,7 @@
       "minutes_until": 32,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4634,7 +5009,7 @@
       "minutes_until": 42,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4664,7 +5039,7 @@
       "minutes_until": 47,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4694,7 +5069,7 @@
       "minutes_until": 47,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4724,7 +5099,7 @@
       "minutes_until": 47,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4754,7 +5129,7 @@
       "minutes_until": 52,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4784,7 +5159,7 @@
       "minutes_until": 57,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4964,7 +5339,7 @@
       "minutes_until": 77,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -4994,7 +5369,7 @@
       "minutes_until": 77,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5024,7 +5399,7 @@
       "minutes_until": 82,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5054,7 +5429,7 @@
       "minutes_until": 82,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5084,7 +5459,7 @@
       "minutes_until": 87,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5114,7 +5489,7 @@
       "minutes_until": 92,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5144,7 +5519,7 @@
       "minutes_until": 97,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5204,7 +5579,7 @@
       "minutes_until": 102,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5234,7 +5609,7 @@
       "minutes_until": 107,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5264,7 +5639,7 @@
       "minutes_until": 112,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5294,7 +5669,7 @@
       "minutes_until": 112,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5324,7 +5699,7 @@
       "minutes_until": 117,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5354,7 +5729,7 @@
       "minutes_until": 137,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5384,7 +5759,7 @@
       "minutes_until": 137,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5414,7 +5789,7 @@
       "minutes_until": 142,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5444,7 +5819,7 @@
       "minutes_until": 147,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
@@ -5474,7 +5849,7 @@
       "minutes_until": 167,
       "risk_score": 28,
       "risk_label": "low",
-      "expected_delay_min": 21,
+      "expected_delay_min": 20,
       "confidence": "high",
       "factors": [
         "airline 10/136 late",
