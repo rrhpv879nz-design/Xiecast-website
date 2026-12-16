@@ -21,6 +21,8 @@ jobs:
           python-version: '3.12'
       - name: Read the utility outage feeds
         run: python3 scripts/refresh_power_outages.py
+      - name: Build the world country blocks
+        run: python3 scripts/build_power_world.py
       - name: Commit if changed
         timeout-minutes: 4
         env:
@@ -28,7 +30,7 @@ jobs:
         run: |
           git config user.name "XieCast power bot"
           git config user.email "hello@xiecast.com"
-          git add data/power/outages.json
+          git add data/power/outages.json data/power/outages-world.json
           if git diff --cached --quiet; then
             echo "No change"
           else

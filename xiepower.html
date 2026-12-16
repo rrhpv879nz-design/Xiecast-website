@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XiePower — live power outages | XieCast</title>
-<meta name="description" content="XiePower reads live power-cut feeds from UK Power Networks, ESB Networks, E-Redes and Elia, names each utility and shows the source time. Countries with no public feed get an honest no-open-feed block. It is not a national warning service.">
+<meta name="description" content="XiePower reads live power-cut feeds from UK Power Networks, ESB Networks, E-Redes, Elia, Western Power and Vector, names each utility and shows the source time. Countries with no public feed get an honest no-open-feed block. It is not a national warning service.">
 <link rel="stylesheet" href="style-v2.css">
 <link rel="stylesheet" href="sector.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,11 +61,13 @@
 </header>
 
 <main class="sector-main">
-<section class="sector-hero"><p class="sector-kicker">XiePower · live utility feed</p><h1>Where the power is out, from the network that owns the line.</h1><p class="sector-lead">XiePower reads the live outage feeds from UK Power Networks, ESB Networks, E-Redes and Elia. Each country block shows the utility's own record, the source time and the customers the utility reports. Countries with no public machine-readable feed get a clear no-open-feed block, not an invented outage.</p><div class="sector-badges">
+<section class="sector-hero"><p class="sector-kicker">XiePower · live utility feed</p><h1>Where the power is out, from the network that owns the line.</h1><p class="sector-lead">XiePower reads the live outage feeds from UK Power Networks, ESB Networks, E-Redes, Elia, Western Power and Vector. Each country block shows the utility's own record, the source time and the customers the utility reports. Countries with no public machine-readable feed get a clear no-open-feed block, not an invented outage.</p><div class="sector-badges">
 <span class="sector-badge">UK Power Networks</span>
 <span class="sector-badge">ESB Networks</span>
 <span class="sector-badge">E-Redes</span>
 <span class="sector-badge">Elia</span>
+<span class="sector-badge">Western Power</span>
+<span class="sector-badge">Vector</span>
 <span class="sector-badge">No-open-feed blocks</span>
 <span class="sector-badge">Honest coverage</span>
 </div></section>
@@ -83,11 +85,13 @@
 <li>ESB Networks PowerCheck publishes outages in the Republic of Ireland. It only shows outages affecting more than ten properties.</li>
 <li>E-Redes publishes scheduled distribution works in mainland Portugal. It publishes no coordinates or customer counts for those works.</li>
 <li>Elia publishes Belgian transmission-grid component unavailabilities. That is not a customer power-cut list and has no coordinates or customer counts.</li>
+<li>Western Power publishes live outage areas in Western Australia, with customer counts and restoration estimates.</li>
+<li>Vector publishes outage area shapes for its Auckland and New Zealand network. The shape feed has no customer count or restoration time.</li>
 <li>The customer count is the utility's own count. A dash means the utility did not publish one.</li>
 </ul></section>
 
 <section class="sector-panel"><h2>What this is not</h2><ul>
-<li>It is not a complete list for Great Britain, Ireland, Portugal, Belgium or the world. It is four utility feeds plus no-open-feed blocks, not a national grid warning.</li>
+<li>It is not a complete list for Great Britain, Ireland, Portugal, Belgium, Western Australia, New Zealand or the world. It is six utility feeds plus no-open-feed blocks, not a national grid warning.</li>
 <li>A planned outage is maintenance, not a fault. It is marked separately.</li>
 <li>It does not predict a power cut, and it does not confirm one outside these feeds.</li>
 <li>On the weather globe, an outage with published coordinates gets a red or amber bolt. Planned and unplanned outages are separate. An outage with no coordinates is listed in its country block and is not placed on the globe.</li>
