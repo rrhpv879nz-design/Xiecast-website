@@ -148,6 +148,7 @@
       state.loadedAt = new Date();
       updateStatus(data);
       updateStats();
+      updateFilterOptions();
       updateMap();
       render();
     }).catch(function () {
