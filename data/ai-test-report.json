@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T11:21:28Z"
+    "generated_utc": "2026-12-16T11:24:41Z"
   },
-  "generated_utc": "2026-12-16T11:23:22Z",
+  "generated_utc": "2026-12-16T11:26:39Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1662
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1662
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T10:20:49Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,6 +289,21 @@
     },
     {
       "checks": {
+        "consistency": 74,
+        "reader": 1727
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 69,
+        "reader": 1727
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T11:23:22Z"
+    },
+    {
+      "checks": {
         "consistency": 80,
         "reader": 1727
       },
@@ -314,8 +314,8 @@
         "consistency": 75,
         "reader": 1727
       },
-      "resolved": 1,
-      "run_utc": "2026-12-16T11:23:22Z"
+      "resolved": 0,
+      "run_utc": "2026-12-16T11:26:39Z"
     }
   ],
   "issues": [
@@ -362,12 +362,12 @@
       "passed": 69
     },
     "learner": {
-      "checks": 6,
+      "checks": 5,
       "failed": 0,
       "known": 5,
       "new": 0,
-      "passed": 1,
-      "resolved": 1
+      "passed": 0,
+      "resolved": 0
     },
     "reader": {
       "checks": 1727,
@@ -414,31 +414,23 @@
       }
     ],
     "new": [],
-    "resolved": [
-      {
-        "area": "airport-status-summary",
-        "id": "consistency:64f41c714d",
-        "lane": "consistency",
-        "message": "board reported errors: [{'airport': 'SOU', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'ABZ', 'error': 'HTTP Error 500: Internal Server Error'}]",
-        "severity": "medium"
-      }
-    ]
+    "resolved": []
   },
-  "run": 399,
+  "run": 400,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 26,
+      "lessons": 25,
       "notes": 61,
       "pages": 71,
       "sources": 21,
       "team": 7,
       "tools": 46
     },
-    "generated_utc": "2026-12-16T11:23:21Z"
+    "generated_utc": "2026-12-16T11:26:38Z"
   },
   "summary": {
     "checks": 1807,
@@ -449,7 +441,7 @@
     "medium": 1,
     "new": 0,
     "passed": 1802,
-    "resolved": 1
+    "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -460,7 +452,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T11:23:22Z",
+    "generated_utc": "2026-12-16T11:26:38Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 17,
