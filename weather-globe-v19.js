@@ -741,8 +741,9 @@
 
   function floodPopupHtml(props) {
     var title = props.event || props.headline || props.title || "Flood alert";
+    var isRiver = props.kind === "river";
     var html = "<div class='xie-popup'>";
-    html += "<div class='xie-popup-kicker'>Flood detail</div>";
+    html += "<div class='xie-popup-kicker'>" + (isRiver ? "River-flow watch" : "Flood alert") + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (props.headline && props.headline !== title) html += "<div class='xie-popup-sub'>" + esc(props.headline) + "</div>";
     html += "<div class='xie-popup-grid xie-popup-grid-one'>";
@@ -962,13 +963,25 @@
     if (props.country) detail.push(props.country);
     if (props.area) detail.push(props.area);
     if (props.mag != null) detail.push("M" + Number(props.mag).toFixed(1));
+    if (props.depth != null) detail.push(Number(props.depth).toFixed(1) + " km deep");
+    if (props.severity) detail.push(props.severity);
+    if (props.status) detail.push(props.status);
+    if (props.customers != null) detail.push(Number(props.customers).toLocaleString() + " customers");
+    if (props.network) detail.push(props.network);
+    if (props.peak_m3s != null) detail.push("peak " + Number(props.peak_m3s).toFixed(1) + " m³/s");
+    if (props.p75_m3s != null) detail.push("75th pct " + Number(props.p75_m3s).toFixed(1) + " m³/s");
+    if (props.ratio != null) detail.push("×" + Number(props.ratio).toFixed(1) + " 75th pct");
+    if (props.expires) detail.push("expires " + when(props.expires));
+    if (props.felt != null) detail.push("felt by " + Number(props.felt).toLocaleString());
+    if (props.tsunami) detail.push("tsunami flag");
+    if (props.alert) detail.push("alert " + props.alert);
     if (props.temp != null) detail.push(Math.round(Number(props.temp)) + "°C");
     if (props.condition) detail.push(props.condition);
     if (props.rain60 != null && Number(props.rain60) > 0) detail.push(Number(props.rain60).toFixed(1) + " mm next hour");
     if (props.when) detail.push(when(props.when));
     var html = "<div class='xie-popup'><strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (detail.length) html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
-    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 700)) + "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 1400)) + "</div>";
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
     html += "</div>";
     showPopup(html, event.lngLat);
@@ -1487,7 +1500,9 @@
       }).map(function (item) {
         return feature(item.geometry, {
           headline: "M" + Number(item.properties.mag).toFixed(1) + " earthquake",
-          mag: item.properties.mag, area: item.properties.place, when: item.properties.time,
+          mag: item.properties.mag, depth: item.geometry && item.geometry.coordinates && item.geometry.coordinates[2],
+          felt: item.properties.felt, tsunami: item.properties.tsunami, alert: item.properties.alert, status: item.properties.status,
+          area: item.properties.place, when: item.properties.time,
           url: item.properties.url, description: item.properties.type
         });
       });
@@ -1505,6 +1520,7 @@
         var category = event.category || "Natural event";
         return pointFeature(event.latitude, event.longitude, {
           headline: event.title, category: category, short: event.title, when: event.date_utc,
+          description: event.description, source: event.source || "NASA EONET", country: event.country, area: category,
           url: event.url, colour: colours[category] || "#fbbf24"
         });
       });
@@ -1664,6 +1680,7 @@
     }
     function close() { list.hidden = true; list.innerHTML = ""; }
     function showHits(query) {
+      list.innerHTML = "";
       var pool = townSearchPlaces.length ? townSearchPlaces : places;
       var hits = pool.filter(function (row) {
         return String(row[1]).toLowerCase().indexOf(query) !== -1 ||
