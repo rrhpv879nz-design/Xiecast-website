@@ -41,6 +41,7 @@ def load_places(path: Path, county_path: Path) -> list[dict]:
             "pop": row[7] if len(row) > 7 else 0,
             "county": county.get("county"),
             "county_country": county.get("country"),
+            "county_level": county.get("level"),
         })
     return places
 
@@ -100,6 +101,7 @@ def attach(props: dict, place: dict, km: float, scope: str) -> None:
     county_ok = km <= 100.0
     props["nearest_county"] = place.get("county") if county_ok else None
     props["nearest_county_country"] = place.get("county_country") if county_ok else None
+    props["nearest_county_level"] = place.get("county_level") if county_ok else None
 
 
 def enrich_wildfires(path: Path, grid: dict, places: list[dict]) -> int:
