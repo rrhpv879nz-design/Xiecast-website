@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T22:46:09Z",
+  "generated_utc": "2026-12-16T22:49:59Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
@@ -7,7 +7,7 @@
     "high": 0,
     "medium": 4,
     "low": 0,
-    "observed": 46,
+    "observed": 47,
     "tail_known": 0
   },
   "airline_stats": {
@@ -37,9 +37,9 @@
       "rate": 0
     },
     "British Airways": {
-      "n": 5,
+      "n": 6,
       "late": 2,
-      "rate": 40
+      "rate": 33
     },
     "Cathay Pacific Airways": {
       "n": 1,
@@ -194,9 +194,9 @@
       "rate": 0
     },
     "LHR": {
-      "n": 28,
+      "n": 29,
       "late": 3,
-      "rate": 11
+      "rate": 10
     },
     "LPL": {
       "n": 1,
@@ -229,7 +229,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 33,
+      "minutes_until": 30,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -251,66 +251,6 @@
       "regular_route": true
     },
     {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EK070",
-      "airline": "EK",
-      "destination": "Dubai",
-      "destination_name": "Dubai",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": null,
-      "minutes_until": 68,
-      "risk_score": 32,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "high",
-      "factors": [
-        "airline 6/46 late",
-        "airport 0/1 late",
-        "network 6/46 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet A6-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 46,
-      "regular_route": true
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "H4474",
-      "airline": "HiSky",
-      "destination": "RMO",
-      "destination_name": "Chisinau",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 68,
-      "risk_score": 32,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "high",
-      "factors": [
-        "airline 6/46 late",
-        "airport 6/46 late",
-        "network 6/46 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 46,
-      "regular_route": true
-    },
-    {
       "airport": "LPL",
       "airport_name": "LPL",
       "flight_id": "FR1443",
@@ -319,7 +259,7 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 68,
+      "minutes_until": 65,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -339,6 +279,66 @@
       "live_callsign": null,
       "route_sample": 1,
       "regular_route": false
+    },
+    {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "EK070",
+      "airline": "EK",
+      "destination": "Dubai",
+      "destination_name": "Dubai",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 65,
+      "risk_score": 31,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "high",
+      "factors": [
+        "airline 6/47 late",
+        "airport 0/1 late",
+        "network 6/47 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 47,
+      "regular_route": true
+    },
+    {
+      "airport": "DUB",
+      "airport_name": "Dublin",
+      "flight_id": "H4474",
+      "airline": "HiSky",
+      "destination": "RMO",
+      "destination_name": "Chisinau",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": "2026-12-16T23:55:00.000Z",
+      "minutes_until": 65,
+      "risk_score": 31,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "high",
+      "factors": [
+        "airline 6/47 late",
+        "airport 6/47 late",
+        "network 6/47 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 47,
+      "regular_route": true
     }
   ]
 }
