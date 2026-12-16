@@ -1,217 +1,248 @@
 {
- "schema": 1,
- "kind": "sports-signal-model-scorecards",
- "generated_utc": "2026-12-15T05:51:45Z",
- "note": "Every number here comes from a time-split test: the model is fitted on earlier data and scored on later data it never saw. Where a model does not beat the market, the card says so.",
- "cards": [
-  {
-   "title": "Horse speed",
-   "question": "From the going, the distance, the horse's own form and its sire and dam, how fast will it run?",
-   "rows": 906027,
-   "split": "trained to 2014, tested on later years",
-   "headline": "16.8% less error than a conditions-only baseline",
-   "metrics": [
+  "schema": 1,
+  "kind": "sports-signal-model-scorecards",
+  "generated_utc": "2026-12-16T09:43:35Z",
+  "note": "Every number here comes from a time-split test: the model is fitted on earlier data and scored on later data it never saw. Where a model does not beat the market, the card says so.",
+  "cards": [
     {
-     "name": "Baseline RMSE",
-     "value": 0.5781
+      "title": "Horse speed",
+      "question": "From the going, the distance, the horse's own form and its sire and dam, how fast will it run?",
+      "rows": 906027,
+      "split": "trained to 2014, tested on later years",
+      "headline": "16.8% less error than a conditions-only baseline",
+      "metrics": [
+        {
+          "name": "Baseline RMSE",
+          "value": 0.5781
+        },
+        {
+          "name": "Model RMSE",
+          "value": 0.481
+        },
+        {
+          "name": "Baseline R²",
+          "value": 0.514
+        },
+        {
+          "name": "Model R²",
+          "value": 0.6636
+        }
+      ],
+      "verdict": "Real signal, measured out of sample. Speed, not winners.",
+      "key": "horses"
     },
     {
-     "name": "Model RMSE",
-     "value": 0.481
+      "title": "Greyhound win",
+      "question": "From the trap, the grade, the dog's recent speed and the field it faces, who wins?",
+      "rows": 1225957,
+      "split": "trained to 2025-06-30, tested on later dates",
+      "headline": "top pick wins 27.3% of races against 18.5% for a blind pick",
+      "metrics": [
+        {
+          "name": "Blind pick log-loss",
+          "value": 0.4756
+        },
+        {
+          "name": "Model log-loss",
+          "value": 0.4641
+        },
+        {
+          "name": "Blind pick top-pick win",
+          "value": 18.5
+        },
+        {
+          "name": "Model top-pick win",
+          "value": 27.3
+        }
+      ],
+      "verdict": "Better than guessing. Not yet better than the market.",
+      "key": "dogs"
     },
     {
-     "name": "Baseline R\u00b2",
-     "value": 0.514
+      "title": "Against the market",
+      "question": "Does the model know something the starting price does not?",
+      "rows": 1281,
+      "split": "217 Irish races, scored on the last day",
+      "headline": "market log-loss 0.4261 against 0.5002 for the model",
+      "metrics": [
+        {
+          "name": "Market log-loss",
+          "value": 0.4261
+        },
+        {
+          "name": "Model log-loss",
+          "value": 0.5002
+        },
+        {
+          "name": "Runners rated above the price",
+          "value": 32
+        },
+        {
+          "name": "Wins against market's expectation",
+          "value": -0.7
+        }
+      ],
+      "verdict": "The market is still ahead. The harness runs daily so this can change.",
+      "key": "market"
     },
     {
-     "name": "Model R\u00b2",
-     "value": 0.6636
+      "title": "Irish season",
+      "question": "Ninety days of Irish racing: can a model learn to beat the price?",
+      "rows": 21411,
+      "split": "3637 races to 2026-11-16, scored on later dates",
+      "headline": "model log-loss 0.4534 against 0.4201 for the starting price",
+      "metrics": [
+        {
+          "name": "Blind pick log-loss",
+          "value": 0.4558
+        },
+        {
+          "name": "Model log-loss",
+          "value": 0.4534
+        },
+        {
+          "name": "Market log-loss",
+          "value": 0.4201
+        },
+        {
+          "name": "Market top-pick win",
+          "value": 36.8
+        },
+        {
+          "name": "Model top-pick win",
+          "value": 20.8
+        },
+        {
+          "name": "Wins against the price's expectation",
+          "value": null
+        }
+      ],
+      "verdict": "The price is still ahead, and the value check agrees with it.",
+      "key": "irish"
+    },
+    {
+      "title": "Breeding",
+      "question": "Does the sire and dam tell you anything the form does not?",
+      "rows": 21411,
+      "split": "3637 Irish races to 2026-11-16",
+      "headline": "pedigree alone reaches log-loss 0.455 against 0.4558 for a blind pick",
+      "metrics": [
+        {
+          "name": "Blind pick log-loss",
+          "value": 0.4558
+        },
+        {
+          "name": "Form only log-loss",
+          "value": 0.454
+        },
+        {
+          "name": "Pedigree only log-loss",
+          "value": 0.455
+        },
+        {
+          "name": "Both log-loss",
+          "value": 0.4538
+        },
+        {
+          "name": "Change from adding breeding",
+          "value": 0.04
+        }
+      ],
+      "verdict": "Breeding is already priced into what the dog has done.",
+      "key": "pedigree"
+    },
+    {
+      "title": "Ground and draw",
+      "question": "Does the going, the race type and the draw add to what the dog has already done?",
+      "rows": 1225957,
+      "split": "trained to 2025-06-30, tested on later dates",
+      "headline": "conditions take log-loss to 0.4621 from 0.463 on form alone",
+      "metrics": [
+        {
+          "name": "Blind pick log-loss",
+          "value": 0.4746
+        },
+        {
+          "name": "Form only log-loss",
+          "value": 0.463
+        },
+        {
+          "name": "Form and conditions log-loss",
+          "value": 0.4621
+        },
+        {
+          "name": "Conditions alone log-loss",
+          "value": 0.4657
+        },
+        {
+          "name": "Change from conditions",
+          "value": 0.19
+        }
+      ],
+      "verdict": "The ground adds a little. The draw was already in the form model, and counting it by distance as well adds nothing.",
+      "key": "conditions"
+    },
+    {
+      "title": "The draw",
+      "question": "Which trap is worth money at which track?",
+      "rows": 1225957,
+      "split": "22 GBGB tracks, every trap measured against fair",
+      "headline": "Towcester is the sharpest: trap 1 wins 1.14 times its fair share, trap 5 0.81",
+      "metrics": [
+        {
+          "name": "Towcester best trap",
+          "value": 1
+        },
+        {
+          "name": "Valley best trap",
+          "value": 6
+        },
+        {
+          "name": "Harlow best trap",
+          "value": 6
+        },
+        {
+          "name": "Yarmouth best trap",
+          "value": 3
+        },
+        {
+          "name": "Hove best trap",
+          "value": 1
+        }
+      ],
+      "verdict": "The draw is real and it belongs to the track, not the sport. A national figure hides all of it.",
+      "key": "draw"
+    },
+    {
+      "title": "Runner probability",
+      "question": "From recent form, trap, track, distance and the field, what is each greyhound's win chance?",
+      "rows": 3960,
+      "split": "trained on the first 80% of the GBGB deposit, scored on the later 20%",
+      "headline": "log loss 1.6916 against 1.7918 for a blind pick; top pick wins 24.8%",
+      "metrics": [
+        {
+          "name": "Blind pick log-loss",
+          "value": 1.7918
+        },
+        {
+          "name": "Model log-loss",
+          "value": 1.6916
+        },
+        {
+          "name": "Blind pick top-pick win",
+          "value": "—"
+        },
+        {
+          "name": "Model top-pick win",
+          "value": 24.8
+        },
+        {
+          "name": "Temperature",
+          "value": 1.0
+        }
+      ],
+      "verdict": "Ahead of a blind pick on this sample. Not compared with the market because the current GRI cards carry no live price. No edge claim.",
+      "key": "race-probability"
     }
-   ],
-   "verdict": "Real signal, measured out of sample. Speed, not winners.",
-   "key": "horses"
-  },
-  {
-   "title": "Greyhound win",
-   "question": "From the trap, the grade, the dog's recent speed and the field it faces, who wins?",
-   "rows": 1225957,
-   "split": "trained to 2025-06-30, tested on later dates",
-   "headline": "top pick wins 27.3% of races against 18.5% for a blind pick",
-   "metrics": [
-    {
-     "name": "Blind pick log-loss",
-     "value": 0.4756
-    },
-    {
-     "name": "Model log-loss",
-     "value": 0.4641
-    },
-    {
-     "name": "Blind pick top-pick win",
-     "value": 18.5
-    },
-    {
-     "name": "Model top-pick win",
-     "value": 27.3
-    }
-   ],
-   "verdict": "Better than guessing. Not yet better than the market.",
-   "key": "dogs"
-  },
-  {
-   "title": "Against the market",
-   "question": "Does the model know something the starting price does not?",
-   "rows": 1281,
-   "split": "217 Irish races, scored on the last day",
-   "headline": "market log-loss 0.4261 against 0.5002 for the model",
-   "metrics": [
-    {
-     "name": "Market log-loss",
-     "value": 0.4261
-    },
-    {
-     "name": "Model log-loss",
-     "value": 0.5002
-    },
-    {
-     "name": "Runners rated above the price",
-     "value": 32
-    },
-    {
-     "name": "Wins against market's expectation",
-     "value": -0.7
-    }
-   ],
-   "verdict": "The market is still ahead. The harness runs daily so this can change.",
-   "key": "market"
-  },
-  {
-   "title": "Irish season",
-   "question": "Ninety days of Irish racing: can a model learn to beat the price?",
-   "rows": 21411,
-   "split": "3637 races to 2026-11-16, scored on later dates",
-   "headline": "model log-loss 0.4534 against 0.4201 for the starting price",
-   "metrics": [
-    {
-     "name": "Blind pick log-loss",
-     "value": 0.4558
-    },
-    {
-     "name": "Model log-loss",
-     "value": 0.4534
-    },
-    {
-     "name": "Market log-loss",
-     "value": 0.4201
-    },
-    {
-     "name": "Market top-pick win",
-     "value": 36.8
-    },
-    {
-     "name": "Model top-pick win",
-     "value": 20.8
-    },
-    {
-     "name": "Wins against the price's expectation",
-     "value": null
-    }
-   ],
-   "verdict": "The price is still ahead, and the value check agrees with it.",
-   "key": "irish"
-  },
-  {
-   "title": "Breeding",
-   "question": "Does the sire and dam tell you anything the form does not?",
-   "rows": 21411,
-   "split": "3637 Irish races to 2026-11-16",
-   "headline": "pedigree alone reaches log-loss 0.455 against 0.4558 for a blind pick",
-   "metrics": [
-    {
-     "name": "Blind pick log-loss",
-     "value": 0.4558
-    },
-    {
-     "name": "Form only log-loss",
-     "value": 0.454
-    },
-    {
-     "name": "Pedigree only log-loss",
-     "value": 0.455
-    },
-    {
-     "name": "Both log-loss",
-     "value": 0.4538
-    },
-    {
-     "name": "Change from adding breeding",
-     "value": 0.04
-    }
-   ],
-   "verdict": "Breeding is already priced into what the dog has done.",
-   "key": "pedigree"
-  },
-  {
-   "title": "Ground and draw",
-   "question": "Does the going, the race type and the draw add to what the dog has already done?",
-   "rows": 1225957,
-   "split": "trained to 2025-06-30, tested on later dates",
-   "headline": "conditions take log-loss to 0.4621 from 0.463 on form alone",
-   "metrics": [
-    {
-     "name": "Blind pick log-loss",
-     "value": 0.4746
-    },
-    {
-     "name": "Form only log-loss",
-     "value": 0.463
-    },
-    {
-     "name": "Form and conditions log-loss",
-     "value": 0.4621
-    },
-    {
-     "name": "Conditions alone log-loss",
-     "value": 0.4657
-    },
-    {
-     "name": "Change from conditions",
-     "value": 0.19
-    }
-   ],
-   "verdict": "The ground adds a little. The draw was already in the form model, and counting it by distance as well adds nothing.",
-   "key": "conditions"
-  },
-  {
-   "title": "The draw",
-   "question": "Which trap is worth money at which track?",
-   "rows": 1225957,
-   "split": "22 GBGB tracks, every trap measured against fair",
-   "headline": "Towcester is the sharpest: trap 1 wins 1.14 times its fair share, trap 5 0.81",
-   "metrics": [
-    {
-     "name": "Towcester best trap",
-     "value": 1
-    },
-    {
-     "name": "Valley best trap",
-     "value": 6
-    },
-    {
-     "name": "Harlow best trap",
-     "value": 6
-    },
-    {
-     "name": "Yarmouth best trap",
-     "value": 3
-    },
-    {
-     "name": "Hove best trap",
-     "value": 1
-    }
-   ],
-   "verdict": "The draw is real and it belongs to the track, not the sport. A national figure hides all of it.",
-   "key": "draw"
-  }
- ]
+  ]
 }

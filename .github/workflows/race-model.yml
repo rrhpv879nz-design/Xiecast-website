@@ -1,0 +1,38 @@
+name: Runner probabilities
+
+on:
+  schedule:
+    - cron: "20 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: race-model
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build probabilities
+        run: python3 scripts/build_race_probabilities.py
+      - name: Commit the probability board
+        run: |
+          git config user.name "XieCast race model"
+          git config user.email "hello@xiecast.com"
+          git add data/sports/race-probabilities.json data/sports/race-model-evaluation.json
+          if git diff --cached --quiet; then
+            echo "No probability changes"
+            exit 0
+          fi
+          git commit -m "Refresh runner probabilities"
+          git pull --rebase -X ours origin main || true
+          git push

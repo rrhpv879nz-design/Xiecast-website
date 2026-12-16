@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runner probabilities — experimental | XieCast</title>
+<meta name="description" content="Pre-race win probabilities for the cards XieCast holds, with the model card, data gaps and no tipster claim.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none">
+    <img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38">
+    <span class="wordmark">XieCast</span>
+  </a>
+  <nav class="sector-topnav" aria-label="Sector links">
+    <a href="xiesports.html">XieSports</a>
+    <a href="greyhounds.html">Greyhound board</a>
+    <a href="pedigrees.html">Pedigrees</a>
+    <a href="xiesports-greyhounds.html">Greyhound hub</a>
+  </nav>
+</header>
+
+<main class="sector-main">
+  <section class="sector-hero">
+    <p class="sector-kicker">XieSports · runner probabilities</p>
+    <h1>Every runner gets a number, not a tip.</h1>
+    <p class="sector-lead">This board shows a measured pre-race win probability for each runner on the cards XieCast actually holds. It is experimental. It does not claim to beat the market, and it does not fill a missing runner, parent or price with a guess.</p>
+    <div class="sector-badges">
+      <span class="sector-badge">Conditional logit</span>
+      <span class="sector-badge">Every runner</span>
+      <span class="sector-badge">No tipster claim</span>
+      <span class="sector-badge">Data gaps shown</span>
+    </div>
+  </section>
+
+  <section class="sector-panel">
+    <h2>What this model is</h2>
+    <p class="cellbox" id="rm-model">Loading the model card…</p>
+    <p class="cellbox" id="rm-honesty"></p>
+  </section>
+
+  <section class="sector-panel">
+    <h2>Coverage</h2>
+    <div id="rm-coverage" class="hz-table-wrap"></div>
+  </section>
+
+  <section class="sector-panel">
+    <h2>Current cards</h2>
+    <p class="hz-meta" id="rm-status">Loading the runner board…</p>
+    <div id="rm-races"></div>
+  </section>
+
+  <section class="sector-panel">
+    <h2>The three-person sports crew</h2>
+    <p class="cellbox">Pedigree Scout works the family-tree links. Form Analyst builds the runner probabilities. Market Auditor scores the results later and compares with the starting price only when a real price exists. The Sports Manager coordinates the handoff and does not vote. A human approves any public edge claim.</p>
+    <p class="cellbox"><a href="data/sports/ai-crew.json">Open the crew record</a></p>
+  </section>
+
+  <p class="sector-note">A model probability is not a guarantee, a starting price or an official result. Past results do not guarantee future results.</p>
+</main>
+<footer class="sector-footer">
+  <p>XieCast — <a href="index.html">Home</a> · <a href="xiesports.html">XieSports</a> · <a href="pricing.html">Pricing</a> · <a href="legal.html">Terms</a> · <a href="mailto:hello@xiecast.com">hello@xiecast.com</a></p>
+</footer>
+<script src="race-model.js"></script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>

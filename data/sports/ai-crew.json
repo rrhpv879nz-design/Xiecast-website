@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "sports-signal-ai-crew",
+  "updated_utc": "2026-12-16T09:50:00Z",
+  "mode": "supervised",
+  "rule": "Three specialist workers prepare the evidence. The manager coordinates and writes the daily record. The manager does not vote. A human approves any public edge claim, paid selection or live alert.",
+  "manager": {
+    "id": "sports-manager-0",
+    "name": "Sports Manager",
+    "role": "manager",
+    "votes": false,
+    "job": "Run the three handoffs, check the model card, keep the data gaps visible, and publish only what the evaluation supports.",
+    "today": [
+      "Open the runner probability build and confirm every current GRI runner has a probability.",
+      "Check that UK greyhounds and UK/Ireland horses are marked unavailable, not guessed.",
+      "Put the race model page and model card in front of the owner for review."
+    ]
+  },
+  "workers": [
+    {
+      "id": "pedigree-scout-1",
+      "name": "Pedigree Scout",
+      "role": "pedigree",
+      "votes": true,
+      "status": "active",
+      "job": "Work the family-tree connections: verified sire and dam edges, ancestor depth, shared ancestors in the same race, and coverage gaps.",
+      "today": [
+        "Map the current GRI card dogs against the existing GBGB family tree.",
+        "Record every miss as unmatched. Never fill a parent from a same-name guess.",
+        "Report verified-parent coverage and the missing GRI tree as the next data task."
+      ],
+      "outputs": [
+        "data/sports/greyhound-family-tree.json",
+        "data/sports/race-probabilities.json"
+      ]
+    },
+    {
+      "id": "form-analyst-2",
+      "name": "Form Analyst",
+      "role": "form",
+      "votes": true,
+      "status": "active",
+      "job": "Turn each runner's recent form, trap, track, distance and grade into a measured pre-race rating and a win probability.",
+      "today": [
+        "Build probabilities for every runner on every current GRI card.",
+        "Keep the model inputs visible and the missing inputs explicit.",
+        "Do not use a live starting price when the card does not publish one."
+      ],
+      "outputs": [
+        "scripts/build_race_probabilities.py",
+        "data/sports/race-probabilities.json"
+      ]
+    },
+    {
+      "id": "market-auditor-3",
+      "name": "Market Auditor",
+      "role": "market",
+      "votes": true,
+      "status": "active",
+      "job": "Score the predictions after the results land: log loss, top-pick wins, calibration and the gap to the starting price.",
+      "today": [
+        "Match settled races to the saved pre-race probabilities.",
+        "Record a loss when the model loses. Do not call a short sample an edge.",
+        "Compare with the market only when a real starting price exists."
+      ],
+      "outputs": [
+        "data/sports/race-model-evaluation.json",
+        "data/sports/model-scorecards.json"
+      ]
+    }
+  ],
+  "handoff": {
+    "order": ["pedigree-scout-1", "form-analyst-2", "market-auditor-3", "sports-manager-0"],
+    "rule": "Pedigree and form prepare independent evidence. The auditor scores the result. The manager records the decision and the data gaps.",
+    "blocked": [
+      "UK greyhound current cards: GBGB live feed returns winners only.",
+      "UK horse current cards: no licensed runner card is connected.",
+      "Irish horse current cards: no runner card is connected.",
+      "GRI pedigree: current GRI dogs are not in the GBGB tree."
+    ]
+  },
+  "guardrails": [
+    "No tipster claim.",
+    "No invented runner, parent, price or result.",
+    "No market-beating claim until a time-split evaluation says so.",
+    "No paid selection or public alert without human approval.",
+    "A model score is not a guarantee and not an official result."
+  ]
+}
