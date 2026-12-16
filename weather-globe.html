@@ -77,14 +77,13 @@ html[lang="ja"] body, html[lang="ja"] .xie-3d, html[lang="ja"] .xie-popup { font
       <div id="xie-globe" role="application" aria-label="Interactive 3D globe with weather, flood and hazard layers"></div>
       <div class="xie-globe-layers" role="group" aria-label="Globe layers">
         <label><input type="checkbox" data-globe-layer="earth" checked><span data-globe-i18n="earth">Real Earth</span></label>
-        <label><input type="checkbox" data-globe-layer="daynight" checked><span data-globe-i18n="daynight">Day / night</span></label>
         <label><input type="checkbox" data-globe-layer="lights" checked><span data-globe-i18n="lights">City lights</span></label>
         <label><input type="checkbox" data-globe-layer="power" checked><span data-globe-i18n="power">Power outages</span></label>
         <label><input type="checkbox" data-globe-layer="flood" checked><span data-globe-i18n="flood">Flood &amp; rain</span></label>
         <label><input type="checkbox" data-globe-layer="quakes" checked><span data-globe-i18n="quakes">Earthquakes</span></label>
         <label><input type="checkbox" data-globe-layer="events" checked><span data-globe-i18n="events">Storms &amp; fires</span></label>
         <label><input type="checkbox" data-globe-layer="cities" checked><span data-globe-i18n="cities">City temperatures</span></label>
-        <label><input type="checkbox" data-globe-layer="towns" checked><span data-globe-i18n="towns">Towns</span></label>
+        <label><input type="checkbox" data-globe-layer="towns" checked><span data-globe-i18n="towns">Towns &amp; cities</span></label>
         <label><input type="checkbox" data-globe-layer="conditions" checked><span data-globe-i18n="conditions">Condition icons</span></label>
         <label><input type="checkbox" data-globe-layer="rain"><span data-globe-i18n="rain_now">Rain now</span></label>
         <label><input type="checkbox" data-globe-layer="iss" checked><span data-globe-i18n="iss">Space station</span></label>
@@ -117,13 +116,13 @@ html[lang="ja"] body, html[lang="ja"] .xie-3d, html[lang="ja"] .xie-popup { font
     <p id="globe-error" class="globe-error" hidden></p>
     <div class="xie-3d-key" aria-label="Globe layer key"><span data-globe-i18n="key_flood">Flood or rain alert</span><span class="river" data-globe-i18n="key_river">River-flow watch</span><span class="power-unplanned" data-globe-i18n="key_power_unplanned">Unplanned power outage</span><span class="power-planned" data-globe-i18n="key_power_planned">Planned power outage</span><span id="daynight-clock" class="daynight-clock">UTC --:--:--</span></div>
   </section>
-  <p class="board-note">Drag to turn the globe; scroll or pinch to zoom; use the search box to fly to a city. The day/night terminator is refreshed every 60 seconds. City lights and power rings are separate toggles. Power symbols show only outages with published coordinates: red for unplanned, amber for planned. Click a bolt for the country, network, customers and source. Countries without a public feed are listed on XiePower, not drawn here.</p>
+  <p class="board-note">Drag to turn the globe; scroll or pinch to zoom; use the search box to fly to a town or city and open its weather board. Every town dot opens the same popup as London. The globe is fully lit. Each place shows a sun or a night symbol (moon and stars) from its local time; rain, snow and storms keep their own symbol. City lights and power rings are separate toggles. Power symbols show only outages with published coordinates: red for unplanned, amber for planned. Click a bolt for the country, network, customers and source. Countries without a public feed are listed on XiePower, not drawn here.</p>
 </section>
 </main>
 <footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather</a> · <a href="legal.html">Terms</a></p></footer>
 <script src="maplibre-gl-5.15.0.js"></script>
 <script src="weather-globe-i18n-v3.js" defer></script>
-<script src="weather-globe-v18.js" defer></script>
+<script src="weather-globe-v19.js" defer></script>
 <script src="weather-globe-extra-v6.js" defer></script>
 <script src="weather-chip-v2.js" defer></script>
 <script src="i18n/i18n-v2.js" defer></script>

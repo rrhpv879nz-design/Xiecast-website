@@ -150,3 +150,24 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `data/city-cameras.json` gives each camera city four stills from its public network
   (TfL, Caltrans, DriveBC). The Cameras tab opens a full-screen viewer. A network still
   is not proof of conditions on that exact street.
+
+## World towns 20k, full popups and night symbols (2026-12-16)
+- `weather-globe-v19.js` is the globe script. It loads `data/weather/towns-world.json`
+  (20,000 places, compact `fields` + `places` rows), not the four old town shards.
+  `weather.html` and `weather-globe.html` both load v19; `v18` is the old live file.
+- Every town dot opens the full weather board. Live Open-Meteo is read for the point;
+  if it is unavailable the cached daily record is used and the row says
+  **Cached forecast**. The big number is today's high in that case, never a live claim.
+- Search uses the world list and opens the popup on selection. It covers the 20,000
+  largest places only; a village below the cutoff is not in the list.
+- `scripts/build_world_towns.py` rebuilds the file from the country shards, the old
+  town shards and GeoNames `cities15000`. It dedupes by id/geocoding id/lat-lon and
+  batches Open-Meteo under the free 600 cost/min limit. Never invent a value.
+- The globe is **fully lit**. `daynight-fill`, `sun-glow` and `sun-core` are hidden
+  (`visibility: none`, opacity 0) and the Day / night checkbox is gone.
+- Night symbols use `solarPosition` / `solarAltitude` / `isDayAt` at render time.
+  `iconKeyFor(key, gust, isDay)` returns `_night` keys; `NIGHT_ICON_KEYS`,
+  `condMoon` and `condStars` draw them. Day icons stay normal.
+- Save/recovery note: `docs/operations/WORLD_TOWNS_20K_RECOVERY_2026-12-16.md`.
+  Work is on branch `recover/world-towns-20k-night-symbols`; do not merge to `main`
+  or republish until the owner approves.
