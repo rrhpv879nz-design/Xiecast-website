@@ -208,8 +208,13 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `.github/workflows/hacker-tracker.yml` runs hourly with `--files 96` (24 hours) and commits the
   archive. `.github/workflows/hacker-reference.yml` runs weekly and also rebuilds with 96 files.
   The page polls the incident feed every 60 seconds; GDELT itself updates every 15 minutes.
-- The weather globe Layers panel carries a **Hacker tracker** link to this separate page. It is a
-  link, not a globe layer; do not turn it into a fake toggle.
+- The weather globe has a real **Hacker tracker** layer. It is a tick box in the Layers panel
+  (after Power outages), checked by default and kept on until the visitor switches it off.
+  The choice persists in `localStorage` key `xie.globe.hackers` (`1` on, `0` off). The layer
+  draws a spy/incognito symbol and count per reported country, with a popup of headlines and
+  source links. It is not a link in the options.
+- The main weather header and the index page also carry a **Hacker tracker** button to the
+  separate page. The full page remains `hacker-tracker.html`.
 - Legal boundary: GDELT is free for commercial use with attribution; MITRE ATT&CK is CC BY 4.0;
   CISA KEV is public domain. `ransomware.live` is **not** used because its disclaimer prohibits
   commercial reuse without permission. No dark-web links. The rough location is the country/place

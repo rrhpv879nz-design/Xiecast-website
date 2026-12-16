@@ -13,6 +13,7 @@
     daynight: ["daynight-fill", "sun-glow", "sun-core"],
     lights: ["city-light-glow", "city-light"],
     power: ["power-ring", "power-symbol"],
+    hackers: ["hacker-glow", "hacker-spy", "hacker-count"],
     flood: ["flood-fill", "flood-line", "flood-symbol", "river-point"],
     quakes: ["quakes"],
     events: ["events", "event-labels"],
@@ -23,7 +24,7 @@
     snow: ["city-snow"],
     iss: ["iss", "iss-label"]
   };
-  var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, towns: 0, rain: 0 };
+  var counts = { flood: 0, river: 0, quakes: 0, events: 0, cities: 0, towns: 0, rain: 0, hackers: 0 };
   var floodFeatures = [];
   var powerOutages = [];
   var cityFC = { type: "FeatureCollection", features: [] };
@@ -922,6 +923,24 @@
     cityPopupTimer = setInterval(function () { load(false); }, 300000);
   }
 
+  function hackerPopupHtml(props) {
+    var reports = [];
+    try { reports = JSON.parse(props.reports || "[]"); } catch (error) { reports = []; }
+    var items = reports.map(function (report) {
+      return "<li><a href='" + esc(report.source_url) + "' target='_blank' rel='noopener'>" + esc(report.title) + "</a>" +
+        "<span>" + esc(report.source) + " · " + esc(when(report.published)) + "</span></li>";
+    }).join("");
+    var html = "<div class='xie-popup'>";
+    html += "<div class='xie-popup-kicker'>Reported cyber incidents · last 24 h</div>";
+    html += "<strong class='xie-popup-title'>" + esc(props.country || "Reported country") + "</strong>";
+    html += "<div class='xie-popup-sub'>" + esc(props.count) + " report" + (Number(props.count) === 1 ? "" : "s") + " in the last 24 hours</div>";
+    if (items) html += "<ul class='xie-popup-list'>" + items + "</ul>";
+    html += "<div class='xie-popup-note'>Rough country location from the news report, not the attacker's location. Reports are unverified.</div>";
+    html += "<a class='xie-popup-link' href='hacker-tracker.html'>Open the full Hacker Tracker</a>";
+    html += "</div>";
+    return html;
+  }
+
   function popupFor(event) {
     if (!event.features || !event.features.length) return;
     var feature = event.features[0];
@@ -939,6 +958,10 @@
     if (layerId === "power-ring" || layerId === "power-symbol") {
       showPopup(powerPopupHtml(props), event.lngLat);
       startPopupRefresh(function () { refreshPowerPopup(props); });
+      return;
+    }
+    if (layerId === "hacker-glow" || layerId === "hacker-spy" || layerId === "hacker-count") {
+      showPopup(hackerPopupHtml(props), event.lngLat);
       return;
     }
     var title = props.headline || props.title || props.name || props.event || "Map feature";
@@ -1010,6 +1033,7 @@
     map.addSource("cities", { type: "geojson", data: EMPTY });
     map.addSource("towns", { type: "geojson", data: EMPTY });
     map.addSource("power", { type: "geojson", data: EMPTY });
+    map.addSource("hackers", { type: "geojson", data: EMPTY });
     map.addSource("iss", { type: "geojson", data: EMPTY });
   }
 
@@ -1127,6 +1151,44 @@
         ctx.fill();
       });
     });
+    addMapIcon("hacker-spy", 48, function (ctx) {
+      ctx.fillStyle = "#2e1065";
+      ctx.beginPath();
+      ctx.arc(24, 24, 21, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#f0abfc";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.ellipse(24, 18, 16, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      roundedRect(ctx, 14, 7, 20, 13, 5);
+      ctx.fill();
+      ctx.fillStyle = "#e0f2fe";
+      ctx.beginPath();
+      ctx.ellipse(17, 29, 6, 4, 0, 0, Math.PI * 2);
+      ctx.ellipse(31, 29, 6, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(17, 29, 1.8, 0, Math.PI * 2);
+      ctx.arc(31, 29, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(23, 29);
+      ctx.lineTo(25, 29);
+      ctx.stroke();
+      ctx.fillStyle = "#c4b5fd";
+      ctx.beginPath();
+      ctx.moveTo(10, 45);
+      ctx.quadraticCurveTo(15, 36, 24, 36);
+      ctx.quadraticCurveTo(33, 36, 38, 45);
+      ctx.closePath();
+      ctx.fill();
+    });
   }
 
   function addLayers() {
@@ -1187,6 +1249,35 @@
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
+    });
+    map.addLayer({
+      id: "hacker-glow", type: "circle", source: "hackers",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 12, 5, 18, 9, 28],
+        "circle-color": "#c084fc",
+        "circle-opacity": 0.14,
+        "circle-blur": 0.7
+      }
+    });
+    map.addLayer({
+      id: "hacker-spy", type: "symbol", source: "hackers",
+      layout: {
+        "icon-image": "hacker-spy",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.55, 5, 0.75, 9, 0.95],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      }
+    });
+    map.addLayer({
+      id: "hacker-count", type: "symbol", source: "hackers",
+      layout: {
+        "text-field": ["to-string", ["get", "count"]],
+        "text-size": 10,
+        "text-offset": [0, 1.35],
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      paint: { "text-color": "#fbbf24", "text-halo-color": "#04060c", "text-halo-width": 2 }
     });
     map.addLayer({
       id: "sun-glow", type: "circle", source: "sun",
@@ -1362,7 +1453,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol", "hacker-glow", "hacker-spy", "hacker-count"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
@@ -1686,12 +1777,41 @@
     parts.push(counts.events < 0 ? tr("events") + " " + tr("failed") : counts.events + " " + tr("events"));
     parts.push(counts.cities < 0 ? tr("cities") + " " + tr("failed") : counts.cities + " " + tr("cities"));
     parts.push(counts.towns < 0 ? tr("towns") + " " + tr("failed") : Number(counts.towns).toLocaleString() + " " + tr("towns"));
+    parts.push(counts.hackers < 0 ? tr("hackers") + " " + tr("failed") : counts.hackers + " " + tr("hackers"));
     setStatus(parts.join(" · ") + " · " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC");
+  }
+
+  function loadHackers() {
+    return getJSON("data/security/hacker-incidents.json").then(function (data) {
+      var by = {};
+      (data.incidents || []).forEach(function (row) {
+        var lat = Number(row.lat);
+        var lon = Number(row.lon);
+        if (!isFinite(lat) || !isFinite(lon)) return;
+        var key = row.country_code || row.country || "Unknown";
+        if (!by[key]) by[key] = { country: row.country || key, count: 0, lat: 0, lon: 0, reports: [] };
+        var item = by[key];
+        item.count += 1;
+        item.lat += lat;
+        item.lon += lon;
+        item.reports.push(row);
+      });
+      var features = Object.keys(by).map(function (key) {
+        var item = by[key];
+        return pointFeature(item.lat / item.count, item.lon / item.count, {
+          country: item.country,
+          count: item.count,
+          reports: JSON.stringify(item.reports.slice(0, 8))
+        });
+      });
+      counts.hackers = (data.incidents || []).length;
+      setData("hackers", { type: "FeatureCollection", features: features });
+    }).catch(function () { counts.hackers = -1; });
   }
 
   function loadAll() {
     setStatus("Loading public feeds…");
-    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadCities(), loadTowns(), loadISS(), loadPowerOutages()]).then(refreshStatus);
+    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadCities(), loadTowns(), loadISS(), loadPowerOutages(), loadHackers()]).then(refreshStatus);
   }
 
   function bindGlobeSearch() {
@@ -1763,9 +1883,20 @@
   function bindControls() {
     document.querySelectorAll("[data-globe-layer]").forEach(function (input) {
       input.addEventListener("change", function () {
-        layerGroup(input.getAttribute("data-globe-layer"), input.checked);
+        var name = input.getAttribute("data-globe-layer");
+        layerGroup(name, input.checked);
+        if (name === "hackers") {
+          try { localStorage.setItem("xie.globe.hackers", input.checked ? "1" : "0"); } catch (error) { /* storage may be blocked */ }
+        }
       });
     });
+    var hackerBox = document.querySelector('[data-globe-layer="hackers"]');
+    if (hackerBox) {
+      try {
+        if (localStorage.getItem("xie.globe.hackers") === "0") hackerBox.checked = false;
+      } catch (error) { /* storage may be blocked */ }
+      layerGroup("hackers", hackerBox.checked);
+    }
     var reset = document.querySelector("[data-globe-reset]");
     if (reset) reset.addEventListener("click", function () {
       map.easeTo({ center: [10, 20], zoom: 1.6, pitch: 0, bearing: 0, duration: 900 });

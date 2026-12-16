@@ -67,10 +67,10 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
 .xie-globe-layers label { display: flex; gap: .38rem; align-items: center; cursor: pointer; }
 .xie-globe-layers input { accent-color: #38bdf8; }
 .xie-globe-layers .globe-buttons { grid-column: 1 / -1; display: flex; gap: .3rem; margin-top: .2rem; }
-.globe-hacker-link { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem; padding: .42rem .6rem; border: 1px solid rgba(255,77,94,.38); border-radius: 9px; background: rgba(42,10,18,.5); color: #fecdd3; text-decoration: none; font-size: .74rem; font-weight: 700; }
-.globe-hacker-link:hover, .globe-hacker-link:focus-visible { border-color: #ff4d5e; color: #fff; }
-.globe-hacker-link small { color: #fda4af; font-size: .62rem; font-weight: 600; }
-.globe-hacker-mark { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.35rem; border: 1px solid rgba(255,77,94,.55); border-radius: 50%; background: rgba(255,77,94,.12); color: #fbbf24; font: 700 .64rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.weather-hacker-button { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid rgba(240,171,252,.5); border-radius: 999px; padding: .3rem .7rem; background: rgba(46,16,101,.9); color: #f5e8ff; font-size: .74rem; font-weight: 700; text-decoration: none; }
+.weather-hacker-button:hover, .weather-hacker-button:focus-visible { border-color: #f0abfc; color: #fff; background: rgba(76,29,149,.95); }
+.weather-hacker-button .mark { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border: 1px solid rgba(251,191,36,.7); border-radius: 50%; color: #fbbf24; font: 700 .6rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.xie-3d-key span.hacker::before { background: #c084fc; }
 .xie-globe-layers button { flex: 1; border: 1px solid rgba(125,211,252,.28); border-radius: 7px; background: rgba(14,79,120,.55); color: #dff4ff; font: inherit; padding: .25rem .3rem; cursor: pointer; }
 .xie-globe-layers button:hover { background: rgba(56,189,248,.32); }
 .radar-bar { display: flex; align-items: center; gap: .55rem; margin: .55rem auto 0; max-width: 44rem; color: var(--muted); font-size: .72rem; }
@@ -140,6 +140,10 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
 .xie-popup [hidden] { display: none !important; }
 .xie-popup-text { color: #e2e8f0; font-size: .76rem; margin-top: .45rem; white-space: pre-line; }
 .xie-popup-link { color: #7dd3fc !important; display: inline-block; font-size: .74rem; font-weight: 600; margin-top: .5rem; text-decoration: underline; }
+.xie-popup-list { list-style: none; margin: .45rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.xie-popup-list li { border-top: 1px solid rgba(148,163,184,.18); padding-top: .35rem; font-size: .72rem; }
+.xie-popup-list a { color: #7dd3fc; display: block; font-weight: 600; text-decoration: none; }
+.xie-popup-list span { color: #94a3b8; display: block; margin-top: .1rem; }
 </style>
 <script>if(document.fonts){document.fonts.load('12px "XieThai"');}</script>
 </head>
@@ -147,6 +151,7 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
 <header class="site-header weather-header">
   <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
   <div class="weather-header-controls">
+    <a class="weather-hacker-button" href="hacker-tracker.html"><span class="mark" aria-hidden="true">&gt;_</span> Hacker tracker</a>
     <button type="button" id="globe-layers-toggle" class="weather-layers-toggle" aria-expanded="false" aria-controls="globe-layers-panel">
       <span aria-hidden="true">☰</span> <span data-globe-i18n="layers">Layers</span>
     </button>
@@ -158,6 +163,7 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
     <label><input type="checkbox" data-globe-layer="earth" checked><span data-globe-i18n="earth">Real Earth</span></label>
     <label><input type="checkbox" data-globe-layer="lights" checked><span data-globe-i18n="lights">City lights</span></label>
     <label><input type="checkbox" data-globe-layer="power" checked><span data-globe-i18n="power">Power outages</span></label>
+    <label><input type="checkbox" data-globe-layer="hackers" checked><span data-globe-i18n="hackers">Hacker tracker</span></label>
     <label><input type="checkbox" data-globe-layer="flood" checked><span data-globe-i18n="flood">Flood &amp; rain</span></label>
     <label><input type="checkbox" data-globe-layer="quakes" checked><span data-globe-i18n="quakes">Earthquakes</span></label>
     <label><input type="checkbox" data-globe-layer="events" checked><span data-globe-i18n="events">Storms &amp; fires</span></label>
@@ -179,7 +185,6 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
     <label><input type="checkbox" data-globe-extra="population"><span data-globe-i18n="population">Population</span></label>
     <label><input type="checkbox" data-globe-extra="extra" checked><span data-globe-i18n="extra">Tsunami / volcano / aurora</span></label>
     <div class="globe-buttons"><button type="button" data-globe-reset><span data-globe-i18n="reset">Reset</span></button><button type="button" data-globe-find-floods><span data-globe-i18n="floods">Floods</span></button></div>
-    <a class="globe-hacker-link" href="hacker-tracker.html"><span class="globe-hacker-mark" aria-hidden="true">&gt;_</span> Hacker tracker <small>separate page →</small></a>
     <div class="radar-bar notranslate" translate="no" aria-label="Radar time slider">
       <span id="radar-label" data-globe-i18n="radar">Radar</span>
       <input id="radar-slider" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Radar time">
@@ -204,7 +209,7 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
   <p id="globe-status" class="globe-status notranslate" translate="no">Loading the 3D globe…</p>
   <p id="globe-extra-status" class="globe-status notranslate" translate="no"></p>
   <p id="globe-error" class="globe-error" hidden></p>
-  <div class="xie-3d-key" aria-label="Globe layer key"><span data-globe-i18n="key_flood">Flood or rain alert</span><span class="river" data-globe-i18n="key_river">River-flow watch</span><span class="power" data-globe-i18n="key_power">Power outage ring</span></div>
+  <div class="xie-3d-key" aria-label="Globe layer key"><span data-globe-i18n="key_flood">Flood or rain alert</span><span class="river" data-globe-i18n="key_river">River-flow watch</span><span class="power" data-globe-i18n="key_power">Power outage ring</span><span class="hacker" data-globe-i18n="key_hacker">Reported cyber incident</span></div>
   <p class="board-note">Drag to turn the globe; scroll or pinch to zoom; use the search box to fly to a town or city and open its weather board. Every town dot opens the same popup as London. The globe is fully lit. Each place shows a sun or a night symbol (moon and stars) from its local time; rain, snow and storms keep their own symbol. City lights and power rings are separate toggles. Power rings cover only the UK Power Networks and ESB feeds, not the whole world.</p>
 </section>
 </main>
