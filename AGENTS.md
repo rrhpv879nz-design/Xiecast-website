@@ -180,3 +180,7 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Cached rows fall back to the first daily condition key when the top-level key is
   `unknown`; the builder now does the same.
 - Full handoff: `docs/operations/TEAM_MANAGER_HANDOFF_2026-12-16.md`.
+
+## Globe symbol declutter (16 Dec 2026)
+- Town symbols are decluttered in `weather-globe-v19.js`. `town-hit` is a transparent circle over every town for clicks; `town-temp` is a colliding text dot; `town-condition` and `city-condition` use collision and population sort keys. Every town stays searchable and its weather data is unchanged.
+- Do not restore `icon-allow-overlap: true` or `icon-ignore-placement: true` on town layers. That recreates the London icon pile-up.
