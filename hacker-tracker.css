@@ -1,0 +1,142 @@
+/* Xie Hacker Tracker: dark cyber intelligence board. */
+:root {
+  --ht-bg: #04060c;
+  --ht-panel: rgba(8, 20, 34, .94);
+  --ht-panel-2: rgba(10, 26, 42, .86);
+  --ht-line: rgba(125, 211, 252, .22);
+  --ht-line-strong: rgba(125, 211, 252, .42);
+  --ht-text: #e7f5ff;
+  --ht-muted: #9fb6c8;
+  --ht-cyan: #38bdf8;
+  --ht-red: #ff4d5e;
+  --ht-amber: #fbbf24;
+  --ht-green: #34d399;
+}
+
+body.hacker-page {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, .12), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255, 77, 94, .10), transparent 60%),
+    var(--ht-bg);
+  color: var(--ht-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.hacker-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem clamp(.7rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--ht-line);
+  background: rgba(4, 6, 12, .86);
+  backdrop-filter: blur(10px);
+}
+.hacker-header .brand { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--ht-text); }
+.hacker-header .brain-mark { width: 38px; height: 38px; border-radius: 10px; }
+.hacker-header .wordmark { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+.hacker-nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+.hacker-nav a { color: var(--ht-muted); text-decoration: none; font-size: .78rem; padding: .35rem .6rem; border-radius: 999px; border: 1px solid transparent; }
+.hacker-nav a:hover { color: var(--ht-text); border-color: var(--ht-line); }
+.hacker-nav a.active { color: #07121f; background: var(--ht-cyan); border-color: var(--ht-cyan); font-weight: 700; }
+
+.hacker-main { width: min(1240px, 100%); margin: 0 auto; padding: 1.1rem clamp(.7rem, 3vw, 1.5rem) 3rem; }
+
+.hacker-hero { padding: .6rem 0 1rem; border-bottom: 1px solid var(--ht-line); }
+.hacker-kicker { margin: 0 0 .25rem; color: var(--ht-red); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.hacker-hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -.035em; }
+.hacker-hero p { margin: .55rem 0 0; max-width: 68rem; color: var(--ht-muted); font-size: .88rem; line-height: 1.5; }
+.hacker-status { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .7rem; font-size: .72rem; color: var(--ht-muted); }
+.hacker-badge { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--ht-line); border-radius: 999px; padding: .22rem .55rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .64rem; }
+.hacker-badge::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--ht-muted); }
+.hacker-badge.ok { color: var(--ht-green); border-color: rgba(52, 211, 153, .4); }
+.hacker-badge.ok::before { background: var(--ht-green); box-shadow: 0 0 8px var(--ht-green); }
+.hacker-badge.stale { color: var(--ht-amber); border-color: rgba(251, 191, 36, .4); }
+.hacker-badge.stale::before { background: var(--ht-amber); }
+.hacker-badge.offline { color: var(--ht-red); border-color: rgba(255, 77, 94, .4); }
+.hacker-badge.offline::before { background: var(--ht-red); }
+.hacker-refresh { border: 1px solid var(--ht-line); background: var(--ht-panel-2); color: var(--ht-text); border-radius: 999px; padding: .28rem .6rem; font: inherit; font-size: .7rem; cursor: pointer; }
+.hacker-refresh:hover { border-color: var(--ht-amber); color: var(--ht-amber); }
+
+.hacker-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .55rem; margin: 1rem 0; }
+.hacker-stat { border: 1px solid var(--ht-line); border-radius: 14px; background: linear-gradient(180deg, rgba(14, 30, 48, .9), rgba(6, 14, 24, .9)); padding: .65rem .75rem; }
+.hacker-stat .k { display: block; color: var(--ht-muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+.hacker-stat .v { display: block; margin-top: .15rem; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
+.hacker-stat .s { display: block; color: var(--ht-muted); font-size: .66rem; margin-top: .1rem; }
+
+.hacker-card-block { border: 1px solid var(--ht-line); border-radius: 18px; background: var(--ht-panel); overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.hacker-block-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem; padding: .8rem .9rem .55rem; }
+.hacker-block-head h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
+.hacker-block-head p { margin: .18rem 0 0; color: var(--ht-muted); font-size: .72rem; line-height: 1.4; }
+.hacker-legend { display: flex; flex-wrap: wrap; gap: .35rem .8rem; align-items: center; color: var(--ht-muted); font-size: .68rem; }
+.hacker-legend .mask { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1px solid var(--ht-red); color: var(--ht-amber); font: 700 .62rem/1 ui-monospace, monospace; background: rgba(255, 77, 94, .12); }
+
+#hacker-map { width: 100%; height: min(58vh, 520px); min-height: 320px; background: #02050a; }
+.hacker-map-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem .8rem; padding: .45rem .9rem .6rem; color: var(--ht-muted); font-size: .68rem; border-top: 1px solid var(--ht-line); }
+.hacker-map-foot a { color: var(--ht-cyan); }
+
+.hacker-detail { margin-top: 1rem; border: 1px solid var(--ht-line); border-radius: 18px; background: var(--ht-panel); overflow: hidden; }
+.hacker-tabs { display: flex; flex-wrap: wrap; gap: .25rem; padding: .55rem .6rem 0; border-bottom: 1px solid var(--ht-line); }
+.hacker-tab { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; background: transparent; color: var(--ht-muted); font: inherit; font-size: .76rem; font-weight: 700; padding: .45rem .7rem; cursor: pointer; }
+.hacker-tab:hover { color: var(--ht-text); }
+.hacker-tab.active { color: var(--ht-text); background: rgba(56, 189, 248, .12); border-color: var(--ht-line); }
+.hacker-tab .n { color: var(--ht-amber); font-weight: 800; margin-left: .2rem; }
+.hacker-toolbar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .6rem .7rem; border-bottom: 1px solid var(--ht-line); }
+.hacker-toolbar input, .hacker-toolbar select { border: 1px solid var(--ht-line); border-radius: 9px; background: rgba(3, 12, 22, .92); color: var(--ht-text); font: inherit; font-size: .76rem; padding: .42rem .55rem; outline: none; }
+.hacker-toolbar input { flex: 1 1 220px; min-width: 160px; }
+.hacker-toolbar input:focus, .hacker-toolbar select:focus { border-color: var(--ht-amber); box-shadow: 0 0 0 2px rgba(251, 191, 36, .12); }
+.hacker-toolbar .count { margin-left: auto; color: var(--ht-muted); font-size: .68rem; white-space: nowrap; }
+.hacker-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .55rem; padding: .7rem; }
+.hacker-item { border: 1px solid var(--ht-line); border-radius: 13px; background: linear-gradient(180deg, rgba(12, 26, 42, .86), rgba(6, 14, 24, .86)); padding: .65rem .7rem; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.hacker-item:hover { border-color: var(--ht-line-strong); }
+.hacker-item h3 { margin: 0; font-size: .88rem; line-height: 1.3; letter-spacing: -.005em; overflow-wrap: anywhere; }
+.hacker-item p { margin: 0; color: var(--ht-muted); font-size: .7rem; line-height: 1.45; overflow-wrap: anywhere; }
+.hacker-item .summary { color: #c9dceb; }
+.hacker-item .row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.hacker-item .tag { display: inline-flex; align-items: center; border: 1px solid rgba(255, 77, 94, .4); color: #ffb3ba; background: rgba(255, 77, 94, .1); border-radius: 999px; padding: .08rem .4rem; font-size: .6rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.hacker-item .tag.grey { border-color: var(--ht-line); color: var(--ht-muted); background: rgba(125, 211, 252, .05); }
+.hacker-item .tag.amber { border-color: rgba(251, 191, 36, .4); color: var(--ht-amber); background: rgba(251, 191, 36, .08); }
+.hacker-item .id { font: 700 .66rem/1 ui-monospace, monospace; color: var(--ht-cyan); }
+.hacker-item .when { color: var(--ht-muted); font-size: .64rem; white-space: nowrap; }
+.hacker-item a { color: var(--ht-cyan); font-size: .68rem; text-decoration: none; overflow-wrap: anywhere; }
+.hacker-item a:hover { text-decoration: underline; }
+.hacker-empty { padding: 1.2rem .8rem; color: var(--ht-muted); font-size: .8rem; text-align: center; grid-column: 1 / -1; }
+.hacker-more { display: block; margin: 0 auto .8rem; border: 1px solid var(--ht-line); border-radius: 999px; background: rgba(56, 189, 248, .12); color: var(--ht-text); font: inherit; font-size: .74rem; font-weight: 700; padding: .4rem .9rem; cursor: pointer; }
+.hacker-more:hover { border-color: var(--ht-amber); color: var(--ht-amber); }
+.hacker-more[hidden] { display: none; }
+
+.hacker-sources { margin-top: 1rem; border: 1px solid var(--ht-line); border-radius: 16px; background: rgba(6, 14, 24, .7); padding: .8rem .9rem; }
+.hacker-sources h2 { margin: 0 0 .35rem; font-size: .9rem; }
+.hacker-sources p { margin: .3rem 0; color: var(--ht-muted); font-size: .7rem; line-height: 1.5; }
+.hacker-sources a { color: var(--ht-cyan); }
+.hacker-sources .warn { color: #ffb3ba; }
+
+.hacker-popup { color: #0b1220; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.hacker-popup .kicker { color: #b91c1c; font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.hacker-popup h3 { margin: .12rem 0 .15rem; font-size: 1.05rem; }
+.hacker-popup .sub { margin: 0 0 .4rem; color: #475569; font-size: .72rem; }
+.hacker-popup ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
+.hacker-popup li { border-top: 1px solid #e2e8f0; padding-top: .3rem; }
+.hacker-popup li a { display: block; color: #0f172a; font-size: .75rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.hacker-popup li a:hover { text-decoration: underline; }
+.hacker-popup li span { display: block; color: #64748b; font-size: .65rem; }
+.hacker-popup .note { margin: .45rem 0 0; color: #475569; font-size: .66rem; line-height: 1.4; }
+.hacker-popup .open { display: inline-block; margin-top: .35rem; color: #0369a1; font-size: .68rem; font-weight: 700; text-decoration: none; }
+.hacker-popup a:focus { outline: 2px solid #38bdf8; outline-offset: 2px; border-radius: 3px; }
+
+.maplibregl-popup-content { border-radius: 12px !important; padding: .7rem .8rem !important; box-shadow: 0 18px 50px rgba(0, 0, 0, .45) !important; }
+.maplibregl-popup-close-button { font-size: 1.1rem; padding: 0 .25rem; }
+.maplibregl-ctrl-attrib { font-size: .6rem; }
+
+@media (max-width: 640px) {
+  .hacker-header { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .hacker-nav a { padding: .28rem .45rem; font-size: .7rem; }
+  .hacker-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #hacker-map { height: 50vh; min-height: 280px; }
+  .hacker-list { grid-template-columns: 1fr; }
+  .hacker-toolbar .count { margin-left: 0; }
+}

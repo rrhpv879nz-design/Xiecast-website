@@ -1,0 +1,41 @@
+name: Hacker tracker reference
+on:
+  schedule:
+    - cron: '20 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hacker-tracker-reference
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh MITRE, CISA and country names
+        run: python scripts/build_hacker_reference.py .
+      - name: Rebuild the combined reference file
+        run: python scripts/build_hacker_tracker.py . --files 12
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast hacker tracker bot"
+          git config user.email "hello@xiecast.com"
+          git add data/security/mitre-groups.json data/security/mitre-techniques.json data/security/cisa-kev.json data/security/fips-country.json data/security/hacker-reference.json data/security/hacker-incidents.json data/security/hacker-tracker-report.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh MITRE, CISA and hacker tracker reference data"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi
