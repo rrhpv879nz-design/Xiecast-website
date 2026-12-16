@@ -9,7 +9,7 @@ racing and greyhound racing are separate lanes and separate pages.
 
 | Source | What it gives | Licence | Where it is used |
 |---|---|---|---|
-| English Wikipedia race pages | Winners, year, trainer, owner, jockey and sometimes sire/dam | CC BY-SA 4.0 | `data/sports/wiki-race-winners.json`, `racing-winners.html` |
+| English Wikipedia race pages | Winners, year, trainer, owner, jockey and sometimes sire/dam | CC BY-SA 4.0 | `data/sports/wiki-race-winners.json`, `data/sports/horse-bloodlines.json`, `data/sports/greyhound-bloodlines.json`, `racing-winners.html` |
 | Wikidata | Horse identity and parent links where present | CC0 | Not collected yet |
 | GBGB race-level deposit, Cobb & Coghlan, Zenodo 19842376 | 1,225,957 runner rows, 216,972 races, 30,992 dogs, 22 tracks, 2022-01-01 to 2026-03-31 | CC-BY-4.0 | `data/sports/gbgb.json`, `greyhounds.html` |
 | Queensland greyhound open data (PandaVision) | Sectionals, weights, results | ODC-BY 1.0 | `data/sports/greyhounds.json` |
@@ -29,16 +29,27 @@ licence and attribution. The race table stores facts and links, not prose.
 
 `scripts/collect_wikipedia_racing.py` reads named race pages and stores:
 
-- 17 race pages;
-- 1,981 winner rows;
-- 860 rows with a sire or dam published by the source;
-- 623 rows enriched from the winner's Wikipedia infobox.
+- 96 race pages;
+- 7,032 winner rows;
+- 4,787 rows with a sire or dam published by the source;
+- 959 rows enriched from the winner's Wikipedia infobox;
+- 2,666 horse rows and 4,366 greyhound rows.
 
-The 17 pages are the five British Classics, the US Triple Crown, the Prix de
-l'Arc de Triomphe, the Grand National, the English and Irish Greyhound Derbies,
-the Welsh and Scottish Greyhound Derbies, the Golden Jacket, and the races that
-were found. `Melbourne Cup` and `Cheltenham Gold Cup` returned no table with the
-current parser; that is a parser gap, not a claim that no winners exist.
+The greyhound side now covers the major British and Irish competitions,
+including the English, Irish, Welsh and Scottish Derbies, the Cesarewitch,
+St Leger, Puppy Derby, Oaks, Grand National, Laurels, East Anglian Derby,
+TV Trophy, Select Stakes and the Irish classic set. The horse side adds the
+Irish Derby, Prix du Jockey Club, King George VI and Queen Elizabeth Stakes,
+Breeders' Cup Classic, Queen Mother Champion Chase, King George VI Chase,
+the Scottish, Welsh and Irish Grand Nationals, Sussex Stakes, Dewhurst Stakes
+and Eclipse Stakes.
+
+`scripts/build_racing_bloodlines.py` writes the chains where both parents were
+published: 927 horse chains and 3,860 greyhound chains. A chain is only written
+when both a sire and a dam exist; a one-parent row is counted, not guessed.
+
+`Melbourne Cup` and `Cheltenham Gold Cup` still return no table with the current
+parser; that is a parser gap, not a claim that no winners exist.
 
 ## Gaps that remain
 

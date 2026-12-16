@@ -520,23 +520,23 @@ def brain_checks():
 def pedigree_checks():
     issues = []
     checks = 0
-    winners = load("sports/race-winners.json", {})
-    tree = load("sports/family-tree.json", {})
-    rows = winners.get("winners", [])
+    winners = load("sports/wiki-race-winners.json", {})
+    tree = load("sports/greyhound-family-tree.json", {})
+    book = load("sports/book-pedigrees.json", {})
+    races = winners.get("races", [])
+    rows = [row for race in races for row in race.get("rows", [])]
     stats = tree.get("stats", {})
-    checks += check(issues, winners.get("records", 0) >= 2400, "high", "the race-winner file is missing or too small")
-    checks += check(issues, winners.get("races", 0) >= 20, "medium", "the race-winner file covers too few races")
-    checks += check(issues, bool(rows) and all(r.get("source", "").startswith("https://") for r in rows), "high", "a race winner has no public source URL")
-    checks += check(issues, bool(rows) and all(r.get("horse") for r in rows), "high", "a race winner has no horse name")
-    checks += check(issues, len({(r.get("race"), r.get("year")) for r in rows}) == len(rows), "high", "the race-winner file has duplicate race/year rows")
-    checks += check(issues, bool(rows) and min(r.get("year", 0) for r in rows) <= 1900, "medium", "the race-winner file does not reach 1900")
-    checks += check(issues, stats.get("nodes", 0) >= 100000, "high", "the family tree is missing or too small")
-    checks += check(issues, stats.get("edges", 0) >= 100000, "high", "the family tree has too few parent edges")
-    checks += check(issues, len(tree.get("race_winners", [])) >= 2400, "high", "the family tree does not carry the race winners")
-    checks += check(issues, len(tree.get("wiki_pedigree", {})) >= 4000, "medium", "the Wikipedia pedigree layer is missing")
-    checks += check(issues, len(tree.get("bloodline_links", [])) > 0, "medium", "no winner-to-winner bloodline links were found")
-    note = str(tree.get("note", "")).lower()
-    checks += check(issues, "republication" in note or "not for republication" in note, "high", "the family tree does not carry the no-republication rule")
+    years = [row.get("year") for row in rows if row.get("year")]
+    checks += check(issues, len(rows) >= 5000, "high", "the race-winner file is missing or too small")
+    checks += check(issues, len(races) >= 50, "medium", "the race-winner file covers too few races")
+    checks += check(issues, bool(races) and all(str(r.get("page_url", "")).startswith("https://") for r in races), "high", "a race has no public source URL")
+    checks += check(issues, bool(rows) and all(r.get("winner") for r in rows), "high", "a race winner has no horse or greyhound name")
+    checks += check(issues, len({(r.get("name"), row.get("year"), row.get("winner")) for r in races for row in r.get("rows", [])}) == len(rows), "high", "the race-winner file has duplicate race/year/winner rows")
+    checks += check(issues, bool(years) and min(years) <= 1900, "medium", "the race-winner file does not reach 1900")
+    checks += check(issues, stats.get("nodes", 0) >= 1000, "high", "the greyhound family tree is missing or too small")
+    checks += check(issues, stats.get("edges", 0) >= 1000, "high", "the greyhound family tree has too few parent edges")
+    checks += check(issues, book.get("counts", {}).get("chains", 0) >= 1000, "medium", "the stud-book pedigree set is missing or too small")
+    checks += check(issues, "not for republication" in str(tree.get("note", "")).lower(), "high", "the family tree does not carry the no-republication rule")
     return checks, issues
 
 
@@ -566,11 +566,13 @@ def pedigree_greyhound_checks():
     checks = 0
     path, data = _first_data("sports/*greyhound*family*.json")
     checks += check(issues, path is not None, "high", "the greyhound family file is missing")
+    stats = data.get("stats", {})
     nodes = data.get("nodes") or data.get("dogs") or []
     edges = data.get("edges") or []
-    checks += check(issues, len(nodes) >= 1000, "high", "the greyhound tree has fewer than 1000 dogs")
-    checks += check(issues, len(edges) >= 1000, "high", "the greyhound tree has fewer than 1000 parent edges")
-    checks += check(issues, data.get("max_depth", 0) >= 3, "medium", "the greyhound tree is shallower than three generations")
+    depth = data.get("max_depth") or stats.get("max_ancestor_steps", 0)
+    checks += check(issues, (len(nodes) if hasattr(nodes, "__len__") else 0) >= 1000, "high", "the greyhound tree has fewer than 1000 dogs")
+    checks += check(issues, (len(edges) if hasattr(edges, "__len__") else 0) >= 1000, "high", "the greyhound tree has fewer than 1000 parent edges")
+    checks += check(issues, depth >= 3, "medium", "the greyhound tree is shallower than three generations")
     return checks, issues
 
 

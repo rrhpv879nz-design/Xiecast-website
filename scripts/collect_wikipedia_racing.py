@@ -33,14 +33,90 @@ RACES = [
     ("horse", "Prix de l'Arc de Triomphe"),
     ("horse", "Cheltenham Gold Cup"),
     ("horse", "Grand National"),
+    ("horse", "Irish Derby"),
+    ("horse", "Prix du Jockey Club"),
+    ("horse", "King George VI and Queen Elizabeth Stakes"),
+    ("horse", "Breeders' Cup Classic"),
+    ("horse", "Queen Mother Champion Chase"),
+    ("horse", "King George VI Chase"),
+    ("horse", "Scottish Grand National"),
+    ("horse", "Welsh Grand National"),
+    ("horse", "Irish Grand National"),
+    ("horse", "Sussex Stakes"),
+    ("horse", "Dewhurst Stakes"),
+    ("horse", "Eclipse Stakes"),
     ("greyhound", "English Greyhound Derby"),
     ("greyhound", "Irish Greyhound Derby"),
     ("greyhound", "Welsh Greyhound Derby"),
     ("greyhound", "Scottish Greyhound Derby"),
     ("greyhound", "Golden Jacket"),
-    ("greyhound", "Cesarewitch (greyhound)"),
-    ("greyhound", "St Leger (greyhound)"),
-    ("greyhound", "Puppy Derby (greyhound racing)"),
+    ("greyhound", "Cesarewitch (English greyhound race)"),
+    ("greyhound", "St Leger (English greyhound race)"),
+    ("greyhound", "English Puppy Derby"),
+    ("greyhound", "All England Cup"),
+    ("greyhound", "Arc (greyhounds)"),
+    ("greyhound", "Birmingham Cup"),
+    ("greyhound", "Blue Riband (greyhounds)"),
+    ("greyhound", "Brighton Belle (greyhounds)"),
+    ("greyhound", "British Bred Produce Stakes"),
+    ("greyhound", "Champion Hurdle (greyhounds)"),
+    ("greyhound", "Champion Stakes (English greyhound race)"),
+    ("greyhound", "Classic (greyhounds)"),
+    ("greyhound", "Coronation Cup (greyhounds)"),
+    ("greyhound", "East Anglian Derby (greyhounds)"),
+    ("greyhound", "Eclipse (greyhounds)"),
+    ("greyhound", "Essex Vase"),
+    ("greyhound", "Gold Collar"),
+    ("greyhound", "Golden Crest"),
+    ("greyhound", "Golden Sprint"),
+    ("greyhound", "Grand National (English greyhound race)"),
+    ("greyhound", "Guineas (greyhounds)"),
+    ("greyhound", "Gymcrack"),
+    ("greyhound", "Hunt Cup"),
+    ("greyhound", "Juvenile (greyhounds)"),
+    ("greyhound", "Kent Derby"),
+    ("greyhound", "Kent St Leger"),
+    ("greyhound", "Laurels (English greyhound race)"),
+    ("greyhound", "Midland Flat"),
+    ("greyhound", "Monmore Puppy Derby"),
+    ("greyhound", "National Sprint (greyhounds)"),
+    ("greyhound", "Northern Flat"),
+    ("greyhound", "Oaks (English greyhound race)"),
+    ("greyhound", "Olympic (greyhounds)"),
+    ("greyhound", "Pall Mall Stakes"),
+    ("greyhound", "Puppy Classic"),
+    ("greyhound", "Regency (greyhounds)"),
+    ("greyhound", "Romford Puppy Cup"),
+    ("greyhound", "Scurry Gold Cup"),
+    ("greyhound", "Select Stakes (English greyhound race)"),
+    ("greyhound", "Silver Salver"),
+    ("greyhound", "Springbok (greyhounds)"),
+    ("greyhound", "Steel City Cup"),
+    ("greyhound", "Stewards' Cup (greyhounds)"),
+    ("greyhound", "Sussex Cup"),
+    ("greyhound", "Test (greyhound competition)"),
+    ("greyhound", "The Cambridgeshire"),
+    ("greyhound", "The International (greyhounds)"),
+    ("greyhound", "TV Trophy (greyhounds)"),
+    ("greyhound", "Two Year Old Produce Stakes"),
+    ("greyhound", "Yorkshire St Leger"),
+    ("greyhound", "Cesarewitch (Irish greyhound race)"),
+    ("greyhound", "Cox Cup"),
+    ("greyhound", "Dundalk International"),
+    ("greyhound", "Grand National (Irish greyhound race)"),
+    ("greyhound", "Irish Sprint Cup"),
+    ("greyhound", "Juvenile Classic"),
+    ("greyhound", "Kirby Memorial Stakes"),
+    ("greyhound", "Laurels (Irish greyhound race)"),
+    ("greyhound", "McAlevey Gold Cup"),
+    ("greyhound", "McCalmont Cup"),
+    ("greyhound", "National Produce Stakes"),
+    ("greyhound", "Oaks (Irish greyhound race)"),
+    ("greyhound", "Race of Champions (Irish greyhounds)"),
+    ("greyhound", "St Leger (Irish greyhound race)"),
+    ("greyhound", "Select Stakes (Irish greyhound race)"),
+    ("greyhound", "Tipperary Cup"),
+    ("greyhound", "Trigo Cup"),
 ]
 
 HEADER_ALIASES = {
@@ -181,7 +257,7 @@ def parse_race(kind: str, title: str) -> dict:
                 continue
             winner = cells[columns["winner"]]
             if (not winner or len(winner) < 2 or len(winner) > 80 or "=" in winner or "}}" in winner
-                    or re.search(r"\b(?:cancelled|canceled|not run|no race|covid|pandemic)\b", winner, re.I)):
+                    or re.search(r"\b(?:cancelled|canceled|not run|no race|no races held|not held|abandoned|walkover|no winner|covid|pandemic)\b", winner, re.I)):
                 continue
             row = {"year": int(year.group(1)), "winner": winner}
             for key in ("sire", "dam", "trainer", "owner", "jockey", "breeder", "time", "sp"):
@@ -200,6 +276,10 @@ def parse_race(kind: str, title: str) -> dict:
         return {"name": title, "kind": kind, "page_url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")), "rows": [], "error": "no winner table with a year and winner column found"}
     candidates.sort(key=lambda item: item[0], reverse=True)
     _, header, rows = candidates[0]
+    unique = {}
+    for row in rows:
+        unique.setdefault((row["year"], row["winner"]), row)
+    rows = list(unique.values())
     rows.sort(key=lambda row: row["year"], reverse=True)
     return {
         "name": title,
