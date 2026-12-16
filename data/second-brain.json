@@ -38,11 +38,11 @@
     "facts": 24,
     "journal": 16,
     "lessons": 25,
-    "notes": 52,
-    "pages": 68,
+    "notes": 58,
+    "pages": 69,
     "sources": 21,
     "team": 7,
-    "tools": 40
+    "tools": 43
   },
   "facts": [
     {
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 880 board rows, 375 airborne contacts and 61 aircraft on the ground.",
+      "statement": "The airport view has 880 board rows, 363 airborne contacts and 69 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 375 contacts and 235 with an arrival estimate.",
+      "statement": "The airborne list has 363 contacts and 227 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 667 future departures, 23 high risk and 189 medium risk.",
+      "statement": "The later-day forecast has 670 future departures, 17 high risk and 165 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1711 of 1716 checks with 5 open issues.",
+      "statement": "The last AI test run passed 1737 of 1742 checks with 5 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T10:17:31Z",
+  "generated_utc": "2026-12-16T10:20:49Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,8 +448,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:17:31Z",
-      "seen_count": 192,
+      "last_seen": "2026-12-16T10:20:49Z",
+      "seen_count": 193,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -460,8 +460,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:17:31Z",
-      "seen_count": 192,
+      "last_seen": "2026-12-16T10:20:49Z",
+      "seen_count": 193,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +472,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:17:31Z",
-      "seen_count": 190,
+      "last_seen": "2026-12-16T10:20:49Z",
+      "seen_count": 191,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +484,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:17:31Z",
-      "seen_count": 185,
+      "last_seen": "2026-12-16T10:20:49Z",
+      "seen_count": 186,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +496,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:17:31Z",
-      "seen_count": 192,
+      "last_seen": "2026-12-16T10:20:49Z",
+      "seen_count": 193,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -793,6 +793,60 @@
       ],
       "text": "- City/town clicks call Open-Meteo live for that point: current temperature, feels-like,\n condition, wind/gust/direction, rain now and 24 h, humidity, UV index, US AQI,\n PM2.5/PM10, cloud, pressure. Cached `city-refresh.json` values are the fallback.\n- Flood clicks show the full official warning text, area, severity, source, expiry and\n source link. River-watch points also show model peak, 75th percentile and ratio.\n- City popups have Now / 24 hours / 7 days / Cameras tabs. The forecast tabs use\n Open-Meteo hourly temperature, rain (mm), wind (km/h), UV and weather code, and daily\n high/low, rain total, chance, wind max, UV max and weather code.\n- Popup CSS is white background with near-black text in `weather.html`; popups are\n capped at 500 px with internal scrolling and shifted upward when the point is in the\n lower half of the globe. City popups refresh every five minutes; flood and p",
       "title": "Weather globe popups (2026-12-15)"
+    },
+    {
+      "id": "note:602917a3ba",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `weather-globe-v19.js` is the globe script. It loads `data/weather/towns-world.json`\n (20,000 places, compact `fields` + `places` rows), not the four old town shards.\n `weather.html` and `weather-globe.html` both load v19; `v18` is the old live file.\n- Every town dot opens the full weather board. Live Open-Meteo is read for the point;\n if it is unavailable the cached daily record is used and the row says\n **Cached forecast**. The big number is today's high in that case, never a live claim.\n- Search uses the world list and opens the popup on selection. It covers the 20,000\n largest places only; a village below the cutoff is not in the list.\n- `scripts/build_world_towns.py` rebuilds the file from the country shards, the old\n town shards and GeoNames `cities15000`. It dedupes by id/geocoding id/lat-lon and\n batches Open-Meteo under the free 600 cost/min limit. Never invent a value.\n- The ",
+      "title": "World towns 20k, full popups and night symbols (2026-12-16)"
+    },
+    {
+      "id": "note:c6f5cd4ac4",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Originally saved on `recover/world-towns-20k-night-symbols`, PR #4. Owner\n approved publication on 2026-12-16; the globe-only change is merged to `main`.\n- Night fix verified: Phoenix (23:22 local) shows a moon and **Clear night**;\n Sydney (17:22 local) shows a day cloud; the globe is fully lit.\n- Cached rows fall back to the first daily condition key when the top-level key is\n `unknown`; the builder now does the same.\n- Full handoff: `docs/operations/TEAM_MANAGER_HANDOFF_2026-12-16.md`.",
+      "title": "Manager handoff: saved globe work (2026-12-16)"
+    },
+    {
+      "id": "note:0447c6dc3a",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Town symbols are decluttered in `weather-globe-v19.js`. `town-hit` is a transparent circle over every town for clicks; `town-temp` is a colliding text dot; `town-condition` and `city-condition` use collision and population sort keys. Every town stays searchable and its weather data is unchanged.\n- Do not restore `icon-allow-overlap: true` or `icon-ignore-placement: true` on town layers. That recreates the London icon pile-up.",
+      "title": "Globe symbol declutter (16 Dec 2026)"
+    },
+    {
+      "id": "note:e70a68c0a8",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Company setup cannot happen before 23 Dec 2026. No paid tier, checkout or payment before the company, legal terms, data rights and Stripe are ready.\n- Boxing Day 26 Dec 2026 target: free-first concept launches for crypto, greyhounds and horse racing. Switch on paid tiers only when the gates pass; do not hold the free launch for payment.\n- Xie Markets is parked until after the Boxing Day launch, first revenue and a data sufficiency check.\n- Keep building, testing and improving; no production paid launch without owner approval.",
+      "title": "Launch timing (16 Dec 2026)"
+    },
+    {
+      "id": "note:7840852af4",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Every town has a `town-hit` click target. A map click with no rendered feature opens the nearest town within 26 px, so small towns whose icons are decluttered still open the full weather board.\n- City and town popups are centered in the map with `.xie-city-popup`; hazard and power popups stay anchored to their feature.",
+      "title": "Town popups and centered board (16 Dec 2026)"
+    },
+    {
+      "id": "note:18be9f975b",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Page: `hacker-tracker.html` + `hacker-tracker.js` + `hacker-tracker.css`. It is a separate\n page, not a layer on the weather globe. It has a 3D globe block, one spy/mask symbol per\n reported country, a detail popup, and report/group/technique/vulnerability sections.\n- The map is the **last 24 hours** only. The **Report archive** tab keeps every report this\n tracker has seen, currently seeded with seven days and capped at 5,000. The archive is not a\n complete history of every cyber attack; say so on the page.\n- Data: `data/security/hacker-incidents.json` (GDELT reports, 24-hour map), `data/security/hacker-history.json`\n (retained archive), and `data/security/hacker-reference.json` (MITRE groups/techniques + CISA KEV).\n `scripts/build_hacker_tracker.py` builds the feed; `scripts/build_hacker_reference.py` refreshes\n MITRE, CISA and FIPS country names.\n- `.github/workflows/hacker-tracker.",
+      "title": "Xie Hacker Tracker (2026-12-16)"
     },
     {
       "id": "note:33bf1a242e",
@@ -1326,6 +1380,13 @@
       "path": "greyhounds.html",
       "purpose": "Greyhound results with the numbers measured at the track: 50 metre split, position at the split, rail distance and top speed. Queensland sectionals and Victorian weights, from open data.",
       "title": "Greyhounds \u2014 measured race results | XieCast"
+    },
+    {
+      "data": [],
+      "id": "page:b41384d8b9",
+      "path": "hacker-tracker.html",
+      "purpose": "Worldwide cyber incident reports, known threat groups, techniques and exploited vulnerabilities. Rough country location only. News reports are unverified.",
+      "title": "Xie Hacker Tracker | XieCast"
     },
     {
       "data": [],
@@ -1989,6 +2050,12 @@
       "purpose": "Build the camera registry: who publishes stills openly, and on what terms."
     },
     {
+      "id": "tool:337b7af7fd",
+      "name": "build_fire_hotspots.py",
+      "path": "scripts/build_fire_hotspots.py",
+      "purpose": "Build the satellite fire-hotspot layer from NASA FIRMS MODIS 24 h data."
+    },
+    {
       "id": "tool:a3a3496e0e",
       "name": "build_flight_eta.py",
       "path": "scripts/build_flight_eta.py",
@@ -2011,6 +2078,12 @@
       "name": "build_second_brain.py",
       "path": "scripts/build_second_brain.py",
       "purpose": "Build and query the XieCast second brain."
+    },
+    {
+      "id": "tool:8831c310d4",
+      "name": "build_world_towns.py",
+      "path": "scripts/build_world_towns.py",
+      "purpose": "Build the worldwide town and city layer for the 3D weather globe."
     },
     {
       "id": "tool:9fdf9e52a9",
@@ -2149,6 +2222,12 @@
       "name": "refresh_weather_cities.py",
       "path": "scripts/refresh_weather_cities.py",
       "purpose": "Refresh a small, named city list from Open-Meteo."
+    },
+    {
+      "id": "tool:b283e2e581",
+      "name": "refresh_wildfires.py",
+      "path": "scripts/refresh_wildfires.py",
+      "purpose": "Refresh the wildfire snapshot every few minutes without rebuilding every globe feed."
     },
     {
       "id": "tool:383119d2e5",
