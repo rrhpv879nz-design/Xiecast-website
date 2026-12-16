@@ -26,7 +26,7 @@
   var groups = {
     warnings: ["warn-fill", "warn-line"],
     rivers: ["river-gauge"],
-    cyclones: ["cyc-fill", "cyc-line", "cyc-track", "cyc-point", "cyc-label"],
+    cyclones: ["cyc-fill", "cyc-line", "cyc-track", "cyc-point", "cyc-eye", "cyc-label"],
     air: ["air-circle"],
     heat: ["heat-circle"],
     rainacc: ["rainacc-cloud"],
@@ -133,6 +133,24 @@
     if (props.rain_24h != null) detail.push(Number(props.rain_24h).toFixed(1) + " mm / 24 h");
     if (props.wind_kmh != null) detail.push(Math.round(Number(props.wind_kmh)) + " km/h wind");
     if (props.pop != null) detail.push(Number(props.pop).toLocaleString() + " people");
+    if (props.mag != null) detail.push("M" + Number(props.mag).toFixed(1));
+    if (props.depth != null) detail.push(Number(props.depth).toFixed(1) + " km deep");
+    if (props.status) detail.push(props.status);
+    if (props.customers != null) detail.push(Number(props.customers).toLocaleString() + " customers");
+    if (props.network) detail.push(props.network);
+    if (props.peak_m3s != null) detail.push("peak " + Number(props.peak_m3s).toFixed(1) + " m³/s");
+    if (props.p75_m3s != null) detail.push("75th pct " + Number(props.p75_m3s).toFixed(1) + " m³/s");
+    if (props.ratio != null) detail.push("×" + Number(props.ratio).toFixed(1) + " 75th pct");
+    if (props.rain_1h != null) detail.push(Number(props.rain_1h).toFixed(1) + " mm / 1 h");
+    if (props.uv != null) detail.push("UV " + Number(props.uv).toFixed(1));
+    if (props.humidity_pct != null) detail.push(Number(props.humidity_pct).toFixed(0) + "% humidity");
+    if (props.pressure_hpa != null) detail.push(Number(props.pressure_hpa).toFixed(0) + " hPa");
+    if (props.cloud_pct != null) detail.push(Number(props.cloud_pct).toFixed(0) + "% cloud");
+    if (props.visibility_km != null) detail.push(Number(props.visibility_km).toFixed(1) + " km visibility");
+    if (props.ceiling_ft != null) detail.push(Number(props.ceiling_ft).toLocaleString() + " ft ceiling");
+    if (props.flight_category) detail.push(props.flight_category);
+    if (props.alert) detail.push("alert " + props.alert);
+    if (props.expires) detail.push("expires " + when(props.expires));
     if (props.when) detail.push(when(props.when));
     var html = "<div class='xie-popup'><strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (detail.length) html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
@@ -140,7 +158,7 @@
       var exposure = populationInside(geometry);
       if (exposure > 0) html += "<div class='xie-popup-note'>About " + exposure.toLocaleString() + " people in named city points inside this area (not a census).</div>";
     }
-    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 700)) + "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 1400)) + "</div>";
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
     html += "</div>";
     if (popup) popup.remove();
@@ -151,7 +169,7 @@
       var y = map.project(at).y;
       if (y >= height * 0.5) offset = [0, -Math.min(300, Math.max(120, y - 20))];
     } catch (error) {}
-    popup = new maplibregl.Popup({ closeButton: true, offset: offset, anchor: "top", maxWidth: "340px" }).setLngLat(at).setHTML(html).addTo(map);
+    popup = new maplibregl.Popup({ closeButton: true, offset: offset, anchor: "top", maxWidth: "380px" }).setLngLat(at).setHTML(html).addTo(map);
   }
 
   function popupPosition(geometry) {
@@ -210,7 +228,49 @@
     });
   }
 
+  function addCycloneIcon() {
+    if (map.hasImage("cyclone-eye")) return;
+    var size = 64;
+    var canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    ctx.translate(32, 32);
+    var glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 31);
+    glow.addColorStop(0, "rgba(251,146,60,.30)");
+    glow.addColorStop(1, "rgba(251,146,60,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, 31, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#fb923c";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(-4, 2);
+    ctx.bezierCurveTo(-18, -6, -20, -20, -8, -26);
+    ctx.bezierCurveTo(4, -32, 16, -22, 16, -8);
+    ctx.stroke();
+    ctx.strokeStyle = "#fde68a";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(4, -2);
+    ctx.bezierCurveTo(18, 6, 20, 20, 8, 26);
+    ctx.bezierCurveTo(-4, 32, -16, 22, -16, 8);
+    ctx.stroke();
+    ctx.fillStyle = "#fff7ed";
+    ctx.beginPath();
+    ctx.arc(0, 0, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#431407";
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    map.addImage("cyclone-eye", ctx.getImageData(0, 0, size, size));
+  }
+
   function addLayers() {
+    addCycloneIcon();
     addSource("warnings");
     addSource("cyclones");
     addSource("extra");
@@ -255,6 +315,16 @@
       id: "cyc-point", type: "circle", source: "cyclones",
       filter: ["==", "$type", "Point"],
       paint: { "circle-radius": 5, "circle-color": "#fb923c", "circle-stroke-color": "#fff7ed", "circle-stroke-width": 1 }
+    });
+    addLayer({
+      id: "cyc-eye", type: "symbol", source: "cyclones",
+      filter: ["==", "$type", "Point"], minzoom: 1.4,
+      layout: {
+        "icon-image": "cyclone-eye",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.5, 5, 0.75, 9, 1.0],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      }
     });
     addLayer({
       id: "cyc-label", type: "symbol", source: "cyclones",
@@ -359,7 +429,7 @@
       paint: { "line-color": "#c084fc", "line-width": 1, "line-opacity": 0.55, "line-dasharray": [2, 2] }
     }, "flood-fill");
 
-    ["warn-fill", "cyc-point", "extra-point", "river-gauge", "air-circle", "heat-circle", "rainacc-cloud", "station-circle", "pop-circle"].forEach(bindPopup);
+    ["warn-fill", "cyc-point", "cyc-eye", "extra-point", "river-gauge", "air-circle", "heat-circle", "rainacc-cloud", "station-circle", "pop-circle"].forEach(bindPopup);
     setGroup("air", false);
     setGroup("heat", false);
     setGroup("rainacc", false);
@@ -379,10 +449,11 @@
     return getJSON("data/globe/gdacs.json").then(function (data) {
       var all = (data.features || []).filter(function (item) { return item.geometry; });
       var cyclones = all.filter(function (item) { return item.properties && item.properties.eventtype === "TC"; });
-      var extra = all.filter(function (item) { return item.properties && item.properties.eventtype !== "TC"; });
+      var extra = all.filter(function (item) { return item.properties && item.properties.eventtype !== "TC" && item.properties.eventtype !== "WF"; });
       counts.cyclones = new Set(cyclones.map(function (item) { return item.properties.eventid; })).size;
       counts.extra = extra.length;
       var tracks = [];
+      var centers = [];
       var byEvent = {};
       cyclones.forEach(function (item) {
         if (!item.geometry || item.geometry.type !== "Polygon") return;
@@ -391,6 +462,13 @@
         var sx = 0, sy = 0;
         ring.forEach(function (pt) { sx += pt[0]; sy += pt[1]; });
         if (!ring.length) return;
+        centers.push(pointFeature(sy / ring.length, sx / ring.length, {
+          eventid: id, name: item.properties.name || "Tropical cyclone",
+          headline: item.properties.name || "Tropical cyclone", eventtype: "TC",
+          alertlevel: item.properties.alertlevel, country: item.properties.country,
+          fromdate: item.properties.fromdate, todate: item.properties.todate,
+          severitytext: item.properties.severitytext, url: item.properties.url, source: "GDACS"
+        }));
         (byEvent[id] = byEvent[id] || []).push({
           when: item.properties.fromdate || item.properties.todate || "",
           coord: [sx / ring.length, sy / ring.length]
@@ -406,7 +484,7 @@
         if (coords.length < 2) return;
         tracks.push({ type: "Feature", geometry: { type: "LineString", coordinates: coords }, properties: { eventid: id, name: points[0].name || "" } });
       });
-      setData("cyclones", { type: "FeatureCollection", features: cyclones.concat(tracks) });
+      setData("cyclones", { type: "FeatureCollection", features: cyclones.concat(tracks, centers) });
       setData("extra", { type: "FeatureCollection", features: extra });
     }).catch(function () { counts.cyclones = -1; counts.extra = -1; });
   }

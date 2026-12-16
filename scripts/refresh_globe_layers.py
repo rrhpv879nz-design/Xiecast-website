@@ -9,9 +9,12 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,6 +116,177 @@ def gdacs_events() -> None:
                 },
             })
     write("gdacs.json", {"generated_utc": now_utc(), "source": "GDACS current events", "count": len(features), "features": features, "errors": errors})
+
+
+
+def iso_date(value: str) -> str:
+    if not value:
+        return ""
+    try:
+        return parsedate_to_datetime(value).astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    except (TypeError, ValueError, OverflowError):
+        return ""
+
+
+def point_from_item(item, ns):
+    point = item.findtext("georss:point", namespaces=ns)
+    if point:
+        parts = point.split()
+        if len(parts) >= 2:
+            try:
+                return float(parts[1]), float(parts[0])
+            except ValueError:
+                pass
+    bbox = item.findtext("gdacs:bbox", namespaces=ns)
+    if bbox:
+        parts = bbox.split()
+        if len(parts) == 4:
+            try:
+                west, east, south, north = (float(value) for value in parts)
+                return (south + north) / 2, (west + east) / 2
+            except ValueError:
+                pass
+    return None
+
+
+def bbox_from_item(item, ns):
+    bbox = item.findtext("gdacs:bbox", namespaces=ns)
+    if not bbox:
+        return None
+    parts = bbox.split()
+    if len(parts) != 4:
+        return None
+    try:
+        west, east, south, north = (float(value) for value in parts)
+        return [west, south, east, north]
+    except ValueError:
+        return None
+
+
+def wildfires() -> None:
+    """Build the fire board from GDACS notifications and open NASA EONET fires."""
+    today = datetime.now(timezone.utc).date()
+    features = []
+    errors = []
+    notifications_today = 0
+    ns = {"gdacs": "http://www.gdacs.org", "georss": "http://www.georss.org/georss"}
+    try:
+        root = ET.fromstring(get_text("https://www.gdacs.org/xml/rss.xml", 45))
+        seen = {}
+        for item in root.findall("./channel/item"):
+            title = item.findtext("title") or ""
+            if "forest fire" not in title.lower():
+                continue
+            if (item.findtext("gdacs:eventtype", namespaces=ns) or "") != "WF":
+                continue
+            published = iso_date(item.findtext("pubDate") or "")
+            fromdate = iso_date(item.findtext("gdacs:fromdate", namespaces=ns) or "")
+            todate = iso_date(item.findtext("gdacs:todate", namespaces=ns) or "")
+            if published[:10] == today.isoformat():
+                notifications_today += 1
+            coords = point_from_item(item, ns)
+            if not coords:
+                continue
+            bbox = bbox_from_item(item, ns)
+            eventid = item.findtext("gdacs:eventid", namespaces=ns) or ""
+            if not eventid:
+                continue
+            current = (item.findtext("gdacs:iscurrent", namespaces=ns) or "").lower() == "true"
+            row = {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [coords[1], coords[0]]},
+                "properties": {
+                    "kind": "wildfire",
+                    "eventid": eventid,
+                    "headline": re.sub(r"^Green forest fire notification in ", "", title).strip() or title,
+                    "country": item.findtext("gdacs:country", namespaces=ns) or "",
+                    "alertlevel": item.findtext("gdacs:alertlevel", namespaces=ns) or "Green",
+                    "severity": item.findtext("gdacs:severity", namespaces=ns) or "",
+                    "fromdate": fromdate,
+                    "todate": todate,
+                    "published": published,
+                    "url": item.findtext("link") or "https://www.gdacs.org/",
+                    "source": "GDACS",
+                    "description": item.findtext("description") or "",
+                    "iscurrent": current,
+                    "new_today": published[:10] == today.isoformat(),
+                    "bbox": bbox,
+                },
+            }
+            previous = seen.get(eventid)
+            if not previous or published > (previous["properties"].get("published") or ""):
+                seen[eventid] = row
+        features.extend(seen.values())
+    except Exception as exc:
+        errors.append(f"GDACS RSS: {type(exc).__name__}: {exc}")
+    try:
+        data = get_json("https://eonet.gsfc.nasa.gov/api/v3/events?status=open&category=wildfires&limit=100", 45)
+        for event in data.get("events", []):
+            geometry = event.get("geometry") or []
+            if not geometry:
+                continue
+            latest = geometry[-1]
+            coords = latest.get("coordinates") or []
+            if len(coords) < 2:
+                continue
+            date = latest.get("date") or ""
+            categories = event.get("categories") or [{}]
+            sources = event.get("sources") or [{}]
+            features.append({
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [coords[0], coords[1]]},
+                "properties": {
+                    "kind": "wildfire",
+                    "eventid": event.get("id") or "",
+                    "headline": event.get("title") or "Wildfire",
+                    "country": "",
+                    "alertlevel": "Open",
+                    "severity": "NASA EONET open wildfire",
+                    "fromdate": date,
+                    "todate": "",
+                    "published": date,
+                    "url": sources[0].get("url") or "https://eonet.gsfc.nasa.gov/",
+                    "source": "NASA EONET",
+                    "description": (categories[0].get("title") or "Wildfire") + " reported by NASA EONET.",
+                    "iscurrent": True,
+                    "new_today": date[:10] == today.isoformat(),
+                },
+            })
+    except Exception as exc:
+        errors.append(f"NASA EONET: {type(exc).__name__}: {exc}")
+
+    # Keep the newest report for each source/event and do not show the same
+    # GDACS event twice.
+    deduped = {}
+    for row in features:
+        props = row["properties"]
+        key = (props.get("source"), props.get("eventid"))
+        previous = deduped.get(key)
+        if not previous or (props.get("published") or "") > (previous["properties"].get("published") or ""):
+            deduped[key] = row
+    features = list(deduped.values())
+    features.sort(key=lambda row: row["properties"].get("published") or "", reverse=True)
+    current = [row for row in features if row["properties"].get("iscurrent")]
+    orange_red = [row for row in features if row["properties"].get("alertlevel") in ("Orange", "Red")]
+    countries = sorted({row["properties"].get("country") for row in features if row["properties"].get("country")})
+    write("wildfires.json", {
+        "generated_utc": now_utc(),
+        "source": "GDACS RSS and NASA EONET open wildfires",
+        "count": len(features),
+        "counts": {
+            "notifications_today": notifications_today,
+            "events_today": len([row for row in features if row["properties"].get("new_today")]),
+            "current_events": len(current),
+            "orange_red": len(orange_red),
+            "countries": len(countries),
+        },
+        "features": features[:300],
+        "errors": errors,
+        "limits": ("GDACS Green is a low-impact notification, not a no-risk statement. "
+                   "NASA EONET is a curated open-event feed. An area box is the publisher's notification "
+                   "bounding box, not a measured fire perimeter. This is a relay, not an evacuation order; "
+                   "always check the official agency linked on the row."),
+    })
 
 
 def city_layers() -> None:
@@ -250,6 +424,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     nws_warnings()
     gdacs_events()
+    wildfires()
     city_layers()
     stations()
     population()

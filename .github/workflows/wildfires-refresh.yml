@@ -1,0 +1,42 @@
+name: Wildfire feed refresh
+# GitHub Actions cannot schedule faster than 5 minutes. The wildfire page and
+# globe check this snapshot every 15 seconds, so a new file appears quickly
+# after each build.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wildfire-feed-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read GDACS and NASA EONET wildfires
+        run: python3 scripts/refresh_wildfires.py
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast wildfire bot"
+          git config user.email "hello@xiecast.com"
+          git add data/globe/wildfires.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh the wildfire snapshot"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

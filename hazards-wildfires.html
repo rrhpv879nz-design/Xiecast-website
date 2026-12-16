@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XieEmergency — wildfire watch | XieCast</title>
+<meta name="description" content="GDACS forest-fire notifications and NASA EONET open wildfires, with alert level, country, dates and official source links. A relay, not an evacuation order.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="weather-board.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+<style>
+.fire-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin:.7rem 0 1rem; }
+.fire-summary .enso-stat strong { color:#fecaca; }
+.fire-tools { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.6rem 0; }
+.fire-tools button { border:1px solid rgba(125,211,252,.3); border-radius:999px; padding:.35rem .7rem; background:rgba(14,79,120,.45); color:#dff4ff; font:inherit; font-size:.76rem; cursor:pointer; }
+.fire-tools button[aria-pressed="true"] { border-color:#fbbf24; background:rgba(120,53,15,.55); color:#fff; }
+.fire-tools input { min-width:190px; flex:1; border:1px solid rgba(125,211,252,.3); border-radius:9px; padding:.4rem .55rem; background:rgba(3,12,22,.92); color:#e7f5ff; font:inherit; font-size:.78rem; }
+.fire-badge { display:inline-block; border:1px solid currentColor; border-radius:999px; padding:.08rem .38rem; font-size:.65rem; font-weight:700; letter-spacing:.03em; }
+.fire-badge.green { color:#86efac; }
+.fire-badge.orange { color:#fdba74; }
+.fire-badge.red { color:#fca5a5; }
+.fire-badge.open { color:#7dd3fc; }
+.fire-new { color:#fbbf24; font-size:.64rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.fire-alert-box { border:1px solid rgba(251,191,36,.35); border-radius:12px; padding:.7rem .8rem; background:rgba(120,53,15,.18); margin:.8rem 0; }
+.fire-alert-box p { margin:.3rem 0; color:#fde68a; font-size:.78rem; }
+.fire-alert-box button { border:1px solid #fbbf24; border-radius:8px; padding:.4rem .7rem; background:#78350f; color:#fff7ed; font:inherit; font-size:.78rem; cursor:pointer; }
+.fire-alert-box button:disabled { opacity:.55; cursor:default; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="xiemergency.html">XieEmergency</a><a href="hazards.html">All boards</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieEmergency · Wildfire watch</p>
+  <h1>What is burning today.</h1>
+  <p class="sector-lead">GDACS forest-fire notifications, NASA EONET open wildfires and NASA FIRMS satellite hotspots, in one place. Green is a low-impact notification, not a no-risk statement. This page relays the source; it does not issue an evacuation order.</p>
+  <div class="sector-badges"><span class="sector-badge">GDACS</span><span class="sector-badge">NASA EONET</span><span class="sector-badge">NASA FIRMS hotspots</span><span class="sector-badge">Source link on every row</span><span class="sector-badge">New-today flags</span></div>
+</section>
+<section class="sector-panel">
+  <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-wildfires.html" aria-current="page">Wildfires</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-services.html">Services</a></div>
+  <p id="fire-status" class="board-status">Reading the wildfire snapshot…</p>
+  <div id="fire-summary" class="fire-summary" hidden></div>
+  <div class="fire-alert-box" id="fire-alert-box">
+    <p><strong>Free browser alert — first step.</strong> This can notify you when a new fire row appears while this page is open. It is not an official warning and it cannot wake a closed browser. Mobile notifications need the page open and permission allowed.</p>
+    <button type="button" id="fire-alert-button">Enable browser alerts</button>
+    <p id="fire-alert-status" aria-live="polite">No alert permission requested yet.</p>
+  </div>
+  <div class="fire-alert-box" id="hotspot-alert-box">
+    <p><strong>Satellite hotspot alerts — second step.</strong> This watches NASA FIRMS high-confidence thermal detections every 10 seconds while the page is open. If you allow location, it can limit alerts to about 150 km around you. A hotspot is a heat detection, not a fire perimeter, and this is not an official warning.</p>
+    <button type="button" id="hotspot-alert-button">Enable hotspot alerts</button>
+    <p id="hotspot-alert-status" aria-live="polite">No hotspot alert permission requested yet.</p>
+  </div>
+  <div class="fire-tools" aria-label="Wildfire filters">
+    <button type="button" data-fire-filter="today" aria-pressed="true">New today</button>
+    <button type="button" data-fire-filter="current" aria-pressed="false">Current</button>
+    <button type="button" data-fire-filter="orange" aria-pressed="false">Orange &amp; Red</button>
+    <button type="button" data-fire-filter="all" aria-pressed="false">All rows</button>
+    <input id="fire-search" type="search" placeholder="Search country or fire name…" aria-label="Search wildfire rows">
+  </div>
+  <div id="fire-body"></div>
+  <p class="board-note" id="fire-note">A blank table means the free feed returned no row; it is not a quiet claim. GDACS Green is the publisher’s low-impact level. Orange and Red need a human read. Always check the official agency linked on the row.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">All boards</a> · <a href="weather.html">Weather globe</a> · <a href="legal.html">Terms</a></p></footer>
+<script src="table-pager.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var status = document.getElementById("fire-status");
+  var summary = document.getElementById("fire-summary");
+  var body = document.getElementById("fire-body");
+  var search = document.getElementById("fire-search");
+  var rows = [];
+  var filter = "today";
+  var alertTimer = null;
+  var knownIds = null;
+  var lastGenerated = "";
+  var hotspotMeta = "";
+  var hotspotRows = [];
+  var hotspotKnown = null;
+  var hotspotTimer = null;
+  var userPosition = null;
+  function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function when(value) { if (!value) return "—"; var d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
+  function bboxText(bbox) {
+    if (!bbox || bbox.length !== 4) return "—";
+    var west = Number(bbox[0]), south = Number(bbox[1]), east = Number(bbox[2]), north = Number(bbox[3]);
+    if (![west, south, east, north].every(isFinite)) return "—";
+    return south.toFixed(2) + "–" + north.toFixed(2) + "°N, " + west.toFixed(2) + "–" + east.toFixed(2) + "°E";
+  }
+  function badge(level) { var value = String(level || "Open"); var key = value.toLowerCase(); return '<span class="fire-badge ' + esc(key) + '">' + esc(value) + '</span>'; }
+  function idOf(row) { var p = row.properties || {}; return (p.source || "") + "|" + (p.eventid || p.headline || ""); }
+  function matches(row) {
+    var p = row.properties || {};
+    var query = (search.value || "").trim().toLowerCase();
+    if (query && ((p.headline || "") + " " + (p.country || "")).toLowerCase().indexOf(query) === -1) return false;
+    if (filter === "today") return !!p.new_today;
+    if (filter === "current") return !!p.iscurrent;
+    if (filter === "orange") return p.alertlevel === "Orange" || p.alertlevel === "Red";
+    return true;
+  }
+  function draw() {
+    var visible = rows.filter(matches);
+    if (!visible.length) {
+      body.innerHTML = '<div class="board-empty">No wildfire row matches this filter. That is not a quiet claim; the feed may simply have no new row.</div>';
+      return;
+    }
+    body.innerHTML = '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Alert</th><th>Fire / area</th><th>Country</th><th>Started</th><th>Reported</th><th>Severity</th><th>Area box</th><th>Source</th></tr></thead><tbody>' + visible.map(function (row) {
+      var p = row.properties || {};
+      return "<tr><td>" + badge(p.alertlevel) + (p.new_today ? ' <span class="fire-new">New</span>' : '') + "</td><td>" + esc(p.headline || "Forest fire") + "</td><td>" + esc(p.country || "—") + "</td><td class=\"num\">" + esc(when(p.fromdate)) + "</td><td class=\"num\">" + esc(when(p.published)) + "</td><td>" + esc(p.severity || "—") + "</td><td class=\"num\">" + esc(bboxText(p.bbox)) + "</td><td><a href=\"" + esc(p.url || "https://www.gdacs.org/") + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.source || "Source") + "</a></td></tr>";
+    }).join("") + "</tbody></table></div>";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }
+  function setFilter(value) {
+    filter = value;
+    document.querySelectorAll("[data-fire-filter]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-fire-filter") === value ? "true" : "false");
+    });
+    draw();
+  }
+  function render(data) {
+    rows = (data.features || []).slice().sort(function (a, b) { return String((b.properties || {}).published || "").localeCompare(String((a.properties || {}).published || "")); });
+    var c = data.counts || {};
+    summary.innerHTML = [
+      '<div class="enso-stat"><span class="enso-label">Notifications today</span><strong>' + esc(c.notifications_today || 0) + '</strong><small>published today by GDACS</small></div>',
+      '<div class="enso-stat"><span class="enso-label">New-today rows</span><strong>' + esc(c.events_today || 0) + '</strong><small>in this snapshot</small></div>',
+      '<div class="enso-stat"><span class="enso-label">Current events</span><strong>' + esc(c.current_events || 0) + '</strong><small>open in the feed</small></div>',
+      '<div class="enso-stat"><span class="enso-label">Orange / Red</span><strong>' + esc(c.orange_red || 0) + '</strong><small>need a human read</small></div>',
+      '<div class="enso-stat"><span class="enso-label">Countries</span><strong>' + esc(c.countries || 0) + '</strong><small>with a row</small></div>',
+      '<div class="enso-stat"><span class="enso-label">Satellite hotspots</span><strong id="hotspot-count">—</strong><small>NASA FIRMS 1 km, high confidence</small></div>'
+    ].join("");
+    summary.hidden = false;
+    status.textContent = "Snapshot " + (data.generated_utc || "unknown time") + " · " + (data.count || rows.length) + " unique wildfire rows · " + (data.source || "GDACS and NASA EONET") + " · page checks every 15 s · hotspots every 10 s";
+    status.className = "board-status";
+    document.getElementById("fire-note").textContent = data.limits || document.getElementById("fire-note").textContent;
+    var hotspotCount = document.getElementById("hotspot-count");
+    if (hotspotCount) hotspotCount.textContent = hotspotRows.length ? Number(hotspotRows.length).toLocaleString() : "—";
+    draw();
+  }
+  function load() {
+    return fetch("data/globe/wildfires.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+      if (data.generated_utc !== lastGenerated) {
+        lastGenerated = data.generated_utc || "";
+        render(data);
+      }
+    });
+  }
+  function distanceKm(a, b) {
+    var rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad;
+    var dLon = (b.lon - a.lon) * rad;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  function loadHotspots() {
+    return fetch("data/globe/fire-hotspots-meta.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (meta) {
+      if (meta.generated_utc === hotspotMeta) return null;
+      return fetch("data/globe/fire-hotspots.json", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (data) {
+        hotspotMeta = meta.generated_utc || "";
+        hotspotRows = (data.features || []).filter(function (item) { return item.geometry && item.properties; });
+        var count = document.getElementById("hotspot-count");
+        if (count) count.textContent = Number(hotspotRows.length).toLocaleString();
+        if (!hotspotKnown || !hotspotKnown.size) { hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; })); return; }
+        var fresh = hotspotRows.filter(function (item) {
+          var p = item.properties || {};
+          if (hotspotKnown.has(p.id)) return false;
+          if (Number(p.confidence) < 80 || Number(p.frp) < 20) return false;
+          if (userPosition) {
+            return distanceKm(userPosition, { lat: item.geometry.coordinates[1], lon: item.geometry.coordinates[0] }) <= 150;
+          }
+          return true;
+        });
+        hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; }));
+        if (!fresh.length) return;
+        var strongest = fresh.slice().sort(function (a, b) { return Number(b.properties.frp) - Number(a.properties.frp); })[0];
+        var message = fresh.length + " new high-confidence hotspot" + (fresh.length === 1 ? "" : "s") + (userPosition ? " within 150 km" : " worldwide") + ". Strongest " + Number(strongest.properties.frp).toFixed(1) + " MW at " + strongest.geometry.coordinates[1].toFixed(2) + ", " + strongest.geometry.coordinates[0].toFixed(2) + ".";
+        try { new Notification("XieEmergency satellite hotspot alert", { body: message, tag: "xie-hotspot" }); } catch (error) { /* notification API unavailable */ }
+        document.getElementById("hotspot-alert-status").textContent = message;
+      });
+    }).catch(function () {
+      var note = document.getElementById("hotspot-alert-status");
+      if (note) note.textContent = "The hotspot check could not read the snapshot. It will try again.";
+    });
+  }
+  function enableHotspotAlerts() {
+    var button = document.getElementById("hotspot-alert-button");
+    var note = document.getElementById("hotspot-alert-status");
+    if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
+    Notification.requestPermission().then(function (permission) {
+      if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function (position) {
+          userPosition = { lat: position.coords.latitude, lon: position.coords.longitude };
+          note.textContent = "Alerts are on while this page stays open. Location is used only in this browser to limit alerts to about 150 km. Checking every 10 seconds.";
+        }, function () {
+          note.textContent = "Alerts are on while this page stays open, worldwide because location was not available. Checking every 10 seconds.";
+        }, { timeout: 8000, maximumAge: 300000 });
+      }
+      hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; }));
+      button.disabled = true;
+      button.textContent = "Hotspot alerts on";
+      if (hotspotTimer) clearInterval(hotspotTimer);
+      hotspotTimer = setInterval(function () { if (!document.hidden) loadHotspots(); }, 10000);
+      loadHotspots();
+    });
+  }
+  function enableAlerts() {
+    var button = document.getElementById("fire-alert-button");
+    var note = document.getElementById("fire-alert-status");
+    if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
+    Notification.requestPermission().then(function (permission) {
+      if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
+      knownIds = new Set(rows.map(idOf));
+      note.textContent = "Alerts are on while this page stays open. Checking every 15 seconds.";
+      button.disabled = true;
+      button.textContent = "Alerts on";
+      if (alertTimer) clearInterval(alertTimer);
+      alertTimer = setInterval(function () {
+        if (document.hidden) return;
+        load().then(function () {
+          var fresh = rows.filter(function (row) { return !knownIds.has(idOf(row)); });
+          knownIds = new Set(rows.map(idOf));
+          if (!fresh.length) return;
+          var first = fresh[0].properties || {};
+          var message = fresh.length + " new wildfire row" + (fresh.length === 1 ? "" : "s") + ". First: " + (first.headline || "wildfire") + " (" + (first.country || "unknown country") + ").";
+          try { new Notification("XieEmergency wildfire update", { body: message, tag: "xie-wildfire" }); } catch (error) { note.textContent = message; }
+          note.textContent = message + " Check the official source.";
+        }).catch(function () { note.textContent = "The alert check could not read the snapshot. It will try again."; });
+      }, 15000);
+    });
+  }
+  document.querySelectorAll("[data-fire-filter]").forEach(function (button) {
+    button.addEventListener("click", function () { setFilter(button.getAttribute("data-fire-filter")); });
+  });
+  search.addEventListener("input", draw);
+  document.getElementById("fire-alert-button").addEventListener("click", enableAlerts);
+  document.getElementById("hotspot-alert-button").addEventListener("click", enableHotspotAlerts);
+  loadHotspots().catch(function () {});
+  setInterval(function () { if (!document.hidden) loadHotspots(); }, 10000);
+  load().catch(function (error) {
+    status.textContent = "The wildfire snapshot failed: " + error.message;
+    status.className = "board-status bad";
+    body.innerHTML = '<div class="board-empty">No wildfire feed is available. The page will not invent a fire.</div>';
+  });
+  setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 15000);
+})();
+</script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>
