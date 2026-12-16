@@ -1,15 +1,28 @@
 {
-  "generated_utc": "2026-12-16T08:19:57Z",
+  "generated_utc": "2026-12-16T08:23:25Z",
   "source": "ADS-B evidence plus official airport departure boards",
   "note": "An ADS-B alert is evidence, not a cancellation. Only the official board can confirm a cancellation.",
   "counts": {
-    "alerts": 1,
-    "verified": 0,
+    "alerts": 2,
+    "verified": 1,
     "official_cancelled": 0,
-    "official_delayed": 0,
+    "official_delayed": 1,
     "unverified": 1
   },
   "checks": [
+    {
+      "alert_id": "grounded-4074e4",
+      "callsign": "BAW9EW",
+      "adsb_kind": "possible_ground_delay",
+      "adsb_confidence": "medium",
+      "official_status": "official_delayed",
+      "official_label": "Official board says delayed: Delayed 10:35, check-in Zone A",
+      "official_airport": "LHR",
+      "official_flight_id": "DL009",
+      "official_source_url": "https://api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=2026-12-16",
+      "official_status_first_seen_utc": "2026-12-16T06:08:37Z",
+      "checked_utc": "2026-12-16T08:23:25Z"
+    },
     {
       "alert_id": "grounded-408120",
       "callsign": "VIR46K",
@@ -21,7 +34,7 @@
       "official_flight_id": null,
       "official_source_url": null,
       "official_status_first_seen_utc": null,
-      "checked_utc": "2026-12-16T08:19:57Z"
+      "checked_utc": "2026-12-16T08:23:25Z"
     }
   ]
 }
