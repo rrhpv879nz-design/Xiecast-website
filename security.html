@@ -61,6 +61,7 @@
     <li><strong>Tool broker — Testing.</strong> The agent guard is called before a tool executor. A denied call never reaches the executor. It is a library, not yet wired into every tool.</li>
     <li><strong>MCP allowlist — Plan.</strong> No MCP server is allowed until its package version, environment keys and network hosts are reviewed and pinned.</li>
     <li><strong>Supply-chain checks — Testing.</strong> All workflow actions are pinned to commit SHAs; unpinned actions, shell pipes and privileged containers are reported.</li>
+    <li><strong>Dependency inventory — Testing.</strong> Workflow packages and action pins are listed; unpinned PyPI installs are reported, not hidden.</li>
     <li><strong>Repo tool runner — Testing.</strong> Read, list and search tools go through the broker; path traversal and symlink escape are rejected.</li>
     <li><strong>Site launch security gate — Plan.</strong> Live security waits for the real site launch, domain/HTTPS/email, production network identities, a managed telemetry key and owner approval.</li>
     <li><strong>Pre-launch checks — Plan.</strong> A read-only checker verifies public pages, the launch wording, the site-launch gate, secret patterns and, once the domain is live, HTTPS and email DNS. It deploys nothing.</li>
