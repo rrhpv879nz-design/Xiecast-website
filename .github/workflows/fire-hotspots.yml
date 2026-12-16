@@ -21,6 +21,8 @@ jobs:
           python-version: '3.12'
       - name: Read NASA FIRMS global 24 h CSV
         run: python3 scripts/build_fire_hotspots.py .
+      - name: Add the nearest named place
+        run: python3 scripts/enrich_fire_locations.py --only hotspots
       - name: Commit if changed
         timeout-minutes: 4
         env:
