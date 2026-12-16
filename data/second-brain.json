@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 18,
-    "lessons": 26,
+    "lessons": 25,
     "notes": 83,
     "pages": 73,
     "sources": 21,
@@ -150,31 +150,31 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 337 board rows, 192 airborne contacts and 56 aircraft on the ground.",
+      "statement": "The airport view has 327 board rows, 183 airborne contacts and 65 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 192 contacts and 138 with an arrival estimate.",
+      "statement": "The airborne list has 183 contacts and 134 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 175 future departures, 1 high risk and 53 medium risk.",
+      "statement": "The later-day forecast has 165 future departures, 1 high risk and 38 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 1 ADS-B alerts: 0 official cancellations, 0 official delays and 1 unverified.",
+      "statement": "The official check covers 0 ADS-B alerts: 0 official cancellations, 0 official delays and 0 unverified.",
       "topic": "Data"
     },
     {
       "id": "fact:workforce-count",
       "source": "data/ai-workforce-report.json",
-      "statement": "The workforce has 7 agents across 24 concepts; 17 of 22 active workloads pass. The schedule has 49 jobs and the team picked up 25 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
+      "statement": "The workforce has 7 agents across 24 concepts; 18 of 22 active workloads pass. The schedule has 49 jobs and the team picked up 25 after finishing an earlier job. Manager model: rules_only; red-team model: rules_only.",
       "topic": "AI team"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1854 of 1860 checks with 6 open issues.",
+      "statement": "The last AI test run passed 1855 of 1860 checks with 5 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T19:45:53Z",
+  "generated_utc": "2026-12-16T19:49:09Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -480,8 +480,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:45:53Z",
-      "seen_count": 362,
+      "last_seen": "2026-12-16T19:49:09Z",
+      "seen_count": 363,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -492,8 +492,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:45:53Z",
-      "seen_count": 362,
+      "last_seen": "2026-12-16T19:49:09Z",
+      "seen_count": 363,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -504,8 +504,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:45:53Z",
-      "seen_count": 360,
+      "last_seen": "2026-12-16T19:49:09Z",
+      "seen_count": 361,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -516,8 +516,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:45:53Z",
-      "seen_count": 355,
+      "last_seen": "2026-12-16T19:49:09Z",
+      "seen_count": 356,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -528,33 +528,12 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:45:53Z",
-      "seen_count": 362,
+      "last_seen": "2026-12-16T19:49:09Z",
+      "seen_count": 363,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "flight-forecast",
-      "first_seen": "2026-12-16T19:45:53Z",
-      "id": "lesson:consistency:f915f7100c",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T19:45:53Z",
-      "seen_count": 1,
-      "severity": "low",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "forecast future count does not match its rows"
-    },
-    {
-      "area": "flight-forecast",
-      "id": "lesson:consistency:f915f7100c",
-      "lane": "consistency",
-      "severity": "low",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "forecast future count does not match its rows"
     },
     {
       "area": "airport-status-summary",
@@ -726,6 +705,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
+    },
+    {
+      "area": "flight-forecast",
+      "id": "lesson:consistency:f915f7100c",
+      "lane": "consistency",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "forecast future count does not match its rows"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
