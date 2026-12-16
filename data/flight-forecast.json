@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T23:10:16Z",
+  "generated_utc": "2026-12-16T23:13:05Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 3,
+    "future": 4,
     "high": 0,
-    "medium": 3,
+    "medium": 4,
     "low": 0,
-    "observed": 32,
+    "observed": 34,
     "tail_known": 0
   },
   "airline_stats": {
@@ -76,6 +76,11 @@
       "late": 1,
       "rate": 100
     },
+    "RyanAir": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
     "SAUDIA ARABIAN AIRLINES": {
       "n": 1,
       "late": 0,
@@ -120,9 +125,19 @@
       "n": 3,
       "late": 0,
       "rate": 0
+    },
+    "easyJet": {
+      "n": 1,
+      "late": 1,
+      "rate": 100
     }
   },
   "airport_stats": {
+    "BFS": {
+      "n": 1,
+      "late": 1,
+      "rate": 100
+    },
     "EMA": {
       "n": 1,
       "late": 1,
@@ -132,6 +147,11 @@
       "n": 21,
       "late": 3,
       "rate": 14
+    },
+    "LPL": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
     },
     "LTN": {
       "n": 5,
@@ -159,15 +179,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 44,
-      "risk_score": 33,
+      "minutes_until": 41,
+      "risk_score": 34,
       "risk_label": "medium",
-      "expected_delay_min": 23,
+      "expected_delay_min": 24,
       "confidence": "high",
       "factors": [
-        "airline 5/32 late",
-        "airport 5/32 late",
-        "network 5/32 late",
+        "airline 6/34 late",
+        "airport 6/34 late",
+        "network 6/34 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -177,7 +197,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 32,
+      "route_sample": 34,
       "regular_route": true
     },
     {
@@ -189,15 +209,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 44,
-      "risk_score": 33,
+      "minutes_until": 41,
+      "risk_score": 34,
       "risk_label": "medium",
-      "expected_delay_min": 23,
+      "expected_delay_min": 24,
       "confidence": "high",
       "factors": [
-        "airline 5/32 late",
-        "airport 5/32 late",
-        "network 5/32 late",
+        "airline 6/34 late",
+        "airport 6/34 late",
+        "network 6/34 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -207,7 +227,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 32,
+      "route_sample": 34,
       "regular_route": true
     },
     {
@@ -219,7 +239,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 9,
+      "minutes_until": 6,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 23,
@@ -239,6 +259,36 @@
       "live_callsign": null,
       "route_sample": 2,
       "regular_route": true
+    },
+    {
+      "airport": "LPL",
+      "airport_name": "LPL",
+      "flight_id": "FR1443",
+      "airline": "RyanAir",
+      "destination": "DUB",
+      "destination_name": "DUBLIN",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": "2026-12-16T23:55:00Z",
+      "minutes_until": 41,
+      "risk_score": 32,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "low",
+      "factors": [
+        "airline 0/1 late",
+        "airport 0/1 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet EI-/SP-/9H-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
     }
   ]
 }
