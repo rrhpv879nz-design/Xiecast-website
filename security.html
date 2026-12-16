@@ -53,7 +53,7 @@
     <li><strong>Honeytoken registry and alert journal — Testing.</strong> Digest-only tripwires and append-only alert metadata. No canary value is written to the repository or this page. No production canary is placed.</li>
     <li><strong>Second-brain gate — Testing.</strong> The doer cannot approve its own work. The process is defined and the deterministic record gate exists; it is not yet enforced in every future pull request and workflow.</li>
     <li><strong>100-cell plan validator — Plan.</strong> The decoy plan is synthetic and plan-only. It contains no addresses, credentials, canary values or live endpoints.</li>
-    <li><strong>Staged readiness gate — In review.</strong> A plan-only gate checks isolation, egress, telemetry, escape evidence and owner approval before any live stage. Live rollout is blocked.</li>
+    <li><strong>Staged readiness gate — Testing (plan-only).</strong> The gate checks isolation, egress, telemetry, escape evidence and owner approval before any live stage. Live rollout is blocked.</li>
     <li><strong>Quantum readiness — Plan.</strong> An architecture seed, not a production claim. The first deliverable is a cryptographic inventory, not a new cipher.</li>
   </ul>
 </section>
@@ -105,7 +105,7 @@
   <p>We will publish high-level status changes: what is live, what is testing and what is still a plan. We will not publish canary values, trap locations, internal decoy topology, credentials, customer data or exploit instructions.</p>
 </section>
 
-<p class="sector-note">Status labels are deliberate: Testing means the code exists but is not network-enforced; Plan means a design or plan-only check; In review means the gate is not yet approved for live use.</p>
+<p class="sector-note">Status labels are deliberate: Testing means the code exists but is not network-enforced; Plan means a design or plan-only check; Plan-only means the gate is in the repository but live rollout is blocked.</p>
 </main>
 
 <footer class="sector-footer">
