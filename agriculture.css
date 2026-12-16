@@ -1,3 +1,15 @@
+.ag-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: .55rem; }
+.ag-header .brand { grid-column: 1; grid-row: 1; justify-self: start; }
+.ag-header .wc { grid-column: 2; grid-row: 1; justify-self: end; }
+.ag-header .sector-topnav { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ag-header .sector-topnav a { flex: 0 0 auto; }
+.ag-header .wc { max-width: 100%; }
+@media (max-width: 720px) {
+  .ag-header { grid-template-columns: 1fr; }
+  .ag-header .brand { grid-column: 1; grid-row: 1; }
+  .ag-header .wc { grid-column: 1; grid-row: 2; justify-self: start; }
+  .ag-header .sector-topnav { grid-column: 1; grid-row: 3; }
+}
 .ag-hero { position: relative; overflow: hidden; }
 .ag-hero::after { content: ""; position: absolute; right: -90px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,178,36,.18), transparent 65%); pointer-events: none; }
 .ag-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 1.2rem; align-items: center; }
