@@ -445,7 +445,11 @@ def build_row(place):
     day0 = days[0] if days else [None] * 7
     now_code = now.get("weather_code")
     now_key = now.get("condition_key") or condition_key(now_code)
+    if not now_key or now_key == "unknown":
+        now_key = day0[5] or now_key
     now_label = now.get("condition") or weather_text(now_code)
+    if not now_label or now_label == "Unknown":
+        now_label = day0[6] or now_label
     now_temp = round_or_none(now.get("temperature_c"), 1)
     if now_temp is None:
         now_temp = day0[1]

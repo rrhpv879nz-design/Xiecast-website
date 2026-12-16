@@ -587,13 +587,15 @@
       forecastShort = [weatherShort(liveDay.code), numberText(liveDay.high, 0, "°") + " / " + numberText(liveDay.low, 0, "°"), "rain " + numberText(liveDay.rain, 1, " mm") + (liveDay.chance != null ? " (" + numberText(liveDay.chance, 0, "%") + ")" : "")].join(" · ");
     }
     var hasTabs = hasForecast || (cameras && cameras.length);
+    var isNight = !isDayAt(Number(props.lat), Number(props.lon), solarPosition(new Date()));
     var iconKey = pick(props.icon_key, conditionKey(code));
-    if (code != null) iconKey = iconKeyFor(conditionKey(code), live.gust, isDayAt(Number(props.lat), Number(props.lon), solarPosition(new Date())) ? 1 : 0);
+    if (code != null) iconKey = iconKeyFor(conditionKey(code), live.gust, isNight ? 0 : 1);
     var iconUrl = conditionIconDataUrl(iconKey);
+    var conditionText = (isNight && (condition === "Sunny" || condition === "Clear")) ? "Clear night" : condition;
     var html = "<div class='xie-popup'>";
     html += "<div class='xie-popup-kicker'>" + (props.kind === "town" ? "Town weather" : "City weather") + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(name) + (country ? ", " + esc(country) : "") + "</strong>";
-    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + (iconUrl ? "<img class='xie-popup-cond-icon' src='" + iconUrl + "' alt=''>" : "") + esc(condition || "Conditions unavailable") + "</span></div>";
+    html += "<div class='xie-popup-main'><span class='xie-popup-temp'>" + numberText(temp, 0, "°C") + "</span><span class='xie-popup-cond'>" + (iconUrl ? "<img class='xie-popup-cond-icon' src='" + iconUrl + "' alt=''>" : "") + esc(conditionText || "Conditions unavailable") + "</span></div>";
     if (hasTabs) {
       html += "<div class='xie-popup-tabs' role='tablist'>";
       html += "<button type='button' class='xie-popup-tab is-on' data-popup-tab='now'>Now</button>";
@@ -1571,6 +1573,10 @@
         var lon = Number(val(row, "lon"));
         if (!isFinite(lat) || !isFinite(lon)) return;
         var key = val(row, "condition_key") || "unknown";
+        if (key === "unknown") {
+          var rowDays = val(row, "days");
+          if (rowDays && rowDays.length && rowDays[0] && rowDays[0][5]) key = rowDays[0][5];
+        }
         var townIsDay = isDayAt(lat, lon, sunNow) ? 1 : 0;
         var iconKey = iconKeyFor(iconBaseKey(key), val(row, "gust_kmh"), townIsDay);
         var temp = val(row, "temp_c");

@@ -72,6 +72,10 @@ value.
 - `condMoon` and `condStars` draw the moon and stars. Night rain, snow, storm,
   fog, drizzle and shower branches add the same precipitation marks as the day
   icons.
+- If a cached row has `condition_key: unknown`, the page takes the first daily
+  key (for example `sunny`) so the night symbol is still correct. The builder
+  now does the same. At night a clear condition reads **Clear night**, not
+  **Sunny**.
 - The terminator fill and the sun glow/core layers are set to `visibility: none`
   with zero opacity. The Day / night checkbox was removed from both pages.
 
