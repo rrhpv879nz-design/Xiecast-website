@@ -1,12 +1,21 @@
 {
-  "generated_utc": "2026-12-16T04:46:52Z",
+  "generated_utc": "2026-12-16T04:50:14Z",
   "source": "official airport departure boards",
   "note": "Official airport departure boards, read from public airport endpoints. Times are local airport time unless marked UTC. This is a snapshot, not a guarantee.",
-  "errors": [],
+  "errors": [
+    {
+      "airport": "DUB",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "airport": "ORK",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
   "counts": {
-    "flights": 625,
-    "delayed": 10,
-    "cancelled": 4
+    "flights": 535,
+    "delayed": 9,
+    "cancelled": 3
   },
   "flights": [
     {
@@ -32,7 +41,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T00:01:34Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -57,7 +66,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:50:50Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -82,7 +91,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:41:01Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -107,7 +116,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:21:20Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -132,7 +141,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T04:40:16Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -157,7 +166,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T04:03:58Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -182,7 +191,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T00:01:34Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -207,7 +216,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T00:01:34Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "LHR",
@@ -232,57 +241,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T04:33:45Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "FR1023",
-      "icao": "RYR1023",
-      "airline": "Ryanair",
-      "destination": "BUD",
-      "destination_name": "Budapest",
-      "scheduled_local": "2026-12-16T10:35:00",
-      "scheduled_utc": "2026-12-16T10:35:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED",
-      "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T1",
-      "gate": "",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-16&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-16T03:21:20Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "UA981",
-      "icao": "UAL981",
-      "airline": "United Airlines",
-      "destination": "ORD",
-      "destination_name": "Chicago",
-      "scheduled_local": "2026-12-16T10:40:00",
-      "scheduled_utc": "2026-12-16T10:40:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "CANCELLED",
-      "status_class": "cancelled",
-      "status_code": 4,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T2",
-      "gate": "",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-16&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-16T00:01:34Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "STN",
@@ -307,7 +266,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:21:20Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "STN",
@@ -332,7 +291,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:21:20Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     },
     {
       "airport": "STN",
@@ -357,7 +316,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:21:20Z",
-      "last_seen_utc": "2026-12-16T04:46:52Z"
+      "last_seen_utc": "2026-12-16T04:50:14Z"
     }
   ]
 }
