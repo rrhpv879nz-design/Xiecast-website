@@ -266,3 +266,20 @@ The compact brief is regenerated on every build and is committed. The full searc
   are not local climatology. South America's official national feeds are
   `manual` in `data/flood-watch.json`; this is the automatic fallback, and the
   page says so. A blank table is not a claim that no flood exists.
+
+## Radar symbols and label contrast (2026-12-16)
+- `weather-globe-extra-v7.js` samples the RainViewer radar on a 15 km grid at
+  zoom 5.2 and closer, caps the result at 220 symbols and thins them to at
+  least 26 screen pixels apart. It refreshes the radar frame and the symbols
+  every 60 seconds; the other globe feeds stay on the five-minute cycle.
+- Radar symbols are small cloud-and-rain icons, blue for light, yellow for
+  moderate and red for heavy. They sit below earthquakes, fires and city
+  labels, so they do not cover the hazard symbols. The Radar toggle controls
+  both the raster and the symbols.
+- `weather-globe-v20.js` changes city and town names to black text with a
+  white halo (10.5 px cities, 9–12 px towns) so they stand out.
+- `weather.html` loads `weather-globe-v20.js` and `weather-globe-extra-v7.js`.
+  Keep the old v19/v6 files in place for cache safety; rename again on the
+  next change.
+- The radar symbols are a visual guide, not a rainfall measurement. They are
+  sampled from the radar tile colours, not from a rain gauge.
