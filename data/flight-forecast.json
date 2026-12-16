@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T23:49:00Z",
+  "generated_utc": "2026-12-16T23:52:13Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
     "future": 4,
     "high": 0,
-    "medium": 2,
-    "low": 2,
-    "observed": 16,
+    "medium": 0,
+    "low": 4,
+    "observed": 15,
     "tail_known": 0
   },
   "airline_stats": {
@@ -17,9 +17,9 @@
       "rate": 0
     },
     "British Airways": {
-      "n": 4,
+      "n": 3,
       "late": 2,
-      "rate": 50
+      "rate": 67
     },
     "EK": {
       "n": 1,
@@ -32,7 +32,7 @@
       "rate": 100
     },
     "PEGASUS AIRLINES": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -65,9 +65,19 @@
       "n": 2,
       "late": 0,
       "rate": 0
+    },
+    "easyJet": {
+      "n": 1,
+      "late": 1,
+      "rate": 100
     }
   },
   "airport_stats": {
+    "BFS": {
+      "n": 1,
+      "late": 1,
+      "rate": 100
+    },
     "EMA": {
       "n": 1,
       "late": 1,
@@ -79,9 +89,9 @@
       "rate": 0
     },
     "LHR": {
-      "n": 9,
+      "n": 8,
       "late": 3,
-      "rate": 33
+      "rate": 38
     },
     "MAN": {
       "n": 2,
@@ -89,72 +99,12 @@
       "rate": 0
     },
     "STN": {
-      "n": 3,
+      "n": 2,
       "late": 1,
-      "rate": 33
+      "rate": 50
     }
   },
   "flights": [
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "H4474",
-      "airline": "HiSky",
-      "destination": "RMO",
-      "destination_name": "Chisinau",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 5,
-      "risk_score": 39,
-      "risk_label": "medium",
-      "expected_delay_min": 26,
-      "confidence": "high",
-      "factors": [
-        "airline 5/16 late",
-        "airport 5/16 late",
-        "network 5/16 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 16,
-      "regular_route": true
-    },
-    {
-      "airport": "LPL",
-      "airport_name": "LPL",
-      "flight_id": "FR1443",
-      "airline": "RyanAir",
-      "destination": "DUB",
-      "destination_name": "DUBLIN",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 5,
-      "risk_score": 39,
-      "risk_label": "medium",
-      "expected_delay_min": 26,
-      "confidence": "high",
-      "factors": [
-        "airline 5/16 late",
-        "airport 5/16 late",
-        "network 5/16 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet EI-/SP-/9H-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 16,
-      "regular_route": true
-    },
     {
       "airport": "EDI",
       "airport_name": "EDI",
@@ -164,15 +114,15 @@
       "destination_name": "Amsterdam",
       "scheduled_local": "2026-12-17T05:40:00",
       "scheduled_utc": "2026-12-17T05:40:00Z",
-      "minutes_until": 350,
-      "risk_score": 21,
+      "minutes_until": 347,
+      "risk_score": 24,
       "risk_label": "low",
-      "expected_delay_min": 16,
+      "expected_delay_min": 18,
       "confidence": "high",
       "factors": [
-        "airline 5/16 late",
-        "airport 5/16 late",
-        "network 5/16 late",
+        "airline 6/15 late",
+        "airport 6/15 late",
+        "network 6/15 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -182,7 +132,67 @@
       "tail_label": "fleet PH-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 16,
+      "route_sample": 15,
+      "regular_route": true
+    },
+    {
+      "airport": "ABZ",
+      "airport_name": "Aberdeen",
+      "flight_id": "KL910",
+      "airline": "KLM",
+      "destination": "AMS",
+      "destination_name": "Amsterdam",
+      "scheduled_local": "2026-12-17T05:50:00",
+      "scheduled_utc": "2026-12-17T05:50:00Z",
+      "minutes_until": 357,
+      "risk_score": 24,
+      "risk_label": "low",
+      "expected_delay_min": 18,
+      "confidence": "high",
+      "factors": [
+        "airline 6/15 late",
+        "airport 6/15 late",
+        "network 6/15 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet PH-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 15,
+      "regular_route": true
+    },
+    {
+      "airport": "EDI",
+      "airport_name": "EDI",
+      "flight_id": "AF1887",
+      "airline": "Air France",
+      "destination": null,
+      "destination_name": "Paris C D G",
+      "scheduled_local": "2026-12-17T05:50:00",
+      "scheduled_utc": "2026-12-17T05:50:00Z",
+      "minutes_until": 357,
+      "risk_score": 24,
+      "risk_label": "low",
+      "expected_delay_min": 18,
+      "confidence": "high",
+      "factors": [
+        "airline 6/15 late",
+        "airport 6/15 late",
+        "network 6/15 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet F-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 15,
       "regular_route": true
     },
     {
@@ -194,15 +204,15 @@
       "destination_name": "London Heathrow",
       "scheduled_local": "2026-12-17T05:45:00",
       "scheduled_utc": "2026-12-17T05:45:00Z",
-      "minutes_until": 355,
-      "risk_score": 21,
+      "minutes_until": 352,
+      "risk_score": 23,
       "risk_label": "low",
-      "expected_delay_min": 17,
+      "expected_delay_min": 18,
       "confidence": "low",
       "factors": [
-        "airline 2/4 late",
-        "airport 5/16 late",
-        "network 5/16 late",
+        "airline 2/3 late",
+        "airport 6/15 late",
+        "network 6/15 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -212,7 +222,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 16,
+      "route_sample": 15,
       "regular_route": true
     }
   ]
