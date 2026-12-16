@@ -268,18 +268,23 @@ The compact brief is regenerated on every build and is committed. The full searc
   page says so. A blank table is not a claim that no flood exists.
 
 ## Radar symbols and label contrast (2026-12-16)
-- `weather-globe-extra-v7.js` samples the RainViewer radar on a 15 km grid at
+- `weather-globe-extra-v8.js` samples the RainViewer radar on a 15 km grid at
   zoom 5.2 and closer, caps the result at 220 symbols and thins them to at
   least 26 screen pixels apart. It refreshes the radar frame and the symbols
   every 60 seconds; the other globe feeds stay on the five-minute cycle.
-- Radar symbols are small cloud-and-rain icons, blue for light, yellow for
-  moderate and red for heavy. They sit below earthquakes, fires and city
-  labels, so they do not cover the hazard symbols. The Radar toggle controls
-  both the raster and the symbols.
+- Radar symbols are small cloud icons: blue rain for light, yellow for
+  moderate, red for heavy, pale blue for snow and violet for ice. They sit
+  below earthquakes, fires and city labels, so they do not cover the hazard
+  symbols. The Radar toggle controls the raster only; a separate Weather
+  symbols toggle, on by default, controls the 15 km symbols, so they show
+  whether the radar raster is on or not.
+- The symbol type uses the nearest city or town condition and temperature:
+  freezing conditions or ice give the ice icon, snow or 1 °C or below gives
+  the snow icon. Radar gives the location; the city data gives the type.
 - `weather-globe-v20.js` changes city and town names to black text with a
   white halo (10.5 px cities, 9–12 px towns) so they stand out.
-- `weather.html` loads `weather-globe-v20.js` and `weather-globe-extra-v7.js`.
-  Keep the old v19/v6 files in place for cache safety; rename again on the
+- `weather.html` loads `weather-globe-v20.js` and `weather-globe-extra-v8.js`.
+  Keep the old v19/v6/v7 files in place for cache safety; rename again on the
   next change.
 - The radar symbols are a visual guide, not a rainfall measurement. They are
   sampled from the radar tile colours, not from a rain gauge.
