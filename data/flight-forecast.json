@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T23:19:08Z",
+  "generated_utc": "2026-12-16T23:22:46Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
@@ -7,7 +7,7 @@
     "high": 0,
     "medium": 3,
     "low": 0,
-    "observed": 30,
+    "observed": 28,
     "tail_known": 0
   },
   "airline_stats": {
@@ -76,11 +76,6 @@
       "late": 1,
       "rate": 100
     },
-    "RyanAir": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "SAUDIA ARABIAN AIRLINES": {
       "n": 1,
       "late": 0,
@@ -111,11 +106,6 @@
       "late": 0,
       "rate": 0
     },
-    "W4": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "W6": {
       "n": 1,
       "late": 0,
@@ -143,13 +133,8 @@
       "late": 3,
       "rate": 15
     },
-    "LPL": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "LTN": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -174,15 +159,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 35,
+      "minutes_until": 32,
       "risk_score": 35,
       "risk_label": "medium",
       "expected_delay_min": 24,
       "confidence": "high",
       "factors": [
-        "airline 6/30 late",
-        "airport 6/30 late",
-        "network 6/30 late",
+        "airline 6/28 late",
+        "airport 6/28 late",
+        "network 6/28 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -192,7 +177,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 30,
+      "route_sample": 28,
       "regular_route": true
     },
     {
@@ -204,15 +189,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 35,
+      "minutes_until": 32,
       "risk_score": 35,
       "risk_label": "medium",
       "expected_delay_min": 24,
       "confidence": "high",
       "factors": [
-        "airline 6/30 late",
-        "airport 6/30 late",
-        "network 6/30 late",
+        "airline 6/28 late",
+        "airport 6/28 late",
+        "network 6/28 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -222,7 +207,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 30,
+      "route_sample": 28,
       "regular_route": true
     },
     {
@@ -234,15 +219,15 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 35,
-      "risk_score": 32,
+      "minutes_until": 32,
+      "risk_score": 35,
       "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "low",
+      "expected_delay_min": 24,
+      "confidence": "high",
       "factors": [
-        "airline 0/1 late",
-        "airport 0/1 late",
-        "destination 0/1 late",
+        "airline 6/28 late",
+        "airport 6/28 late",
+        "network 6/28 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -252,8 +237,8 @@
       "tail_label": "fleet EI-/SP-/9H-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 1,
-      "regular_route": false
+      "route_sample": 28,
+      "regular_route": true
     }
   ]
 }
