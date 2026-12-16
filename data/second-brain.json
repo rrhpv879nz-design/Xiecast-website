@@ -35,10 +35,10 @@
   ],
   "counts": {
     "brand": 8,
-    "facts": 24,
-    "journal": 16,
+    "facts": 25,
+    "journal": 17,
     "lessons": 25,
-    "notes": 62,
+    "notes": 72,
     "pages": 72,
     "sources": 21,
     "team": 7,
@@ -148,6 +148,12 @@
       "topic": "Second brain"
     },
     {
+      "id": "fact:board-count",
+      "source": "data/airport-status.json",
+      "statement": "The official board has 777 departure rows across 21 airports.",
+      "topic": "Data"
+    },
+    {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
       "statement": "The airport view has 767 board rows, 320 airborne contacts and 69 aircraft on the ground.",
@@ -190,7 +196,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T15:19:03Z",
+  "generated_utc": "2026-12-16T15:20:23Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -440,6 +446,22 @@
       ],
       "text": "The owner asked for the ten agreed globe basics: official warning polygons, flood and river gauges, cyclone areas, air quality, heat stress, rain accumulation, wind, official stations, population exposure, and tsunami/volcano/aurora, plus the radar time slider. They are built in weather-globe-extra.js with data/globe feeds refreshed every 15 minutes. The owner corrected the language point: the 13 languages were a built-in globe dictionary in the original weather page, not Google Translate. weather-globe-i18n.js now holds all 13 and the globe panel is marked notranslate; Google remains for page prose only.",
       "title": "Globe basics and the 13 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "journal:2026-12-16-ai-team-3-to-7",
+      "source": "owner conversation, 2026-12-16",
+      "tags": [
+        "ai-team",
+        "7-agents",
+        "test-cohort",
+        "flight-evidence",
+        "horse",
+        "greyhound",
+        "correction"
+      ],
+      "text": "Owner correction: the target is 7 agents (5 voting workers, one manager above them, one separate red team). We are testing 3 first and add number 4 only after the first three are stable. Flight Evidence is XieFlight only and must never be assigned under xiesports. Horse racing and greyhound racing are separate lanes and separate pages. The current data still gives five workers jobs, so the three-person test cohort must be marked explicitly. The three are pending owner confirmation; proposed: Flight Evidence (XieFlight), Memory Keeper (horse racing), Timeline (greyhound racing). The workers are rule checks, not models; manager and red team are rules_only.",
+      "title": "AI team: 7 target, 3 in test, separate horse and greyhound"
     }
   ],
   "lessons": [
@@ -687,7 +709,7 @@
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:3eb3652eca",
+      "id": "note:90d937d77f",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -696,7 +718,16 @@
       "title": "Agents"
     },
     {
-      "id": "note:e5810125ec",
+      "id": "note:41297c2738",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- Target: **7 agents** \u2014 5 voting workers, 1 manager, 1 separate red team. Manager and red team do not vote.\n- We are **testing 3 first**; number 4 is added only after the first three are stable. The three are **pending owner confirmation**; proposed: Flight Evidence (XieFlight), Memory Keeper (horse racing), Timeline (greyhound racing).\n- **Flight Evidence is XieFlight only.** Never assign it under `xiesports`.\n- **Horse racing and greyhound racing are separate lanes and pages.** Never mix their records.\n- The five workers are rule checks, not models. Manager and red team are currently `rules_only`; no model keys or local model files are present here.\n- Full current state: `docs/AI_TEAM_STATE.md`.",
+      "title": "AI TEAM STATE \u2014 READ FIRST (2026-12-16)"
+    },
+    {
+      "id": "note:41baeef9bd",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -705,7 +736,7 @@
       "title": "START HERE \u2014 XIE memory and plan (read before any change)"
     },
     {
-      "id": "note:e72bfe2c0e",
+      "id": "note:5d54c9a432",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -714,7 +745,7 @@
       "title": "Page layout"
     },
     {
-      "id": "note:7bf6b10399",
+      "id": "note:3b66d34cb0",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -723,7 +754,7 @@
       "title": "Weather refresh and alert camera snapshots"
     },
     {
-      "id": "note:f803f4655b",
+      "id": "note:4231f307a6",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -732,7 +763,7 @@
       "title": "Live hazard feed and mobile alerts"
     },
     {
-      "id": "note:777dc315fd",
+      "id": "note:ee83139a52",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -741,7 +772,7 @@
       "title": "XieSpace"
     },
     {
-      "id": "note:ae4a727a0b",
+      "id": "note:9cec003a16",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -750,7 +781,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:5b9069b3f2",
+      "id": "note:1806304d9c",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -759,7 +790,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:53d1d47762",
+      "id": "note:5fce99b2ad",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -768,7 +799,7 @@
       "title": "3D globe (2026-12-15)"
     },
     {
-      "id": "note:966e457c15",
+      "id": "note:87e14fcbca",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -777,7 +808,7 @@
       "title": "3D globe basics (2026-12-15)"
     },
     {
-      "id": "note:d29fcf7493",
+      "id": "note:26d5b933ae",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -786,7 +817,7 @@
       "title": "XiePower live outage feed"
     },
     {
-      "id": "note:5c010a027e",
+      "id": "note:1efeb3b05b",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -795,7 +826,7 @@
       "title": "Weather globe popups (2026-12-15)"
     },
     {
-      "id": "note:602917a3ba",
+      "id": "note:5c7f04f719",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -804,7 +835,7 @@
       "title": "World towns 20k, full popups and night symbols (2026-12-16)"
     },
     {
-      "id": "note:c6f5cd4ac4",
+      "id": "note:6569deb5ac",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -813,7 +844,7 @@
       "title": "Manager handoff: saved globe work (2026-12-16)"
     },
     {
-      "id": "note:0447c6dc3a",
+      "id": "note:20b8d9b99a",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -822,7 +853,7 @@
       "title": "Globe symbol declutter (16 Dec 2026)"
     },
     {
-      "id": "note:e70a68c0a8",
+      "id": "note:bd9312c90b",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -831,7 +862,7 @@
       "title": "Launch timing (16 Dec 2026)"
     },
     {
-      "id": "note:7840852af4",
+      "id": "note:dc86a65a67",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -840,7 +871,7 @@
       "title": "Town popups and centered board (16 Dec 2026)"
     },
     {
-      "id": "note:18be9f975b",
+      "id": "note:e942f30622",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -849,7 +880,7 @@
       "title": "Xie Hacker Tracker (2026-12-16)"
     },
     {
-      "id": "note:7d74776c8a",
+      "id": "note:7826582691",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -858,7 +889,7 @@
       "title": "Wildfire localisation and watch areas (2026-12-16)"
     },
     {
-      "id": "note:fd191da070",
+      "id": "note:8ef70d0723",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -867,7 +898,7 @@
       "title": "Rain watch and South America (2026-12-16)"
     },
     {
-      "id": "note:e7ee9887a3",
+      "id": "note:bf1c736b75",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -876,7 +907,7 @@
       "title": "Radar symbols and label contrast (2026-12-16)"
     },
     {
-      "id": "note:47e1249ae9",
+      "id": "note:aec02444b9",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -885,7 +916,7 @@
       "title": "Racing prediction ledger (2026-12-16)"
     },
     {
-      "id": "note:33bf1a242e",
+      "id": "note:d4ed5eae41",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -894,7 +925,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:b32007bfe7",
+      "id": "note:e4285b79b5",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -903,7 +934,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:50abb64927",
+      "id": "note:401598d2ad",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -912,7 +943,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:ea881912f2",
+      "id": "note:7ed1d13213",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -921,7 +952,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3a9bcca9fb",
+      "id": "note:081b1eeb71",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -930,7 +961,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:597459e797",
+      "id": "note:9949152567",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -939,7 +970,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:38cedfaf22",
+      "id": "note:50eb2195c2",
       "source": "README.md",
       "tags": [
         "README"
@@ -948,7 +979,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:ec0c8e074b",
+      "id": "note:035dd98d12",
       "source": "README.md",
       "tags": [
         "README"
@@ -957,7 +988,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:2cddc628bb",
+      "id": "note:9acce39d3d",
       "source": "README.md",
       "tags": [
         "README"
@@ -966,7 +997,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:29dbce09da",
+      "id": "note:f78dd0a4c0",
       "source": "README.md",
       "tags": [
         "README"
@@ -975,7 +1006,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:65547da6ae",
+      "id": "note:cfdf408be7",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -985,7 +1016,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:a6e3841d06",
+      "id": "note:552962ff66",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -995,7 +1026,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:66de1b88f0",
+      "id": "note:fe654a5886",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -1005,7 +1036,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:ca866e6b18",
+      "id": "note:583b8a18da",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -1015,7 +1046,106 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:c5476d0823",
+      "id": "note:682383d6f6",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "# AI team state \u2014 read first\n\nLast updated: 2026-12-16\n\nThis is the short, current answer. It exists so the owner does not have to repeat it when a chat fills up.",
+      "title": "Ai_Team_State"
+    },
+    {
+      "id": "note:909d5d9cbe",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "**7 agents in total:**\n\n- **5 voting workers:** Flight Evidence, Official Board, Timeline, Camera Watch, Memory Keeper.\n- **1 manager above them.**\n- **1 separate red team.**\n\nThe manager and red team do **not** vote. The five workers vote together:\n5-0 strong, 4-1 review, 3-2 or split escalate, official contradiction blocks.",
+      "title": "The target structure"
+    },
+    {
+      "id": "note:d346b9e143",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "We are **testing 3 first**. Number 4 is added only after the first three are stable.\n\nThe three are **not yet confirmed in writing**. The proposed three are:\n\n1. **Flight Evidence** \u2014 XieFlight only.\n2. **Memory Keeper** \u2014 horse racing only.\n3. **Timeline** \u2014 greyhound racing only.\n\nOfficial Board and Camera Watch are held as staged roster until the fourth is approved.\n\nDo not treat the proposed three as final until the owner confirms them.",
+      "title": "The current test rule"
+    },
+    {
+      "id": "note:52b16837fd",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "- **Flight Evidence is not a racing worker.** It belongs to XieFlight only. Never assign it under `xiesports`.\n- **Horse racing and greyhound racing are separate lanes and separate pages.** Never mix their records.\n - Horse: `pedigrees.html` and the horse section of `uk-ireland.html`.\n - Greyhound: `greyhounds.html`, `greyhound-pedigrees.html` and the greyhound section of `uk-ireland.html`.\n- The three lanes are **work assignments**, not three models.",
+      "title": "Hard separation rules"
+    },
+    {
+      "id": "note:7720e67f8a",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "- Flight Evidence -> `xieflight/flight-reader`.\n- Official Board -> `xieflight/official-check` and `xieflight/flight-timeline`.\n- Memory Keeper -> `xiesports/horse-bloodlines` and `xiesports/pedigree-research`.\n- Timeline -> `xiesports/greyhound-bloodlines`, `racing-predictions`, `racing-odds`, `racing-results` and `racing-database`.\n- Camera Watch -> camera workloads.\n- Red Team -> `xiesports/racing-ai-review` and flight red-team checks.\n\nThis is still five workers with jobs. It does **not** yet enforce the three-person test cohort. The next correction is to mark the test cohort and stop scheduling the staged workers.",
+      "title": "Current ownership in the data"
+    },
+    {
+      "id": "note:1873c11ef1",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "The five workers are **deterministic rule checks**, not models.\n\nThe manager and red team model slots are currently `rules_only`. In this container there are no `XIE_MANAGER_*` or `XIE_RED_TEAM_*` keys and `/workspace/models` is not present. Do not say three models were used when only rule checks ran.",
+      "title": "Models versus workers"
+    },
+    {
+      "id": "note:e11d6664db",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "`data/ai-schedule.json` has **49 jobs**: 46 pending, 3 paused.\n\nPending is the queue state, not a result. Results are written to `data/ai-workforce-report.json`, and a later run of another concept overwrites that file.\n\nLast measured runs:\n\n- XieFlight: 3/3 worker jobs pass; one red-team challenge; decision review.\n- Racing: 5/8 pass. Predictions, odds, results and database pass. Horse bloodlines, horse pedigree research and greyhound bloodlines fail on missing or too-shallow data.",
+      "title": "Job list and last results"
+    },
+    {
+      "id": "note:6fa419c67d",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "`flight-alerts.html` is live and shows official airport delays and cancellations separately from ADS-B evidence.\n\nAt the last check: 20 official disruptions (15 delayed, 5 cancelled), 0 of 20 matched an ADS-B alert, and no ADS-B lead time was measured. The page does not claim to have beaten the airport.",
+      "title": "XieFlight page fact"
+    },
+    {
+      "id": "note:db01dbfc9d",
+      "source": "docs/AI_TEAM_STATE.md",
+      "tags": [
+        "AI",
+        "TEAM",
+        "STATE"
+      ],
+      "text": "Earlier I wrongly:\n\n- called workers \u201cmodels\u201d;\n- put Flight Evidence under `xiesports`;\n- treated horse racing and greyhound racing as one racing lane;\n- treated the five-worker roster as the active test team.\n\nDo not repeat those mistakes.",
+      "title": "The correction to remember"
+    },
+    {
+      "id": "note:51de877c73",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1026,7 +1156,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:b3af1879ae",
+      "id": "note:60bb3ef612",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1037,7 +1167,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:e32252f29e",
+      "id": "note:f4c1a2754a",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1048,7 +1178,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:333ed07759",
+      "id": "note:0d43efd761",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1059,7 +1189,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:9d62d226f3",
+      "id": "note:72ecb20a55",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1070,7 +1200,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:9830f4b5e6",
+      "id": "note:de8b2c7e36",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1081,7 +1211,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:a0dbcc2665",
+      "id": "note:97a6cfd790",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1092,7 +1222,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1a32d14751",
+      "id": "note:297cce76ca",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1103,7 +1233,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:116001c089",
+      "id": "note:2b229a6730",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1114,7 +1244,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:8725d5dd1a",
+      "id": "note:4bbd86df8e",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1125,7 +1255,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:a876e2e452",
+      "id": "note:f312979f9c",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1136,7 +1266,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:573e27a865",
+      "id": "note:cfad6f7582",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1147,7 +1277,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:5db6a92e7a",
+      "id": "note:6dd42ec286",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1158,7 +1288,7 @@
       "title": "Output"
     },
     {
-      "id": "note:34550d306b",
+      "id": "note:9ffb4856f8",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1169,7 +1299,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:c8c7e5c1f3",
+      "id": "note:85a540e392",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1180,7 +1310,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:6f0363f85c",
+      "id": "note:e2881de270",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1191,7 +1321,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:3c4e2d796f",
+      "id": "note:2438fae287",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1202,7 +1332,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:719bec557b",
+      "id": "note:ccef3820be",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1213,7 +1343,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:b66578b18c",
+      "id": "note:9d0b9c2ac7",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1224,7 +1354,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:de3fb0ad4f",
+      "id": "note:c67370d5bb",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1235,7 +1365,7 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:3459dadef8",
+      "id": "note:5c44d85191",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1246,7 +1376,7 @@
       "title": "AI workload design"
     },
     {
-      "id": "note:ec2d6ec8fe",
+      "id": "note:dc7c07ade7",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1257,7 +1387,7 @@
       "title": "Manager and red-team models"
     },
     {
-      "id": "note:346f63c460",
+      "id": "note:1615f6c8c1",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1268,7 +1398,7 @@
       "title": "Local model weights"
     },
     {
-      "id": "note:7d1b3ba585",
+      "id": "note:ff82245083",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1279,7 +1409,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:0ba1408f7b",
+      "id": "note:15f2635116",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1290,7 +1420,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:e5463c5a4f",
+      "id": "note:08efbda742",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",

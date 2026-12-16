@@ -1,5 +1,14 @@
 # XieCast website — working notes
 
+## AI TEAM STATE — READ FIRST (2026-12-16)
+
+- Target: **7 agents** — 5 voting workers, 1 manager, 1 separate red team. Manager and red team do not vote.
+- We are **testing 3 first**; number 4 is added only after the first three are stable. The three are **pending owner confirmation**; proposed: Flight Evidence (XieFlight), Memory Keeper (horse racing), Timeline (greyhound racing).
+- **Flight Evidence is XieFlight only.** Never assign it under `xiesports`.
+- **Horse racing and greyhound racing are separate lanes and pages.** Never mix their records.
+- The five workers are rule checks, not models. Manager and red team are currently `rules_only`; no model keys or local model files are present here.
+- Full current state: `docs/AI_TEAM_STATE.md`.
+
 ## START HERE — XIE memory and plan (read before any change)
 
 This repository is the public site for **XIE / XieCast**. The owner is a solo founder. The plan is bigger than the website:
