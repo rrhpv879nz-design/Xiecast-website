@@ -150,3 +150,10 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `data/city-cameras.json` gives each camera city four stills from its public network
   (TfL, Caltrans, DriveBC). The Cameras tab opens a full-screen viewer. A network still
   is not proof of conditions on that exact street.
+
+## XieAgricultural (16 Dec 2026)
+- Page: `agriculture.html` (brand XieAgricultural), styles `agriculture.css`, demo `agriculture-app.js`.
+- Design and data-rights gate: `docs/agriculture/XIE_AGRICULTURAL_PRODUCT_001.md`.
+- Demo reads Open-Meteo hourly forecast with a MET Norway fallback when Open-Meteo is rate-limited. It computes Delta T, wind, rain and an inversion proxy; it is a demo, not a label or a guarantee.
+- Two paid tiers are planned: Small Farm and Commercial/Industrial. The Water & Safety tier is free for eligible low-income and lower-middle-income smallholders. No payment is taken by the page.
+- Paid launch needs written commercial rights for every source, an agronomist reviewer and pilot validation. The free safety/water view is never degraded to sell the paid tier.
