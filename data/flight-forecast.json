@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T22:19:27Z",
+  "generated_utc": "2026-12-16T22:22:34Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 12,
+    "future": 10,
     "high": 0,
-    "medium": 6,
-    "low": 6,
-    "observed": 60,
+    "medium": 8,
+    "low": 2,
+    "observed": 56,
     "tail_known": 0
   },
   "airline_stats": {
@@ -72,7 +72,7 @@
       "rate": 0
     },
     "Emirates": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -122,11 +122,16 @@
       "rate": 100
     },
     "RYANAIR": {
-      "n": 5,
+      "n": 3,
       "late": 0,
       "rate": 0
     },
     "RyanAir": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
+    "Ryanair": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -171,11 +176,6 @@
       "late": 0,
       "rate": 0
     },
-    "Vueling": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "W4": {
       "n": 2,
       "late": 0,
@@ -187,7 +187,7 @@
       "rate": 0
     },
     "easyJet": {
-      "n": 3,
+      "n": 2,
       "late": 0,
       "rate": 0
     }
@@ -203,18 +203,18 @@
       "late": 0,
       "rate": 0
     },
-    "EDI": {
-      "n": 2,
+    "DUB": {
+      "n": 1,
       "late": 0,
       "rate": 0
     },
     "EMA": {
-      "n": 2,
+      "n": 1,
       "late": 1,
-      "rate": 50
+      "rate": 100
     },
     "LHR": {
-      "n": 38,
+      "n": 37,
       "late": 3,
       "rate": 8
     },
@@ -234,9 +234,9 @@
       "rate": 0
     },
     "STN": {
-      "n": 6,
+      "n": 5,
       "late": 1,
-      "rate": 17
+      "rate": 20
     }
   },
   "flights": [
@@ -249,15 +249,15 @@
       "destination_name": "Nnamdi Azikiwe International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 10,
+      "minutes_until": 7,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "medium",
       "factors": [
         "airline 2/11 late",
-        "airport 3/38 late",
-        "network 5/60 late",
+        "airport 3/37 late",
+        "network 5/56 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -267,7 +267,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 60,
+      "route_sample": 56,
       "regular_route": true
     },
     {
@@ -279,14 +279,14 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 60,
+      "minutes_until": 57,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 23,
       "confidence": "low",
       "factors": [
         "airline 0/1 late",
-        "airport 1/6 late",
+        "airport 1/5 late",
         "destination 0/1 late",
         "time pressure 18%"
       ],
@@ -309,7 +309,7 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 95,
+      "minutes_until": 92,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -339,14 +339,14 @@
       "destination_name": "Cape Town International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 10,
+      "minutes_until": 7,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "low",
       "factors": [
         "airline 0/1 late",
-        "airport 3/38 late",
+        "airport 3/37 late",
         "destination 0/1 late",
         "time pressure 18%"
       ],
@@ -369,15 +369,15 @@
       "destination_name": "Murtala Muhammed International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 10,
-      "risk_score": 30,
+      "minutes_until": 7,
+      "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "low",
       "factors": [
         "airline 0/1 late",
-        "airport 3/38 late",
-        "network 5/60 late",
+        "airport 3/37 late",
+        "network 5/56 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -387,7 +387,7 @@
       "tail_label": "fleet G-V",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 60,
+      "route_sample": 56,
       "regular_route": true
     },
     {
@@ -399,13 +399,13 @@
       "destination_name": "JEDDAH",
       "scheduled_local": "2026-12-16T22:35:00",
       "scheduled_utc": "2026-12-16T22:35:00Z",
-      "minutes_until": 15,
+      "minutes_until": 12,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "medium",
       "factors": [
-        "airline 5/60 late",
+        "airline 5/56 late",
         "airport 0/2 late",
         "destination 0/1 late",
         "time pressure 18%"
@@ -429,14 +429,14 @@
       "destination_name": "Istanbul Airport",
       "scheduled_local": "2026-12-16T22:40:00",
       "scheduled_utc": "2026-12-16T22:40:00",
-      "minutes_until": 20,
+      "minutes_until": 17,
       "risk_score": 30,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "medium",
       "factors": [
-        "airline 5/60 late",
-        "airport 3/38 late",
+        "airline 5/56 late",
+        "airport 3/37 late",
         "destination 0/1 late",
         "time pressure 18%"
       ],
@@ -451,96 +451,6 @@
       "regular_route": false
     },
     {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "TOM034",
-      "airline": "TO",
-      "destination": "Goa - GOX",
-      "destination_name": "Goa - GOX",
-      "scheduled_local": "2026-12-16T22:25:00",
-      "scheduled_utc": null,
-      "minutes_until": 5,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/60 late",
-        "airport 5/60 late",
-        "network 5/60 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 60,
-      "regular_route": true
-    },
-    {
-      "airport": "LHR",
-      "airport_name": "Heathrow",
-      "flight_id": "AM008",
-      "airline": "Aeromexico",
-      "destination": "MEX",
-      "destination_name": "Benito Juarez International Airport",
-      "scheduled_local": "2026-12-16T22:30:00",
-      "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 10,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/60 late",
-        "airport 3/38 late",
-        "network 5/60 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 60,
-      "regular_route": true
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "FR1442",
-      "airline": "Ryanair",
-      "destination": "LPL",
-      "destination_name": "Liverpool",
-      "scheduled_local": "2026-12-16T22:35:00",
-      "scheduled_utc": "2026-12-16T22:35:00.000Z",
-      "minutes_until": 15,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/60 late",
-        "airport 5/60 late",
-        "network 5/60 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet EI-/SP-/9H-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 60,
-      "regular_route": true
-    },
-    {
       "airport": "DUB",
       "airport_name": "Dublin",
       "flight_id": "H4258",
@@ -549,15 +459,15 @@
       "destination_name": "Bucharest",
       "scheduled_local": "2026-12-16T22:50:00",
       "scheduled_utc": "2026-12-16T22:50:00.000Z",
-      "minutes_until": 30,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
+      "minutes_until": 27,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
       "confidence": "high",
       "factors": [
-        "airline 5/60 late",
-        "airport 5/60 late",
-        "network 5/60 late",
+        "airline 5/56 late",
+        "airport 0/1 late",
+        "network 5/56 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -567,7 +477,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 60,
+      "route_sample": 56,
       "regular_route": true
     },
     {
@@ -579,15 +489,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 95,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
+      "minutes_until": 92,
+      "risk_score": 30,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
       "confidence": "high",
       "factors": [
-        "airline 5/60 late",
-        "airport 5/60 late",
-        "network 5/60 late",
+        "airline 5/56 late",
+        "airport 0/1 late",
+        "network 5/56 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -597,7 +507,37 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 60,
+      "route_sample": 56,
+      "regular_route": true
+    },
+    {
+      "airport": "LHR",
+      "airport_name": "Heathrow",
+      "flight_id": "AM008",
+      "airline": "Aeromexico",
+      "destination": "MEX",
+      "destination_name": "Benito Juarez International Airport",
+      "scheduled_local": "2026-12-16T22:30:00",
+      "scheduled_utc": "2026-12-16T22:30:00",
+      "minutes_until": 7,
+      "risk_score": 29,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "high",
+      "factors": [
+        "airline 5/56 late",
+        "airport 3/37 late",
+        "network 5/56 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 56,
       "regular_route": true
     }
   ]
