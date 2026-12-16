@@ -32,6 +32,10 @@
   <h2 style="font-size:1rem;margin:1rem 0 .3rem">River-flow watch — model, not warning</h2>
   <div id="rivers-body"></div>
   <p class="board-note">A blank table is not a claim that no flood exists. The river ratio is the seven-day peak against the model’s 75th percentile; it is a screening number.</p>
+  <h2 style="font-size:1rem;margin:.8rem 0 .3rem">Rain watch (forecast)</h2>
+  <p id="rain-status" class="board-status">Checking the rain watch…</p>
+  <div id="rain-body"></div>
+  <p class="board-note">A rain watch from the Open-Meteo forecast, not a flood or landslide prediction. Fixed thresholds are not local climatology. The 3 h and 1 h maxima cover the next 48 hours. A blank table means no watch-list place crossed a threshold, not that no flood exists. Open-Meteo data is CC BY 4.0; the free API is non-commercial, so the paid tier needs a paid Open-Meteo plan.</p>
 </section>
 </main>
 <footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">Hazards</a> · <a href="legal.html">Terms</a></p></footer>
@@ -42,6 +46,8 @@
   var status = document.getElementById("board-status");
   var alertsBody = document.getElementById("alerts-body");
   var riversBody = document.getElementById("rivers-body");
+  var rainBody = document.getElementById("rain-body");
+  var rainStatus = document.getElementById("rain-status");
   function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
   fetch("data/flood-watch.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
     var alerts = data.alerts || [];
@@ -59,6 +65,17 @@
     status.textContent = "The flood feed failed: " + error.message;
     status.className = "board-status bad";
     alertsBody.innerHTML = '<div class="board-empty">No flood feed is available. The page will not invent an alert.</div>';
+  });
+  fetch("data/globe/rain-watch.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (data) {
+    var points = data.points || [];
+    rainBody.innerHTML = points.length ? '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Place</th><th>County / province</th><th>24 h rain</th><th>3 h max (48 h)</th><th>1 h max (48 h)</th><th>Level</th><th>Source</th></tr></thead><tbody>' + points.map(function (p) {
+      return "<tr><td>" + esc(p.name) + "<br><small>" + esc(p.country) + "</small></td><td>" + esc(p.county || "—") + (p.county_level === "admin1" ? "<br><small>province</small>" : "") + "</td><td class=\"num\">" + esc(p.rain_24h) + " mm</td><td class=\"num\">" + esc(p.rain_3h) + " mm</td><td class=\"num\">" + esc(p.rain_1h) + " mm</td><td>" + esc(p.level) + "</td><td>" + esc(p.source) + "</td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="board-empty">Checked ' + esc(data.checked || 0) + ' places; none crossed the fixed rain threshold. That is not a claim that no flood exists.</div>';
+    rainStatus.textContent = (data.checked || 0) + " places checked · " + points.length + " above threshold · snapshot " + (data.generated_utc || "unknown time");
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }).catch(function () {
+    rainBody.innerHTML = '<div class="board-empty">The rain-watch forecast is not available. The page will not invent a warning.</div>';
+    rainStatus.textContent = "The rain-watch forecast failed. No warning is invented.";
   });
 })();
 </script>

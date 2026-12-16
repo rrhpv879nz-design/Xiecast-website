@@ -231,14 +231,38 @@ The compact brief is regenerated on every build and is committed. The full searc
 - GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.
   The enrichment writes a `center` `[lon, lat]`; the wildfire page and the
   globe use that. Never read the raw GDACS geometry as `[lon, lat]`.
-- `data/weather/place-counties.json` maps each GeoNames place to its admin-2
-  county or district, built from GeoNames `cities15000` and `admin2Codes`
-  (CC BY 4.0). `scripts/enrich_fire_locations.py` adds `nearest_county` and
-  `nearest_county_country` only when the nearest named place is within 100 km;
-  a remote fire has no county.
+- `scripts/build_place_index.py` builds `data/weather/mini.json` from GeoNames
+  `cities5000` (70,244 places), plus `data/weather/place-counties.json` and
+  `data/weather/counties.json` (23,527 selectable county, district or province
+  names; admin-2 where published, admin-1 as a labelled fallback). This is why
+  smaller towns such as Lom Sak, Phetchabun, Thailand are searchable. All
+  GeoNames data is CC BY 4.0.
+- `scripts/enrich_fire_locations.py` adds `nearest_county`,
+  `nearest_county_country` and `nearest_county_level` only when the nearest
+  named place is within 25 km; a remote fire has no county. The page matches
+  a province watch on `nearest_region`, a district watch on `nearest_county`.
+- The 25 km cap is deliberate. A fire 92 km away is not a local alert. Town
+  or city is the alert unit; the county or province is the grouping label.
 - `hazards-wildfires.html` shows nearest place, county and distance, a 200-row
   satellite-hotspot table, and a county watch. Alerts only fire for rows whose
   county matches the chosen county; with no county, no alerts.
 - The county is the admin-2 name of the nearest named place, not a boundary
   polygon. A true boundary needs an admin-2 polygon dataset, which the repo
   does not have. The page says so.
+
+## Rain watch and South America (2026-12-16)
+- `scripts/build_rain_watch.py` checks 102 towns across South America, Thailand
+  (including Lom Sak and Phetchabun), the Philippines, Indonesia, Africa,
+  Central America, the UK and Ireland, and other flood belts. It uses the
+  Open-Meteo multi-location forecast (CC BY 4.0) and fixed thresholds:
+  watch at 24 h >= 50 mm, 3 h >= 30 mm or 1 h >= 15 mm; alert at 24 h >= 100 mm,
+  3 h >= 60 mm or 1 h >= 30 mm. The 3 h and 1 h maxima cover the next 48 hours.
+- `data/globe/rain-watch.json` holds the points. `hazards-flood-watch.html`
+  shows them in a third table with the county or province. The globe draws
+  them as `rain-point` circles inside the existing `flood` layer group, so the
+  Flood & rain toggle shows them.
+- `.github/workflows/rain-watch.yml` refreshes it every three hours.
+- This is a rain watch, not a flood or landslide prediction. Fixed thresholds
+  are not local climatology. South America's official national feeds are
+  `manual` in `data/flood-watch.json`; this is the automatic fallback, and the
+  page says so. A blank table is not a claim that no flood exists.
