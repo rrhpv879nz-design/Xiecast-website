@@ -2,5 +2,26 @@
   "generated_utc": "2026-12-16T17:00:45Z",
   "source": "ADS-B state comparison",
   "note": "Possible disruption evidence from two ADS-B snapshots. Not an official delay, cancellation or gate status. Verify with the airline or airport.",
-  "alerts": []
+  "alerts": [
+    {
+      "id": "grounded-4080e3",
+      "kind": "possible_ground_delay",
+      "callsign": "BAW505",
+      "hex": "4080e3",
+      "message": "On the ground for 26 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-16T16:36:58Z",
+      "last_seen_utc": "2026-12-16T17:03:23Z",
+      "evidence": {
+        "hex": "4080e3",
+        "callsign": "BAW505",
+        "registration": "G-TTNY",
+        "alt_ft": "ground",
+        "ground_speed_kts": 6.8,
+        "lat": 51.468771,
+        "lon": -0.486145
+      },
+      "verify_url": "https://www.google.com/search?q=BAW505+flight+status"
+    }
+  ]
 }
