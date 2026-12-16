@@ -12,21 +12,6 @@
         "consistency": 68,
         "reader": 1780
       },
-      "resolved": 1,
-      "run_utc": "2026-12-16T22:08:49Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 6,
-      "known": 6,
-      "new": 0,
-      "passed": {
-        "consistency": 68,
-        "reader": 1780
-      },
       "resolved": 0,
       "run_utc": "2026-12-16T22:12:09Z"
     },
@@ -299,6 +284,21 @@
       },
       "resolved": 1,
       "run_utc": "2026-12-16T23:11:28Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "failed": 6,
+      "known": 5,
+      "new": 1,
+      "passed": {
+        "consistency": 68,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T23:14:52Z"
     }
   ],
   "issues": {
@@ -307,29 +307,19 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:11:28Z",
+      "last_seen": "2026-12-16T23:14:52Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 424,
+      "seen_count": 425,
       "severity": "high"
-    },
-    "consistency:64f41c714d": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-16T23:04:58Z",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T23:11:28Z",
-      "message": "board reported errors: [{'airport': 'LPL', 'error': 'HTTP Error 503: Service Unavailable'}, {'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]",
-      "seen_count": 3,
-      "severity": "medium"
     },
     "consistency:b5cba351e8": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:11:28Z",
+      "last_seen": "2026-12-16T23:14:52Z",
       "message": "a scheduled job failed",
-      "seen_count": 424,
+      "seen_count": 425,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -337,19 +327,29 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:11:28Z",
+      "last_seen": "2026-12-16T23:14:52Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 422,
+      "seen_count": 423,
       "severity": "high"
+    },
+    "consistency:e7c21a8835": {
+      "area": "airport-traffic",
+      "first_seen": "2026-12-16T23:14:52Z",
+      "id": "consistency:e7c21a8835",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T23:14:52Z",
+      "message": "per-airport board totals do not add up",
+      "seen_count": 1,
+      "severity": "medium"
     },
     "consistency:eababa4b47": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:11:28Z",
+      "last_seen": "2026-12-16T23:14:52Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 424,
+      "seen_count": 425,
       "severity": "high"
     },
     "consistency:f8bbd067df": {
@@ -357,20 +357,13 @@
       "first_seen": "2026-12-16T20:02:38Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:11:28Z",
+      "last_seen": "2026-12-16T23:14:52Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 58,
+      "seen_count": 59,
       "severity": "low"
     }
   },
   "resolved": [
-    {
-      "area": "flight-forecast",
-      "id": "consistency:f915f7100c",
-      "lane": "consistency",
-      "message": "forecast future count does not match its rows",
-      "severity": "low"
-    },
     {
       "area": "airport-status-summary",
       "id": "consistency:64f41c714d",
@@ -503,8 +496,15 @@
       "lane": "consistency",
       "message": "per-airport board totals do not add up",
       "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'LPL', 'error': 'HTTP Error 503: Service Unavailable'}, {'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]",
+      "severity": "medium"
     }
   ],
-  "runs": 611,
-  "updated_utc": "2026-12-16T23:11:28Z"
+  "runs": 612,
+  "updated_utc": "2026-12-16T23:14:52Z"
 }
