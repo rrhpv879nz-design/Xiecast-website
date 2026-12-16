@@ -15,23 +15,8 @@
     },
     "generated_utc": "2026-12-16T10:59:08Z"
   },
-  "generated_utc": "2026-12-16T11:00:14Z",
+  "generated_utc": "2026-12-16T11:03:38Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1636
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1636
-      },
-      "resolved": 1,
-      "run_utc": "2026-12-16T09:57:45Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1727
       },
       "failed": 6,
       "known": 5,
       "new": 1,
       "passed": {
-        "consistency": 74,
+        "consistency": 68,
         "reader": 1727
       },
       "resolved": 0,
       "run_utc": "2026-12-16T11:00:14Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1727
+      },
+      "failed": 6,
+      "known": 6,
+      "new": 0,
+      "passed": {
+        "consistency": 74,
+        "reader": 1727
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T11:03:38Z"
     }
   ],
   "issues": [
@@ -370,9 +370,9 @@
     },
     "learner": {
       "checks": 6,
-      "failed": 1,
-      "known": 5,
-      "new": 1,
+      "failed": 0,
+      "known": 6,
+      "new": 0,
       "passed": 0,
       "resolved": 0
     },
@@ -384,6 +384,13 @@
   },
   "learning": {
     "known": [
+      {
+        "area": "airport-status-summary",
+        "id": "consistency:64f41c714d",
+        "lane": "consistency",
+        "message": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
+        "severity": "medium"
+      },
       {
         "area": "airport-traffic",
         "id": "consistency:e7c21a8835",
@@ -420,41 +427,33 @@
         "severity": "high"
       }
     ],
-    "new": [
-      {
-        "area": "airport-status-summary",
-        "id": "consistency:64f41c714d",
-        "lane": "consistency",
-        "message": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
-        "severity": "medium"
-      }
-    ],
+    "new": [],
     "resolved": []
   },
-  "run": 392,
+  "run": 393,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 16,
-      "lessons": 25,
+      "lessons": 26,
       "notes": 59,
       "pages": 71,
       "sources": 21,
       "team": 7,
       "tools": 44
     },
-    "generated_utc": "2026-12-16T11:00:14Z"
+    "generated_utc": "2026-12-16T11:03:37Z"
   },
   "summary": {
     "checks": 1807,
     "failed": 6,
     "high": 4,
-    "known": 5,
+    "known": 6,
     "low": 0,
     "medium": 2,
-    "new": 1,
+    "new": 0,
     "passed": 1801,
     "resolved": 0
   },
@@ -467,7 +466,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T11:00:14Z",
+    "generated_utc": "2026-12-16T11:03:38Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 17,
