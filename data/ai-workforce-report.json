@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T12:03:11Z",
+  "generated_utc": "2026-12-16T12:06:42Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -66,15 +66,15 @@
     "red_team": 1,
     "concepts": 24,
     "active_concepts": 9,
-    "active_workloads": 17,
-    "assigned": 17,
-    "passing": 13,
+    "active_workloads": 22,
+    "assigned": 22,
+    "passing": 18,
     "failing": 4,
-    "checks": 293,
-    "failed": 17,
-    "schedule_jobs": 44,
-    "schedule_passed": 36,
-    "schedule_failed": 6,
+    "checks": 325,
+    "failed": 15,
+    "schedule_jobs": 49,
+    "schedule_passed": 43,
+    "schedule_failed": 4,
     "picked_up": 25,
     "challenges": 0,
     "ai_manager": "rules_only",
@@ -143,30 +143,20 @@
         {
           "id": "camera-registry",
           "name": "Keep the camera registry real and current",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "camera observations are older than six hours"
-            }
-          ]
+          "checks": 11,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "camera-sample",
           "name": "Measure a rotating camera sample",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 10,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "camera observations are older than six hours"
-            }
-          ]
+          "checks": 11,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -503,6 +493,51 @@
               "message": "the greyhound tree is shallower than three generations"
             }
           ]
+        },
+        {
+          "id": "racing-predictions",
+          "name": "Build pre-race racing percentages before 10:00 UK",
+          "status": "pass",
+          "assigned_to": "memory-5",
+          "checks": 6,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "racing-odds",
+          "name": "Capture free live odds before the off",
+          "status": "pass",
+          "assigned_to": "memory-5",
+          "checks": 6,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "racing-results",
+          "name": "Settle predictions and update the scorecard",
+          "status": "pass",
+          "assigned_to": "memory-5",
+          "checks": 6,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "racing-database",
+          "name": "Backfill and grow the racing database",
+          "status": "pass",
+          "assigned_to": "memory-5",
+          "checks": 6,
+          "failed": 0,
+          "issues": []
+        },
+        {
+          "id": "racing-ai-review",
+          "name": "Daily AI team review of the racing ledger",
+          "status": "pass",
+          "assigned_to": "red-team-0",
+          "checks": 6,
+          "failed": 0,
+          "issues": []
         }
       ]
     },
@@ -854,8 +889,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 181,
-      "failed": 3,
+      "checks": 183,
+      "failed": 1,
       "status": "fail"
     },
     {
@@ -879,14 +914,18 @@
         "xiesports/sports-results",
         "xiesports/pedigree-research",
         "xiesports/horse-bloodlines",
+        "xiesports/racing-predictions",
+        "xiesports/racing-odds",
+        "xiesports/racing-results",
+        "xiesports/racing-database",
         "xiebrain/brain-memory",
         "xieresearch/research-notes",
         "xie-team/team-page",
         "xiespace/asteroid-watch"
       ],
-      "load": 11,
-      "jobs_done": 11,
-      "checks": 50,
+      "load": 15,
+      "jobs_done": 15,
+      "checks": 74,
       "failed": 13,
       "status": "fail"
     },
@@ -909,8 +948,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "review",
-      "decision": "review"
+      "status": "propose_publish",
+      "decision": "propose_publish"
     },
     {
       "id": "red-team-0",
@@ -926,11 +965,12 @@
       "preferred": "xieflight",
       "tier": 2,
       "assigned": [
-        "xieflight/red-team"
+        "xieflight/red-team",
+        "xiesports/racing-ai-review"
       ],
-      "load": 1,
-      "jobs_done": 1,
-      "checks": 6,
+      "load": 2,
+      "jobs_done": 2,
+      "checks": 12,
       "failed": 0,
       "status": "pass"
     }
@@ -982,15 +1022,10 @@
       "workload": "camera-registry",
       "check": "camera",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "camera observations are older than six hours"
-        }
-      ],
-      "status": "fail",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-memory-keeper"
     },
     {
@@ -1212,6 +1247,32 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-racing-predictions"
+    },
+    {
+      "order": 21,
+      "id": "job-racing-predictions",
+      "concept": "xiesports",
+      "workload": "racing-predictions",
+      "check": "sports",
+      "assigned_to": "memory-5",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-racing-odds"
+    },
+    {
+      "order": 22,
+      "id": "job-racing-odds",
+      "concept": "xiesports",
+      "workload": "racing-odds",
+      "check": "sports",
+      "assigned_to": "memory-5",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-research-notes"
     },
     {
@@ -1238,6 +1299,19 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-racing-results"
+    },
+    {
+      "order": 23,
+      "id": "job-racing-results",
+      "concept": "xiesports",
+      "workload": "racing-results",
+      "check": "sports",
+      "assigned_to": "memory-5",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-data-register"
     },
     {
@@ -1251,6 +1325,28 @@
       "failed": 0,
       "issues": [],
       "status": "pass",
+      "next_job": "job-horse-bloodlines"
+    },
+    {
+      "order": 24,
+      "id": "job-horse-bloodlines",
+      "concept": "xiesports",
+      "workload": "horse-bloodlines",
+      "check": "pedigree_horse",
+      "assigned_to": "memory-5",
+      "checks": 2,
+      "failed": 2,
+      "issues": [
+        {
+          "severity": "high",
+          "message": "the horse bloodline file is missing"
+        },
+        {
+          "severity": "high",
+          "message": "fewer than five horse bloodline chains"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-pedigree-research"
     },
     {
@@ -1309,41 +1405,6 @@
         }
       ],
       "status": "fail",
-      "next_job": "job-horse-bloodlines"
-    },
-    {
-      "order": 24,
-      "id": "job-horse-bloodlines",
-      "concept": "xiesports",
-      "workload": "horse-bloodlines",
-      "check": "pedigree_horse",
-      "assigned_to": "memory-5",
-      "checks": 2,
-      "failed": 2,
-      "issues": [
-        {
-          "severity": "high",
-          "message": "the horse bloodline file is missing"
-        },
-        {
-          "severity": "high",
-          "message": "fewer than five horse bloodline chains"
-        }
-      ],
-      "status": "fail",
-      "next_job": "job-team-page"
-    },
-    {
-      "order": 25,
-      "id": "job-team-page",
-      "concept": "xie-team",
-      "workload": "team-page",
-      "check": "team",
-      "assigned_to": "memory-5",
-      "checks": 5,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
       "next_job": "job-greyhound-bloodlines"
     },
     {
@@ -1362,16 +1423,16 @@
         }
       ],
       "status": "fail",
-      "next_job": "job-guide-pages"
+      "next_job": "job-team-page"
     },
     {
-      "order": 26,
-      "id": "job-guide-pages",
-      "concept": "xie-guide",
-      "workload": "guide-pages",
-      "check": "guide",
-      "assigned_to": "timeline-3",
-      "checks": 6,
+      "order": 25,
+      "id": "job-team-page",
+      "concept": "xie-team",
+      "workload": "team-page",
+      "check": "team",
+      "assigned_to": "memory-5",
+      "checks": 5,
       "failed": 0,
       "issues": [],
       "status": "pass",
@@ -1385,6 +1446,32 @@
       "check": "weather_towns",
       "assigned_to": "camera-4",
       "checks": 5,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-guide-pages"
+    },
+    {
+      "order": 26,
+      "id": "job-guide-pages",
+      "concept": "xie-guide",
+      "workload": "guide-pages",
+      "check": "guide",
+      "assigned_to": "timeline-3",
+      "checks": 6,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-racing-database"
+    },
+    {
+      "order": 26,
+      "id": "job-racing-database",
+      "concept": "xiesports",
+      "workload": "racing-database",
+      "check": "sports",
+      "assigned_to": "memory-5",
+      "checks": 6,
       "failed": 0,
       "issues": [],
       "status": "pass",
@@ -1411,6 +1498,19 @@
       "check": "power_europe",
       "assigned_to": "camera-4",
       "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-racing-ai-review"
+    },
+    {
+      "order": 27,
+      "id": "job-racing-ai-review",
+      "concept": "xiesports",
+      "workload": "racing-ai-review",
+      "check": "sports",
+      "assigned_to": "red-team-0",
+      "checks": 6,
       "failed": 0,
       "issues": [],
       "status": "pass",
@@ -1475,15 +1575,10 @@
       "workload": "camera-sample",
       "check": "camera",
       "assigned_to": "camera-4",
-      "checks": 10,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "camera observations are older than six hours"
-        }
-      ],
-      "status": "fail",
+      "checks": 11,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-world-power-outages"
     },
     {
@@ -1502,19 +1597,6 @@
         }
       ],
       "status": "fail",
-      "next_job": "job-red-team"
-    },
-    {
-      "order": 31,
-      "id": "job-red-team",
-      "concept": "xieflight",
-      "workload": "red-team",
-      "check": "red_team",
-      "assigned_to": "red-team-0",
-      "checks": 6,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
       "next_job": "job-globe-power-layer"
     },
     {
@@ -1525,6 +1607,19 @@
       "check": "power_globe",
       "assigned_to": "camera-4",
       "checks": 4,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
+      "next_job": "job-red-team"
+    },
+    {
+      "order": 31,
+      "id": "job-red-team",
+      "concept": "xieflight",
+      "workload": "red-team",
+      "check": "red_team",
+      "assigned_to": "red-team-0",
+      "checks": 6,
       "failed": 0,
       "issues": [],
       "status": "pass",
@@ -1608,7 +1703,7 @@
         "agent": "camera-4",
         "name": "Camera Watch",
         "job": "job-camera-registry",
-        "vote": "no"
+        "vote": "yes"
       },
       {
         "agent": "memory-5",
@@ -1618,18 +1713,18 @@
       }
     ],
     "counts": {
-      "yes": 4,
-      "no": 1,
+      "yes": 5,
+      "no": 0,
       "abstain": 0
     },
-    "result": "4-1",
-    "rule": "review",
+    "result": "5-0",
+    "rule": "strong",
     "official_board_pass": true,
     "red_team": "pass",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "review",
-    "reason": "4-1 vote. The manager must review the dissenting worker.",
+    "decision": "propose_publish",
+    "reason": "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },

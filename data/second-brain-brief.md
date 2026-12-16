@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-16T12:03:11Z
+Generated: 2026-12-16T12:06:42Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -45,7 +45,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieWeather** (active): weather-refresh → camera-4, globe-towns → camera-4.
 - **Weather alerts** (planned): no active workload yet.
 - **Agriculture weather** (planned): no active workload yet.
-- **XieSports** (active): pedigree-research → memory-5, horse-bloodlines → memory-5, greyhound-bloodlines → flight-evidence-1.
+- **XieSports** (active): pedigree-research → memory-5, horse-bloodlines → memory-5, greyhound-bloodlines → flight-evidence-1, racing-predictions → memory-5, racing-odds → memory-5, racing-results → memory-5, racing-database → memory-5, racing-ai-review → red-team-0.
 - **XieBrain** (planned): no active workload yet.
 - **XieResearch** (planned): no active workload yet.
 - **Pricing** (planned): no active workload yet.
@@ -80,25 +80,30 @@ Read this before changing the site. It is the compact memory for the owner and t
 - 19. `job-agriculture` → agriculture/agri-weather (agriculture).
 - 20. `job-sports-results` → xiesports/sports-results (sports).
 - 21. `job-brain-memory` → xiebrain/brain-memory (brain).
+- 21. `job-racing-predictions` → xiesports/racing-predictions (sports).
+- 22. `job-racing-odds` → xiesports/racing-odds (sports).
 - 22. `job-research-notes` → xieresearch/research-notes (research).
 - 23. `job-pricing-tiers` → pricing/tier-page (pricing).
+- 23. `job-racing-results` → xiesports/racing-results (sports).
 - 24. `job-data-register` → xiedata/data-register (data_register).
-- 24. `job-pedigree-research` → xiesports/pedigree-research (pedigree).
 - 24. `job-horse-bloodlines` → xiesports/horse-bloodlines (pedigree_horse).
-- 25. `job-team-page` → xie-team/team-page (team).
+- 24. `job-pedigree-research` → xiesports/pedigree-research (pedigree).
 - 25. `job-greyhound-bloodlines` → xiesports/greyhound-bloodlines (pedigree_greyhound).
-- 26. `job-guide-pages` → xie-guide/guide-pages (guide).
+- 25. `job-team-page` → xie-team/team-page (team).
 - 26. `job-globe-towns` → xieweather/globe-towns (weather_towns).
+- 26. `job-guide-pages` → xie-guide/guide-pages (guide).
+- 26. `job-racing-database` → xiesports/racing-database (sports).
 - 27. `job-camera-alerts` → xiecamera-alerts/camera-alert-plan (camera_alerts).
 - 27. `job-europe-power` → xieweather/europe-power (power_europe).
+- 27. `job-racing-ai-review` → xiesports/racing-ai-review (sports).
 - 28. `job-camera-snapshot` → xiecamera-alerts/camera-snapshot (camera_alert_snapshot).
 - 28. `job-weather-symbols` → xieweather/weather-symbols (weather_symbols).
 - 29. `job-flight-alert-rules` → xieflight-alerts/flight-alert-rules (flight_alerts).
 - 29. `job-multichain-wallets` → xiescan/multichain-wallets (multichain_wallets).
 - 30. `job-camera-sample` → xiecamera/camera-sample (camera).
 - 30. `job-world-power-outages` → xiepower/world-outages (power_world).
-- 31. `job-red-team` → xieflight/red-team (red_team).
 - 31. `job-globe-power-layer` → xiepower/globe-power-layer (power_globe).
+- 31. `job-red-team` → xieflight/red-team (red_team).
 - 32. `job-alert-writer` → xieflight/alert-writer (none).
 - 33. `job-smoke-watch` → xiecamera-alerts/smoke-watch (smoke_watch).
 - 34. `job-smoke-live` → xiecamera-alerts/smoke-live (smoke_live).
