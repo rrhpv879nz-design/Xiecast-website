@@ -82,6 +82,15 @@
   </div>
 
   <div class="card">
+    <h2>Official delays and cancellations today</h2>
+    <p>Direct from the connected airport boards. These are official statuses; the ADS-B evidence above is separate.</p>
+    <p class="small" id="official-summary">Loading the official board list…</p>
+    <p class="small" id="official-lead">Lead-time check: loading…</p>
+    <div id="official-disruptions" class="small" aria-live="polite"></div>
+    <p class="small">Connected airport boards only. A flight missing from this list is not proof that it is on time.</p>
+  </div>
+
+  <div class="card">
     <h2>Join the alert waitlist</h2>
     <p>Tell us where you fly from and how to reach you. We will only use this to contact you about the alert service.</p>
     <form id="waitlist">
@@ -114,6 +123,7 @@
 </div>
 
 <script src="flight-verifications.js" defer></script>
+<script src="flight-official.js" defer></script>
 <script>
 (function () {
   var ENDPOINT = ""; // Set to a real signup endpoint when the backend exists.

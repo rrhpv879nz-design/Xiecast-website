@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T11:53:37Z",
+  "updated_utc": "2026-12-16T15:00:56Z",
   "concepts": [
     {
       "id": "xieflight",
@@ -13,7 +13,8 @@
           "check": "flight_reader",
           "status": "active",
           "priority": 1,
-          "assigned_to": "flight-evidence-1"
+          "assigned_to": "official-board-2",
+          "owner_brief": "Official Board: keep the flight board and ADS-B evidence fresh. A possible disruption is evidence only; never label it a delay or cancellation without the official board."
         },
         {
           "id": "official-check",
@@ -21,7 +22,8 @@
           "check": "flight_consistency",
           "status": "active",
           "priority": 1,
-          "assigned_to": "official-board-2"
+          "assigned_to": "official-board-2",
+          "owner_brief": "Official Board: match every ADS-B alert to the connected official airport board. Set verified only on an exact flight match with a source URL. Never call a cancellation from ADS-B; leave unmatched alerts unconfirmed."
         },
         {
           "id": "flight-timeline",
@@ -29,7 +31,8 @@
           "check": "flight_timeline",
           "status": "active",
           "priority": 1,
-          "assigned_to": "timeline-3"
+          "assigned_to": "official-board-2",
+          "owner_brief": "Official Board: compare first-seen times only where an ADS-B alert matches an official flight. No match means no lead-time claim."
         },
         {
           "id": "alert-writer",
@@ -334,7 +337,8 @@
           "check": "sports",
           "status": "active",
           "priority": 1,
-          "assigned_to": "memory-5"
+          "assigned_to": "flight-evidence-1",
+          "owner_brief": "Flight Evidence: build pre-race percentages before 10:00 UK from published form and odds. Record data quality and missing inputs. Never present a percentage as a guaranteed result."
         },
         {
           "id": "racing-odds",
@@ -342,7 +346,8 @@
           "check": "sports",
           "status": "active",
           "priority": 1,
-          "assigned_to": "memory-5"
+          "assigned_to": "flight-evidence-1",
+          "owner_brief": "Flight Evidence: capture free pre-race odds before the off, record the capture time and source, and never invent a price."
         },
         {
           "id": "racing-results",
@@ -350,7 +355,8 @@
           "check": "sports",
           "status": "active",
           "priority": 1,
-          "assigned_to": "memory-5"
+          "assigned_to": "timeline-3",
+          "owner_brief": "Timeline: settle saved pre-race predictions against the published result, update the scorecard, and keep missing results missing. Never rewrite a saved prediction after the off."
         },
         {
           "id": "racing-database",
@@ -358,7 +364,8 @@
           "check": "sports",
           "status": "active",
           "priority": 2,
-          "assigned_to": "memory-5"
+          "assigned_to": "timeline-3",
+          "owner_brief": "Timeline: backfill and grow the racing database. Keep source, date and licence on every imported row; missing rows stay missing."
         },
         {
           "id": "racing-ai-review",
