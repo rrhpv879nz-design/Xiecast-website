@@ -58,6 +58,8 @@
     <li><strong>Container lab — Testing.</strong> Five Docker containers with read-only root, all capabilities dropped, no-new-privileges, no host mounts, no Docker socket, separate internal networks and HMAC telemetry. Lab result: 5/5 canary, 5/5 telemetry, tampered event rejected 401, 0 false positives, 5/5 escape checks. Lab only; not a production or microVM claim.</li>
     <li><strong>100-cell plan validator — Plan.</strong> The decoy plan is synthetic and plan-only. It contains no addresses, credentials, canary values or live endpoints.</li>
     <li><strong>Staged readiness gate — Testing (plan-only).</strong> The gate checks isolation, egress, telemetry, escape evidence and owner approval before any live stage. Live rollout is blocked.</li>
+    <li><strong>Tool broker — Testing.</strong> The agent guard is called before a tool executor. A denied call never reaches the executor. It is a library, not yet wired into every tool.</li>
+    <li><strong>Site launch security gate — Plan.</strong> Live security waits for the real site launch, domain/HTTPS/email, production network identities, a managed telemetry key and owner approval.</li>
     <li><strong>Quantum readiness — Plan.</strong> An architecture seed, not a production claim. The first deliverable is a cryptographic inventory, not a new cipher.</li>
   </ul>
 </section>
@@ -65,6 +67,7 @@
 <section class="sector-panel">
   <h2>What is not live</h2>
   <ul>
+    <li><strong>Live security waits for the site launch.</strong> The labs are done, but no live canary, honeybox or production PQC is deployed until the real site, domain, production network identities and owner approval are in place.</li>
     <li>No live decoy cell is deployed.</li>
     <li>No public or private honeybox is deployed.</li>
     <li>No 100-cell decoy rollout has started.</li>
