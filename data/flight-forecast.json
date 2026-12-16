@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T22:43:44Z",
+  "generated_utc": "2026-12-16T22:46:09Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 5,
+    "future": 4,
     "high": 0,
-    "medium": 5,
+    "medium": 4,
     "low": 0,
-    "observed": 48,
+    "observed": 46,
     "tail_known": 0
   },
   "airline_stats": {
@@ -37,16 +37,11 @@
       "rate": 0
     },
     "British Airways": {
-      "n": 7,
+      "n": 5,
       "late": 2,
-      "rate": 29
+      "rate": 40
     },
     "Cathay Pacific Airways": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
-    "China Airlines": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -175,9 +170,19 @@
       "n": 4,
       "late": 0,
       "rate": 0
+    },
+    "easyJet": {
+      "n": 1,
+      "late": 1,
+      "rate": 100
     }
   },
   "airport_stats": {
+    "BFS": {
+      "n": 1,
+      "late": 1,
+      "rate": 100
+    },
     "EMA": {
       "n": 1,
       "late": 1,
@@ -189,9 +194,9 @@
       "rate": 0
     },
     "LHR": {
-      "n": 31,
+      "n": 28,
       "late": 3,
-      "rate": 10
+      "rate": 11
     },
     "LPL": {
       "n": 1,
@@ -224,7 +229,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 36,
+      "minutes_until": 33,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -246,6 +251,66 @@
       "regular_route": true
     },
     {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "EK070",
+      "airline": "EK",
+      "destination": "Dubai",
+      "destination_name": "Dubai",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 68,
+      "risk_score": 32,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "high",
+      "factors": [
+        "airline 6/46 late",
+        "airport 0/1 late",
+        "network 6/46 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 46,
+      "regular_route": true
+    },
+    {
+      "airport": "DUB",
+      "airport_name": "Dublin",
+      "flight_id": "H4474",
+      "airline": "HiSky",
+      "destination": "RMO",
+      "destination_name": "Chisinau",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": "2026-12-16T23:55:00.000Z",
+      "minutes_until": 68,
+      "risk_score": 32,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "high",
+      "factors": [
+        "airline 6/46 late",
+        "airport 6/46 late",
+        "network 6/46 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 46,
+      "regular_route": true
+    },
+    {
       "airport": "LPL",
       "airport_name": "LPL",
       "flight_id": "FR1443",
@@ -254,7 +319,7 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 71,
+      "minutes_until": 68,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -274,96 +339,6 @@
       "live_callsign": null,
       "route_sample": 1,
       "regular_route": false
-    },
-    {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EK070",
-      "airline": "EK",
-      "destination": "Dubai",
-      "destination_name": "Dubai",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": null,
-      "minutes_until": 71,
-      "risk_score": 31,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "high",
-      "factors": [
-        "airline 5/48 late",
-        "airport 0/1 late",
-        "network 5/48 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet A6-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 48,
-      "regular_route": true
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "H4258",
-      "airline": "HiSky",
-      "destination": "OTP",
-      "destination_name": "Bucharest",
-      "scheduled_local": "2026-12-16T22:50:00",
-      "scheduled_utc": "2026-12-16T22:50:00.000Z",
-      "minutes_until": 6,
-      "risk_score": 30,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "high",
-      "factors": [
-        "airline 5/48 late",
-        "airport 5/48 late",
-        "network 5/48 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 48,
-      "regular_route": true
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "H4474",
-      "airline": "HiSky",
-      "destination": "RMO",
-      "destination_name": "Chisinau",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 71,
-      "risk_score": 30,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "high",
-      "factors": [
-        "airline 5/48 late",
-        "airport 5/48 late",
-        "network 5/48 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 48,
-      "regular_route": true
     }
   ]
 }
