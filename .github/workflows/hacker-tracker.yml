@@ -1,7 +1,7 @@
 name: Hacker tracker feed
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build the incident feed
-        run: python scripts/build_hacker_tracker.py . --files 12
+        run: python scripts/build_hacker_tracker.py . --files 96
       - name: Commit if changed
         timeout-minutes: 4
         env:
@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "XieCast hacker tracker bot"
           git config user.email "hello@xiecast.com"
-          git add data/security/hacker-incidents.json data/security/hacker-reference.json data/security/hacker-tracker-report.json
+          git add data/security/hacker-incidents.json data/security/hacker-history.json data/security/hacker-reference.json data/security/hacker-tracker-report.json
           if git diff --cached --quiet; then
             echo "No change"
           else

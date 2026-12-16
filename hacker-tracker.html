@@ -29,7 +29,7 @@
   <section class="hacker-hero">
     <p class="hacker-kicker">XieCast intelligence</p>
     <h1>Xie Hacker Tracker</h1>
-    <p>Worldwide cyber incident reports, known threat groups, techniques and exploited vulnerabilities. The map uses a <strong>rough country location</strong> from the news report. It is not the attacker's location, and a news report is not proof that an organisation was breached.</p>
+    <p>Worldwide cyber incident reports, known threat groups, techniques and exploited vulnerabilities. The map shows the <strong>last 24 hours</strong> with one hacker symbol per reported country; the report archive keeps every report this tracker has seen. The location is a <strong>rough country location</strong> from the news report. It is not the attacker's location, and a news report is not proof that an organisation was breached.</p>
     <div class="hacker-status">
       <span id="hacker-feed-badge" class="hacker-badge">Loading</span>
       <span id="hacker-updated">Reading the feed…</span>
@@ -38,7 +38,8 @@
   </section>
 
   <section class="hacker-stats" aria-label="Hacker tracker totals">
-    <div class="hacker-stat"><span class="k">Reports</span><span class="v" id="stat-reports">—</span><span class="s" id="stat-window">in the current window</span></div>
+    <div class="hacker-stat"><span class="k">Last 24 h</span><span class="v" id="stat-reports">—</span><span class="s" id="stat-window">reports on the map</span></div>
+    <div class="hacker-stat"><span class="k">Archive</span><span class="v" id="stat-archive">—</span><span class="s">all retained reports</span></div>
     <div class="hacker-stat"><span class="k">Countries</span><span class="v" id="stat-countries">—</span><span class="s">with a report</span></div>
     <div class="hacker-stat"><span class="k">Sources</span><span class="v" id="stat-sources">—</span><span class="s">news outlets</span></div>
     <div class="hacker-stat"><span class="k">Threat groups</span><span class="v" id="stat-groups">—</span><span class="s">MITRE ATT&amp;CK</span></div>
@@ -49,8 +50,8 @@
   <section class="hacker-card-block" aria-label="Cyber incident map">
     <div class="hacker-block-head">
       <div>
-        <h2>Reported cyber incidents</h2>
-        <p>One hacker symbol per country with a report. The number is the report count. Click a symbol for the latest headlines and source links.</p>
+        <h2>Reported cyber incidents (last 24 hours)</h2>
+        <p>One hacker symbol per country with a report in the last 24 hours. The number is the report count. Click a symbol for the latest headlines and source links.</p>
       </div>
       <div class="hacker-legend"><span class="mask">&gt;_</span><span>Reported country</span><span id="hacker-map-status">Loading…</span></div>
     </div>
@@ -63,7 +64,7 @@
 
   <section class="hacker-detail" aria-label="Detailed hacker tracker">
     <div class="hacker-tabs" role="tablist" aria-label="Hacker tracker sections">
-      <button type="button" class="hacker-tab active" role="tab" aria-selected="true" data-tab="reports">Live reports <span class="n" id="tab-reports">—</span></button>
+      <button type="button" class="hacker-tab active" role="tab" aria-selected="true" data-tab="reports">Report archive <span class="n" id="tab-reports">—</span></button>
       <button type="button" class="hacker-tab" role="tab" aria-selected="false" data-tab="groups">Threat groups <span class="n" id="tab-groups">—</span></button>
       <button type="button" class="hacker-tab" role="tab" aria-selected="false" data-tab="techniques">Techniques <span class="n" id="tab-techniques">—</span></button>
       <button type="button" class="hacker-tab" role="tab" aria-selected="false" data-tab="vulnerabilities">Exploited CVEs <span class="n" id="tab-vulns">—</span></button>
@@ -79,11 +80,11 @@
 
   <section class="hacker-sources">
     <h2>Sources and method</h2>
-    <p><strong>Live reports:</strong> <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>, a global news index. GDELT is free for commercial use with attribution. The build reads the latest 15-minute GDELT GKG files, keeps news items with a cyber-attack theme and an attack word in the title, and groups them by the rough country named in the report.</p>
+    <p><strong>Live reports:</strong> <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>, a global news index. GDELT is free for commercial use with attribution. The build reads the latest 24 hours of 15-minute GDELT GKG files, keeps news items with a cyber-attack theme and an attack word in the title, and groups the last 24 hours by the rough country named in the report. The report archive keeps every report this tracker has seen, up to 5,000, so older entries stay searchable after they leave the map.</p>
     <p><strong>Threat groups and techniques:</strong> <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK Enterprise</a>, CC BY 4.0. Most groups do not publish an origin country, so the group list does not claim one.</p>
     <p><strong>Exploited vulnerabilities:</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a>, a US Government public-domain work.</p>
-    <p><strong>Update rate:</strong> the page checks the incident feed every 60 seconds. GDELT publishes a new file every 15 minutes, and the GitHub Action rebuilds every 15 minutes. The badge shows the source time, not a promise that every report is 60 seconds old.</p>
-    <p class="warn"><strong>Limits:</strong> rough country location is the place named in the news report, not the attacker's location. Reports are unverified and may be duplicated across outlets. No dark-web sites are linked. ransomware.live is not used because its disclaimer prohibits commercial reuse without permission. This page is an intelligence index, not a live sensor and not a claim that every cyber attack in the world is listed.</p>
+    <p><strong>Update rate:</strong> the page checks the incident feed every 60 seconds. GDELT publishes a new file every 15 minutes, and the GitHub Action rebuilds hourly with the last 24 hours. The badge shows the source time, not a promise that every report is 60 seconds old.</p>
+    <p class="warn"><strong>Limits:</strong> rough country location is the place named in the news report, not the attacker's location. Reports are unverified and may be duplicated across outlets. The archive is what this tracker has seen, not a complete history of every cyber attack. No dark-web sites are linked. ransomware.live is not used because its disclaimer prohibits commercial reuse without permission. This page is an intelligence index, not a live sensor and not a claim that every cyber attack in the world is listed.</p>
   </section>
 </main>
 
