@@ -73,8 +73,8 @@
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
-        "on_time": 33,
-        "total": 33,
+        "on_time": 34,
+        "total": 34,
         "unknown": 0
       },
       "code": "BRS",
@@ -93,7 +93,7 @@
     "DUB": {
       "airlines": [
         {
-          "count": 42,
+          "count": 43,
           "name": "Aer Lingus"
         },
         {
@@ -118,8 +118,8 @@
         "cancelled": 1,
         "delayed": 1,
         "departed": 0,
-        "on_time": 94,
-        "total": 98,
+        "on_time": 95,
+        "total": 99,
         "unknown": 1
       },
       "code": "DUB",
@@ -133,12 +133,22 @@
           "status": "DELAYED"
         }
       ],
-      "ground": 3,
+      "ground": 5,
       "ground_aircraft": [
         {
           "callsign": "00000000",
           "registration": "TWR",
           "type": "TWR"
+        },
+        {
+          "callsign": "00000000",
+          "registration": "TWR",
+          "type": "TWR"
+        },
+        {
+          "callsign": "DAA R13",
+          "registration": null,
+          "type": null
         },
         {
           "callsign": "DAA OPS9",
@@ -155,10 +165,10 @@
       "next_inbound": [
         {
           "airline": "Aer Lingus",
-          "alt_ft": 2800,
+          "alt_ft": 725,
           "callsign": "EIN1MN",
-          "eta_utc": "2026-12-16T04:59:11Z",
-          "minutes_remaining": 3,
+          "eta_utc": "2026-12-16T05:00:29Z",
+          "minutes_remaining": 1,
           "origin": "YYZ",
           "origin_name": "Toronto",
           "registration": "EI-XLV",
@@ -166,9 +176,9 @@
         },
         {
           "airline": "Aer Lingus",
-          "alt_ft": 6500,
+          "alt_ft": 2675,
           "callsign": "EIN1XG",
-          "eta_utc": "2026-12-16T04:59:34Z",
+          "eta_utc": "2026-12-16T05:02:45Z",
           "minutes_remaining": 3,
           "origin": "PHL",
           "origin_name": "Philadelphia",
@@ -177,32 +187,32 @@
         },
         {
           "airline": "Aer Lingus",
-          "alt_ft": 27375,
-          "callsign": "EIN1TC",
-          "eta_utc": "2026-12-16T05:04:17Z",
-          "minutes_remaining": 8,
-          "origin": "EWR",
-          "origin_name": "New York",
-          "registration": "EI-LRG",
-          "route_suspect": false
-        },
-        {
-          "airline": "Aer Lingus",
-          "alt_ft": 19350,
+          "alt_ft": 12250,
           "callsign": "EIN122",
-          "eta_utc": "2026-12-16T05:04:43Z",
-          "minutes_remaining": 8,
+          "eta_utc": "2026-12-16T05:05:05Z",
+          "minutes_remaining": 5,
           "origin": "ORD",
           "origin_name": "Chicago",
           "registration": "EI-FNH",
           "route_suspect": false
         },
         {
+          "airline": "Aer Lingus",
+          "alt_ft": 19925,
+          "callsign": "EIN1TC",
+          "eta_utc": "2026-12-16T05:05:36Z",
+          "minutes_remaining": 6,
+          "origin": "EWR",
+          "origin_name": "New York",
+          "registration": "EI-LRG",
+          "route_suspect": false
+        },
+        {
           "airline": "European Air Transport",
-          "alt_ft": 34025,
+          "alt_ft": 33975,
           "callsign": "BCS2882",
-          "eta_utc": "2026-12-16T05:32:35Z",
-          "minutes_remaining": 36,
+          "eta_utc": "2026-12-16T05:32:45Z",
+          "minutes_remaining": 33,
           "origin": "LEJ",
           "origin_name": "Leipzig",
           "registration": "D-AEAC",
@@ -216,8 +226,8 @@
           "callsign": "IMX359",
           "destination": "MST",
           "destination_name": "Maastricht",
-          "eta_utc": "2026-12-16T05:53:33Z",
-          "minutes_remaining": 57,
+          "eta_utc": "2026-12-16T05:51:01Z",
+          "minutes_remaining": 51,
           "registration": "HB-AFN",
           "route_suspect": false
         }
@@ -254,17 +264,12 @@
       },
       "code": "EMA",
       "delayed_flights": [],
-      "ground": 2,
+      "ground": 1,
       "ground_aircraft": [
         {
           "callsign": "00000000",
           "registration": "TWR",
           "type": "TWR"
-        },
-        {
-          "callsign": "MUK6978",
-          "registration": "G-MACZ",
-          "type": "B762"
         }
       ],
       "name": "East Midlands",
@@ -276,27 +281,16 @@
           "callsign": "UPS232",
           "destination": "PHL",
           "destination_name": "Philadelphia",
-          "eta_utc": "2026-12-16T11:38:03Z",
-          "minutes_remaining": 402,
+          "eta_utc": "2026-12-16T11:25:29Z",
+          "minutes_remaining": 386,
           "registration": "N357UP",
           "route_suspect": false
-        },
-        {
-          "airline": "DHL Air",
-          "alt_ft": 32000,
-          "callsign": "DHK815",
-          "destination": "LEJ",
-          "destination_name": "Leipzig",
-          "eta_utc": null,
-          "minutes_remaining": null,
-          "registration": "G-DHLK",
-          "route_suspect": true
         }
       ],
       "sky": {
         "domestic": 0,
         "inbound": 0,
-        "outbound": 2
+        "outbound": 1
       }
     },
     "LGW": {
@@ -317,10 +311,15 @@
       },
       "code": "LGW",
       "delayed_flights": [],
-      "ground": 2,
+      "ground": 3,
       "ground_aircraft": [
         {
           "callsign": "LEADER10",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "LEADER 9",
           "registration": null,
           "type": null
         },
@@ -342,7 +341,7 @@
     "LHR": {
       "airlines": [
         {
-          "count": 109,
+          "count": 110,
           "name": "British Airways"
         },
         {
@@ -367,8 +366,8 @@
         "cancelled": 2,
         "delayed": 7,
         "departed": 0,
-        "on_time": 185,
-        "total": 196,
+        "on_time": 188,
+        "total": 199,
         "unknown": 0
       },
       "code": "LHR",
@@ -414,8 +413,13 @@
           "status": "Delayed 11:05, check-in Zone D"
         }
       ],
-      "ground": 11,
+      "ground": 9,
       "ground_aircraft": [
+        {
+          "callsign": "SQUID19",
+          "registration": null,
+          "type": null
+        },
         {
           "callsign": "BAW467",
           "registration": "G-EUUS",
@@ -427,26 +431,6 @@
           "type": null
         },
         {
-          "callsign": "SQUID19",
-          "registration": null,
-          "type": null
-        },
-        {
-          "callsign": "SQUID24",
-          "registration": null,
-          "type": null
-        },
-        {
-          "callsign": "VIR415",
-          "registration": "G-VYUM",
-          "type": "B789"
-        },
-        {
-          "callsign": null,
-          "registration": "LDR9",
-          "type": "SERV"
-        },
-        {
           "callsign": "",
           "registration": "N797AN",
           "type": "B772"
@@ -455,38 +439,53 @@
           "callsign": "ASD",
           "registration": "LDR5",
           "type": "SERV"
+        },
+        {
+          "callsign": "SQUID24",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": null,
+          "registration": "TWR",
+          "type": "TWR"
+        },
+        {
+          "callsign": null,
+          "registration": "TWR",
+          "type": "TWR"
         }
       ],
       "name": "Heathrow",
       "next_inbound": [
         {
           "airline": "British Airways",
-          "alt_ft": 6775,
+          "alt_ft": 4600,
           "callsign": "BAW32",
-          "eta_utc": "2026-12-16T05:04:37Z",
-          "minutes_remaining": 8,
+          "eta_utc": "2026-12-16T05:06:09Z",
+          "minutes_remaining": 7,
           "origin": "HKG",
           "origin_name": "Hong Kong",
           "registration": "G-XWBM",
           "route_suspect": false
         },
         {
-          "airline": "British Airways",
-          "alt_ft": 39000,
-          "callsign": "BAW212",
-          "eta_utc": "2026-12-16T05:13:29Z",
-          "minutes_remaining": 17,
-          "origin": "BOS",
-          "origin_name": "Boston",
-          "registration": "G-ZBLH",
+          "airline": "Cathay Pacific",
+          "alt_ft": 30950,
+          "callsign": "CPA251",
+          "eta_utc": "2026-12-16T05:14:14Z",
+          "minutes_remaining": 15,
+          "origin": "HKG",
+          "origin_name": "Hong Kong",
+          "registration": "B-KPW",
           "route_suspect": false
         },
         {
           "airline": "British Airways",
-          "alt_ft": 29150,
+          "alt_ft": 25875,
           "callsign": "BAW5CA",
-          "eta_utc": "2026-12-16T05:15:08Z",
-          "minutes_remaining": 19,
+          "eta_utc": "2026-12-16T05:15:47Z",
+          "minutes_remaining": 16,
           "origin": "YYZ",
           "origin_name": "Toronto",
           "registration": "G-ZBKH",
@@ -494,43 +493,43 @@
         },
         {
           "airline": "British Airways",
-          "alt_ft": 39000,
-          "callsign": "BAW25GP",
-          "eta_utc": "2026-12-16T05:19:04Z",
-          "minutes_remaining": 23,
-          "origin": "BGI",
-          "origin_name": "Bridgetown",
-          "registration": "G-VIIM",
+          "alt_ft": 36450,
+          "callsign": "BAW212",
+          "eta_utc": "2026-12-16T05:15:57Z",
+          "minutes_remaining": 16,
+          "origin": "BOS",
+          "origin_name": "Boston",
+          "registration": "G-ZBLH",
           "route_suspect": false
         },
         {
           "airline": "British Airways",
           "alt_ft": 39000,
-          "callsign": "BAW9E",
-          "eta_utc": "2026-12-16T05:20:59Z",
-          "minutes_remaining": 25,
-          "origin": "EWR",
-          "origin_name": "New York",
-          "registration": "G-VIIW",
+          "callsign": "BAW25GP",
+          "eta_utc": "2026-12-16T05:18:56Z",
+          "minutes_remaining": 19,
+          "origin": "BGI",
+          "origin_name": "Bridgetown",
+          "registration": "G-VIIM",
           "route_suspect": false
         }
       ],
       "next_outbound": [
         {
           "airline": "British Airways",
-          "alt_ft": 29000,
+          "alt_ft": 21275,
           "callsign": "BAW34",
           "destination": "KUL",
           "destination_name": "Kuala Lumpur",
-          "eta_utc": "2026-12-16T18:19:46Z",
-          "minutes_remaining": 803,
+          "eta_utc": "2026-12-16T19:55:29Z",
+          "minutes_remaining": 896,
           "registration": "G-ZBKR",
           "route_suspect": false
         }
       ],
       "sky": {
         "domestic": 0,
-        "inbound": 8,
+        "inbound": 10,
         "outbound": 1
       }
     },
@@ -582,7 +581,7 @@
     "LTN": {
       "airlines": [
         {
-          "count": 58,
+          "count": 59,
           "name": "Unknown"
         }
       ],
@@ -591,8 +590,8 @@
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
-        "on_time": 57,
-        "total": 58,
+        "on_time": 58,
+        "total": 59,
         "unknown": 0
       },
       "code": "LTN",
@@ -603,10 +602,10 @@
       "next_inbound": [
         {
           "airline": "European Air Transport",
-          "alt_ft": 7925,
+          "alt_ft": 5500,
           "callsign": "BCS62B",
-          "eta_utc": "2026-12-16T05:03:25Z",
-          "minutes_remaining": 7,
+          "eta_utc": "2026-12-16T05:04:37Z",
+          "minutes_remaining": 5,
           "origin": "LEJ",
           "origin_name": "Leipzig",
           "registration": "D-AZMO",
@@ -616,12 +615,12 @@
       "next_outbound": [
         {
           "airline": "European Air Transport",
-          "alt_ft": 5650,
+          "alt_ft": 7000,
           "callsign": "BCS2696",
           "destination": "BRU",
           "destination_name": "Brussels",
-          "eta_utc": "2026-12-16T05:36:41Z",
-          "minutes_remaining": 40,
+          "eta_utc": "2026-12-16T05:36:39Z",
+          "minutes_remaining": 37,
           "registration": "OE-LNL",
           "route_suspect": false
         }
@@ -643,7 +642,7 @@
           "name": "RYANAIR"
         },
         {
-          "count": 9,
+          "count": 10,
           "name": "JET2.COM"
         },
         {
@@ -656,12 +655,12 @@
         }
       ],
       "board": {
-        "boarding": 64,
+        "boarding": 67,
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
         "on_time": 21,
-        "total": 85,
+        "total": 88,
         "unknown": 0
       },
       "code": "MAN",
@@ -698,10 +697,10 @@
       "next_inbound": [
         {
           "airline": "Hainan Airlines",
-          "alt_ft": 26975,
+          "alt_ft": 21450,
           "callsign": "CHH753",
-          "eta_utc": "2026-12-16T05:10:19Z",
-          "minutes_remaining": 14,
+          "eta_utc": "2026-12-16T05:11:32Z",
+          "minutes_remaining": 12,
           "origin": "PEK",
           "origin_name": "Beijing",
           "registration": "B-20AL",
@@ -743,10 +742,10 @@
       "next_inbound": [
         {
           "airline": "European Air Transport",
-          "alt_ft": 34050,
+          "alt_ft": 33950,
           "callsign": "BCS2960",
-          "eta_utc": "2026-12-16T05:48:28Z",
-          "minutes_remaining": 52,
+          "eta_utc": "2026-12-16T05:49:40Z",
+          "minutes_remaining": 50,
           "origin": "LEJ",
           "origin_name": "Leipzig",
           "registration": "9H-ZTC",
@@ -808,7 +807,7 @@
     "STN": {
       "airlines": [
         {
-          "count": 48,
+          "count": 49,
           "name": "RYANAIR"
         },
         {
@@ -829,12 +828,12 @@
         }
       ],
       "board": {
-        "boarding": 44,
+        "boarding": 45,
         "cancelled": 1,
         "delayed": 2,
         "departed": 0,
         "on_time": 12,
-        "total": 59,
+        "total": 60,
         "unknown": 0
       },
       "code": "STN",
@@ -864,59 +863,71 @@
           "type": "B763"
         },
         {
-          "callsign": "RANGER",
+          "callsign": null,
           "registration": null,
           "type": null
         }
       ],
       "name": "Stansted",
-      "next_inbound": [],
+      "next_inbound": [
+        {
+          "airline": "Royal Air Maroc",
+          "alt_ft": 36000,
+          "callsign": "RAM808",
+          "eta_utc": "2026-12-16T05:21:44Z",
+          "minutes_remaining": 22,
+          "origin": "CMN",
+          "origin_name": "Casablanca",
+          "registration": "CN-ROJ",
+          "route_suspect": false
+        }
+      ],
       "next_outbound": [],
       "sky": {
         "domestic": 0,
-        "inbound": 0,
+        "inbound": 1,
         "outbound": 0
       }
     }
   },
   "counts": {
-    "airborne": 78,
-    "airborne_routed": 67,
+    "airborne": 86,
+    "airborne_routed": 71,
     "airports": 12,
     "board_cancelled": 4,
     "board_delayed": 10,
-    "board_departures": 680,
+    "board_departures": 691,
     "ground": 25,
-    "route_suspect": 6,
-    "route_unknown": 11
+    "route_suspect": 5,
+    "route_unknown": 15
   },
-  "generated_utc": "2026-12-16T04:56:53Z",
+  "generated_utc": "2026-12-16T05:00:16Z",
   "note": "Official airport boards grouped with visible ADS-B traffic. Ground counts are aircraft within 10 nautical miles of the airport and transmitting on the ground. Sky groups use the callsign route lookup; route mismatch is shown.",
   "sky_groups": {
     "by_airline": [
       {
-        "count": 11,
+        "count": 15,
         "inbound": 0,
         "name": "Unknown",
         "outbound": 0
       },
       {
-        "count": 9,
+        "count": 10,
         "inbound": 1,
         "name": "United Airlines",
         "outbound": 0
       },
       {
-        "count": 7,
+        "count": 8,
+        "inbound": 7,
+        "name": "British Airways",
+        "outbound": 1
+      },
+      {
+        "count": 6,
         "inbound": 0,
         "name": "Delta Air Lines",
         "outbound": 0
-      },
-      {
-        "count": 7,
-        "inbound": 6,
-        "name": "British Airways",
-        "outbound": 1
       },
       {
         "count": 5,
@@ -939,13 +950,13 @@
       {
         "count": 4,
         "inbound": 0,
-        "name": "Air Canada",
+        "name": "Air France",
         "outbound": 0
       },
       {
-        "count": 3,
+        "count": 4,
         "inbound": 0,
-        "name": "Air France",
+        "name": "Air Canada",
         "outbound": 0
       },
       {
@@ -963,7 +974,7 @@
       {
         "count": 2,
         "inbound": 0,
-        "name": "American Airlines",
+        "name": "FedEx Express",
         "outbound": 0
       },
       {
@@ -986,20 +997,32 @@
       },
       {
         "count": 1,
+        "inbound": 1,
+        "name": "Cathay Pacific",
+        "outbound": 0
+      },
+      {
+        "count": 1,
+        "inbound": 1,
+        "name": "Royal Air Maroc",
+        "outbound": 0
+      },
+      {
+        "count": 1,
         "inbound": 0,
         "name": "O Air",
         "outbound": 0
       },
       {
         "count": 1,
-        "inbound": 0,
-        "name": "Arkefly",
+        "inbound": 1,
+        "name": "Japan Airlines",
         "outbound": 0
       },
       {
         "count": 1,
-        "inbound": 1,
-        "name": "Japan Airlines",
+        "inbound": 0,
+        "name": "Arkefly",
         "outbound": 0
       },
       {
@@ -1029,33 +1052,21 @@
       {
         "count": 1,
         "inbound": 0,
-        "name": "FedEx Express",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 0,
-        "name": "Egyptair",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 0,
-        "name": "Air India",
+        "name": "American Airlines",
         "outbound": 0
       }
     ],
     "by_destination": [
       {
         "code": "LHR",
-        "count": 8
-      },
-      {
-        "code": "FRA",
-        "count": 8
+        "count": 10
       },
       {
         "code": "AMS",
+        "count": 7
+      },
+      {
+        "code": "FRA",
         "count": 7
       },
       {
@@ -1095,11 +1106,11 @@
         "count": 2
       },
       {
-        "code": "YYZ",
+        "code": "PHL",
         "count": 2
       },
       {
-        "code": "PHL",
+        "code": "YYZ",
         "count": 2
       },
       {
@@ -1111,11 +1122,19 @@
         "count": 1
       },
       {
+        "code": "STN",
+        "count": 1
+      },
+      {
         "code": "SNN",
         "count": 1
       },
       {
         "code": "MST",
+        "count": 1
+      },
+      {
+        "code": "GVA",
         "count": 1
       },
       {
@@ -1135,34 +1154,26 @@
         "count": 1
       },
       {
-        "code": "KUL",
-        "count": 1
-      },
-      {
-        "code": "HNL",
-        "count": 1
-      },
-      {
-        "code": "SFO",
+        "code": "ORD",
         "count": 1
       }
     ],
     "by_origin": [
       {
         "code": "EWR",
-        "count": 11
+        "count": 12
+      },
+      {
+        "code": "JFK",
+        "count": 7
       },
       {
         "code": "YYZ",
         "count": 6
       },
       {
-        "code": "JFK",
-        "count": 6
-      },
-      {
         "code": "ATL",
-        "count": 5
+        "count": 4
       },
       {
         "code": "LEJ",
@@ -1170,6 +1181,10 @@
       },
       {
         "code": "YUL",
+        "count": 3
+      },
+      {
+        "code": "MIA",
         "count": 3
       },
       {
@@ -1181,20 +1196,12 @@
         "count": 2
       },
       {
+        "code": "HKG",
+        "count": 2
+      },
+      {
         "code": "BOS",
         "count": 2
-      },
-      {
-        "code": "MIA",
-        "count": 2
-      },
-      {
-        "code": "EMA",
-        "count": 2
-      },
-      {
-        "code": "HKG",
-        "count": 1
       },
       {
         "code": "PEK",
@@ -1205,7 +1212,7 @@
         "count": 1
       },
       {
-        "code": "DFW",
+        "code": "CMN",
         "count": 1
       },
       {
@@ -1217,15 +1224,15 @@
         "count": 1
       },
       {
-        "code": "CUR",
-        "count": 1
-      },
-      {
         "code": "HND",
         "count": 1
       },
       {
         "code": "DTW",
+        "count": 1
+      },
+      {
+        "code": "CUR",
         "count": 1
       },
       {
@@ -1246,6 +1253,10 @@
       },
       {
         "code": "YQX",
+        "count": 1
+      },
+      {
+        "code": "SZX",
         "count": 1
       }
     ]
