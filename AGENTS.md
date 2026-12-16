@@ -150,3 +150,74 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `data/city-cameras.json` gives each camera city four stills from its public network
   (TfL, Caltrans, DriveBC). The Cameras tab opens a full-screen viewer. A network still
   is not proof of conditions on that exact street.
+
+## World towns 20k, full popups and night symbols (2026-12-16)
+- `weather-globe-v19.js` is the globe script. It loads `data/weather/towns-world.json`
+  (20,000 places, compact `fields` + `places` rows), not the four old town shards.
+  `weather.html` and `weather-globe.html` both load v19; `v18` is the old live file.
+- Every town dot opens the full weather board. Live Open-Meteo is read for the point;
+  if it is unavailable the cached daily record is used and the row says
+  **Cached forecast**. The big number is today's high in that case, never a live claim.
+- Search uses the world list and opens the popup on selection. It covers the 20,000
+  largest places only; a village below the cutoff is not in the list.
+- `scripts/build_world_towns.py` rebuilds the file from the country shards, the old
+  town shards and GeoNames `cities15000`. It dedupes by id/geocoding id/lat-lon and
+  batches Open-Meteo under the free 600 cost/min limit. Never invent a value.
+- The globe is **fully lit**. `daynight-fill`, `sun-glow` and `sun-core` are hidden
+  (`visibility: none`, opacity 0) and the Day / night checkbox is gone.
+- Night symbols use `solarPosition` / `solarAltitude` / `isDayAt` at render time.
+  `iconKeyFor(key, gust, isDay)` returns `_night` keys; `NIGHT_ICON_KEYS`,
+  `condMoon` and `condStars` draw them. Day icons stay normal.
+- Save/recovery note: `docs/operations/WORLD_TOWNS_20K_RECOVERY_2026-12-16.md`.
+  Owner approved publication on 2026-12-16; the globe-only change is merged to
+  `main` from `recover/globe-v19-live`.
+
+## Manager handoff: saved globe work (2026-12-16)
+- Originally saved on `recover/world-towns-20k-night-symbols`, PR #4. Owner
+  approved publication on 2026-12-16; the globe-only change is merged to `main`.
+- Night fix verified: Phoenix (23:22 local) shows a moon and **Clear night**;
+  Sydney (17:22 local) shows a day cloud; the globe is fully lit.
+- Cached rows fall back to the first daily condition key when the top-level key is
+  `unknown`; the builder now does the same.
+- Full handoff: `docs/operations/TEAM_MANAGER_HANDOFF_2026-12-16.md`.
+
+## Globe symbol declutter (16 Dec 2026)
+- Town symbols are decluttered in `weather-globe-v19.js`. `town-hit` is a transparent circle over every town for clicks; `town-temp` is a colliding text dot; `town-condition` and `city-condition` use collision and population sort keys. Every town stays searchable and its weather data is unchanged.
+- Do not restore `icon-allow-overlap: true` or `icon-ignore-placement: true` on town layers. That recreates the London icon pile-up.
+
+## Launch timing (16 Dec 2026)
+- Company setup cannot happen before 23 Dec 2026. No paid tier, checkout or payment before the company, legal terms, data rights and Stripe are ready.
+- Boxing Day 26 Dec 2026 target: free-first concept launches for crypto, greyhounds and horse racing. Switch on paid tiers only when the gates pass; do not hold the free launch for payment.
+- Xie Markets is parked until after the Boxing Day launch, first revenue and a data sufficiency check.
+- Keep building, testing and improving; no production paid launch without owner approval.
+
+## Town popups and centered board (16 Dec 2026)
+- Every town has a `town-hit` click target. A map click with no rendered feature opens the nearest town within 26 px, so small towns whose icons are decluttered still open the full weather board.
+- City and town popups are centered in the map with `.xie-city-popup`; hazard and power popups stay anchored to their feature.
+## Xie Hacker Tracker (2026-12-16)
+- Page: `hacker-tracker.html` + `hacker-tracker.js` + `hacker-tracker.css`. It is a separate
+  page, not a layer on the weather globe. It has a 3D globe block, one spy/mask symbol per
+  reported country, a detail popup, and report/group/technique/vulnerability sections.
+- The map is the **last 24 hours** only. The **Report archive** tab keeps every report this
+  tracker has seen, currently seeded with seven days and capped at 5,000. The archive is not a
+  complete history of every cyber attack; say so on the page.
+- Data: `data/security/hacker-incidents.json` (GDELT reports, 24-hour map), `data/security/hacker-history.json`
+  (retained archive), and `data/security/hacker-reference.json` (MITRE groups/techniques + CISA KEV).
+  `scripts/build_hacker_tracker.py` builds the feed; `scripts/build_hacker_reference.py` refreshes
+  MITRE, CISA and FIPS country names.
+- `.github/workflows/hacker-tracker.yml` runs hourly with `--files 96` (24 hours) and commits the
+  archive. `.github/workflows/hacker-reference.yml` runs weekly and also rebuilds with 96 files.
+  The page polls the incident feed every 60 seconds; GDELT itself updates every 15 minutes.
+- The weather globe has a real **Hacker tracker** layer. It is a tick box in the Layers panel
+  (after Power outages), checked by default and kept on until the visitor switches it off.
+  The choice persists in `localStorage` key `xie.globe.hackers` (`1` on, `0` off). The layer
+  draws a spy/incognito symbol and count per reported country, with a popup of headlines and
+  source links. It is not a link in the options.
+- The main weather header and the index page also carry a **Hacker tracker** button to the
+  separate page. The full page remains `hacker-tracker.html`.
+- Legal boundary: GDELT is free for commercial use with attribution; MITRE ATT&CK is CC BY 4.0;
+  CISA KEV is public domain. `ransomware.live` is **not** used because its disclaimer prohibits
+  commercial reuse without permission. No dark-web links. The rough location is the country/place
+  named in the report, not the attacker's location. News reports are unverified.
+- Recovered onto `recover/world-towns-20k-night-symbols` from `feature/hacker-tracker`; PR #6
+  remains open. Do not merge either branch to `main` or publish without owner approval.
