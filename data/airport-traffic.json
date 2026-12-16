@@ -371,6 +371,28 @@
           "origin_name": "Cluj-Napoca",
           "registration": "EI-HET",
           "route_suspect": false
+        },
+        {
+          "airline": "Elite Air",
+          "alt_ft": 5675,
+          "callsign": "EAI39V",
+          "eta_utc": "2026-12-16T13:22:10Z",
+          "minutes_remaining": 6,
+          "origin": "LPL",
+          "origin_name": "Liverpool",
+          "registration": "EI-GZV",
+          "route_suspect": false
+        },
+        {
+          "airline": "Aer Lingus",
+          "alt_ft": 9825,
+          "callsign": "EIN6HR",
+          "eta_utc": "2026-12-16T13:24:04Z",
+          "minutes_remaining": 8,
+          "origin": "BUD",
+          "origin_name": "Budapest",
+          "registration": "EI-FNJ",
+          "route_suspect": false
         }
       ],
       "next_outbound": [
@@ -454,8 +476,14 @@
       },
       "code": "EMA",
       "delayed_flights": [],
-      "ground": 0,
-      "ground_aircraft": [],
+      "ground": 1,
+      "ground_aircraft": [
+        {
+          "callsign": "00000000",
+          "registration": "TWR",
+          "type": "TWR"
+        }
+      ],
       "name": "East Midlands",
       "next_inbound": [],
       "next_outbound": [],
@@ -479,7 +507,7 @@
         "departed": 7,
         "on_time": 0,
         "total": 34,
-        "unknown": 11
+        "unknown": 12
       },
       "code": "LGW",
       "delayed_flights": [],
@@ -574,7 +602,7 @@
         },
         {
           "airline": "easyJet",
-          "alt_ft": 37000,
+          "alt_ft": 37025,
           "callsign": "EZY64TP",
           "eta_utc": "2026-12-16T13:26:42Z",
           "minutes_remaining": 14,
@@ -644,7 +672,7 @@
       "sky": {
         "domestic": 0,
         "inbound": 8,
-        "outbound": 12
+        "outbound": 16
       }
     },
     "LHR": {
@@ -683,11 +711,11 @@
       "delayed_flights": [
         {
           "airline": "British Airways",
-          "delay_minutes": 90,
+          "delay_minutes": 105,
           "destination": "TPA",
           "flight_id": "BA211",
           "scheduled_local": "2026-12-16T13:00:00",
-          "status": "Delayed 14:30, check-in Zone C"
+          "status": "Delayed 14:45, check-in Zone C"
         },
         {
           "airline": "Virgin Atlantic",
@@ -696,14 +724,6 @@
           "flight_id": "VS117",
           "scheduled_local": "2026-12-16T15:40:00",
           "status": "Delayed 16:40, check-in Zone A"
-        },
-        {
-          "airline": "British Airways",
-          "delay_minutes": 55,
-          "destination": "BLR",
-          "flight_id": "BA119",
-          "scheduled_local": "2026-12-16T13:40:00",
-          "status": "Delayed 14:35, check-in Zone D"
         },
         {
           "airline": "British Airways",
@@ -720,9 +740,17 @@
           "flight_id": "BA049",
           "scheduled_local": "2026-12-16T14:55:00",
           "status": "Delayed 15:36, check-in Zone D"
+        },
+        {
+          "airline": "Swiss International Airlines",
+          "delay_minutes": 35,
+          "destination": "ZRH",
+          "flight_id": "LX333",
+          "scheduled_local": "2026-12-16T13:45:00",
+          "status": "Delayed 14:20, check-in Zone D"
         }
       ],
-      "ground": 26,
+      "ground": 25,
       "ground_aircraft": [
         {
           "callsign": null,
@@ -931,7 +959,7 @@
       "next_inbound": [
         {
           "airline": "easyJet",
-          "alt_ft": 39000,
+          "alt_ft": 39025,
           "callsign": "EZY3474",
           "eta_utc": "2026-12-16T13:28:30Z",
           "minutes_remaining": 16,
@@ -1067,13 +1095,35 @@
         },
         {
           "airline": "easyJet",
-          "alt_ft": 24000,
+          "alt_ft": 9200,
+          "callsign": "EZY54ZJ",
+          "eta_utc": "2026-12-16T13:23:40Z",
+          "minutes_remaining": 7,
+          "origin": "FAO",
+          "origin_name": "Faro",
+          "registration": "G-EZFV",
+          "route_suspect": false
+        },
+        {
+          "airline": "easyJet",
+          "alt_ft": 23100,
           "callsign": "EZY61TK",
           "eta_utc": "2026-12-16T13:25:39Z",
           "minutes_remaining": 13,
           "origin": "CDG",
           "origin_name": "Paris",
           "registration": "G-EZRT",
+          "route_suspect": false
+        },
+        {
+          "airline": "easyJet",
+          "alt_ft": 37975,
+          "callsign": "EZY38GR",
+          "eta_utc": "2026-12-16T13:33:51Z",
+          "minutes_remaining": 18,
+          "origin": "LIS",
+          "origin_name": "Lisbon",
+          "registration": "G-EZDX",
           "route_suspect": false
         }
       ],
@@ -1165,7 +1215,7 @@
       "delayed_flights": [
         {
           "airline": "LUFTHANSA",
-          "delay_minutes": 65,
+          "delay_minutes": 75,
           "destination": "FRA",
           "flight_id": "VL943",
           "scheduled_local": "2026-12-16T12:15:00",
@@ -1290,7 +1340,7 @@
       "next_outbound": [
         {
           "airline": "easyJet",
-          "alt_ft": 26000,
+          "alt_ft": 19825,
           "callsign": "EZY16DU",
           "destination": "CDG",
           "destination_name": "Paris",
@@ -1452,7 +1502,7 @@
         }
       ],
       "board": {
-        "boarding": 45,
+        "boarding": 46,
         "cancelled": 1,
         "delayed": 1,
         "departed": 15,
@@ -1468,7 +1518,7 @@
           "destination": "ADB",
           "flight_id": "PC1532",
           "scheduled_local": "2026-12-16T12:50:00",
-          "status": "Final Call - Gate 5"
+          "status": "Go to Gate 5"
         }
       ],
       "ground": 5,
@@ -1613,7 +1663,7 @@
         "count": 40,
         "inbound": 19,
         "name": "easyJet",
-        "outbound": 17
+        "outbound": 19
       },
       {
         "count": 27,
@@ -1625,7 +1675,7 @@
         "count": 26,
         "inbound": 7,
         "name": "Ryanair",
-        "outbound": 9
+        "outbound": 7
       },
       {
         "count": 15,
@@ -1676,16 +1726,22 @@
         "outbound": 1
       },
       {
-        "count": 5,
+        "count": 4,
         "inbound": 1,
         "name": "Swiss International Air Lines",
         "outbound": 0
       },
       {
-        "count": 5,
+        "count": 4,
+        "inbound": 1,
+        "name": "TUI Airways",
+        "outbound": 1
+      },
+      {
+        "count": 3,
         "inbound": 0,
-        "name": "Icelandair",
-        "outbound": 3
+        "name": "Norwegian Air Shuttle AOC AS",
+        "outbound": 0
       },
       {
         "count": 3,
@@ -1696,7 +1752,7 @@
       {
         "count": 3,
         "inbound": 1,
-        "name": "Emirates",
+        "name": "Qatar Airways",
         "outbound": 0
       },
       {
@@ -1708,7 +1764,7 @@
       {
         "count": 3,
         "inbound": 1,
-        "name": "TUI Airways",
+        "name": "Emirates",
         "outbound": 0
       },
       {
@@ -1724,15 +1780,15 @@
         "outbound": 0
       },
       {
-        "count": 2,
+        "count": 3,
         "inbound": 0,
-        "name": "Norwegian Air Shuttle AOC AS",
+        "name": "Air Canada",
         "outbound": 0
       },
       {
         "count": 2,
         "inbound": 1,
-        "name": "Qatar Airways",
+        "name": "Easyjet Switzerland",
         "outbound": 0
       },
       {
@@ -1750,8 +1806,8 @@
       {
         "count": 2,
         "inbound": 0,
-        "name": "easyJet Europe",
-        "outbound": 1
+        "name": "Transavia Holland",
+        "outbound": 0
       }
     ],
     "by_destination": [
@@ -1780,7 +1836,7 @@
         "count": 7
       },
       {
-        "code": "BFS",
+        "code": "KEF",
         "count": 6
       },
       {
@@ -1836,11 +1892,11 @@
         "count": 3
       },
       {
-        "code": "ZRH",
+        "code": "TFS",
         "count": 3
       },
       {
-        "code": "MRS",
+        "code": "YUL",
         "count": 3
       },
       {
@@ -1867,7 +1923,7 @@
       },
       {
         "code": "LGW",
-        "count": 12
+        "count": 16
       },
       {
         "code": "AMS",
@@ -1931,10 +1987,14 @@
       },
       {
         "code": "TFS",
+        "count": 4
+      },
+      {
+        "code": "NCE",
         "count": 3
       },
       {
-        "code": "STN",
+        "code": "FCO",
         "count": 3
       },
       {
@@ -1950,7 +2010,15 @@
         "count": 2
       },
       {
-        "code": "OSL",
+        "code": "LCY",
+        "count": 2
+      },
+      {
+        "code": "DOH",
+        "count": 2
+      },
+      {
+        "code": "RUH",
         "count": 2
       },
       {
