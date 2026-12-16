@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-16T15:15:45Z
+Generated: 2026-12-16T15:19:03Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
@@ -33,7 +33,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - Red-team model: a different model family from the workers and manager, independent context, higher temperature, no access to the manager's conclusion before it forms its own. It challenges; it does not vote.
 
 ## Workloads by concept
-- **XieFlight** (active): flight-reader → official-board-2, official-check → official-board-2, flight-timeline → official-board-2.
+- **XieFlight** (active): flight-reader → flight-evidence-1, official-check → official-board-2, flight-timeline → official-board-2.
 - **XieCamera** (paused): no active workload yet.
 - **XieScan** (active): multichain-wallets → memory-5.
 - **XieSea** (planned): no active workload yet.
@@ -45,7 +45,7 @@ Read this before changing the site. It is the compact memory for the owner and t
 - **XieWeather** (active): weather-refresh → camera-4, globe-towns → camera-4.
 - **Weather alerts** (planned): no active workload yet.
 - **Agriculture weather** (planned): no active workload yet.
-- **XieSports** (active): pedigree-research → memory-5, horse-bloodlines → memory-5, greyhound-bloodlines → flight-evidence-1, racing-predictions → flight-evidence-1, racing-odds → flight-evidence-1, racing-results → timeline-3, racing-database → timeline-3, racing-ai-review → red-team-0.
+- **XieSports** (active): pedigree-research → memory-5, horse-bloodlines → memory-5, greyhound-bloodlines → timeline-3, racing-predictions → timeline-3, racing-odds → timeline-3, racing-results → timeline-3, racing-database → timeline-3, racing-ai-review → red-team-0.
 - **XieBrain** (planned): no active workload yet.
 - **XieResearch** (planned): no active workload yet.
 - **Pricing** (planned): no active workload yet.

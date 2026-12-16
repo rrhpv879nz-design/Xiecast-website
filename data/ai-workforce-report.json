@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T15:15:45Z",
+  "generated_utc": "2026-12-16T15:19:02Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -91,7 +91,7 @@
           "id": "flight-reader",
           "name": "Read flight pages and alerts",
           "status": "pass",
-          "assigned_to": "official-board-2",
+          "assigned_to": "flight-evidence-1",
           "checks": 7,
           "failed": 0,
           "issues": []
@@ -489,7 +489,7 @@
           "id": "greyhound-bloodlines",
           "name": "Connect greyhound winners across generations",
           "status": "fail",
-          "assigned_to": "flight-evidence-1",
+          "assigned_to": "timeline-3",
           "checks": 3,
           "failed": 1,
           "issues": [
@@ -503,7 +503,7 @@
           "id": "racing-predictions",
           "name": "Build pre-race racing percentages before 10:00 UK",
           "status": "pass",
-          "assigned_to": "flight-evidence-1",
+          "assigned_to": "timeline-3",
           "checks": 6,
           "failed": 0,
           "issues": []
@@ -512,7 +512,7 @@
           "id": "racing-odds",
           "name": "Capture free live odds before the off",
           "status": "pass",
-          "assigned_to": "flight-evidence-1",
+          "assigned_to": "timeline-3",
           "checks": 6,
           "failed": 0,
           "issues": []
@@ -793,25 +793,22 @@
       "skills": [
         "flight",
         "site",
-        "memory",
-        "sports"
+        "memory"
       ],
-      "preferred": "xiesports",
+      "preferred": "xieflight",
       "tier": 2,
       "assigned": [
+        "xieflight/flight-reader",
         "site/site-health",
         "xiecrypto/coin-board",
-        "xiesports/greyhound-bloodlines",
-        "xiesports/racing-predictions",
-        "xiesports/racing-odds",
         "pricing/tier-page",
         "xieflight-alerts/flight-alert-rules"
       ],
-      "load": 7,
-      "jobs_done": 7,
-      "checks": 37,
-      "failed": 1,
-      "status": "fail"
+      "load": 5,
+      "jobs_done": 5,
+      "checks": 29,
+      "failed": 0,
+      "status": "pass"
     },
     {
       "id": "official-board-2",
@@ -827,14 +824,13 @@
       "preferred": "xieflight",
       "tier": 2,
       "assigned": [
-        "xieflight/flight-reader",
         "xieflight/official-check",
         "xieflight/flight-timeline",
         "xiedata/data-register"
       ],
-      "load": 4,
-      "jobs_done": 4,
-      "checks": 25,
+      "load": 3,
+      "jobs_done": 3,
+      "checks": 18,
       "failed": 0,
       "status": "pass"
     },
@@ -853,15 +849,18 @@
       "preferred": "xiesports",
       "tier": 2,
       "assigned": [
+        "xiesports/greyhound-bloodlines",
+        "xiesports/racing-predictions",
+        "xiesports/racing-odds",
         "xiesports/racing-results",
         "xiesports/racing-database",
         "xie-guide/guide-pages"
       ],
-      "load": 3,
-      "jobs_done": 3,
-      "checks": 18,
-      "failed": 0,
-      "status": "pass"
+      "load": 6,
+      "jobs_done": 6,
+      "checks": 33,
+      "failed": 1,
+      "status": "fail"
     },
     {
       "id": "camera-4",
@@ -913,9 +912,10 @@
         "memory",
         "site",
         "multichain_wallets",
-        "xiescan"
+        "xiescan",
+        "sports"
       ],
-      "preferred": "second-brain",
+      "preferred": "xiesports",
       "tier": 2,
       "assigned": [
         "xiescan/wallet-reader",
@@ -989,7 +989,7 @@
       "concept": "xieflight",
       "workload": "flight-reader",
       "check": "flight_reader",
-      "assigned_to": "official-board-2",
+      "assigned_to": "flight-evidence-1",
       "checks": 7,
       "failed": 0,
       "issues": [],
@@ -1262,7 +1262,7 @@
       "concept": "xiesports",
       "workload": "racing-predictions",
       "check": "sports",
-      "assigned_to": "flight-evidence-1",
+      "assigned_to": "timeline-3",
       "checks": 6,
       "failed": 0,
       "issues": [],
@@ -1275,7 +1275,7 @@
       "concept": "xiesports",
       "workload": "racing-odds",
       "check": "sports",
-      "assigned_to": "flight-evidence-1",
+      "assigned_to": "timeline-3",
       "checks": 6,
       "failed": 0,
       "issues": [],
@@ -1420,7 +1420,7 @@
       "concept": "xiesports",
       "workload": "greyhound-bloodlines",
       "check": "pedigree_greyhound",
-      "assigned_to": "flight-evidence-1",
+      "assigned_to": "timeline-3",
       "checks": 3,
       "failed": 1,
       "issues": [
@@ -1696,19 +1696,19 @@
       {
         "agent": "flight-evidence-1",
         "name": "Flight Evidence",
-        "job": "job-site-health",
+        "job": "job-flight-reader",
         "vote": "yes"
       },
       {
         "agent": "official-board-2",
         "name": "Official Board",
-        "job": "job-flight-reader",
+        "job": "job-official-check",
         "vote": "yes"
       },
       {
         "agent": "timeline-3",
         "name": "Timeline",
-        "job": "job-racing-results",
+        "job": "job-racing-predictions",
         "vote": "yes"
       },
       {
