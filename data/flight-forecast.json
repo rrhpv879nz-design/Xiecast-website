@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T22:26:03Z",
+  "generated_utc": "2026-12-16T22:29:50Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
     "future": 7,
     "high": 0,
-    "medium": 6,
-    "low": 1,
-    "observed": 53,
+    "medium": 5,
+    "low": 2,
+    "observed": 55,
     "tail_known": 0
   },
   "airline_stats": {
@@ -167,12 +167,12 @@
       "rate": 0
     },
     "Virgin Atlantic": {
-      "n": 2,
+      "n": 3,
       "late": 0,
       "rate": 0
     },
     "W4": {
-      "n": 2,
+      "n": 3,
       "late": 0,
       "rate": 0
     },
@@ -188,12 +188,12 @@
     }
   },
   "airport_stats": {
-    "DUB": {
+    "BFS": {
       "n": 1,
       "late": 0,
       "rate": 0
     },
-    "EDI": {
+    "DUB": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -204,7 +204,7 @@
       "rate": 100
     },
     "LHR": {
-      "n": 37,
+      "n": 38,
       "late": 3,
       "rate": 8
     },
@@ -214,7 +214,7 @@
       "rate": 0
     },
     "LTN": {
-      "n": 6,
+      "n": 7,
       "late": 0,
       "rate": 0
     },
@@ -239,7 +239,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 53,
+      "minutes_until": 50,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -269,7 +269,7 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 88,
+      "minutes_until": 85,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -299,13 +299,13 @@
       "destination_name": "JEDDAH",
       "scheduled_local": "2026-12-16T22:35:00",
       "scheduled_utc": "2026-12-16T22:35:00Z",
-      "minutes_until": 8,
+      "minutes_until": 5,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "medium",
       "factors": [
-        "airline 5/53 late",
+        "airline 5/55 late",
         "airport 0/2 late",
         "destination 0/1 late",
         "time pressure 18%"
@@ -329,14 +329,14 @@
       "destination_name": "Istanbul Airport",
       "scheduled_local": "2026-12-16T22:40:00",
       "scheduled_utc": "2026-12-16T22:40:00",
-      "minutes_until": 13,
+      "minutes_until": 10,
       "risk_score": 30,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
+      "risk_label": "low",
+      "expected_delay_min": 21,
       "confidence": "medium",
       "factors": [
-        "airline 5/53 late",
-        "airport 3/37 late",
+        "airline 5/55 late",
+        "airport 3/38 late",
         "destination 0/1 late",
         "time pressure 18%"
       ],
@@ -359,15 +359,15 @@
       "destination_name": "Bucharest",
       "scheduled_local": "2026-12-16T22:50:00",
       "scheduled_utc": "2026-12-16T22:50:00.000Z",
-      "minutes_until": 23,
+      "minutes_until": 20,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "high",
       "factors": [
-        "airline 5/53 late",
+        "airline 5/55 late",
         "airport 0/1 late",
-        "network 5/53 late",
+        "network 5/55 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -377,7 +377,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 53,
+      "route_sample": 55,
       "regular_route": true
     },
     {
@@ -389,15 +389,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 88,
+      "minutes_until": 85,
       "risk_score": 30,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/53 late",
-        "airport 5/53 late",
-        "network 5/53 late",
+        "airline 5/55 late",
+        "airport 5/55 late",
+        "network 5/55 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -407,7 +407,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 53,
+      "route_sample": 55,
       "regular_route": true
     },
     {
@@ -419,15 +419,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 88,
+      "minutes_until": 85,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
       "confidence": "high",
       "factors": [
-        "airline 5/53 late",
+        "airline 5/55 late",
         "airport 0/1 late",
-        "network 5/53 late",
+        "network 5/55 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -437,7 +437,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 53,
+      "route_sample": 55,
       "regular_route": true
     }
   ]
