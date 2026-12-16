@@ -815,13 +815,14 @@
     wirePopupCameras(root);
   }
 
-  function showPopup(html, lngLat) {
+  function showPopup(html, lngLat, centered) {
     if (popup) popup.remove();
     activePopupTab = "now";
-    popup = new maplibregl.Popup({ closeButton: true, offset: popupOffset(lngLat), anchor: "top", maxWidth: "380px" })
+    popup = new maplibregl.Popup({ closeButton: true, offset: centered ? [0, 0] : popupOffset(lngLat), anchor: centered ? "center" : "top", maxWidth: "380px" })
       .setLngLat(lngLat)
       .setHTML(html)
       .addTo(map);
+    if (centered && popup.getElement()) popup.getElement().classList.add("xie-city-popup");
     popup.on("close", function () {
       if (cityPopupTimer) { clearInterval(cityPopupTimer); cityPopupTimer = null; }
       if (popupRefreshTimer) { clearInterval(popupRefreshTimer); popupRefreshTimer = null; }
@@ -902,7 +903,7 @@
     var token = ++cityPopupToken;
     var lat = pick(props.lat, props.latitude);
     var lon = pick(props.lon, props.longitude);
-    showPopup(cityPopupHtml(props, null), lngLat);
+    showPopup(cityPopupHtml(props, null), lngLat, true);
     if (lat === null || lon === null) return;
     function load(initial) {
       Promise.all([fetchCityLive(lat, lon), fetchCityCameras(props.name, props.camera_network)]).then(function (rows) {
@@ -969,6 +970,26 @@
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
     html += "</div>";
     showPopup(html, event.lngLat);
+  }
+
+  function nearestTown(point) {
+    if (!map.getSource("towns")) return null;
+    var features = map.querySourceFeatures("towns");
+    var best = null;
+    var bestDistance = 26 * 26;
+    for (var i = 0; i < features.length; i += 1) {
+      var feature = features[i];
+      if (!feature.geometry || !feature.geometry.coordinates) continue;
+      var projected = map.project(feature.geometry.coordinates);
+      var dx = projected.x - point.x;
+      var dy = projected.y - point.y;
+      var distance = dx * dx + dy * dy;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = feature;
+      }
+    }
+    return best;
   }
 
   function addSources() {
@@ -1345,6 +1366,15 @@
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
+    });
+
+    map.on("click", function (event) {
+      var hits = map.queryRenderedFeatures(event.point);
+      for (var i = 0; i < hits.length; i += 1) {
+        if (hits[i].layer && hits[i].layer.type !== "raster") return;
+      }
+      var near = nearestTown(event.point);
+      if (near) cityPopup(near.properties, near.geometry.coordinates);
     });
   }
 

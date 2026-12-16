@@ -190,3 +190,7 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Boxing Day 26 Dec 2026 target: free-first concept launches for crypto, greyhounds and horse racing. Switch on paid tiers only when the gates pass; do not hold the free launch for payment.
 - Xie Markets is parked until after the Boxing Day launch, first revenue and a data sufficiency check.
 - Keep building, testing and improving; no production paid launch without owner approval.
+
+## Town popups and centered board (16 Dec 2026)
+- Every town has a `town-hit` click target. A map click with no rendered feature opens the nearest town within 26 px, so small towns whose icons are decluttered still open the full weather board.
+- City and town popups are centered in the map with `.xie-city-popup`; hazard and power popups stay anchored to their feature.
