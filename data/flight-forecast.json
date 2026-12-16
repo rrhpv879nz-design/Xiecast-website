@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T22:59:28Z",
+  "generated_utc": "2026-12-16T23:02:16Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 4,
+    "future": 3,
     "high": 0,
-    "medium": 4,
+    "medium": 3,
     "low": 0,
-    "observed": 41,
+    "observed": 36,
     "tail_known": 0
   },
   "airline_stats": {
@@ -47,7 +47,7 @@
       "rate": 0
     },
     "China Southern": {
-      "n": 2,
+      "n": 1,
       "late": 0,
       "rate": 0
     },
@@ -81,25 +81,10 @@
       "late": 0,
       "rate": 0
     },
-    "QATAR AIRWAYS": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
-    "Qatar Airways": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
-    },
     "ROYAL JORDANIAN": {
       "n": 1,
       "late": 1,
       "rate": 100
-    },
-    "RyanAir": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
     },
     "SAUDIA ARABIAN AIRLINES": {
       "n": 1,
@@ -142,7 +127,7 @@
       "rate": 0
     },
     "W4": {
-      "n": 3,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
@@ -169,22 +154,17 @@
       "rate": 100
     },
     "LHR": {
-      "n": 25,
+      "n": 23,
       "late": 3,
-      "rate": 12
-    },
-    "LPL": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
+      "rate": 13
     },
     "LTN": {
-      "n": 7,
+      "n": 6,
       "late": 0,
       "rate": 0
     },
     "MAN": {
-      "n": 3,
+      "n": 2,
       "late": 0,
       "rate": 0
     },
@@ -196,6 +176,66 @@
   },
   "flights": [
     {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "EK070",
+      "airline": "EK",
+      "destination": "Dubai",
+      "destination_name": "Dubai",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": null,
+      "minutes_until": 52,
+      "risk_score": 33,
+      "risk_label": "medium",
+      "expected_delay_min": 23,
+      "confidence": "high",
+      "factors": [
+        "airline 6/36 late",
+        "airport 6/36 late",
+        "network 6/36 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet A6-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 36,
+      "regular_route": true
+    },
+    {
+      "airport": "DUB",
+      "airport_name": "Dublin",
+      "flight_id": "H4474",
+      "airline": "HiSky",
+      "destination": "RMO",
+      "destination_name": "Chisinau",
+      "scheduled_local": "2026-12-16T23:55:00",
+      "scheduled_utc": "2026-12-16T23:55:00.000Z",
+      "minutes_until": 52,
+      "risk_score": 33,
+      "risk_label": "medium",
+      "expected_delay_min": 23,
+      "confidence": "high",
+      "factors": [
+        "airline 6/36 late",
+        "airport 6/36 late",
+        "network 6/36 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 36,
+      "regular_route": true
+    },
+    {
       "airport": "STN",
       "airport_name": "STN",
       "flight_id": "PC1174",
@@ -204,7 +244,7 @@
       "destination_name": "ISTANBUL",
       "scheduled_local": "2026-12-16T23:20:00",
       "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 20,
+      "minutes_until": 17,
       "risk_score": 32,
       "risk_label": "medium",
       "expected_delay_min": 23,
@@ -224,96 +264,6 @@
       "live_callsign": null,
       "route_sample": 2,
       "regular_route": true
-    },
-    {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EK070",
-      "airline": "EK",
-      "destination": "Dubai",
-      "destination_name": "Dubai",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": null,
-      "minutes_until": 55,
-      "risk_score": 32,
-      "risk_label": "medium",
-      "expected_delay_min": 23,
-      "confidence": "high",
-      "factors": [
-        "airline 6/41 late",
-        "airport 6/41 late",
-        "network 6/41 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet A6-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 41,
-      "regular_route": true
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "flight_id": "H4474",
-      "airline": "HiSky",
-      "destination": "RMO",
-      "destination_name": "Chisinau",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 55,
-      "risk_score": 32,
-      "risk_label": "medium",
-      "expected_delay_min": 23,
-      "confidence": "high",
-      "factors": [
-        "airline 6/41 late",
-        "airport 6/41 late",
-        "network 6/41 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 41,
-      "regular_route": true
-    },
-    {
-      "airport": "LPL",
-      "airport_name": "LPL",
-      "flight_id": "FR1443",
-      "airline": "RyanAir",
-      "destination": "DUB",
-      "destination_name": "DUBLIN",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 55,
-      "risk_score": 32,
-      "risk_label": "medium",
-      "expected_delay_min": 22,
-      "confidence": "low",
-      "factors": [
-        "airline 0/1 late",
-        "airport 0/1 late",
-        "destination 0/1 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet EI-/SP-/9H-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 1,
-      "regular_route": false
     }
   ]
 }
