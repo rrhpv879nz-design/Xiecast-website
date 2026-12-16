@@ -14,7 +14,7 @@
     lights: ["city-light-glow", "city-light"],
     power: ["power-ring", "power-symbol"],
     hackers: ["hacker-glow", "hacker-spy", "hacker-count"],
-    flood: ["flood-fill", "flood-line", "flood-symbol", "river-point"],
+    flood: ["flood-fill", "flood-line", "flood-symbol", "river-point", "rain-point"],
     quakes: ["quakes"],
     events: ["events", "event-storm", "event-labels"],
     wildfires: ["wildfire-area-fill", "wildfire-area-line", "wildfire-glow", "wildfire-symbol"],
@@ -730,8 +730,9 @@
   function floodPopupHtml(props) {
     var title = props.event || props.headline || props.title || "Flood alert";
     var isRiver = props.kind === "river";
+    var isRain = props.kind === "rain";
     var html = "<div class='xie-popup'>";
-    html += "<div class='xie-popup-kicker'>" + (isRiver ? "River-flow watch" : "Flood alert") + "</div>";
+    html += "<div class='xie-popup-kicker'>" + (isRain ? "Rain watch" : (isRiver ? "River-flow watch" : "Flood alert")) + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (props.headline && props.headline !== title) html += "<div class='xie-popup-sub'>" + esc(props.headline) + "</div>";
     html += "<div class='xie-popup-grid xie-popup-grid-one'>";
@@ -743,6 +744,9 @@
     if (props.peak_m3s != null) html += popupRow("Model peak", numberText(props.peak_m3s, 2, " m³/s"));
     if (props.p75_m3s != null) html += popupRow("75th percentile", numberText(props.p75_m3s, 2, " m³/s"));
     if (props.ratio != null) html += popupRow("Ratio to 75th", "×" + numberText(props.ratio, 1, ""));
+    if (props.rain_24h != null) html += popupRow("Rain next 24 h", numberText(props.rain_24h, 1, " mm"));
+    if (props.rain_3h != null) html += popupRow("3 h max (48 h)", numberText(props.rain_3h, 1, " mm"));
+    if (props.rain_1h != null) html += popupRow("1 h max (48 h)", numberText(props.rain_1h, 1, " mm"));
     html += "</div>";
     if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description)) + "</div>";
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
@@ -1013,7 +1017,7 @@
       cityPopup(props, event.lngLat);
       return;
     }
-    if (layerId === "flood-symbol" || layerId === "flood-fill" || layerId === "flood-line" || layerId === "river-point") {
+    if (layerId === "flood-symbol" || layerId === "flood-fill" || layerId === "flood-line" || layerId === "river-point" || layerId === "rain-point") {
       showPopup(floodPopupHtml(props), event.lngLat);
       if (props.kind === "flood") startPopupRefresh(function () { refreshFloodPopup(props); });
       return;
@@ -1493,6 +1497,17 @@
     });
 
     map.addLayer({
+      id: "rain-point", type: "circle", source: "flood",
+      filter: ["==", "kind", "rain"],
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.5, 6, 7],
+        "circle-color": ["match", ["get", "severity"], "alert", "#a855f7", "#38bdf8"],
+        "circle-stroke-color": "#f0f9ff", "circle-stroke-width": 0.8,
+        "circle-opacity": 0.85
+      }
+    });
+
+    map.addLayer({
       id: "quakes", type: "circle", source: "quakes",
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["get", "mag"], 2.5, 3, 5, 7, 7, 13],
@@ -1694,7 +1709,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "event-storm", "hotspot-glow", "hotspot-point", "area-fill", "area-line", "wildfire-area-fill", "wildfire-area-line", "wildfire-glow", "wildfire-symbol", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol", "hacker-glow", "hacker-spy", "hacker-count"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "rain-point", "quakes", "events", "event-storm", "hotspot-glow", "hotspot-point", "area-fill", "area-line", "wildfire-area-fill", "wildfire-area-line", "wildfire-glow", "wildfire-symbol", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol", "hacker-glow", "hacker-spy", "hacker-count"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
@@ -1829,7 +1844,12 @@
   }
 
   function loadFlood() {
-    return getJSON("data/flood-watch.json").then(function (data) {
+    return Promise.all([
+      getJSON("data/flood-watch.json"),
+      getJSON("data/globe/rain-watch.json").catch(function () { return { points: [] }; })
+    ]).then(function (results) {
+      var data = results[0];
+      var rain = results[1] || {};
       var features = [];
       (data.alerts || []).forEach(function (alert) {
         var geometry = alert.geometry;
@@ -1848,8 +1868,17 @@
           description: "Model peak " + river.peak_m3s + " m³/s; 75th percentile " + river.p75_m3s + " m³/s; ratio ×" + river.ratio + ". Not a flood warning."
         }));
       });
+      (rain.points || []).forEach(function (p) {
+        features.push(pointFeature(p.lat, p.lon, {
+          kind: "rain", headline: (p.level === "alert" ? "Alert" : "Watch") + " rain", event: "Rain watch",
+          source: p.source || "Open-Meteo forecast", country: p.country, area: p.county,
+          severity: p.level, rain_24h: p.rain_24h, rain_3h: p.rain_3h, rain_1h: p.rain_1h,
+          description: "Forecast rain: " + p.rain_24h + " mm in 24 h; " + p.rain_3h + " mm in 3 h; " + p.rain_1h + " mm in 1 h. A rain watch, not a flood prediction."
+        }));
+      });
       counts.flood = (data.alerts || []).length;
       counts.river = (data.river_watch || []).length;
+      counts.rain = (rain.points || []).length;
       floodFeatures = features;
       setData("flood", { type: "FeatureCollection", features: features });
       return data;
@@ -2087,7 +2116,8 @@
 
   function refreshStatus() {
     var parts = [];
-    parts.push(counts.flood < 0 ? tr("flood") + " " + tr("failed") : counts.flood + " " + tr("flood"));
+    var floodTotal = counts.flood + (counts.rain || 0);
+    parts.push(counts.flood < 0 ? tr("flood") + " " + tr("failed") : floodTotal + " " + tr("flood"));
     parts.push(counts.river + " " + tr("rivers"));
     parts.push(counts.quakes < 0 ? tr("quakes") + " " + tr("failed") : counts.quakes + " " + tr("quakes"));
     parts.push(counts.events < 0 ? tr("events") + " " + tr("failed") : counts.events + " " + tr("events"));

@@ -98,7 +98,7 @@ def attach(props: dict, place: dict, km: float, scope: str) -> None:
     props["nearest_lon"] = round(place["lon"], 4)
     props["distance_km"] = round(km, 1)
     props["location_scope"] = scope
-    county_ok = km <= 100.0
+    county_ok = km <= 25.0
     props["nearest_county"] = place.get("county") if county_ok else None
     props["nearest_county_country"] = place.get("county_country") if county_ok else None
     props["nearest_county_level"] = place.get("county_level") if county_ok else None
@@ -136,7 +136,7 @@ def enrich_wildfires(path: Path, grid: dict, places: list[dict]) -> int:
         "nearest_county is that place's admin-2 county or district. "
         "Neither is a boundary polygon or a fire perimeter. "
         "For GDACS rows both are measured from the centre of the published box. "
-        "A county is set only when the nearest named place is within 100 km; "
+        "A county is set only when the nearest named place is within 25 km; "
         "a remote fire has no county."
     )
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
@@ -163,7 +163,7 @@ def enrich_hotspots(path: Path, grid: dict, places: list[dict]) -> int:
         "nearest_place is the closest named place in the GeoNames list. "
         "nearest_county is that place's admin-2 county or district. "
         "Neither is a boundary polygon or a fire perimeter. "
-        "A county is set only when the nearest named place is within 100 km; "
+        "A county is set only when the nearest named place is within 25 km; "
         "a remote fire has no county."
     )
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

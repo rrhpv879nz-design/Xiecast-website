@@ -77,7 +77,7 @@
   </div>
   <div id="fire-body"></div>
   <h2 class="board-subhead">Satellite hotspots</h2>
-  <p class="board-note">NASA FIRMS 1 km thermal detections, newest first. A hotspot is a heat detection, not a fire perimeter. County or province is the nearest published admin-2 or admin-1 name within 100 km, not a boundary polygon.</p>
+  <p class="board-note">NASA FIRMS 1 km thermal detections, newest first. A hotspot is a heat detection, not a fire perimeter. County or province is the nearest published admin-2 or admin-1 name within 25 km, not a boundary polygon.</p>
   <div id="hotspot-body"></div>
   <p class="board-note" id="fire-note">A blank table means the free feed returned no row; it is not a quiet claim. GDACS Green is the publisher’s low-impact level. Orange and Red need a human read. Always check the official agency linked on the row.</p>
 </section>
@@ -160,7 +160,7 @@
     summary.hidden = false;
     status.textContent = "Snapshot " + (data.generated_utc || "unknown time") + " · " + (data.count || rows.length) + " unique wildfire rows · " + (data.source || "GDACS and NASA EONET") + " · page checks every 15 s · hotspots every 10 s";
     status.className = "board-status";
-    document.getElementById("fire-note").textContent = (data.limits || document.getElementById("fire-note").textContent) + " County or province is set only when the nearest named place is within 100 km; it is not a boundary polygon.";
+    document.getElementById("fire-note").textContent = (data.limits || document.getElementById("fire-note").textContent) + " County or province is set only when the nearest named place is within 25 km; it is not a boundary polygon.";
     var hotspotCount = document.getElementById("hotspot-count");
     if (hotspotCount) hotspotCount.textContent = hotspotRows.length ? Number(hotspotRows.length).toLocaleString() : "—";
     draw();
