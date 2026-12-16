@@ -13,21 +13,6 @@
         "reader": 1780
       },
       "resolved": 0,
-      "run_utc": "2026-12-16T21:02:16Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 6,
-      "known": 6,
-      "new": 0,
-      "passed": {
-        "consistency": 68,
-        "reader": 1780
-      },
-      "resolved": 0,
       "run_utc": "2026-12-16T21:05:36Z"
     },
     {
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-16T22:05:21Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "failed": 6,
+      "known": 6,
+      "new": 0,
+      "passed": {
+        "consistency": 68,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T22:08:49Z"
     }
   ],
   "issues": {
@@ -307,29 +307,19 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
+      "last_seen": "2026-12-16T22:08:49Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 404,
+      "seen_count": 405,
       "severity": "high"
-    },
-    "consistency:64f41c714d": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-16T22:05:21Z",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
-      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
-      "seen_count": 1,
-      "severity": "medium"
     },
     "consistency:b5cba351e8": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
+      "last_seen": "2026-12-16T22:08:49Z",
       "message": "a scheduled job failed",
-      "seen_count": 404,
+      "seen_count": 405,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -337,9 +327,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
+      "last_seen": "2026-12-16T22:08:49Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 402,
+      "seen_count": 403,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -347,9 +337,9 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
+      "last_seen": "2026-12-16T22:08:49Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 397,
+      "seen_count": 398,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -357,9 +347,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
+      "last_seen": "2026-12-16T22:08:49Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 404,
+      "seen_count": 405,
       "severity": "high"
     },
     "consistency:f8bbd067df": {
@@ -367,20 +357,13 @@
       "first_seen": "2026-12-16T20:02:38Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-16T22:05:21Z",
+      "last_seen": "2026-12-16T22:08:49Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 38,
+      "seen_count": 39,
       "severity": "low"
     }
   },
   "resolved": [
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
-      "severity": "medium"
-    },
     {
       "area": "airport-traffic",
       "id": "consistency:3580a03b6e",
@@ -513,8 +496,15 @@
       "lane": "consistency",
       "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
       "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
+      "severity": "medium"
     }
   ],
-  "runs": 591,
-  "updated_utc": "2026-12-16T22:05:21Z"
+  "runs": 592,
+  "updated_utc": "2026-12-16T22:08:49Z"
 }
