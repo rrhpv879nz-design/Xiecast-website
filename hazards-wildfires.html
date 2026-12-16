@@ -58,7 +58,7 @@
     <p id="hotspot-alert-status" aria-live="polite">No hotspot alert permission requested yet.</p>
   </div>
   <div class="fire-alert-box" id="fire-watch-box">
-    <p><strong>Watch my county.</strong> Choose a county or district. Alerts only cover fires whose nearest named place is in that county. With no county, this page sends no alerts.</p>
+    <p><strong>Watch my county.</strong> Choose a county, district or province. Alerts only cover fires whose nearest named place is in that county or province. With no county, this page sends no alerts.</p>
     <div class="fire-watch-row">
       <input id="watch-county" list="watch-counties" placeholder="County or district…" autocomplete="off" aria-label="Watch county">
       <datalist id="watch-counties"></datalist>
@@ -77,7 +77,7 @@
   </div>
   <div id="fire-body"></div>
   <h2 class="board-subhead">Satellite hotspots</h2>
-  <p class="board-note">NASA FIRMS 1 km thermal detections, newest first. A hotspot is a heat detection, not a fire perimeter. County is the admin-2 county of the nearest named place when that place is within 100 km, not a boundary polygon.</p>
+  <p class="board-note">NASA FIRMS 1 km thermal detections, newest first. A hotspot is a heat detection, not a fire perimeter. County or province is the nearest published admin-2 or admin-1 name within 100 km, not a boundary polygon.</p>
   <div id="hotspot-body"></div>
   <p class="board-note" id="fire-note">A blank table means the free feed returned no row; it is not a quiet claim. GDACS Green is the publisher’s low-impact level. Orange and Red need a human read. Always check the official agency linked on the row.</p>
 </section>
@@ -135,7 +135,7 @@
     }
     body.innerHTML = '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Alert</th><th>Fire / area</th><th>Nearest place</th><th>County</th><th>Distance</th><th>Country</th><th>Started</th><th>Reported</th><th>Severity</th><th>Source</th></tr></thead><tbody>' + visible.map(function (row) {
       var p = row.properties || {};
-      return "<tr><td>" + badge(p.alertlevel) + (p.new_today ? ' <span class="fire-new">New</span>' : '') + "</td><td>" + esc(p.headline || "Forest fire") + "</td><td>" + esc(p.nearest_place || "—") + (p.nearest_region ? "<br><small>" + esc(p.nearest_region) + "</small>" : "") + "</td><td>" + esc(p.nearest_county || "—") + (p.nearest_county_country ? "<br><small>" + esc(p.nearest_county_country) + "</small>" : "") + "</td><td class=\"num\">" + (p.distance_km != null ? esc(p.distance_km) + " km" : "—") + "</td><td>" + esc(p.country || "—") + "</td><td class=\"num\">" + esc(when(p.fromdate)) + "</td><td class=\"num\">" + esc(when(p.published)) + "</td><td>" + esc(p.severity || "—") + "</td><td><a href=\"" + esc(p.url || "https://www.gdacs.org/") + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.source || "Source") + "</a></td></tr>";
+      return "<tr><td>" + badge(p.alertlevel) + (p.new_today ? ' <span class="fire-new">New</span>' : '') + "</td><td>" + esc(p.headline || "Forest fire") + "</td><td>" + esc(p.nearest_place || "—") + (p.nearest_region ? "<br><small>" + esc(p.nearest_region) + "</small>" : "") + "</td><td>" + esc(p.nearest_county || "—") + (p.nearest_county_country ? "<br><small>" + esc(p.nearest_county_country) + "</small>" : "") + (p.nearest_county_level === "admin1" ? "<br><small>province</small>" : "") + "</td><td class=\"num\">" + (p.distance_km != null ? esc(p.distance_km) + " km" : "—") + "</td><td>" + esc(p.country || "—") + "</td><td class=\"num\">" + esc(when(p.fromdate)) + "</td><td class=\"num\">" + esc(when(p.published)) + "</td><td>" + esc(p.severity || "—") + "</td><td><a href=\"" + esc(p.url || "https://www.gdacs.org/") + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.source || "Source") + "</a></td></tr>";
     }).join("") + "</tbody></table></div>";
     if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
   }
@@ -160,7 +160,7 @@
     summary.hidden = false;
     status.textContent = "Snapshot " + (data.generated_utc || "unknown time") + " · " + (data.count || rows.length) + " unique wildfire rows · " + (data.source || "GDACS and NASA EONET") + " · page checks every 15 s · hotspots every 10 s";
     status.className = "board-status";
-    document.getElementById("fire-note").textContent = (data.limits || document.getElementById("fire-note").textContent) + " County is set only when the nearest named place is within 100 km; it is not a boundary polygon.";
+    document.getElementById("fire-note").textContent = (data.limits || document.getElementById("fire-note").textContent) + " County or province is set only when the nearest named place is within 100 km; it is not a boundary polygon.";
     var hotspotCount = document.getElementById("hotspot-count");
     if (hotspotCount) hotspotCount.textContent = hotspotRows.length ? Number(hotspotRows.length).toLocaleString() : "—";
     draw();
@@ -184,6 +184,9 @@
   function withinWatch(row) {
     if (!watch) return false;
     var p = row.properties || {};
+    if (watch.level === "admin1") {
+      return p.nearest_region === watch.county && (!watch.country || p.nearest_country === watch.country);
+    }
     if (!p.nearest_county) return false;
     if (p.nearest_county !== watch.county) return false;
     return !watch.country || p.nearest_county_country === watch.country;
@@ -192,7 +195,7 @@
     var el = document.getElementById("watch-status");
     if (!el) return;
     if (!watch) { el.textContent = "No county set. Alerts are off."; return; }
-    el.textContent = "Watching " + watch.county + ", " + watch.country + ". Alerts are local only while this page stays open.";
+    el.textContent = "Watching " + watch.county + ", " + watch.country + (watch.level === "admin1" ? " (province)" : "") + ". Alerts are local only while this page stays open.";
   }
   function saveWatch() {
     try { localStorage.setItem("xie.fire.county", JSON.stringify(watch)); } catch (error) { /* storage unavailable */ }
@@ -206,15 +209,15 @@
   }
   function loadCounties() {
     if (watchCounties) return Promise.resolve(watchCounties);
-    return fetch("data/weather/place-counties.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+    return fetch("data/weather/counties.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (data) {
       watchCounties = data.counties || [];
       var list = document.getElementById("watch-counties");
       if (!list) return;
       var html = "";
       for (var i = 0; i < watchCounties.length; i++) {
         var row = watchCounties[i];
-        var label = row[0] + ", " + row[1];
-        html += '<option value="' + esc(label) + '" data-county="' + esc(row[0]) + '" data-country="' + esc(row[1]) + '"></option>';
+        var label = row[0] + ", " + row[1] + (row[3] === "admin1" ? " (province)" : " (district)");
+        html += '<option value="' + esc(label) + '" data-county="' + esc(row[0]) + '" data-country="' + esc(row[1]) + '" data-level="' + esc(row[3] || "admin2") + '"></option>';
       }
       list.innerHTML = html;
     });
@@ -232,7 +235,7 @@
     hotspotBody.innerHTML = '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Time</th><th>Nearest place</th><th>County</th><th>Distance</th><th>Confidence</th><th>FRP</th><th>Satellite</th><th>Coordinates</th></tr></thead><tbody>' + list.map(function (item) {
       var p = item.properties || {};
       var c = item.geometry.coordinates;
-      return "<tr><td class=\"num\">" + esc(when(p.acq_utc)) + "</td><td>" + esc(p.nearest_place || "—") + (p.nearest_region ? "<br><small>" + esc(p.nearest_region) + "</small>" : "") + "</td><td>" + esc(p.nearest_county || "—") + (p.nearest_county_country ? "<br><small>" + esc(p.nearest_county_country) + "</small>" : "") + "</td><td class=\"num\">" + (p.distance_km != null ? esc(p.distance_km) + " km" : "—") + "</td><td class=\"num\">" + esc(p.confidence) + "%</td><td class=\"num\">" + esc(p.frp) + " MW</td><td>" + esc(p.satellite || "—") + "</td><td class=\"num\">" + Number(c[1]).toFixed(2) + ", " + Number(c[0]).toFixed(2) + "</td></tr>";
+      return "<tr><td class=\"num\">" + esc(when(p.acq_utc)) + "</td><td>" + esc(p.nearest_place || "—") + (p.nearest_region ? "<br><small>" + esc(p.nearest_region) + "</small>" : "") + "</td><td>" + esc(p.nearest_county || "—") + (p.nearest_county_country ? "<br><small>" + esc(p.nearest_county_country) + "</small>" : "") + (p.nearest_county_level === "admin1" ? "<br><small>province</small>" : "") + "</td><td class=\"num\">" + (p.distance_km != null ? esc(p.distance_km) + " km" : "—") + "</td><td class=\"num\">" + esc(p.confidence) + "%</td><td class=\"num\">" + esc(p.frp) + " MW</td><td>" + esc(p.satellite || "—") + "</td><td class=\"num\">" + Number(c[1]).toFixed(2) + ", " + Number(c[0]).toFixed(2) + "</td></tr>";
     }).join("") + "</tbody></table></div>";
     if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
   }
@@ -274,7 +277,7 @@
   function enableHotspotAlerts() {
     var button = document.getElementById("hotspot-alert-button");
     var note = document.getElementById("hotspot-alert-status");
-    if (!watch) { note.textContent = "Set a county first. Alerts are local only; the page will not alert for every fire worldwide."; return; }
+    if (!watch) { note.textContent = "Set a county or province first. Alerts are local only; the page will not alert for every fire worldwide."; return; }
     if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
     Notification.requestPermission().then(function (permission) {
       if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
@@ -290,7 +293,7 @@
   function enableAlerts() {
     var button = document.getElementById("fire-alert-button");
     var note = document.getElementById("fire-alert-status");
-    if (!watch) { note.textContent = "Set a county first. Alerts are local only; the page will not alert for every fire worldwide."; return; }
+    if (!watch) { note.textContent = "Set a county or province first. Alerts are local only; the page will not alert for every fire worldwide."; return; }
     if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
     Notification.requestPermission().then(function (permission) {
       if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
@@ -331,7 +334,7 @@
       }
     }
     if (!option) { document.getElementById("watch-status").textContent = "Pick a county from the list. The page will not guess a county."; return; }
-    watch = { county: option.getAttribute("data-county"), country: option.getAttribute("data-country") };
+    watch = { county: option.getAttribute("data-county"), country: option.getAttribute("data-country"), level: option.getAttribute("data-level") || "admin2" };
     saveWatch();
   });
   var watchClear = document.getElementById("watch-clear");

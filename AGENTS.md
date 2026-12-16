@@ -231,11 +231,16 @@ The compact brief is regenerated on every build and is committed. The full searc
 - GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.
   The enrichment writes a `center` `[lon, lat]`; the wildfire page and the
   globe use that. Never read the raw GDACS geometry as `[lon, lat]`.
-- `data/weather/place-counties.json` maps each GeoNames place to its admin-2
-  county or district, built from GeoNames `cities15000` and `admin2Codes`
-  (CC BY 4.0). `scripts/enrich_fire_locations.py` adds `nearest_county` and
-  `nearest_county_country` only when the nearest named place is within 100 km;
-  a remote fire has no county.
+- `scripts/build_place_index.py` builds `data/weather/mini.json` from GeoNames
+  `cities5000` (70,244 places), plus `data/weather/place-counties.json` and
+  `data/weather/counties.json` (23,527 selectable county, district or province
+  names; admin-2 where published, admin-1 as a labelled fallback). This is why
+  smaller towns such as Lom Sak, Phetchabun, Thailand are searchable. All
+  GeoNames data is CC BY 4.0.
+- `scripts/enrich_fire_locations.py` adds `nearest_county`,
+  `nearest_county_country` and `nearest_county_level` only when the nearest
+  named place is within 100 km; a remote fire has no county. The page matches
+  a province watch on `nearest_region`, a district watch on `nearest_county`.
 - `hazards-wildfires.html` shows nearest place, county and distance, a 200-row
   satellite-hotspot table, and a county watch. Alerts only fire for rows whose
   county matches the chosen county; with no county, no alerts.
