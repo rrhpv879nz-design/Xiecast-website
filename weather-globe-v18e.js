@@ -27,6 +27,7 @@
   var floodFeatures = [];
   var powerOutages = [];
   var cityFC = { type: "FeatureCollection", features: [] };
+  var cityCache = {};
   var townSearchPlaces = [];
   var popup = null;
   var ready = false;
@@ -594,8 +595,9 @@
 
   function floodPopupHtml(props) {
     var title = props.event || props.headline || props.title || "Flood alert";
+    var isRiver = props.kind === "river";
     var html = "<div class='xie-popup'>";
-    html += "<div class='xie-popup-kicker'>Flood detail</div>";
+    html += "<div class='xie-popup-kicker'>" + (isRiver ? "River-flow watch" : "Flood alert") + "</div>";
     html += "<strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (props.headline && props.headline !== title) html += "<div class='xie-popup-sub'>" + esc(props.headline) + "</div>";
     html += "<div class='xie-popup-grid xie-popup-grid-one'>";
@@ -815,13 +817,25 @@
     if (props.country) detail.push(props.country);
     if (props.area) detail.push(props.area);
     if (props.mag != null) detail.push("M" + Number(props.mag).toFixed(1));
+    if (props.depth != null) detail.push(Number(props.depth).toFixed(1) + " km deep");
+    if (props.severity) detail.push(props.severity);
+    if (props.status) detail.push(props.status);
+    if (props.customers != null) detail.push(Number(props.customers).toLocaleString() + " customers");
+    if (props.network) detail.push(props.network);
+    if (props.peak_m3s != null) detail.push("peak " + Number(props.peak_m3s).toFixed(1) + " m³/s");
+    if (props.p75_m3s != null) detail.push("75th pct " + Number(props.p75_m3s).toFixed(1) + " m³/s");
+    if (props.ratio != null) detail.push("×" + Number(props.ratio).toFixed(1) + " 75th pct");
+    if (props.expires) detail.push("expires " + when(props.expires));
+    if (props.felt != null) detail.push("felt by " + Number(props.felt).toLocaleString());
+    if (props.tsunami) detail.push("tsunami flag");
+    if (props.alert) detail.push("alert " + props.alert);
     if (props.temp != null) detail.push(Math.round(Number(props.temp)) + "°C");
     if (props.condition) detail.push(props.condition);
     if (props.rain60 != null && Number(props.rain60) > 0) detail.push(Number(props.rain60).toFixed(1) + " mm next hour");
     if (props.when) detail.push(when(props.when));
     var html = "<div class='xie-popup'><strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (detail.length) html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
-    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 700)) + "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 1400)) + "</div>";
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
     html += "</div>";
     showPopup(html, event.lngLat);
@@ -976,7 +990,8 @@
     }
     map.addLayer({
       id: "daynight-fill", type: "fill", source: "daynight",
-      paint: { "fill-color": "#020617", "fill-opacity": 0.78 }
+      layout: { visibility: "none" },
+      paint: { "fill-color": "#020617", "fill-opacity": 0 }
     });
     map.addLayer({
       id: "city-light-glow", type: "circle", source: "cities",
@@ -1024,11 +1039,13 @@
     });
     map.addLayer({
       id: "sun-glow", type: "circle", source: "sun",
-      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 10, 6, 24], "circle-color": "#ffcf5a", "circle-opacity": 0.18, "circle-blur": 1 }
+      layout: { visibility: "none" },
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 10, 6, 24], "circle-color": "#ffcf5a", "circle-opacity": 0, "circle-blur": 1 }
     });
     map.addLayer({
       id: "sun-core", type: "circle", source: "sun",
-      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3, 6, 6], "circle-color": "#ffe9a8", "circle-stroke-color": "#ffcf5a", "circle-stroke-width": 1 }
+      layout: { visibility: "none" },
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3, 6, 6], "circle-color": "#ffe9a8", "circle-stroke-color": "#ffcf5a", "circle-stroke-width": 1, "circle-opacity": 0 }
     });
 
     map.addLayer({
@@ -1332,7 +1349,9 @@
       }).map(function (item) {
         return feature(item.geometry, {
           headline: "M" + Number(item.properties.mag).toFixed(1) + " earthquake",
-          mag: item.properties.mag, area: item.properties.place, when: item.properties.time,
+          mag: item.properties.mag, depth: item.geometry && item.geometry.coordinates && item.geometry.coordinates[2],
+          felt: item.properties.felt, tsunami: item.properties.tsunami, alert: item.properties.alert, status: item.properties.status,
+          area: item.properties.place, when: item.properties.time,
           url: item.properties.url, description: item.properties.type
         });
       });
@@ -1350,6 +1369,7 @@
         var category = event.category || "Natural event";
         return pointFeature(event.latitude, event.longitude, {
           headline: event.title, category: category, short: event.title, when: event.date_utc,
+          description: event.description, source: event.source || "NASA EONET", country: event.country, area: category,
           url: event.url, colour: colours[category] || "#fbbf24"
         });
       });
@@ -1368,7 +1388,7 @@
         var cityKey = conditionKey(city.now.weather_code);
         var cityDay = (city.days || [])[0];
         var cityShort = cityDay ? [cityDay.condition, numberText(cityDay.tmax_c, 1, "°") + " / " + numberText(cityDay.tmin_c, 1, "°"), "rain " + numberText(cityDay.rain_mm, 1, " mm") + " (" + numberText(cityDay.rain_probability_pct, 0, "%") + ")"].join(" · ") : "";
-        features.push(pointFeature(city.lat, city.lon, {
+        var cityProps = {
           kind: "city", headline: city.name + ", " + city.country,
           name: city.name, country: city.country, region: city.region || "", temp: city.now.temperature_c,
           condition: city.now.condition, condition_key: cityKey, icon_key: iconKeyFor(cityKey, city.now.gust_kmh), rain60: rain, weather_code: city.now.weather_code, gust_kmh: city.now.gust_kmh, when: city.now.time,
@@ -1376,7 +1396,9 @@
           camera_network: city.camera && city.camera.network, camera_label: city.camera && city.camera.label,
           camera_checked: city.camera && city.camera.checked_utc,
           lat: Number(city.lat), lon: Number(city.lon), night_alpha: 0, power_out: false
-        }));
+        };
+        cityCache[city.name + "|" + city.country] = cityProps;
+        features.push(pointFeature(city.lat, city.lon, cityProps));
         if (rain > 0) counts.rain += 1;
       });
       counts.cities = features.length;
@@ -1469,6 +1491,7 @@
     }
     function close() { list.hidden = true; list.innerHTML = ""; }
     function showHits(query) {
+      list.innerHTML = "";
       var pool = places.concat(townSearchPlaces);
       var hits = pool.filter(function (row) {
         return String(row[1]).toLowerCase().indexOf(query) !== -1 ||
@@ -1490,6 +1513,9 @@
           close();
           map.flyTo({ center: [Number(row[6]), Number(row[5])], zoom: 6.2, pitch: 0, bearing: 0, duration: 1800, essential: true });
           setStatus("Flying to " + row[1] + ". Drag to turn the globe; scroll or pinch to zoom.");
+          var cached = cityCache[row[1] + "|" + row[3]];
+          var props = cached || { kind: "city", name: row[1], region: row[2], country: row[3], country_code: row[4], lat: Number(row[5]), lon: Number(row[6]), population: row[7] };
+          setTimeout(function () { cityPopup(props, new maplibregl.LngLat(Number(row[6]), Number(row[5]))); }, 1400);
         });
         li.appendChild(btn);
         list.appendChild(li);

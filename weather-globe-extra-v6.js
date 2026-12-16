@@ -133,6 +133,24 @@
     if (props.rain_24h != null) detail.push(Number(props.rain_24h).toFixed(1) + " mm / 24 h");
     if (props.wind_kmh != null) detail.push(Math.round(Number(props.wind_kmh)) + " km/h wind");
     if (props.pop != null) detail.push(Number(props.pop).toLocaleString() + " people");
+    if (props.mag != null) detail.push("M" + Number(props.mag).toFixed(1));
+    if (props.depth != null) detail.push(Number(props.depth).toFixed(1) + " km deep");
+    if (props.status) detail.push(props.status);
+    if (props.customers != null) detail.push(Number(props.customers).toLocaleString() + " customers");
+    if (props.network) detail.push(props.network);
+    if (props.peak_m3s != null) detail.push("peak " + Number(props.peak_m3s).toFixed(1) + " m³/s");
+    if (props.p75_m3s != null) detail.push("75th pct " + Number(props.p75_m3s).toFixed(1) + " m³/s");
+    if (props.ratio != null) detail.push("×" + Number(props.ratio).toFixed(1) + " 75th pct");
+    if (props.rain_1h != null) detail.push(Number(props.rain_1h).toFixed(1) + " mm / 1 h");
+    if (props.uv != null) detail.push("UV " + Number(props.uv).toFixed(1));
+    if (props.humidity_pct != null) detail.push(Number(props.humidity_pct).toFixed(0) + "% humidity");
+    if (props.pressure_hpa != null) detail.push(Number(props.pressure_hpa).toFixed(0) + " hPa");
+    if (props.cloud_pct != null) detail.push(Number(props.cloud_pct).toFixed(0) + "% cloud");
+    if (props.visibility_km != null) detail.push(Number(props.visibility_km).toFixed(1) + " km visibility");
+    if (props.ceiling_ft != null) detail.push(Number(props.ceiling_ft).toLocaleString() + " ft ceiling");
+    if (props.flight_category) detail.push(props.flight_category);
+    if (props.alert) detail.push("alert " + props.alert);
+    if (props.expires) detail.push("expires " + when(props.expires));
     if (props.when) detail.push(when(props.when));
     var html = "<div class='xie-popup'><strong class='xie-popup-title'>" + esc(title) + "</strong>";
     if (detail.length) html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
@@ -140,7 +158,7 @@
       var exposure = populationInside(geometry);
       if (exposure > 0) html += "<div class='xie-popup-note'>About " + exposure.toLocaleString() + " people in named city points inside this area (not a census).</div>";
     }
-    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 700)) + "</div>";
+    if (props.description) html += "<div class='xie-popup-text'>" + esc(String(props.description).slice(0, 1400)) + "</div>";
     if (props.url) html += "<a class='xie-popup-link' href='" + esc(props.url) + "' target='_blank' rel='noopener'>Official source</a>";
     html += "</div>";
     if (popup) popup.remove();
@@ -151,7 +169,7 @@
       var y = map.project(at).y;
       if (y >= height * 0.5) offset = [0, -Math.min(300, Math.max(120, y - 20))];
     } catch (error) {}
-    popup = new maplibregl.Popup({ closeButton: true, offset: offset, anchor: "top", maxWidth: "340px" }).setLngLat(at).setHTML(html).addTo(map);
+    popup = new maplibregl.Popup({ closeButton: true, offset: offset, anchor: "top", maxWidth: "380px" }).setLngLat(at).setHTML(html).addTo(map);
   }
 
   function popupPosition(geometry) {
