@@ -171,3 +171,12 @@ The compact brief is regenerated on every build and is committed. The full searc
 - Save/recovery note: `docs/operations/WORLD_TOWNS_20K_RECOVERY_2026-12-16.md`.
   Work is on branch `recover/world-towns-20k-night-symbols`; do not merge to `main`
   or republish until the owner approves.
+
+## Manager handoff: saved globe work (2026-12-16)
+- Saved on `recover/world-towns-20k-night-symbols`, PR #4. Do not merge to `main`
+  or republish until the owner approves.
+- Night fix verified: Phoenix (23:22 local) shows a moon and **Clear night**;
+  Sydney (17:22 local) shows a day cloud; the globe is fully lit.
+- Cached rows fall back to the first daily condition key when the top-level key is
+  `unknown`; the builder now does the same.
+- Full handoff: `docs/operations/TEAM_MANAGER_HANDOFF_2026-12-16.md`.
