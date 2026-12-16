@@ -60,6 +60,7 @@
     <li><strong>Staged readiness gate — Testing (plan-only).</strong> The gate checks isolation, egress, telemetry, escape evidence and owner approval before any live stage. Live rollout is blocked.</li>
     <li><strong>Tool broker — Testing.</strong> The agent guard is called before a tool executor. A denied call never reaches the executor. It is a library, not yet wired into every tool.</li>
     <li><strong>Site launch security gate — Plan.</strong> Live security waits for the real site launch, domain/HTTPS/email, production network identities, a managed telemetry key and owner approval.</li>
+    <li><strong>Pre-launch checks — Plan.</strong> A read-only checker verifies public pages, the launch wording, the site-launch gate, secret patterns and, once the domain is live, HTTPS and email DNS. It deploys nothing.</li>
     <li><strong>Quantum readiness — Plan.</strong> An architecture seed, not a production claim. The first deliverable is a cryptographic inventory, not a new cipher.</li>
   </ul>
 </section>
