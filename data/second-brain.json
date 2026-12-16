@@ -38,11 +38,11 @@
     "facts": 24,
     "journal": 16,
     "lessons": 25,
-    "notes": 58,
+    "notes": 59,
     "pages": 71,
     "sources": 21,
     "team": 7,
-    "tools": 43
+    "tools": 44
   },
   "facts": [
     {
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 865 board rows, 362 airborne contacts and 66 aircraft on the ground.",
+      "statement": "The airport view has 866 board rows, 365 airborne contacts and 63 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 362 contacts and 221 with an arrival estimate.",
+      "statement": "The airborne list has 365 contacts and 221 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 670 future departures, 46 high risk and 144 medium risk.",
+      "statement": "The later-day forecast has 670 future departures, 51 high risk and 164 medium risk.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T10:34:03Z",
+  "generated_utc": "2026-12-16T10:37:18Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,8 +448,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:34:03Z",
-      "seen_count": 197,
+      "last_seen": "2026-12-16T10:37:18Z",
+      "seen_count": 198,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -460,8 +460,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:34:03Z",
-      "seen_count": 197,
+      "last_seen": "2026-12-16T10:37:18Z",
+      "seen_count": 198,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +472,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:34:03Z",
-      "seen_count": 195,
+      "last_seen": "2026-12-16T10:37:18Z",
+      "seen_count": 196,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +484,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:34:03Z",
-      "seen_count": 190,
+      "last_seen": "2026-12-16T10:37:18Z",
+      "seen_count": 191,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +496,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T10:34:03Z",
-      "seen_count": 197,
+      "last_seen": "2026-12-16T10:37:18Z",
+      "seen_count": 198,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -847,6 +847,15 @@
       ],
       "text": "- Page: `hacker-tracker.html` + `hacker-tracker.js` + `hacker-tracker.css`. It is a separate\n page, not a layer on the weather globe. It has a 3D globe block, one spy/mask symbol per\n reported country, a detail popup, and report/group/technique/vulnerability sections.\n- The map is the **last 24 hours** only. The **Report archive** tab keeps every report this\n tracker has seen, currently seeded with seven days and capped at 5,000. The archive is not a\n complete history of every cyber attack; say so on the page.\n- Data: `data/security/hacker-incidents.json` (GDELT reports, 24-hour map), `data/security/hacker-history.json`\n (retained archive), and `data/security/hacker-reference.json` (MITRE groups/techniques + CISA KEV).\n `scripts/build_hacker_tracker.py` builds the feed; `scripts/build_hacker_reference.py` refreshes\n MITRE, CISA and FIPS country names.\n- `.github/workflows/hacker-tracker.",
       "title": "Xie Hacker Tracker (2026-12-16)"
+    },
+    {
+      "id": "note:7d74776c8a",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `scripts/enrich_fire_locations.py` adds `nearest_place`, `nearest_region`,\n `nearest_country`, `nearest_lat`/`nearest_lon`, `distance_km` and\n `location_scope` to `data/globe/wildfires.json` and\n `data/globe/fire-hotspots.json`, using `data/weather/mini.json` (GeoNames).\n Both refresh workflows run it after the build.\n- GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.\n The enrichment writes a `center` `[lon, lat]`; the wildfire page and the\n globe use that. Never read the raw GDACS geometry as `[lon, lat]`.\n- `hazards-wildfires.html` shows nearest place and distance, a 200-row\n satellite-hotspot table, and a watch area (place plus 25/50/100 km).\n Alerts only fire inside the watch area; with no watch area, no alerts.\n- The watch area is a circle around a named place, not a legal county\n boundary. True county boundaries need an admin-2 boundary dataset, which\n ",
+      "title": "Wildfire localisation and watch areas (2026-12-16)"
     },
     {
       "id": "note:33bf1a242e",
@@ -1495,7 +1504,8 @@
       "data": [
         "data/globe/fire-hotspots-meta.json",
         "data/globe/fire-hotspots.json",
-        "data/globe/wildfires.json"
+        "data/globe/wildfires.json",
+        "data/weather/mini.json"
       ],
       "id": "page:10bb3f1a17",
       "path": "hazards-wildfires.html",
@@ -2162,6 +2172,12 @@
       "name": "dispatch_due_refreshes.py",
       "path": "scripts/dispatch_due_refreshes.py",
       "purpose": "Queue the data refreshes whose committed output is older than its budget."
+    },
+    {
+      "id": "tool:eccf1eb978",
+      "name": "enrich_fire_locations.py",
+      "path": "scripts/enrich_fire_locations.py",
+      "purpose": "Add the nearest named place to wildfire and satellite-hotspot features."
     },
     {
       "id": "tool:8dc035d94f",
