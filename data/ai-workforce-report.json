@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T01:52:28Z",
+  "generated_utc": "2026-12-16T01:59:04Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -236,16 +236,11 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the live hazard snapshot is older than 15 minutes"
-            }
-          ]
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "threshold-check",
@@ -1114,15 +1109,10 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the live hazard snapshot is older than 15 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-mobile-alert-relay"
     },
     {
