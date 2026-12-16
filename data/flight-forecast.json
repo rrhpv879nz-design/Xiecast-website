@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T23:45:33Z",
+  "generated_utc": "2026-12-16T23:49:00Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 5,
+    "future": 4,
     "high": 0,
-    "medium": 3,
+    "medium": 2,
     "low": 2,
-    "observed": 15,
+    "observed": 16,
     "tail_known": 0
   },
   "airline_stats": {
@@ -20,6 +20,11 @@
       "n": 4,
       "late": 2,
       "rate": 50
+    },
+    "EK": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
     },
     "JET2.COM": {
       "n": 1,
@@ -68,6 +73,11 @@
       "late": 1,
       "rate": 100
     },
+    "LGW": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
     "LHR": {
       "n": 9,
       "late": 3,
@@ -86,36 +96,6 @@
   },
   "flights": [
     {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "EK070",
-      "airline": "EK",
-      "destination": "Dubai",
-      "destination_name": "Dubai",
-      "scheduled_local": "2026-12-16T23:55:00",
-      "scheduled_utc": null,
-      "minutes_until": 9,
-      "risk_score": 39,
-      "risk_label": "medium",
-      "expected_delay_min": 27,
-      "confidence": "high",
-      "factors": [
-        "airline 5/15 late",
-        "airport 5/15 late",
-        "network 5/15 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "fleet A6-",
-      "tail_confidence": "fleet",
-      "live_callsign": null,
-      "route_sample": 15,
-      "regular_route": true
-    },
-    {
       "airport": "DUB",
       "airport_name": "Dublin",
       "flight_id": "H4474",
@@ -124,15 +104,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 9,
+      "minutes_until": 5,
       "risk_score": 39,
       "risk_label": "medium",
-      "expected_delay_min": 27,
+      "expected_delay_min": 26,
       "confidence": "high",
       "factors": [
-        "airline 5/15 late",
-        "airport 5/15 late",
-        "network 5/15 late",
+        "airline 5/16 late",
+        "airport 5/16 late",
+        "network 5/16 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -142,7 +122,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 15,
+      "route_sample": 16,
       "regular_route": true
     },
     {
@@ -154,15 +134,15 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 9,
+      "minutes_until": 5,
       "risk_score": 39,
       "risk_label": "medium",
-      "expected_delay_min": 27,
+      "expected_delay_min": 26,
       "confidence": "high",
       "factors": [
-        "airline 5/15 late",
-        "airport 5/15 late",
-        "network 5/15 late",
+        "airline 5/16 late",
+        "airport 5/16 late",
+        "network 5/16 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -172,7 +152,7 @@
       "tail_label": "fleet EI-/SP-/9H-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 15,
+      "route_sample": 16,
       "regular_route": true
     },
     {
@@ -184,15 +164,15 @@
       "destination_name": "Amsterdam",
       "scheduled_local": "2026-12-17T05:40:00",
       "scheduled_utc": "2026-12-17T05:40:00Z",
-      "minutes_until": 354,
+      "minutes_until": 350,
       "risk_score": 21,
       "risk_label": "low",
-      "expected_delay_min": 17,
+      "expected_delay_min": 16,
       "confidence": "high",
       "factors": [
-        "airline 5/15 late",
-        "airport 5/15 late",
-        "network 5/15 late",
+        "airline 5/16 late",
+        "airport 5/16 late",
+        "network 5/16 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -202,7 +182,7 @@
       "tail_label": "fleet PH-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 15,
+      "route_sample": 16,
       "regular_route": true
     },
     {
@@ -214,15 +194,15 @@
       "destination_name": "London Heathrow",
       "scheduled_local": "2026-12-17T05:45:00",
       "scheduled_utc": "2026-12-17T05:45:00Z",
-      "minutes_until": 359,
+      "minutes_until": 355,
       "risk_score": 21,
       "risk_label": "low",
       "expected_delay_min": 17,
       "confidence": "low",
       "factors": [
         "airline 2/4 late",
-        "airport 5/15 late",
-        "network 5/15 late",
+        "airport 5/16 late",
+        "network 5/16 late",
         "time pressure 0%"
       ],
       "cascade_from": null,
@@ -232,7 +212,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 15,
+      "route_sample": 16,
       "regular_route": true
     }
   ]
