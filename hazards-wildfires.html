@@ -48,23 +48,43 @@
   <p id="fire-status" class="board-status">Reading the wildfire snapshot…</p>
   <div id="fire-summary" class="fire-summary" hidden></div>
   <div class="fire-alert-box" id="fire-alert-box">
-    <p><strong>Free browser alert — first step.</strong> This can notify you when a new fire row appears while this page is open. It is not an official warning and it cannot wake a closed browser. Mobile notifications need the page open and permission allowed.</p>
+    <p><strong>Free browser alert — local only.</strong> This notifies you only for a new fire row inside your watch area while this page is open. It is not an official warning and it cannot wake a closed browser. Set a watch area first.</p>
     <button type="button" id="fire-alert-button">Enable browser alerts</button>
     <p id="fire-alert-status" aria-live="polite">No alert permission requested yet.</p>
   </div>
   <div class="fire-alert-box" id="hotspot-alert-box">
-    <p><strong>Satellite hotspot alerts — second step.</strong> This watches NASA FIRMS high-confidence thermal detections every 10 seconds while the page is open. If you allow location, it can limit alerts to about 150 km around you. A hotspot is a heat detection, not a fire perimeter, and this is not an official warning.</p>
+    <p><strong>Satellite hotspot alerts — local only.</strong> This watches NASA FIRMS high-confidence thermal detections every 10 seconds while the page is open, and only alerts inside your watch area. A hotspot is a heat detection, not a fire perimeter, and this is not an official warning.</p>
     <button type="button" id="hotspot-alert-button">Enable hotspot alerts</button>
     <p id="hotspot-alert-status" aria-live="polite">No hotspot alert permission requested yet.</p>
+  </div>
+  <div class="fire-alert-box" id="fire-watch-box">
+    <p><strong>Watch my area.</strong> Alerts only cover a circle around the place you choose. With no watch area, this page sends no alerts. The circle is not a legal county boundary.</p>
+    <div class="fire-watch-row">
+      <input id="watch-place" list="watch-places" placeholder="Town or county town…" autocomplete="off" aria-label="Watch place">
+      <datalist id="watch-places"></datalist>
+      <select id="watch-radius" aria-label="Watch radius">
+        <option value="25">25 km</option>
+        <option value="50" selected>50 km</option>
+        <option value="100">100 km</option>
+      </select>
+      <button type="button" id="watch-set">Set watch area</button>
+      <button type="button" id="watch-locate">Use my location</button>
+      <button type="button" id="watch-clear">Clear</button>
+    </div>
+    <p id="watch-status" aria-live="polite">No watch area set. Alerts are off.</p>
   </div>
   <div class="fire-tools" aria-label="Wildfire filters">
     <button type="button" data-fire-filter="today" aria-pressed="true">New today</button>
     <button type="button" data-fire-filter="current" aria-pressed="false">Current</button>
     <button type="button" data-fire-filter="orange" aria-pressed="false">Orange &amp; Red</button>
     <button type="button" data-fire-filter="all" aria-pressed="false">All rows</button>
+    <button type="button" data-fire-filter="area" aria-pressed="false">My area</button>
     <input id="fire-search" type="search" placeholder="Search country or fire name…" aria-label="Search wildfire rows">
   </div>
   <div id="fire-body"></div>
+  <h2 class="board-subhead">Satellite hotspots</h2>
+  <p class="board-note">NASA FIRMS 1 km thermal detections, newest first. A hotspot is a heat detection, not a fire perimeter. Distances are to the nearest named place, not a county boundary.</p>
+  <div id="hotspot-body"></div>
   <p class="board-note" id="fire-note">A blank table means the free feed returned no row; it is not a quiet claim. GDACS Green is the publisher’s low-impact level. Orange and Red need a human read. Always check the official agency linked on the row.</p>
 </section>
 </main>
@@ -86,7 +106,9 @@
   var hotspotRows = [];
   var hotspotKnown = null;
   var hotspotTimer = null;
-  var userPosition = null;
+  var watch = null;
+  var watchPlaces = null;
+  var hotspotBody = document.getElementById("hotspot-body");
   function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
   function when(value) { if (!value) return "—"; var d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
   function bboxText(bbox) {
@@ -100,7 +122,8 @@
   function matches(row) {
     var p = row.properties || {};
     var query = (search.value || "").trim().toLowerCase();
-    if (query && ((p.headline || "") + " " + (p.country || "")).toLowerCase().indexOf(query) === -1) return false;
+    if (query && ((p.headline || "") + " " + (p.country || "") + " " + (p.nearest_place || "") + " " + (p.nearest_region || "")).toLowerCase().indexOf(query) === -1) return false;
+    if (filter === "area") return withinWatch(row);
     if (filter === "today") return !!p.new_today;
     if (filter === "current") return !!p.iscurrent;
     if (filter === "orange") return p.alertlevel === "Orange" || p.alertlevel === "Red";
@@ -112,9 +135,9 @@
       body.innerHTML = '<div class="board-empty">No wildfire row matches this filter. That is not a quiet claim; the feed may simply have no new row.</div>';
       return;
     }
-    body.innerHTML = '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Alert</th><th>Fire / area</th><th>Country</th><th>Started</th><th>Reported</th><th>Severity</th><th>Area box</th><th>Source</th></tr></thead><tbody>' + visible.map(function (row) {
+    body.innerHTML = '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Alert</th><th>Fire / area</th><th>Nearest place</th><th>Distance</th><th>Country</th><th>Started</th><th>Reported</th><th>Severity</th><th>Source</th></tr></thead><tbody>' + visible.map(function (row) {
       var p = row.properties || {};
-      return "<tr><td>" + badge(p.alertlevel) + (p.new_today ? ' <span class="fire-new">New</span>' : '') + "</td><td>" + esc(p.headline || "Forest fire") + "</td><td>" + esc(p.country || "—") + "</td><td class=\"num\">" + esc(when(p.fromdate)) + "</td><td class=\"num\">" + esc(when(p.published)) + "</td><td>" + esc(p.severity || "—") + "</td><td class=\"num\">" + esc(bboxText(p.bbox)) + "</td><td><a href=\"" + esc(p.url || "https://www.gdacs.org/") + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.source || "Source") + "</a></td></tr>";
+      return "<tr><td>" + badge(p.alertlevel) + (p.new_today ? ' <span class="fire-new">New</span>' : '') + "</td><td>" + esc(p.headline || "Forest fire") + "</td><td>" + esc(p.nearest_place || "—") + (p.nearest_region ? "<br><small>" + esc(p.nearest_region) + "</small>" : "") + "</td><td class=\"num\">" + (p.distance_km != null ? esc(p.distance_km) + " km" : "—") + "</td><td>" + esc(p.country || "—") + "</td><td class=\"num\">" + esc(when(p.fromdate)) + "</td><td class=\"num\">" + esc(when(p.published)) + "</td><td>" + esc(p.severity || "—") + "</td><td><a href=\"" + esc(p.url || "https://www.gdacs.org/") + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.source || "Source") + "</a></td></tr>";
     }).join("") + "</tbody></table></div>";
     if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
   }
@@ -159,6 +182,73 @@
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
   }
+
+  function firePoint(row) {
+    var p = row.properties || {};
+    if (p.center && p.center.length === 2) return { lat: Number(p.center[1]), lon: Number(p.center[0]) };
+    if (row.geometry && row.geometry.coordinates && row.geometry.coordinates.length >= 2) {
+      return { lat: Number(row.geometry.coordinates[1]), lon: Number(row.geometry.coordinates[0]) };
+    }
+    if (p.nearest_lat != null && p.nearest_lon != null) return { lat: Number(p.nearest_lat), lon: Number(p.nearest_lon) };
+    return null;
+  }
+  function withinWatch(row) {
+    if (!watch) return false;
+    var point = firePoint(row);
+    if (!point || !isFinite(point.lat) || !isFinite(point.lon)) return false;
+    return distanceKm(watch, point) <= Number(watch.radius || 50);
+  }
+  function updateWatchStatus() {
+    var el = document.getElementById("watch-status");
+    if (!el) return;
+    if (!watch) { el.textContent = "No watch area set. Alerts are off."; return; }
+    el.textContent = "Watching " + watch.radius + " km around " + watch.name + (watch.region ? ", " + watch.region : "") + ". Alerts are local only while this page stays open.";
+  }
+  function saveWatch() {
+    try { localStorage.setItem("xie.fire.watch", JSON.stringify(watch)); } catch (error) { /* storage unavailable */ }
+    updateWatchStatus();
+    draw();
+    drawHotspots();
+  }
+  function loadWatch() {
+    try { watch = JSON.parse(localStorage.getItem("xie.fire.watch") || "null"); } catch (error) { watch = null; }
+    updateWatchStatus();
+  }
+  function loadWatchPlaces() {
+    if (watchPlaces) return Promise.resolve(watchPlaces);
+    return fetch("data/weather/mini.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+      watchPlaces = data.places || [];
+      var list = document.getElementById("watch-places");
+      if (!list) return;
+      var html = "";
+      for (var i = 0; i < watchPlaces.length; i++) {
+        var row = watchPlaces[i];
+        var lat = Number(row[5]), lon = Number(row[6]);
+        if (!isFinite(lat) || !isFinite(lon)) continue;
+        var region = row[2] && row[2] !== row[1] ? ", " + row[2] : "";
+        var label = row[1] + region + (row[3] ? ", " + row[3] : "");
+        html += '<option value="' + esc(label) + '" data-lat="' + lat + '" data-lon="' + lon + '" data-name="' + esc(row[1]) + '" data-region="' + esc(row[2] || "") + '" data-country="' + esc(row[3] || "") + '"></option>';
+      }
+      list.innerHTML = html;
+    });
+  }
+  function drawHotspots() {
+    if (!hotspotBody) return;
+    var list = hotspotRows.slice();
+    if (watch) list = list.filter(withinWatch);
+    list.sort(function (a, b) { return String((b.properties || {}).acq_utc || "").localeCompare(String((a.properties || {}).acq_utc || "")); });
+    list = list.slice(0, 200);
+    if (!list.length) {
+      hotspotBody.innerHTML = '<div class="board-empty">No hotspot row matches this area. That is not a quiet claim; the feed may have no detection in this radius.</div>';
+      return;
+    }
+    hotspotBody.innerHTML = '<div class="board-scroll"><table class="board-table" data-paginate><thead><tr><th>Time</th><th>Nearest place</th><th>Distance</th><th>Confidence</th><th>FRP</th><th>Satellite</th><th>Coordinates</th></tr></thead><tbody>' + list.map(function (item) {
+      var p = item.properties || {};
+      var c = item.geometry.coordinates;
+      return "<tr><td class=\"num\">" + esc(when(p.acq_utc)) + "</td><td>" + esc(p.nearest_place || "—") + (p.nearest_region ? "<br><small>" + esc(p.nearest_region) + "</small>" : "") + "</td><td class=\"num\">" + (p.distance_km != null ? esc(p.distance_km) + " km" : "—") + "</td><td class=\"num\">" + esc(p.confidence) + "%</td><td class=\"num\">" + esc(p.frp) + " MW</td><td>" + esc(p.satellite || "—") + "</td><td class=\"num\">" + Number(c[1]).toFixed(2) + ", " + Number(c[0]).toFixed(2) + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+    if (window.XIE_TABLE_PAGER) window.XIE_TABLE_PAGER.scan();
+  }
   function loadHotspots() {
     return fetch("data/globe/fire-hotspots-meta.json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -173,20 +263,19 @@
         hotspotRows = (data.features || []).filter(function (item) { return item.geometry && item.properties; });
         var count = document.getElementById("hotspot-count");
         if (count) count.textContent = Number(hotspotRows.length).toLocaleString();
+        drawHotspots();
         if (!hotspotKnown || !hotspotKnown.size) { hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; })); return; }
         var fresh = hotspotRows.filter(function (item) {
           var p = item.properties || {};
           if (hotspotKnown.has(p.id)) return false;
           if (Number(p.confidence) < 80 || Number(p.frp) < 20) return false;
-          if (userPosition) {
-            return distanceKm(userPosition, { lat: item.geometry.coordinates[1], lon: item.geometry.coordinates[0] }) <= 150;
-          }
-          return true;
+          return withinWatch(item);
         });
         hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; }));
         if (!fresh.length) return;
         var strongest = fresh.slice().sort(function (a, b) { return Number(b.properties.frp) - Number(a.properties.frp); })[0];
-        var message = fresh.length + " new high-confidence hotspot" + (fresh.length === 1 ? "" : "s") + (userPosition ? " within 150 km" : " worldwide") + ". Strongest " + Number(strongest.properties.frp).toFixed(1) + " MW at " + strongest.geometry.coordinates[1].toFixed(2) + ", " + strongest.geometry.coordinates[0].toFixed(2) + ".";
+        var sp = strongest.properties || {};
+        var message = fresh.length + " new high-confidence hotspot" + (fresh.length === 1 ? "" : "s") + " near " + (sp.nearest_place || watch.name) + (sp.distance_km != null ? " (" + sp.distance_km + " km from " + watch.name + ")" : "") + ". Strongest " + Number(sp.frp).toFixed(1) + " MW.";
         try { new Notification("XieEmergency satellite hotspot alert", { body: message, tag: "xie-hotspot" }); } catch (error) { /* notification API unavailable */ }
         document.getElementById("hotspot-alert-status").textContent = message;
       });
@@ -198,17 +287,11 @@
   function enableHotspotAlerts() {
     var button = document.getElementById("hotspot-alert-button");
     var note = document.getElementById("hotspot-alert-status");
+    if (!watch) { note.textContent = "Set a watch area first. Alerts are local only; the page will not alert for every fire worldwide."; return; }
     if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
     Notification.requestPermission().then(function (permission) {
       if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(function (position) {
-          userPosition = { lat: position.coords.latitude, lon: position.coords.longitude };
-          note.textContent = "Alerts are on while this page stays open. Location is used only in this browser to limit alerts to about 150 km. Checking every 10 seconds.";
-        }, function () {
-          note.textContent = "Alerts are on while this page stays open, worldwide because location was not available. Checking every 10 seconds.";
-        }, { timeout: 8000, maximumAge: 300000 });
-      }
+      note.textContent = "Alerts are on for " + watch.radius + " km around " + watch.name + " while this page stays open. Checking every 10 seconds.";
       hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; }));
       button.disabled = true;
       button.textContent = "Hotspot alerts on";
@@ -220,28 +303,68 @@
   function enableAlerts() {
     var button = document.getElementById("fire-alert-button");
     var note = document.getElementById("fire-alert-status");
+    if (!watch) { note.textContent = "Set a watch area first. Alerts are local only; the page will not alert for every fire worldwide."; return; }
     if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
     Notification.requestPermission().then(function (permission) {
       if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
       knownIds = new Set(rows.map(idOf));
-      note.textContent = "Alerts are on while this page stays open. Checking every 15 seconds.";
+      note.textContent = "Alerts are on for " + watch.radius + " km around " + watch.name + " while this page stays open. Checking every 15 seconds.";
       button.disabled = true;
       button.textContent = "Alerts on";
       if (alertTimer) clearInterval(alertTimer);
       alertTimer = setInterval(function () {
         if (document.hidden) return;
         load().then(function () {
-          var fresh = rows.filter(function (row) { return !knownIds.has(idOf(row)); });
+          var fresh = rows.filter(function (row) { return !knownIds.has(idOf(row)) && withinWatch(row); });
           knownIds = new Set(rows.map(idOf));
           if (!fresh.length) return;
           var first = fresh[0].properties || {};
-          var message = fresh.length + " new wildfire row" + (fresh.length === 1 ? "" : "s") + ". First: " + (first.headline || "wildfire") + " (" + (first.country || "unknown country") + ").";
+          var message = fresh.length + " new wildfire row" + (fresh.length === 1 ? "" : "s") + " near " + (first.nearest_place || watch.name) + (first.distance_km != null ? " (" + first.distance_km + " km from " + watch.name + ")" : "") + ". First: " + (first.headline || "wildfire") + ".";
           try { new Notification("XieEmergency wildfire update", { body: message, tag: "xie-wildfire" }); } catch (error) { note.textContent = message; }
           note.textContent = message + " Check the official source.";
         }).catch(function () { note.textContent = "The alert check could not read the snapshot. It will try again."; });
       }, 15000);
     });
   }
+  loadWatch();
+  var watchPlace = document.getElementById("watch-place");
+  if (watchPlace) {
+    watchPlace.addEventListener("focus", function () { loadWatchPlaces().catch(function () {}); });
+    watchPlace.addEventListener("input", function () { loadWatchPlaces().catch(function () {}); });
+  }
+  var watchSet = document.getElementById("watch-set");
+  if (watchSet) watchSet.addEventListener("click", function () {
+    var input = document.getElementById("watch-place");
+    var value = (input.value || "").trim();
+    var list = document.getElementById("watch-places");
+    var option = null;
+    if (list) {
+      for (var i = 0; i < list.options.length; i++) {
+        if (list.options[i].value === value) { option = list.options[i]; break; }
+      }
+    }
+    if (!option) { document.getElementById("watch-status").textContent = "Pick a place from the list. The page will not guess a location."; return; }
+    watch = {
+      name: option.getAttribute("data-name"),
+      region: option.getAttribute("data-region"),
+      country: option.getAttribute("data-country"),
+      lat: Number(option.getAttribute("data-lat")),
+      lon: Number(option.getAttribute("data-lon")),
+      radius: Number(document.getElementById("watch-radius").value || 50)
+    };
+    saveWatch();
+  });
+  var watchLocate = document.getElementById("watch-locate");
+  if (watchLocate) watchLocate.addEventListener("click", function () {
+    var note = document.getElementById("watch-status");
+    if (!navigator.geolocation) { note.textContent = "This browser does not offer location. Pick a place instead."; return; }
+    navigator.geolocation.getCurrentPosition(function (position) {
+      watch = { name: "My location", region: "", country: "", lat: position.coords.latitude, lon: position.coords.longitude, radius: Number(document.getElementById("watch-radius").value || 50) };
+      saveWatch();
+    }, function () { note.textContent = "Location was not available. Pick a place instead."; }, { timeout: 8000, maximumAge: 300000 });
+  });
+  var watchClear = document.getElementById("watch-clear");
+  if (watchClear) watchClear.addEventListener("click", function () { watch = null; saveWatch(); });
   document.querySelectorAll("[data-fire-filter]").forEach(function (button) {
     button.addEventListener("click", function () { setFilter(button.getAttribute("data-fire-filter")); });
   });

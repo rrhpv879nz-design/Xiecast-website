@@ -221,3 +221,19 @@ The compact brief is regenerated on every build and is committed. The full searc
   named in the report, not the attacker's location. News reports are unverified.
 - Recovered onto `recover/world-towns-20k-night-symbols` from `feature/hacker-tracker`; PR #6
   remains open. Do not merge either branch to `main` or publish without owner approval.
+
+## Wildfire localisation and watch areas (2026-12-16)
+- `scripts/enrich_fire_locations.py` adds `nearest_place`, `nearest_region`,
+  `nearest_country`, `nearest_lat`/`nearest_lon`, `distance_km` and
+  `location_scope` to `data/globe/wildfires.json` and
+  `data/globe/fire-hotspots.json`, using `data/weather/mini.json` (GeoNames).
+  Both refresh workflows run it after the build.
+- GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.
+  The enrichment writes a `center` `[lon, lat]`; the wildfire page and the
+  globe use that. Never read the raw GDACS geometry as `[lon, lat]`.
+- `hazards-wildfires.html` shows nearest place and distance, a 200-row
+  satellite-hotspot table, and a watch area (place plus 25/50/100 km).
+  Alerts only fire inside the watch area; with no watch area, no alerts.
+- The watch area is a circle around a named place, not a legal county
+  boundary. True county boundaries need an admin-2 boundary dataset, which
+  the repo does not have yet. Say so on the page.

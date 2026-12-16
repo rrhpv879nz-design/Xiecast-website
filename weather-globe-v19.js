@@ -968,6 +968,7 @@
     if (props.confidence != null) detail.push(Number(props.confidence) + "% confidence");
     if (props.acq_utc) detail.push(when(props.acq_utc));
     if (props.satellite) detail.push(props.satellite);
+    if (props.nearest_place) detail.push("near " + props.nearest_place + (props.distance_km != null ? " (" + Number(props.distance_km).toFixed(0) + " km)" : ""));
     var html = "<div class='xie-popup'>";
     html += "<div class='xie-popup-kicker'>Satellite hotspot · NASA FIRMS</div>";
     html += "<strong class='xie-popup-title'>Thermal detection</strong>";
@@ -981,6 +982,7 @@
     var alert = props.alertlevel || "Open";
     var detail = [alert];
     if (props.country) detail.push(props.country);
+    if (props.nearest_place) detail.push("near " + props.nearest_place + (props.distance_km != null ? " (" + Number(props.distance_km).toFixed(0) + " km)" : "") + (props.location_scope === "gdacs_bbox_centre" ? " from the box centre" : ""));
     if (props.published) detail.push("reported " + when(props.published));
     if (props.severity) detail.push(props.severity);
     var html = "<div class='xie-popup'>";
@@ -1937,15 +1939,21 @@
       (data.features || []).forEach(function (item) {
         if (!item.geometry || item.geometry.type !== "Point" || !item.properties) return;
         var p = item.properties;
-        var lat = item.geometry.coordinates[1];
-        var lon = item.geometry.coordinates[0];
+        var lon = Number(item.geometry.coordinates[0]);
+        var lat = Number(item.geometry.coordinates[1]);
+        if (p.center && p.center.length === 2) {
+          lon = Number(p.center[0]);
+          lat = Number(p.center[1]);
+        }
         var base = {
           kind: "wildfire", headline: p.headline, country: p.country, alertlevel: p.alertlevel,
           severity: p.severity, fromdate: p.fromdate, published: p.published, source: p.source,
           description: p.description, url: p.url, new_today: p.new_today, iscurrent: p.iscurrent,
-          bbox: p.bbox, latitude: lat, longitude: lon
+          bbox: p.bbox, latitude: lat, longitude: lon,
+          nearest_place: p.nearest_place, nearest_region: p.nearest_region,
+          distance_km: p.distance_km, location_scope: p.location_scope
         };
-        features.push(feature(item.geometry, base));
+        features.push(feature({ type: "Point", coordinates: [lon, lat] }, base));
         fireCount += 1;
         if (p.bbox && p.bbox.length === 4) {
           var west = Number(p.bbox[0]), south = Number(p.bbox[1]), east = Number(p.bbox[2]), north = Number(p.bbox[3]);

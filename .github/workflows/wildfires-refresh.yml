@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Read GDACS and NASA EONET wildfires
         run: python3 scripts/refresh_wildfires.py
+      - name: Add the nearest named place
+        run: python3 scripts/enrich_fire_locations.py --only wildfires
       - name: Commit if changed
         timeout-minutes: 4
         env:
