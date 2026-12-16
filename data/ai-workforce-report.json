@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T10:14:13Z",
+  "generated_utc": "2026-12-16T10:17:31Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,15 +68,15 @@
     "active_concepts": 9,
     "active_workloads": 17,
     "assigned": 17,
-    "passing": 12,
-    "failing": 5,
+    "passing": 13,
+    "failing": 4,
     "checks": 294,
-    "failed": 16,
+    "failed": 15,
     "schedule_jobs": 44,
     "schedule_passed": 37,
-    "schedule_failed": 5,
+    "schedule_failed": 4,
     "picked_up": 25,
-    "challenges": 0,
+    "challenges": 1,
     "ai_manager": "rules_only",
     "ai_red_team": "rules_only"
   },
@@ -126,11 +126,16 @@
         {
           "id": "red-team",
           "name": "Challenge the result before the manager decides",
-          "status": "pass",
+          "status": "challenge",
           "assigned_to": "red-team-0",
-          "checks": 6,
+          "checks": 5,
           "failed": 0,
-          "issues": []
+          "issues": [
+            {
+              "severity": "challenge",
+              "message": "1 alerts have no official match; do not publish them as confirmed"
+            }
+          ]
         }
       ]
     },
@@ -607,16 +612,11 @@
         {
           "id": "camera-snapshot",
           "name": "Take alert-review camera snapshots",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 8,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "a camera row has no warm-patch cue field"
-            }
-          ]
+          "checks": 9,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "camera-alert-plan",
@@ -849,8 +849,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 182,
-      "failed": 2,
+      "checks": 183,
+      "failed": 1,
       "status": "fail"
     },
     {
@@ -904,8 +904,8 @@
       "jobs_done": 0,
       "checks": 0,
       "failed": 0,
-      "status": "propose_publish",
-      "decision": "propose_publish"
+      "status": "review",
+      "decision": "review"
     },
     {
       "id": "red-team-0",
@@ -925,9 +925,9 @@
       ],
       "load": 1,
       "jobs_done": 1,
-      "checks": 6,
+      "checks": 5,
       "failed": 0,
-      "status": "pass"
+      "status": "challenge"
     }
   ],
   "schedule": [
@@ -1413,15 +1413,10 @@
       "workload": "camera-snapshot",
       "check": "camera_alert_snapshot",
       "assigned_to": "camera-4",
-      "checks": 8,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "a camera row has no warm-patch cue field"
-        }
-      ],
-      "status": "fail",
+      "checks": 9,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-weather-symbols"
     },
     {
@@ -1501,10 +1496,15 @@
       "workload": "red-team",
       "check": "red_team",
       "assigned_to": "red-team-0",
-      "checks": 6,
+      "checks": 5,
       "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "issues": [
+        {
+          "severity": "challenge",
+          "message": "1 alerts have no official match; do not publish them as confirmed"
+        }
+      ],
+      "status": "challenge",
       "next_job": "job-globe-power-layer"
     },
     {
@@ -1615,11 +1615,11 @@
     "result": "5-0",
     "rule": "strong",
     "official_board_pass": true,
-    "red_team": "pass",
+    "red_team": "challenge",
     "manager": "manager-0",
     "manager_tier": 2,
-    "decision": "propose_publish",
-    "reason": "5-0 vote and no red-team challenge. The manager may propose a message; a human still approves.",
+    "decision": "review",
+    "reason": "The red team raised a challenge. The manager must resolve it before a human approves.",
     "manager_review_required": true,
     "autonomous_send": false
   },
