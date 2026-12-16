@@ -150,3 +150,18 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `data/city-cameras.json` gives each camera city four stills from its public network
   (TfL, Caltrans, DriveBC). The Cameras tab opens a full-screen viewer. A network still
   is not proof of conditions on that exact street.
+
+## Xie Hacker Tracker (2026-12-16)
+- Page: `hacker-tracker.html` + `hacker-tracker.js` + `hacker-tracker.css`. It is a separate
+  page, not a layer on the weather globe. It has a 3D globe block, one hacker-symbol marker per
+  reported country, a detail popup, and detailed report/group/technique/vulnerability sections.
+- Data: `data/security/hacker-incidents.json` (GDELT news reports, 3-hour window) and
+  `data/security/hacker-reference.json` (MITRE groups/techniques + CISA KEV). `scripts/build_hacker_tracker.py`
+  builds the feed; `scripts/build_hacker_reference.py` refreshes MITRE, CISA and FIPS country names.
+- `.github/workflows/hacker-tracker.yml` runs every 15 minutes. `.github/workflows/hacker-reference.yml`
+  runs weekly. The page polls the incident feed every 60 seconds; GDELT itself updates every 15 minutes.
+- Legal boundary: GDELT is free for commercial use with attribution; MITRE ATT&CK is CC BY 4.0;
+  CISA KEV is public domain. `ransomware.live` is **not** used because its disclaimer prohibits
+  commercial reuse without permission. No dark-web links. The rough location is the country/place
+  named in the report, not the attacker's location. News reports are unverified.
+- PR #6 (`feature/hacker-tracker`) is open. Do not merge or publish without owner approval.
