@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T15:54:30Z"
+    "generated_utc": "2026-12-16T15:57:44Z"
   },
-  "generated_utc": "2026-12-16T15:55:35Z",
+  "generated_utc": "2026-12-16T15:58:58Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1753
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1753
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T14:52:46Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,28 +289,36 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1780
       },
       "failed": 6,
       "known": 5,
       "new": 1,
       "passed": {
-        "consistency": 74,
+        "consistency": 68,
         "reader": 1780
       },
       "resolved": 0,
       "run_utc": "2026-12-16T15:55:35Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1780
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 75,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T15:58:58Z"
     }
   ],
   "issues": [
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]",
-      "severity": "medium"
-    },
     {
       "area": "airport-traffic",
       "id": "consistency:e7c21a8835",
@@ -365,16 +358,16 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 6,
-      "passed": 68
+      "failed": 5,
+      "passed": 69
     },
     "learner": {
       "checks": 6,
-      "failed": 1,
+      "failed": 0,
       "known": 5,
-      "new": 1,
-      "passed": 0,
-      "resolved": 0
+      "new": 0,
+      "passed": 1,
+      "resolved": 1
     },
     "reader": {
       "checks": 1780,
@@ -420,7 +413,8 @@
         "severity": "high"
       }
     ],
-    "new": [
+    "new": [],
+    "resolved": [
       {
         "area": "airport-status-summary",
         "id": "consistency:64f41c714d",
@@ -428,35 +422,34 @@
         "message": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]",
         "severity": "medium"
       }
-    ],
-    "resolved": []
+    ]
   },
-  "run": 480,
+  "run": 481,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 18,
-      "lessons": 25,
+      "lessons": 26,
       "notes": 83,
       "pages": 73,
       "sources": 21,
       "team": 7,
       "tools": 48
     },
-    "generated_utc": "2026-12-16T15:55:35Z"
+    "generated_utc": "2026-12-16T15:58:57Z"
   },
   "summary": {
     "checks": 1860,
-    "failed": 6,
+    "failed": 5,
     "high": 4,
     "known": 5,
     "low": 0,
-    "medium": 2,
-    "new": 1,
-    "passed": 1854,
-    "resolved": 0
+    "medium": 1,
+    "new": 0,
+    "passed": 1855,
+    "resolved": 1
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -467,7 +460,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T15:55:35Z",
+    "generated_utc": "2026-12-16T15:58:58Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -476,17 +469,17 @@
       "ai_red_team": "rules_only",
       "assigned": 22,
       "challenges": 0,
-      "checks": 324,
+      "checks": 325,
       "concepts": 24,
-      "failed": 16,
-      "failing": 5,
+      "failed": 15,
+      "failing": 4,
       "manager": 1,
-      "passing": 17,
+      "passing": 18,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 5,
+      "schedule_failed": 4,
       "schedule_jobs": 49,
-      "schedule_passed": 42,
+      "schedule_passed": 43,
       "workers": 5
     }
   }
