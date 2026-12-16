@@ -11,6 +11,7 @@ import datetime as dt
 import html
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -23,28 +24,54 @@ API = "https://en.wikipedia.org/w/api.php"
 RACES = [
     ("horse", "2000 Guineas Stakes"),
     ("horse", "1000 Guineas Stakes"),
-    ("horse", "Epsom Oaks"),
     ("horse", "Epsom Derby"),
+    ("horse", "Epsom Oaks"),
     ("horse", "St Leger Stakes"),
-    ("horse", "Kentucky Derby"),
-    ("horse", "Preakness Stakes"),
-    ("horse", "Belmont Stakes"),
-    ("horse", "Melbourne Cup"),
-    ("horse", "Prix de l'Arc de Triomphe"),
+    ("horse", "King George VI and Queen Elizabeth Stakes"),
+    ("horse", "Champion Stakes"),
+    ("horse", "International Stakes"),
+    ("horse", "Eclipse Stakes"),
+    ("horse", "Prince of Wales's Stakes"),
+    ("horse", "Ascot Gold Cup"),
+    ("horse", "Sussex Stakes"),
+    ("horse", "Lockinge Stakes"),
+    ("horse", "Queen Elizabeth II Stakes"),
+    ("horse", "Dewhurst Stakes"),
+    ("horse", "July Cup"),
+    ("horse", "Nunthorpe Stakes"),
+    ("horse", "Coronation Cup"),
+    ("horse", "Irish Derby"),
+    ("horse", "Irish Champion Stakes"),
+    ("horse", "Tattersalls Gold Cup"),
+    ("horse", "Irish 2,000 Guineas"),
+    ("horse", "Irish 1,000 Guineas"),
+    ("horse", "Irish Oaks"),
+    ("horse", "Irish St. Leger"),
     ("horse", "Cheltenham Gold Cup"),
     ("horse", "Grand National"),
-    ("horse", "Irish Derby"),
-    ("horse", "Prix du Jockey Club"),
-    ("horse", "King George VI and Queen Elizabeth Stakes"),
-    ("horse", "Breeders' Cup Classic"),
+    ("horse", "Champion Hurdle"),
     ("horse", "Queen Mother Champion Chase"),
+    ("horse", "Stayers' Hurdle"),
+    ("horse", "Festival Trophy Chase"),
+    ("horse", "Supreme Novices' Hurdle"),
+    ("horse", "Arkle Challenge Trophy"),
+    ("horse", "Triumph Hurdle"),
     ("horse", "King George VI Chase"),
-    ("horse", "Scottish Grand National"),
-    ("horse", "Welsh Grand National"),
-    ("horse", "Irish Grand National"),
-    ("horse", "Sussex Stakes"),
-    ("horse", "Dewhurst Stakes"),
-    ("horse", "Eclipse Stakes"),
+    ("horse", "Lancashire Chase"),
+    ("horse", "Tingle Creek Chase"),
+    ("horse", "Fighting Fifth Hurdle"),
+    ("horse", "Long Walk Hurdle"),
+    ("horse", "Aintree Bowl"),
+    ("horse", "Irish Champion Hurdle"),
+    ("horse", "Morgiana Hurdle"),
+    ("horse", "John Durkan Memorial Punchestown Chase"),
+    ("horse", "Hatton's Grace Hurdle"),
+    ("horse", "Drinmore Novice Chase"),
+    ("horse", "BetVictor Champion Chase"),
+    ("horse", "Racing Post Novice Chase"),
+    ("horse", "Royal Bond Novice Hurdle"),
+    ("horse", "Hilly Way Chase"),
+    ("horse", "Clonmel Oil Chase"),
     ("greyhound", "English Greyhound Derby"),
     ("greyhound", "Irish Greyhound Derby"),
     ("greyhound", "Welsh Greyhound Derby"),
@@ -119,6 +146,15 @@ RACES = [
     ("greyhound", "Trigo Cup"),
 ]
 
+
+RACE_LABELS = {
+    "International Stakes": "Juddmonte International Stakes",
+    "Eclipse Stakes": "Coral-Eclipse Stakes",
+    "Festival Trophy Chase": "Ryanair Chase",
+    "Lancashire Chase": "Betfair Chase",
+    "John Durkan Memorial Punchestown Chase": "John Durkan Memorial Chase",
+}
+
 HEADER_ALIASES = {
     "year": ("year",),
     "winner": ("winner", "winning greyhound", "horse", "winning horse"),
@@ -143,8 +179,15 @@ def fetch_wikitext(title: str) -> str:
         "formatversion": "2",
     })
     request = urllib.request.Request(f"{API}?{query}", headers=UA)
-    with urllib.request.urlopen(request, timeout=45) as response:
-        payload = json.load(response)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                payload = json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
     if "parse" not in payload:
         raise RuntimeError(payload.get("error", {}).get("info", "page not found"))
     return payload["parse"]["wikitext"]
@@ -159,6 +202,9 @@ def strip_templates(text: str) -> str:
 
 
 def clean(text: str) -> str:
+    text = re.sub(r"\{\{flag(?:\s+(?:icon|athlete))?\|\[\[([^|\]]+)\|([^\]]+)\]\][^}]*\}\}", r"\2", text, flags=re.I)
+    text = re.sub(r"\{\{flag(?:\s+(?:icon|athlete))?\|\[\[([^\]]+)\]\][^}]*\}\}", r"\1", text, flags=re.I)
+    text = re.sub(r"\{\{sortname\|([^|}]+)\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1 \2", text, flags=re.I)
     text = re.sub(r"<ref[^>]*/>", "", text, flags=re.I)
     text = re.sub(r"<ref[^>]*>.*?</ref>", "", text, flags=re.I | re.S)
     text = strip_templates(text)
@@ -174,17 +220,39 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip(" |!-")
 
 
+BAD_RESULT = re.compile(
+    r"\b(?:cancelled|canceled|not run|no race|no races held|not held|abandoned|walkover|no winner|covid|pandemic)\b",
+    re.I,
+)
+
+
+def usable_winner(value: str) -> bool:
+    value = str(value or "").strip()
+    return bool(value and 2 <= len(value) <= 80 and "=" not in value and "{{" not in value
+                and "}}" not in value and not BAD_RESULT.search(value))
+
+
 def table_blocks(text: str):
     start = 0
     while True:
         start = text.find("{|", start)
         if start < 0:
-            return
+            break
         end = text.find("|}", start)
         if end < 0:
-            return
+            break
         yield text[start:end + 2]
         start = end + 2
+    start = 0
+    while True:
+        start = text.find("{{alternating rows table", start)
+        if start < 0:
+            return
+        end = text.find("\n==", start)
+        if end < 0:
+            end = len(text)
+        yield "{|" + text[start:end] + "\n|}"
+        start = end
 
 
 def row_cells(row: str) -> list[str]:
@@ -199,7 +267,7 @@ def row_cells(row: str) -> list[str]:
                 part = part.strip()
                 if part.startswith("|"):
                     part = part[1:]
-                if "|" in part:
+                if "|" in part and not part.lstrip().startswith(("{{", "[[")):
                     # Drop cell attributes such as width=...|value.
                     part = part.split("|")[-1]
                 cells.append(clean(part))
@@ -256,8 +324,7 @@ def parse_race(kind: str, title: str) -> dict:
             if not year:
                 continue
             winner = cells[columns["winner"]]
-            if (not winner or len(winner) < 2 or len(winner) > 80 or "=" in winner or "}}" in winner
-                    or re.search(r"\b(?:cancelled|canceled|not run|no race|no races held|not held|abandoned|walkover|no winner|covid|pandemic)\b", winner, re.I)):
+            if not usable_winner(winner):
                 continue
             row = {"year": int(year.group(1)), "winner": winner}
             for key in ("sire", "dam", "trainer", "owner", "jockey", "breeder", "time", "sp"):
@@ -273,6 +340,27 @@ def parse_race(kind: str, title: str) -> dict:
         if parsed:
             candidates.append((len(parsed), header, parsed))
     if not candidates:
+        rows = []
+        for block in re.findall(r"\{\{Jockey colours row(.*?)\}\}", text, re.S | re.I):
+            year = re.search(r"\|\s*year\s*=\s*(\d{4})", block)
+            winner = re.search(r"\|\s*caption1\s*=\s*(.*?)(?=\n\||\n\}\})", block, re.S)
+            if not year or not winner:
+                continue
+            value = clean(winner.group(1))
+            if usable_winner(value):
+                rows.append({"year": int(year.group(1)), "winner": value})
+        if rows:
+            unique = {}
+            for row in rows:
+                unique.setdefault((row["year"], row["winner"]), row)
+            rows = sorted(unique.values(), key=lambda row: row["year"], reverse=True)
+            return {
+                "name": title,
+                "kind": kind,
+                "page_url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+                "columns": ["Year", "Winner"],
+                "rows": rows,
+            }
         return {"name": title, "kind": kind, "page_url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")), "rows": [], "error": "no winner table with a year and winner column found"}
     candidates.sort(key=lambda item: item[0], reverse=True)
     _, header, rows = candidates[0]
@@ -306,8 +394,15 @@ def fetch_page_contents(titles: list[str]) -> dict[str, dict]:
             "formatversion": "2",
         })
         request = urllib.request.Request(f"{API}?{query}", headers=UA)
-        with urllib.request.urlopen(request, timeout=60) as response:
-            payload = json.load(response)
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    payload = json.load(response)
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code != 429 or attempt == 3:
+                    raise
+                time.sleep(5 * (attempt + 1))
         for page in payload.get("query", {}).get("pages", []):
             title = page.get("title") or ""
             content = ""
@@ -359,8 +454,10 @@ def main() -> int:
     for kind, title in RACES:
         try:
             race = parse_race(kind, title)
+            race["name"] = RACE_LABELS.get(title, race.get("name", title))
             races.append(race)
             print(f"{title}: {len(race.get('rows', []))} rows")
+            time.sleep(0.25)
         except Exception as exc:
             errors.append(f"{title}: {exc}")
             print(f"{title}: ERROR {exc}")

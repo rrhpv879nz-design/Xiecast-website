@@ -29,27 +29,31 @@ licence and attribution. The race table stores facts and links, not prose.
 
 `scripts/collect_wikipedia_racing.py` reads named race pages and stores:
 
-- 96 race pages;
-- 7,032 winner rows;
-- 4,787 rows with a sire or dam published by the source;
-- 959 rows enriched from the winner's Wikipedia infobox;
-- 2,666 horse rows and 4,366 greyhound rows.
+- 122 race pages: an exact 50-race horse checklist (25 Flat, 25 National Hunt)
+  plus 72 greyhound competitions;
+- 8,643 winner rows;
+- 5,232 rows with a sire or dam published by the source;
+- 1,399 rows enriched from the winner's Wikipedia infobox;
+- 4,272 horse rows and 4,371 greyhound rows.
 
-The greyhound side now covers the major British and Irish competitions,
-including the English, Irish, Welsh and Scottish Derbies, the Cesarewitch,
-St Leger, Puppy Derby, Oaks, Grand National, Laurels, East Anglian Derby,
-TV Trophy, Select Stakes and the Irish classic set. The horse side adds the
-Irish Derby, Prix du Jockey Club, King George VI and Queen Elizabeth Stakes,
-Breeders' Cup Classic, Queen Mother Champion Chase, King George VI Chase,
-the Scottish, Welsh and Irish Grand Nationals, Sussex Stakes, Dewhurst Stakes
-and Eclipse Stakes.
+The 50 horse races are the five British Classics, the main Royal Ascot races,
+the Irish Classics and the championship National Hunt races at Cheltenham,
+Aintree, Kempton, Leopardstown, Punchestown and Fairyhouse. Registered names
+are mapped to the public race names: the Ryanair Chase is the Festival Trophy
+Chase, the Betfair Chase is the Lancashire Chase, and the Juddmonte
+International is the International Stakes.
 
+`data/sports/top-50-races.json` is the auditable checklist: 25 Flat and 25
+National Hunt races, with the public name, source title and source URL.
 `scripts/build_racing_bloodlines.py` writes the chains where both parents were
-published: 927 horse chains and 3,860 greyhound chains. A chain is only written
-when both a sire and a dam exist; a one-parent row is counted, not guessed.
+published: 1,367 horse chains across all 50 horse races and 3,865 greyhound
+chains. A chain is only written when both a sire and a dam exist; a one-parent
+row is counted, not guessed.
 
-`Melbourne Cup` and `Cheltenham Gold Cup` still return no table with the current
-parser; that is a parser gap, not a claim that no winners exist.
+The parser now reads standard winner tables, the `Jockey colours row` template
+used by several championship pages, and the `alternating rows table` template
+used by the Melbourne Cup winners list. A non-held or abandoned year is not
+written as a winner.
 
 ## Gaps that remain
 
