@@ -150,3 +150,10 @@ The compact brief is regenerated on every build and is committed. The full searc
 - `data/city-cameras.json` gives each camera city four stills from its public network
   (TfL, Caltrans, DriveBC). The Cameras tab opens a full-screen viewer. A network still
   is not proof of conditions on that exact street.
+
+## Weather globe layout and popups (16 Dec 2026)
+- `weather.html` keeps the brand, a Layers button, the language select and the weather chip in the top header. The Layers panel opens below the header and pushes the globe down; it does not cover it.
+- The town/city search sits below the globe border. The globe is fully lit: the day/night fill and sun layers are hidden, not just made transparent.
+- `weather-globe-v18e.js` is the current globe script on the weather feature branch; the 20k branch uses `weather-globe-v19.js`. Rename the script when shipping a change because this host caches static files by path and ignores `?v=`.
+- Search selection flies to the place and opens the London-style city popup. When Open-Meteo is rate-limited, the popup falls back to cached values from `data/weather/city-refresh.json`.
+- All popups use the dark theme and list every field the source supplies: city weather (now, 24 h, 7 days, cameras), flood/river, power, quake, NASA event and extra layers.

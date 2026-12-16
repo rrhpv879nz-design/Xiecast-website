@@ -79,8 +79,16 @@
     var ready = register.filter(function (l) { return l.ready; });
     if (ready.length < 2) return;
     var box = document.createElement("select");
+    box.id = "xie-language-select";
     box.setAttribute("aria-label", "Language");
-    box.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 8px;border-radius:8px;border:1px solid #2a3550;background:#0b1220;color:#dfe7f5;font:13px system-ui";
+    var header = document.querySelector(".site-header");
+    if (document.body.classList.contains("weather-page") && header) {
+      box.style.cssText = "position:static;margin-left:.25rem;padding:.22rem .3rem;border-radius:8px;border:1px solid rgba(125,211,252,.28);background:rgba(8,20,34,.94);color:#dfe7f5;font:.72rem system-ui";
+      header.appendChild(box);
+    } else {
+      box.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:6px 8px;border-radius:8px;border:1px solid #2a3550;background:#0b1220;color:#dfe7f5;font:13px system-ui";
+      document.body.appendChild(box);
+    }
     ready.forEach(function (l) {
       var o = document.createElement("option");
       o.value = l.code; o.textContent = l.name; if (l.code === current) o.selected = true;
@@ -90,7 +98,6 @@
       try { localStorage.setItem(STORE, box.value); } catch (e) {}
       location.search = "?lang=" + box.value;
     });
-    document.body.appendChild(box);
   }
   function googleFallback(code) {
     if (code === "en") return;
