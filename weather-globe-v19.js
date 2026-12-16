@@ -1021,7 +1021,7 @@
         type: "raster",
         tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
         tileSize: 256,
-        maxzoom: 19,
+        maxzoom: 18,
         attribution: "Esri, Maxar, Earthstar Geographics"
       });
     }
@@ -1263,7 +1263,7 @@
       id: "hacker-spy", type: "symbol", source: "hackers",
       layout: {
         "icon-image": "hacker-spy",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.28, 5, 0.38, 9, 0.48],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.28, 5, 0.38, 9, 0.5, 12, 0.58, 16, 0.64],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -1947,6 +1947,7 @@
     zoom: 1.6,
     pitch: 0,
     bearing: 0,
+    maxZoom: 19,
     maxPitch: 40,
     antialias: true,
     attributionControl: false
