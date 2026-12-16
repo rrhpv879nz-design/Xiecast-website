@@ -38,11 +38,11 @@
     "facts": 24,
     "journal": 16,
     "lessons": 25,
-    "notes": 59,
+    "notes": 60,
     "pages": 71,
     "sources": 21,
     "team": 7,
-    "tools": 44
+    "tools": 46
   },
   "facts": [
     {
@@ -150,25 +150,25 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 855 board rows, 403 airborne contacts and 68 aircraft on the ground.",
+      "statement": "The airport view has 872 board rows, 420 airborne contacts and 69 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 403 contacts and 221 with an arrival estimate.",
+      "statement": "The airborne list has 420 contacts and 233 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 653 future departures, 34 high risk and 150 medium risk.",
+      "statement": "The later-day forecast has 662 future departures, 31 high risk and 146 medium risk.",
       "topic": "Data"
     },
     {
       "id": "fact:verification-count",
       "source": "data/flight-verifications.json",
-      "statement": "The official check covers 3 ADS-B alerts: 0 official cancellations, 0 official delays and 3 unverified.",
+      "statement": "The official check covers 2 ADS-B alerts: 0 official cancellations, 0 official delays and 2 unverified.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T11:06:54Z",
+  "generated_utc": "2026-12-16T11:10:15Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -448,8 +448,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:06:54Z",
-      "seen_count": 207,
+      "last_seen": "2026-12-16T11:10:14Z",
+      "seen_count": 208,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -460,8 +460,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:06:54Z",
-      "seen_count": 207,
+      "last_seen": "2026-12-16T11:10:14Z",
+      "seen_count": 208,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -472,8 +472,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:06:54Z",
-      "seen_count": 205,
+      "last_seen": "2026-12-16T11:10:14Z",
+      "seen_count": 206,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -484,8 +484,8 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:06:54Z",
-      "seen_count": 200,
+      "last_seen": "2026-12-16T11:10:14Z",
+      "seen_count": 201,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -496,8 +496,8 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T11:06:54Z",
-      "seen_count": 207,
+      "last_seen": "2026-12-16T11:10:14Z",
+      "seen_count": 208,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -854,8 +854,17 @@
       "tags": [
         "AGENTS"
       ],
-      "text": "- `scripts/enrich_fire_locations.py` adds `nearest_place`, `nearest_region`,\n `nearest_country`, `nearest_lat`/`nearest_lon`, `distance_km` and\n `location_scope` to `data/globe/wildfires.json` and\n `data/globe/fire-hotspots.json`, using `data/weather/mini.json` (GeoNames).\n Both refresh workflows run it after the build.\n- GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.\n The enrichment writes a `center` `[lon, lat]`; the wildfire page and the\n globe use that. Never read the raw GDACS geometry as `[lon, lat]`.\n- `data/weather/place-counties.json` maps each GeoNames place to its admin-2\n county or district, built from GeoNames `cities15000` and `admin2Codes`\n (CC BY 4.0). `scripts/enrich_fire_locations.py` adds `nearest_county` and\n `nearest_county_country` only when the nearest named place is within 100 km;\n a remote fire has no county.\n- `hazards-wildfires.html",
+      "text": "- `scripts/enrich_fire_locations.py` adds `nearest_place`, `nearest_region`,\n `nearest_country`, `nearest_lat`/`nearest_lon`, `distance_km` and\n `location_scope` to `data/globe/wildfires.json` and\n `data/globe/fire-hotspots.json`, using `data/weather/mini.json` (GeoNames).\n Both refresh workflows run it after the build.\n- GDACS publishes its wildfire point as `[lat, lon]`, the reverse of GeoJSON.\n The enrichment writes a `center` `[lon, lat]`; the wildfire page and the\n globe use that. Never read the raw GDACS geometry as `[lon, lat]`.\n- `scripts/build_place_index.py` builds `data/weather/mini.json` from GeoNames\n `cities5000` (70,244 places), plus `data/weather/place-counties.json` and\n `data/weather/counties.json` (23,527 selectable county, district or province\n names; admin-2 where published, admin-1 as a labelled fallback). This is why\n smaller towns such as Lom Sak, Phetchabun, Thai",
       "title": "Wildfire localisation and watch areas (2026-12-16)"
+    },
+    {
+      "id": "note:fd191da070",
+      "source": "AGENTS.md",
+      "tags": [
+        "AGENTS"
+      ],
+      "text": "- `scripts/build_rain_watch.py` checks 102 towns across South America, Thailand\n (including Lom Sak and Phetchabun), the Philippines, Indonesia, Africa,\n Central America, the UK and Ireland, and other flood belts. It uses the\n Open-Meteo multi-location forecast (CC BY 4.0) and fixed thresholds:\n watch at 24 h >= 50 mm, 3 h >= 30 mm or 1 h >= 15 mm; alert at 24 h >= 100 mm,\n 3 h >= 60 mm or 1 h >= 30 mm. The 3 h and 1 h maxima cover the next 48 hours.\n- `data/globe/rain-watch.json` holds the points. `hazards-flood-watch.html`\n shows them in a third table with the county or province. The globe draws\n them as `rain-point` circles inside the existing `flood` layer group, so the\n Flood & rain toggle shows them.\n- `.github/workflows/rain-watch.yml` refreshes it every three hours.\n- This is a rain watch, not a flood or landslide prediction. Fixed thresholds\n are not local climatology. South Ame",
+      "title": "Rain watch and South America (2026-12-16)"
     },
     {
       "id": "note:33bf1a242e",
@@ -1449,7 +1458,8 @@
     },
     {
       "data": [
-        "data/flood-watch.json"
+        "data/flood-watch.json",
+        "data/globe/rain-watch.json"
       ],
       "id": "page:6171a31ffd",
       "path": "hazards-flood-watch.html",
@@ -1505,7 +1515,7 @@
         "data/globe/fire-hotspots-meta.json",
         "data/globe/fire-hotspots.json",
         "data/globe/wildfires.json",
-        "data/weather/place-counties.json"
+        "data/weather/counties.json"
       ],
       "id": "page:10bb3f1a17",
       "path": "hazards-wildfires.html",
@@ -2106,6 +2116,18 @@
       "name": "build_horse_pedigrees.py",
       "path": "scripts/build_horse_pedigrees.py",
       "purpose": "Build a name index from the public-domain General Stud Book volumes."
+    },
+    {
+      "id": "tool:236d295568",
+      "name": "build_place_index.py",
+      "path": "scripts/build_place_index.py",
+      "purpose": "Build the compact place index and the county map from GeoNames."
+    },
+    {
+      "id": "tool:2738b8f07d",
+      "name": "build_rain_watch.py",
+      "path": "scripts/build_rain_watch.py",
+      "purpose": "Build a global rain watch from the Open-Meteo forecast."
     },
     {
       "id": "tool:15225edd74",
