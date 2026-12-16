@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T21:57:22Z",
+  "generated_utc": "2026-12-16T21:59:33Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
     "future": 20,
     "high": 0,
-    "medium": 6,
-    "low": 14,
-    "observed": 70,
+    "medium": 8,
+    "low": 12,
+    "observed": 71,
     "tail_known": 0
   },
   "airline_stats": {
@@ -107,6 +107,11 @@
       "rate": 0
     },
     "Malaysia Airlines": {
+      "n": 1,
+      "late": 0,
+      "rate": 0
+    },
+    "PEGASUS AIRLINES": {
       "n": 1,
       "late": 0,
       "rate": 0
@@ -244,9 +249,9 @@
       "rate": 0
     },
     "STN": {
-      "n": 10,
+      "n": 11,
       "late": 1,
-      "rate": 10
+      "rate": 9
     }
   },
   "flights": [
@@ -259,7 +264,7 @@
       "destination_name": "Arturo Merino Benitez Airport",
       "scheduled_local": "2026-12-16T22:15:00",
       "scheduled_utc": "2026-12-16T22:15:00",
-      "minutes_until": 17,
+      "minutes_until": 15,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -267,7 +272,7 @@
       "factors": [
         "airline 2/13 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -277,7 +282,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -289,7 +294,7 @@
       "destination_name": "Cape Town International Airport",
       "scheduled_local": "2026-12-16T22:20:00",
       "scheduled_utc": "2026-12-16T22:20:00",
-      "minutes_until": 22,
+      "minutes_until": 20,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -311,6 +316,36 @@
       "regular_route": true
     },
     {
+      "airport": "STN",
+      "airport_name": "STN",
+      "flight_id": "PC7136",
+      "airline": "PEGASUS AIRLINES",
+      "destination": "SAW",
+      "destination_name": "ISTANBUL",
+      "scheduled_local": "2026-12-16T22:20:00",
+      "scheduled_utc": "2026-12-16T22:20:00Z",
+      "minutes_until": 20,
+      "risk_score": 31,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "low",
+      "factors": [
+        "airline 0/1 late",
+        "airport 1/11 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
       "airport": "LHR",
       "airport_name": "Heathrow",
       "flight_id": "BA083",
@@ -319,7 +354,7 @@
       "destination_name": "Nnamdi Azikiwe International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 32,
+      "minutes_until": 30,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -327,7 +362,7 @@
       "factors": [
         "airline 2/13 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -337,7 +372,7 @@
       "tail_label": "fleet G-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -349,7 +384,7 @@
       "destination_name": "Cape Town International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 32,
+      "minutes_until": 30,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -371,6 +406,36 @@
       "regular_route": true
     },
     {
+      "airport": "STN",
+      "airport_name": "STN",
+      "flight_id": "PC1174",
+      "airline": "PEGASUS AIRLINES",
+      "destination": "SAW",
+      "destination_name": "ISTANBUL",
+      "scheduled_local": "2026-12-16T23:20:00",
+      "scheduled_utc": "2026-12-16T23:20:00Z",
+      "minutes_until": 80,
+      "risk_score": 31,
+      "risk_label": "medium",
+      "expected_delay_min": 22,
+      "confidence": "low",
+      "factors": [
+        "airline 0/1 late",
+        "airport 1/11 late",
+        "destination 0/1 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 1,
+      "regular_route": false
+    },
+    {
       "airport": "LPL",
       "airport_name": "LPL",
       "flight_id": "FR1443",
@@ -379,7 +444,7 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 117,
+      "minutes_until": 115,
       "risk_score": 31,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -409,7 +474,7 @@
       "destination_name": "Katowice",
       "scheduled_local": "2026-12-16T22:05:00",
       "scheduled_utc": null,
-      "minutes_until": 7,
+      "minutes_until": 5,
       "risk_score": 30,
       "risk_label": "low",
       "expected_delay_min": 21,
@@ -417,7 +482,7 @@
       "factors": [
         "airline 0/3 late",
         "airport 0/5 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -427,7 +492,7 @@
       "tail_label": "fleet HA-/9H-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -439,7 +504,7 @@
       "destination_name": "Murtala Muhammed International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 32,
+      "minutes_until": 30,
       "risk_score": 30,
       "risk_label": "medium",
       "expected_delay_min": 22,
@@ -447,7 +512,7 @@
       "factors": [
         "airline 0/1 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -457,7 +522,7 @@
       "tail_label": "fleet G-V",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -469,15 +534,15 @@
       "destination_name": "Hong Kong International Airport",
       "scheduled_local": "2026-12-16T22:05:00",
       "scheduled_utc": "2026-12-16T22:05:00",
-      "minutes_until": 7,
+      "minutes_until": 5,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -487,7 +552,7 @@
       "tail_label": "fleet B-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -499,15 +564,15 @@
       "destination_name": "King Abdulaziz International Airport",
       "scheduled_local": "2026-12-16T22:05:00",
       "scheduled_utc": "2026-12-16T22:05:00",
-      "minutes_until": 7,
+      "minutes_until": 5,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -517,7 +582,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -529,13 +594,13 @@
       "destination_name": "Ben Gurion International Airport",
       "scheduled_local": "2026-12-16T22:10:00",
       "scheduled_utc": "2026-12-16T22:10:00",
-      "minutes_until": 12,
+      "minutes_until": 10,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "medium",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 3/38 late",
         "destination 0/1 late",
         "time pressure 18%"
@@ -559,15 +624,15 @@
       "destination_name": "Eleftherios Venizelos Airport",
       "scheduled_local": "2026-12-16T22:15:00",
       "scheduled_utc": "2026-12-16T22:15:00",
-      "minutes_until": 17,
+      "minutes_until": 15,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -577,67 +642,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 70,
-      "regular_route": true
-    },
-    {
-      "airport": "STN",
-      "airport_name": "STN",
-      "flight_id": "PC7136",
-      "airline": "PEGASUS AIRLINES",
-      "destination": "SAW",
-      "destination_name": "ISTANBUL",
-      "scheduled_local": "2026-12-16T22:20:00",
-      "scheduled_utc": "2026-12-16T22:20:00Z",
-      "minutes_until": 22,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/70 late",
-        "airport 1/10 late",
-        "network 5/70 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 70,
-      "regular_route": true
-    },
-    {
-      "airport": "LGW",
-      "airport_name": "Gatwick",
-      "flight_id": "TOM034",
-      "airline": "TO",
-      "destination": "Goa - GOX",
-      "destination_name": "Goa - GOX",
-      "scheduled_local": "2026-12-16T22:25:00",
-      "scheduled_utc": null,
-      "minutes_until": 27,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/70 late",
-        "airport 5/70 late",
-        "network 5/70 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -649,15 +654,15 @@
       "destination_name": "Benito Juarez International Airport",
       "scheduled_local": "2026-12-16T22:30:00",
       "scheduled_utc": "2026-12-16T22:30:00",
-      "minutes_until": 32,
+      "minutes_until": 30,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 3/38 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -667,7 +672,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -679,14 +684,14 @@
       "destination_name": "Liverpool",
       "scheduled_local": "2026-12-16T22:35:00",
       "scheduled_utc": "2026-12-16T22:35:00.000Z",
-      "minutes_until": 37,
+      "minutes_until": 35,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "medium",
       "factors": [
-        "airline 5/70 late",
-        "airport 5/70 late",
+        "airline 5/71 late",
+        "airport 5/71 late",
         "destination 0/1 late",
         "time pressure 18%"
       ],
@@ -709,15 +714,15 @@
       "destination_name": "JEDDAH",
       "scheduled_local": "2026-12-16T22:35:00",
       "scheduled_utc": "2026-12-16T22:35:00Z",
-      "minutes_until": 37,
+      "minutes_until": 35,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 0/4 late",
-        "network 5/70 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -727,7 +732,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -739,13 +744,13 @@
       "destination_name": "Istanbul Airport",
       "scheduled_local": "2026-12-16T22:40:00",
       "scheduled_utc": "2026-12-16T22:40:00",
-      "minutes_until": 42,
+      "minutes_until": 40,
       "risk_score": 29,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "medium",
       "factors": [
-        "airline 5/70 late",
+        "airline 5/71 late",
         "airport 3/38 late",
         "destination 0/1 late",
         "time pressure 18%"
@@ -761,6 +766,36 @@
       "regular_route": false
     },
     {
+      "airport": "LGW",
+      "airport_name": "Gatwick",
+      "flight_id": "TOM034",
+      "airline": "TO",
+      "destination": "Goa - GOX",
+      "destination_name": "Goa - GOX",
+      "scheduled_local": "2026-12-16T22:25:00",
+      "scheduled_utc": null,
+      "minutes_until": 25,
+      "risk_score": 28,
+      "risk_label": "low",
+      "expected_delay_min": 21,
+      "confidence": "high",
+      "factors": [
+        "airline 5/71 late",
+        "airport 5/71 late",
+        "network 5/71 late",
+        "time pressure 18%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "not visible",
+      "tail_confidence": "unknown",
+      "live_callsign": null,
+      "route_sample": 71,
+      "regular_route": true
+    },
+    {
       "airport": "DUB",
       "airport_name": "Dublin",
       "flight_id": "H4258",
@@ -769,15 +804,15 @@
       "destination_name": "Bucharest",
       "scheduled_local": "2026-12-16T22:50:00",
       "scheduled_utc": "2026-12-16T22:50:00.000Z",
-      "minutes_until": 52,
-      "risk_score": 29,
+      "minutes_until": 50,
+      "risk_score": 28,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
-        "airport 5/70 late",
-        "network 5/70 late",
+        "airline 5/71 late",
+        "airport 5/71 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -787,37 +822,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 70,
-      "regular_route": true
-    },
-    {
-      "airport": "STN",
-      "airport_name": "STN",
-      "flight_id": "PC1174",
-      "airline": "PEGASUS AIRLINES",
-      "destination": "SAW",
-      "destination_name": "ISTANBUL",
-      "scheduled_local": "2026-12-16T23:20:00",
-      "scheduled_utc": "2026-12-16T23:20:00Z",
-      "minutes_until": 82,
-      "risk_score": 29,
-      "risk_label": "low",
-      "expected_delay_min": 21,
-      "confidence": "high",
-      "factors": [
-        "airline 5/70 late",
-        "airport 1/10 late",
-        "network 5/70 late",
-        "time pressure 18%"
-      ],
-      "cascade_from": null,
-      "cascade_minutes": 0,
-      "cascade_kind": null,
-      "registration": null,
-      "tail_label": "not visible",
-      "tail_confidence": "unknown",
-      "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     },
     {
@@ -829,15 +834,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 117,
-      "risk_score": 29,
+      "minutes_until": 115,
+      "risk_score": 28,
       "risk_label": "low",
       "expected_delay_min": 21,
       "confidence": "high",
       "factors": [
-        "airline 5/70 late",
-        "airport 5/70 late",
-        "network 5/70 late",
+        "airline 5/71 late",
+        "airport 5/71 late",
+        "network 5/71 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -847,7 +852,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 70,
+      "route_sample": 71,
       "regular_route": true
     }
   ]
