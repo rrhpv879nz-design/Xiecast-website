@@ -288,3 +288,22 @@ The compact brief is regenerated on every build and is committed. The full searc
   next change.
 - The radar symbols are a visual guide, not a rainfall measurement. They are
   sampled from the radar tile colours, not from a rain gauge.
+
+## Racing prediction ledger (2026-12-16)
+- `sportsignal/scripts/build_racing_predictions.py` builds
+  `data/sports/racing-predictions.json` from `gri-cards.json` and
+  `gri-form.json`. Method `recent_sp_form_baseline_v0`: 65% most recent
+  starting price, 35% last-five finishing positions. No pedigree, trap,
+  going or today's market. It is a baseline, not the validated GBGB model.
+- 44 races and 264 runners were issued at 2026-12-16T11:39Z; 14 past races
+  were excluded; one race with no price and no form has no top pick.
+- `sportsignal/scripts/score_racing_predictions.py` settles only a race
+  with exactly one published first-place runner, skips dead heats, and
+  writes `data/sports/racing-prediction-scorecard.json`.
+- `uk-ireland-v2.js` shows the Model % column on the Irish cards;
+  `uk-ireland.html` loads v2. The page says the column is a baseline.
+- Horse win percentages are not available: there is no runner-level horse
+  card, UK/Ireland runner data is on rights hold, the French PMU fetch was
+  not run, and the horse model predicts speed, not winners.
+- The four sports AI jobs remain pending. The three-model racing panel is
+  not run and must not generate production win probabilities.
