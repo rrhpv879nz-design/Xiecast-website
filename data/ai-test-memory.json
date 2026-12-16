@@ -5,21 +5,6 @@
         "consistency": 74,
         "reader": 1780
       },
-      "failed": 6,
-      "known": 6,
-      "new": 0,
-      "passed": {
-        "consistency": 68,
-        "reader": 1780
-      },
-      "resolved": 1,
-      "run_utc": "2026-12-16T22:28:34Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
       "failed": 7,
       "known": 6,
       "new": 1,
@@ -299,27 +284,32 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-16T23:31:27Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "failed": 6,
+      "known": 6,
+      "new": 0,
+      "passed": {
+        "consistency": 68,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T23:34:43Z"
     }
   ],
   "issues": {
-    "consistency:425a5fa8a8": {
-      "area": "cameras",
-      "first_seen": "2026-12-16T23:28:05Z",
-      "id": "consistency:425a5fa8a8",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
-      "message": "camera observations are older than six hours or have no timestamp",
-      "seen_count": 2,
-      "severity": "medium"
-    },
     "consistency:633d1c5512": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
+      "last_seen": "2026-12-16T23:34:43Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 430,
+      "seen_count": 431,
       "severity": "high"
     },
     "consistency:b5cba351e8": {
@@ -327,9 +317,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
+      "last_seen": "2026-12-16T23:34:43Z",
       "message": "a scheduled job failed",
-      "seen_count": 430,
+      "seen_count": 431,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -337,9 +327,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
+      "last_seen": "2026-12-16T23:34:43Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 428,
+      "seen_count": 429,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -347,9 +337,9 @@
       "first_seen": "2026-12-16T23:14:52Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
+      "last_seen": "2026-12-16T23:34:43Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 6,
+      "seen_count": 7,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -357,9 +347,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
+      "last_seen": "2026-12-16T23:34:43Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 430,
+      "seen_count": 431,
       "severity": "high"
     },
     "consistency:f8bbd067df": {
@@ -367,20 +357,13 @@
       "first_seen": "2026-12-16T20:02:38Z",
       "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "last_seen": "2026-12-16T23:31:27Z",
+      "last_seen": "2026-12-16T23:34:43Z",
       "message": "forecast observed count is larger than its rows",
-      "seen_count": 64,
+      "seen_count": 65,
       "severity": "low"
     }
   },
   "resolved": [
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'EXT', 'error': 'The read operation timed out'}]",
-      "severity": "medium"
-    },
     {
       "area": "airport-status-summary",
       "id": "consistency:64f41c714d",
@@ -513,8 +496,15 @@
       "lane": "consistency",
       "message": "board reported errors: [{'airport': 'LPL', 'error': 'HTTP Error 503: Service Unavailable'}, {'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]",
       "severity": "medium"
+    },
+    {
+      "area": "cameras",
+      "id": "consistency:425a5fa8a8",
+      "lane": "consistency",
+      "message": "camera observations are older than six hours or have no timestamp",
+      "severity": "medium"
     }
   ],
-  "runs": 617,
-  "updated_utc": "2026-12-16T23:31:27Z"
+  "runs": 618,
+  "updated_utc": "2026-12-16T23:34:43Z"
 }
