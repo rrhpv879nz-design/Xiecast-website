@@ -36,7 +36,7 @@
   "counts": {
     "brand": 8,
     "facts": 24,
-    "journal": 16,
+    "journal": 17,
     "lessons": 25,
     "notes": 52,
     "pages": 68,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 808 board rows, 129 airborne contacts and 34 aircraft on the ground.",
+      "statement": "The airport view has 571 board rows, 126 airborne contacts and 42 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 129 contacts and 109 with an arrival estimate.",
+      "statement": "The airborne list has 126 contacts and 108 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 759 future departures, 40 high risk and 263 medium risk.",
+      "statement": "The later-day forecast has 530 future departures, 0 high risk and 43 medium risk.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-16T06:05:01Z",
+  "generated_utc": "2026-12-16T06:48:05Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -440,6 +440,14 @@
       ],
       "text": "The owner asked for the ten agreed globe basics: official warning polygons, flood and river gauges, cyclone areas, air quality, heat stress, rain accumulation, wind, official stations, population exposure, and tsunami/volcano/aurora, plus the radar time slider. They are built in weather-globe-extra.js with data/globe feeds refreshed every 15 minutes. The owner corrected the language point: the 13 languages were a built-in globe dictionary in the original weather page, not Google Translate. weather-globe-i18n.js now holds all 13 and the globe panel is marked notranslate; Google remains for page prose only.",
       "title": "Globe basics and the 13 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "journal:2026-12-16-greyhound-pedigree-links",
+      "source": "data/second-brain-journal.json",
+      "tags": [],
+      "text": "The owner asked for the greyhound family-tree gaps to be filled and the pre-2022 and historical chains linked to the modern GBGB and Irish records. The audit found 2,189 name-only parent stubs. A date-checked resolver attached 3,752 links (3,712 from GRI, 40 from GBGB) and left 1,861 names as stubs because no public registry holds them. Coverage is now 92.0% of runners with both parents and 4,102 runners with at least four verified generations. The GBGB Zenodo deposit is pseudonymised and cannot resolve a name. The 1878-1935 AKC books are public domain but share no dog with the modern block: 19 name collisions, 0 bridges. A 365-day GRI backtest (82,166 runners, 13,938 races) shows the sire/dam record improves log-loss by 0.001054 (95% CI -0.001784 to -0.000351), but the linked second generation adds no measurable edge (+0.000085, CI includes zero) because grandparents' progeny are outside the one-year window. The full AKC index stays internal under the existing .gitignore rule; the public page searches the 200-row sample and says so.",
+      "title": "Greyhound pedigree: registry links, honest gaps, no second-generation edge"
     }
   ],
   "lessons": [
@@ -687,7 +695,7 @@
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",
   "notes": [
     {
-      "id": "note:3eb3652eca",
+      "id": "note:f20f0727e1",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -696,7 +704,7 @@
       "title": "Agents"
     },
     {
-      "id": "note:e5810125ec",
+      "id": "note:c0c173109a",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -705,7 +713,7 @@
       "title": "START HERE \u2014 XIE memory and plan (read before any change)"
     },
     {
-      "id": "note:e72bfe2c0e",
+      "id": "note:fb2ec8ecff",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -714,7 +722,7 @@
       "title": "Page layout"
     },
     {
-      "id": "note:7bf6b10399",
+      "id": "note:8ec9b2784d",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -723,7 +731,7 @@
       "title": "Weather refresh and alert camera snapshots"
     },
     {
-      "id": "note:f803f4655b",
+      "id": "note:cd827675d5",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -732,7 +740,7 @@
       "title": "Live hazard feed and mobile alerts"
     },
     {
-      "id": "note:777dc315fd",
+      "id": "note:4ad2be9138",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -741,7 +749,7 @@
       "title": "XieSpace"
     },
     {
-      "id": "note:ae4a727a0b",
+      "id": "note:df7288f645",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -750,7 +758,7 @@
       "title": "Translation"
     },
     {
-      "id": "note:5b9069b3f2",
+      "id": "note:036f966a36",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -759,7 +767,7 @@
       "title": "XieFlight"
     },
     {
-      "id": "note:53d1d47762",
+      "id": "note:dabc08a53d",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -768,7 +776,7 @@
       "title": "3D globe (2026-12-15)"
     },
     {
-      "id": "note:966e457c15",
+      "id": "note:a5f6adc501",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -777,7 +785,7 @@
       "title": "3D globe basics (2026-12-15)"
     },
     {
-      "id": "note:d29fcf7493",
+      "id": "note:b5eb5e4925",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -786,7 +794,7 @@
       "title": "XiePower live outage feed"
     },
     {
-      "id": "note:5c010a027e",
+      "id": "note:a579f20272",
       "source": "AGENTS.md",
       "tags": [
         "AGENTS"
@@ -795,7 +803,7 @@
       "title": "Weather globe popups (2026-12-15)"
     },
     {
-      "id": "note:33bf1a242e",
+      "id": "note:5fec72ccc1",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -804,7 +812,7 @@
       "title": "Launch"
     },
     {
-      "id": "note:b32007bfe7",
+      "id": "note:5aa02b488e",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -813,7 +821,7 @@
       "title": "Before the switch"
     },
     {
-      "id": "note:50abb64927",
+      "id": "note:1c9eb21059",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -822,7 +830,7 @@
       "title": "Switch \u2014 owner actions, in this order"
     },
     {
-      "id": "note:ea881912f2",
+      "id": "note:23822c93a2",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -831,7 +839,7 @@
       "title": "What the verifier checks"
     },
     {
-      "id": "note:3a9bcca9fb",
+      "id": "note:1c332d54d6",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -840,7 +848,7 @@
       "title": "Rollback"
     },
     {
-      "id": "note:597459e797",
+      "id": "note:3b6eedbe0b",
       "source": "LAUNCH.md",
       "tags": [
         "LAUNCH"
@@ -849,7 +857,7 @@
       "title": "Notes"
     },
     {
-      "id": "note:38cedfaf22",
+      "id": "note:b98b6cb3c4",
       "source": "README.md",
       "tags": [
         "README"
@@ -858,7 +866,7 @@
       "title": "Readme"
     },
     {
-      "id": "note:ec0c8e074b",
+      "id": "note:37d91e6446",
       "source": "README.md",
       "tags": [
         "README"
@@ -867,7 +875,7 @@
       "title": "How Monday's issue publishes"
     },
     {
-      "id": "note:2cddc628bb",
+      "id": "note:4767edabda",
       "source": "README.md",
       "tags": [
         "README"
@@ -876,7 +884,7 @@
       "title": "Deployment steps still to do"
     },
     {
-      "id": "note:29dbce09da",
+      "id": "note:3d475a9c25",
       "source": "README.md",
       "tags": [
         "README"
@@ -885,7 +893,7 @@
       "title": "Content rules (do not break these when editing)"
     },
     {
-      "id": "note:65547da6ae",
+      "id": "note:33afaeecd7",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -895,7 +903,7 @@
       "title": "Airport_Sources"
     },
     {
-      "id": "note:a6e3841d06",
+      "id": "note:ecc6c6692c",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -905,7 +913,7 @@
       "title": "Connected now"
     },
     {
-      "id": "note:66de1b88f0",
+      "id": "note:07f289638d",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -915,7 +923,7 @@
       "title": "Next candidates"
     },
     {
-      "id": "note:ca866e6b18",
+      "id": "note:52ea288ad8",
       "source": "docs/AIRPORT_SOURCES.md",
       "tags": [
         "AIRPORT",
@@ -925,7 +933,7 @@
       "title": "What \"all flights\" requires"
     },
     {
-      "id": "note:c5476d0823",
+      "id": "note:075320d52e",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -936,7 +944,7 @@
       "title": "Flight_Alert_Competitors"
     },
     {
-      "id": "note:b3af1879ae",
+      "id": "note:1fd1736628",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -947,7 +955,7 @@
       "title": "Short answer"
     },
     {
-      "id": "note:e32252f29e",
+      "id": "note:e07dbd536b",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -958,7 +966,7 @@
       "title": "Consumer apps"
     },
     {
-      "id": "note:333ed07759",
+      "id": "note:dec8bda87a",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -969,7 +977,7 @@
       "title": "Data providers"
     },
     {
-      "id": "note:9d62d226f3",
+      "id": "note:91a0f14dbd",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -980,7 +988,7 @@
       "title": "Airport and airline apps"
     },
     {
-      "id": "note:9830f4b5e6",
+      "id": "note:f0034312ef",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -991,7 +999,7 @@
       "title": "What is genuinely different"
     },
     {
-      "id": "note:a0dbcc2665",
+      "id": "note:815f9dccb8",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1002,7 +1010,7 @@
       "title": "What is not different"
     },
     {
-      "id": "note:1a32d14751",
+      "id": "note:32bc396681",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1013,7 +1021,7 @@
       "title": "Measurement plan"
     },
     {
-      "id": "note:116001c089",
+      "id": "note:f00daf5c76",
       "source": "docs/FLIGHT_ALERT_COMPETITORS.md",
       "tags": [
         "FLIGHT",
@@ -1024,7 +1032,7 @@
       "title": "Sources"
     },
     {
-      "id": "note:8725d5dd1a",
+      "id": "note:6189ab615a",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1035,7 +1043,7 @@
       "title": "Flight_Delay_Model"
     },
     {
-      "id": "note:a876e2e452",
+      "id": "note:382226469b",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1046,7 +1054,7 @@
       "title": "Inputs"
     },
     {
-      "id": "note:573e27a865",
+      "id": "note:6ff790de8e",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1057,7 +1065,7 @@
       "title": "Factors"
     },
     {
-      "id": "note:5db6a92e7a",
+      "id": "note:fdd1f9b709",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1068,7 +1076,7 @@
       "title": "Output"
     },
     {
-      "id": "note:34550d306b",
+      "id": "note:cccea39436",
       "source": "docs/FLIGHT_DELAY_MODEL.md",
       "tags": [
         "FLIGHT",
@@ -1079,7 +1087,7 @@
       "title": "Limits"
     },
     {
-      "id": "note:c8c7e5c1f3",
+      "id": "note:afb110f068",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1090,7 +1098,7 @@
       "title": "Flight_Disruption_Alerts"
     },
     {
-      "id": "note:6f0363f85c",
+      "id": "note:68f4fa06d0",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1101,7 +1109,7 @@
       "title": "Goal"
     },
     {
-      "id": "note:3c4e2d796f",
+      "id": "note:3eaf0c2ca6",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1112,7 +1120,7 @@
       "title": "What is shipped now"
     },
     {
-      "id": "note:719bec557b",
+      "id": "note:3f271e0a59",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1123,7 +1131,7 @@
       "title": "Detection rules"
     },
     {
-      "id": "note:b66578b18c",
+      "id": "note:fa6a86b819",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1134,7 +1142,7 @@
       "title": "What ADS-B cannot prove"
     },
     {
-      "id": "note:de3fb0ad4f",
+      "id": "note:50023a4a2d",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1145,7 +1153,7 @@
       "title": "Product and subscription"
     },
     {
-      "id": "note:3459dadef8",
+      "id": "note:85724c51d3",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1156,7 +1164,7 @@
       "title": "AI workload design"
     },
     {
-      "id": "note:ec2d6ec8fe",
+      "id": "note:f3f4ec7c69",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1167,7 +1175,7 @@
       "title": "Manager and red-team models"
     },
     {
-      "id": "note:346f63c460",
+      "id": "note:774a6ea27a",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1178,7 +1186,7 @@
       "title": "Local model weights"
     },
     {
-      "id": "note:7d1b3ba585",
+      "id": "note:d7623d034b",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1189,7 +1197,7 @@
       "title": "AI agent design"
     },
     {
-      "id": "note:0ba1408f7b",
+      "id": "note:cf62d69f97",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1200,7 +1208,7 @@
       "title": "Why \"beat the airport\" is not guaranteed"
     },
     {
-      "id": "note:e5463c5a4f",
+      "id": "note:37e99e623c",
       "source": "docs/FLIGHT_DISRUPTION_ALERTS.md",
       "tags": [
         "FLIGHT",
@@ -1313,7 +1321,8 @@
     },
     {
       "data": [
-        "data/sports/book-pedigree-index.json"
+        "data/sports/book-pedigree-index.json",
+        "data/sports/book-pedigrees.json"
       ],
       "id": "page:9ccf8b90a0",
       "path": "greyhound-pedigrees.html",

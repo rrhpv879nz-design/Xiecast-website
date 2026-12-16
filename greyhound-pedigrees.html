@@ -62,15 +62,15 @@
     <h1 class="ped-title">Greyhound pedigrees from the stud books</h1>
     <div class="ped-stats">
       <div class="ped-stat"><span class="ped-num" id="ped-total">21,971</span><span class="ped-lab">named dogs</span></div>
-      <div class="ped-stat"><span class="ped-num">13,135</span><span class="ped-lab">sires</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-sires">21,142</span><span class="ped-lab">sires</span></div>
       <div class="ped-stat"><span class="ped-num">77</span><span class="ped-lab">stud books</span></div>
-      <div class="ped-stat"><span class="ped-num" id="ped-lines-stat">139,783</span><span class="ped-lab">descent lines</span></div>
+      <div class="ped-stat"><span class="ped-num" id="ped-lines-stat">44,310</span><span class="ped-lab">descent lines</span></div>
     </div>
     <p class="cellbox xs-explainer">Stud books are the oldest records in the
     sport: every entry names a dog, its sire and its dam. XieCast has read 77
     of them from the Internet Archive, printed mostly between 1878 and 1935,
-    and pulled out <strong id="ped-total">21,971</strong> named dogs and
-    <strong id="ped-lines">139,783</strong> descent lines.</p>
+    and pulled out <strong id="ped-total-text">21,971</strong> named dogs and
+    <strong id="ped-lines">44,310</strong> descent lines.</p>
     <p class="cellbox">Type a name to see its sire and dam. Where the books
     record a dog as a sire, the entry also lists the offspring they name.</p>
     <p class="cellbox"><strong>What this is:</strong> the public dog stud books.
@@ -95,20 +95,53 @@
 (function () {
   var INDEX = null, BY_SIRE = null, BY_DAM = null, MAX = 40;
 
+  function prepare(d) {
+    INDEX = d;
+    BY_SIRE = {}; BY_DAM = {};
+    d.dogs.forEach(function (row) {
+      if (row[1]) (BY_SIRE[row[1]] = BY_SIRE[row[1]] || []).push(row[0]);
+      if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
+    });
+    return d;
+  }
+
+  function showCounts(rows) {
+    var dogs = {}, sires = {};
+    rows.forEach(function (row) {
+      dogs[row[0]] = 1;
+      if (row[1]) sires[row[1]] = 1;
+    });
+    var dogCount = Object.keys(dogs).length;
+    var sireCount = Object.keys(sires).length;
+    var lineCount = rows.length;
+    document.getElementById("ped-total").textContent = dogCount.toLocaleString("en-GB");
+    document.getElementById("ped-total-text").textContent = dogCount.toLocaleString("en-GB");
+    document.getElementById("ped-sires").textContent = sireCount.toLocaleString("en-GB");
+    document.getElementById("ped-lines-stat").textContent = lineCount.toLocaleString("en-GB");
+    document.getElementById("ped-lines").textContent = lineCount.toLocaleString("en-GB");
+    document.getElementById("ped-count").textContent =
+      dogCount.toLocaleString("en-GB") + " dogs in the index";
+  }
+
   function load() {
     return fetch("data/sports/book-pedigree-index.json", { cache: "force-cache" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        INDEX = d;
-        BY_SIRE = {}; BY_DAM = {};
-        d.dogs.forEach(function (row) {
-          if (row[1]) (BY_SIRE[row[1]] = BY_SIRE[row[1]] || []).push(row[0]);
-          if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
-        });
-        document.getElementById("ped-total").textContent = d.dogs.length.toLocaleString("en-GB");
-        document.getElementById("ped-count").textContent =
-          d.dogs.length.toLocaleString("en-GB") + " dogs in the index";
-        return d;
+      .then(function (r) { if (!r.ok) throw new Error("index unavailable"); return r.json(); })
+      .then(function (d) { prepare(d); showCounts(d.dogs); return d; })
+      .catch(function () {
+        // The full index is internal to the repository, so the public page
+        // searches the 200-row sample that ships with the book summary.
+        return fetch("data/sports/book-pedigrees.json", { cache: "force-cache" })
+          .then(function (r) { return r.json(); })
+          .then(function (b) {
+            var rows = (b.sample || []).map(function (x) {
+              return Array.isArray(x) ? x : [x.dog, x.sire, x.dam];
+            });
+            prepare({ dogs: rows });
+            document.getElementById("ped-count").textContent =
+              "The full stud-book index is held in the repository; this page searches the " +
+              rows.length + "-row public sample.";
+            return INDEX;
+          });
       });
   }
 
@@ -181,7 +214,7 @@
     var count = document.getElementById("ped-count");
     out.innerHTML = "";
     var n = norm(q);
-    if (n.length < 2) { count.textContent = INDEX.dogs.length.toLocaleString("en-GB") + " dogs in the index"; return; }
+    if (n.length < 2) { count.textContent = document.getElementById("ped-total").textContent + " dogs in the index"; return; }
     var hits = [];
     for (var i = 0; i < INDEX.dogs.length && hits.length < MAX; i++) {
       var r = INDEX.dogs[i];
