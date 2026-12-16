@@ -13,21 +13,6 @@
         "reader": 1753
       },
       "resolved": 0,
-      "run_utc": "2026-12-16T12:29:42Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1753
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1753
-      },
-      "resolved": 0,
       "run_utc": "2026-12-16T12:33:00Z"
     },
     {
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-16T13:32:30Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1753
+      },
+      "failed": 6,
+      "known": 5,
+      "new": 1,
+      "passed": {
+        "consistency": 68,
+        "reader": 1753
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T13:35:52Z"
     }
   ],
   "issues": {
@@ -307,19 +307,29 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T13:32:30Z",
+      "last_seen": "2026-12-16T13:35:52Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 251,
+      "seen_count": 252,
       "severity": "high"
+    },
+    "consistency:64f41c714d": {
+      "area": "airport-status-summary",
+      "first_seen": "2026-12-16T13:35:52Z",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "last_seen": "2026-12-16T13:35:52Z",
+      "message": "board reported errors: [{'airport': 'NWI', 'error': 'The read operation timed out'}]",
+      "seen_count": 1,
+      "severity": "medium"
     },
     "consistency:b5cba351e8": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T13:32:30Z",
+      "last_seen": "2026-12-16T13:35:52Z",
       "message": "a scheduled job failed",
-      "seen_count": 251,
+      "seen_count": 252,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -327,9 +337,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T13:32:30Z",
+      "last_seen": "2026-12-16T13:35:52Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 249,
+      "seen_count": 250,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -337,9 +347,9 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T13:32:30Z",
+      "last_seen": "2026-12-16T13:35:52Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 244,
+      "seen_count": 245,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -347,9 +357,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T13:32:30Z",
+      "last_seen": "2026-12-16T13:35:52Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 251,
+      "seen_count": 252,
       "severity": "high"
     }
   },
@@ -495,6 +505,6 @@
       "severity": "low"
     }
   ],
-  "runs": 438,
-  "updated_utc": "2026-12-16T13:32:30Z"
+  "runs": 439,
+  "updated_utc": "2026-12-16T13:35:52Z"
 }
