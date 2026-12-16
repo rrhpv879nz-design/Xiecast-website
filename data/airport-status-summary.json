@@ -1,10 +1,23 @@
 {
-  "generated_utc": "2026-12-16T17:07:38Z",
+  "generated_utc": "2026-12-16T17:11:05Z",
   "source": "official airport departure boards",
   "note": "Official airport departure boards, read from public airport endpoints. Times are local airport time unless marked UTC. This is a snapshot, not a guarantee.",
-  "errors": [],
+  "errors": [
+    {
+      "airport": "DUB",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "airport": "ORK",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "airport": "EDI",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
   "counts": {
-    "flights": 608,
+    "flights": 515,
     "delayed": 7,
     "cancelled": 5
   },
@@ -32,7 +45,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T06:08:37Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "LHR",
@@ -57,7 +70,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T13:57:50Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "LHR",
@@ -82,7 +95,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T06:08:37Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "LHR",
@@ -107,7 +120,32 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T14:54:12Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
+    },
+    {
+      "airport": "LHR",
+      "airport_name": "Heathrow",
+      "direction": "D",
+      "flight_id": "BA774",
+      "icao": "BAW774",
+      "airline": "British Airways",
+      "destination": "OSL",
+      "destination_name": "Gardermoen Airport",
+      "scheduled_local": "2026-12-16T19:30:00",
+      "scheduled_utc": "2026-12-16T19:30:00",
+      "destination_scheduled_local": "2026-12-16T22:40:00",
+      "status": "Delayed 19:44, check-in Zone D",
+      "status_class": "delayed",
+      "status_code": "EX",
+      "status_time_local": "19:44",
+      "delay_minutes": 14,
+      "terminal": "3",
+      "gate": null,
+      "source_url": "https://api-dp-prod.dp.heathrow.com/pihub/flights/departures?date=2026-12-16",
+      "registration": null,
+      "aircraft_type": null,
+      "status_first_seen_utc": "2026-12-16T17:11:05Z",
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "LGW",
@@ -121,7 +159,7 @@
       "scheduled_local": "2026-12-16T18:00:00",
       "scheduled_utc": null,
       "destination_scheduled_local": null,
-      "status": "Delayed to 18:20 . Gate info at 17:20",
+      "status": "Delayed to 18:20 . Gate info at 17:15",
       "status_class": "delayed",
       "status_code": null,
       "status_time_local": "18:20",
@@ -131,8 +169,8 @@
       "source_url": "https://www.gatwickairport.com/on/demandware.store/Sites-Gatwick-Site/en_GB/LiveFlights-FetchFlights?page=0&terminal=all&destination=D&search=",
       "registration": null,
       "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-16T16:30:59Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "status_first_seen_utc": "2026-12-16T17:11:05Z",
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "LGW",
@@ -157,32 +195,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T17:07:38Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
-    },
-    {
-      "airport": "DUB",
-      "airport_name": "Dublin",
-      "direction": "D",
-      "flight_id": "AY1386",
-      "icao": "FIN1386",
-      "airline": "Finnair",
-      "destination": "HEL",
-      "destination_name": "Helsinki",
-      "scheduled_local": "2026-12-16T18:05:00",
-      "scheduled_utc": "2026-12-16T18:05:00.000Z",
-      "destination_scheduled_local": null,
-      "status": "DELAYED",
-      "status_class": "delayed",
-      "status_code": 3,
-      "status_time_local": null,
-      "delay_minutes": null,
-      "terminal": "T1",
-      "gate": "306",
-      "source_url": "https://www.dublinairport.com/api/flight-listing/departures?date=2026-12-16&limit=100",
-      "registration": null,
-      "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-16T16:13:37Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "MAN",
@@ -199,15 +212,15 @@
       "status": "Go to Gate A11",
       "status_class": "delayed",
       "status_code": "Go to Gate A11",
-      "status_time_local": "18:05",
-      "delay_minutes": 20,
+      "status_time_local": "18:10",
+      "delay_minutes": 25,
       "terminal": "2",
       "gate": "A11",
       "source_url": "https://d3ebfrkw2baepa.cloudfront.net",
       "registration": null,
       "aircraft_type": null,
-      "status_first_seen_utc": "2026-12-16T16:53:52Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "status_first_seen_utc": "2026-12-16T17:11:05Z",
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "STN",
@@ -232,7 +245,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T03:21:20Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "STN",
@@ -257,7 +270,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T17:07:38Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "EMA",
@@ -282,7 +295,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T13:14:06Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     },
     {
       "airport": "BFS",
@@ -307,7 +320,7 @@
       "registration": null,
       "aircraft_type": null,
       "status_first_seen_utc": "2026-12-16T16:36:58Z",
-      "last_seen_utc": "2026-12-16T17:07:38Z"
+      "last_seen_utc": "2026-12-16T17:11:05Z"
     }
   ]
 }

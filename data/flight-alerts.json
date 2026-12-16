@@ -1,6 +1,27 @@
 {
-  "generated_utc": "2026-12-16T17:07:38Z",
+  "generated_utc": "2026-12-16T17:11:05Z",
   "source": "ADS-B state comparison",
   "note": "Possible disruption evidence from two ADS-B snapshots. Not an official delay, cancellation or gate status. Verify with the airline or airport.",
-  "alerts": []
+  "alerts": [
+    {
+      "id": "grounded-44ce75",
+      "kind": "possible_ground_delay",
+      "callsign": "BEL6RA",
+      "hex": "44ce75",
+      "message": "On the ground for 20 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-16T16:50:24Z",
+      "last_seen_utc": "2026-12-16T17:11:05Z",
+      "evidence": {
+        "hex": "44ce75",
+        "callsign": "BEL6RA",
+        "registration": "OO-SSU",
+        "alt_ft": "ground",
+        "ground_speed_kts": 0.0,
+        "lat": 51.467537,
+        "lon": -0.443268
+      },
+      "verify_url": "https://www.google.com/search?q=BEL6RA+flight+status"
+    }
+  ]
 }
