@@ -13,21 +13,6 @@
         "reader": 1780
       },
       "resolved": 0,
-      "run_utc": "2026-12-16T18:32:35Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
       "run_utc": "2026-12-16T18:35:50Z"
     },
     {
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-16T19:36:01Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 69,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-16T19:39:17Z"
     }
   ],
   "issues": {
@@ -307,29 +307,19 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:36:01Z",
+      "last_seen": "2026-12-16T19:39:17Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 359,
+      "seen_count": 360,
       "severity": "high"
-    },
-    "consistency:64f41c714d": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-16T19:36:01Z",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-16T19:36:01Z",
-      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
-      "seen_count": 1,
-      "severity": "medium"
     },
     "consistency:b5cba351e8": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:36:01Z",
+      "last_seen": "2026-12-16T19:39:17Z",
       "message": "a scheduled job failed",
-      "seen_count": 359,
+      "seen_count": 360,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -337,9 +327,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:36:01Z",
+      "last_seen": "2026-12-16T19:39:17Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 357,
+      "seen_count": 358,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -347,9 +337,9 @@
       "first_seen": "2026-12-15T23:44:58Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:36:01Z",
+      "last_seen": "2026-12-16T19:39:17Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 352,
+      "seen_count": 353,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -357,20 +347,13 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-16T19:36:01Z",
+      "last_seen": "2026-12-16T19:39:17Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 359,
+      "seen_count": 360,
       "severity": "high"
     }
   },
   "resolved": [
-    {
-      "area": "flight-eta",
-      "id": "consistency:dce76dc13e",
-      "lane": "consistency",
-      "message": "airborne count does not match the aircraft list",
-      "severity": "high"
-    },
     {
       "area": "flight-forecast",
       "id": "consistency:f915f7100c",
@@ -503,8 +486,15 @@
       "lane": "consistency",
       "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
       "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
+      "severity": "medium"
     }
   ],
-  "runs": 546,
-  "updated_utc": "2026-12-16T19:36:01Z"
+  "runs": 547,
+  "updated_utc": "2026-12-16T19:39:17Z"
 }
