@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-16T19:57:22Z"
+    "generated_utc": "2026-12-16T20:00:54Z"
   },
-  "generated_utc": "2026-12-16T19:59:13Z",
+  "generated_utc": "2026-12-16T20:02:38Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-16T18:55:47Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1780
       },
       "failed": 5,
       "known": 5,
       "new": 0,
       "passed": {
-        "consistency": 75,
+        "consistency": 69,
         "reader": 1780
       },
       "resolved": 0,
       "run_utc": "2026-12-16T19:59:13Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1780
+      },
+      "failed": 6,
+      "known": 5,
+      "new": 1,
+      "passed": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-16T20:02:38Z"
     }
   ],
   "issues": [
@@ -325,6 +325,13 @@
       "lane": "consistency",
       "message": "per-airport board totals do not add up",
       "severity": "medium"
+    },
+    {
+      "area": "flight-forecast",
+      "id": "consistency:f8bbd067df",
+      "lane": "consistency",
+      "message": "forecast observed count is larger than its rows",
+      "severity": "low"
     },
     {
       "area": "ai-workforce",
@@ -358,14 +365,14 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 5,
-      "passed": 69
+      "failed": 6,
+      "passed": 68
     },
     "learner": {
-      "checks": 5,
-      "failed": 0,
+      "checks": 6,
+      "failed": 1,
       "known": 5,
-      "new": 0,
+      "new": 1,
       "passed": 0,
       "resolved": 0
     },
@@ -413,10 +420,18 @@
         "severity": "high"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "flight-forecast",
+        "id": "consistency:f8bbd067df",
+        "lane": "consistency",
+        "message": "forecast observed count is larger than its rows",
+        "severity": "low"
+      }
+    ],
     "resolved": []
   },
-  "run": 553,
+  "run": 554,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -430,17 +445,17 @@
       "team": 7,
       "tools": 48
     },
-    "generated_utc": "2026-12-16T19:59:12Z"
+    "generated_utc": "2026-12-16T20:02:37Z"
   },
   "summary": {
     "checks": 1860,
-    "failed": 5,
+    "failed": 6,
     "high": 4,
     "known": 5,
-    "low": 0,
+    "low": 1,
     "medium": 1,
-    "new": 0,
-    "passed": 1855,
+    "new": 1,
+    "passed": 1854,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -452,7 +467,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-16T19:59:13Z",
+    "generated_utc": "2026-12-16T20:02:38Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
