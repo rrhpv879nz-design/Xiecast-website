@@ -44,16 +44,17 @@
     <div class="emg-stat"><span>Earthquakes last hour</span><strong id="emg-quakes">—</strong><small>USGS all magnitudes</small></div>
     <div class="emg-stat"><span>GDACS events</span><strong id="emg-gdacs">—</strong><small>cyclone, flood, volcano, fire</small></div>
     <div class="emg-stat"><span>Official weather warnings</span><strong id="emg-warnings">—</strong><small>NOAA NWS active alerts</small></div>
+    <div class="emg-stat"><span>Satellite fire hotspots</span><strong id="emg-hotspots">—</strong><small>NASA FIRMS 1 km, high confidence</small></div>
   </div>
   <div class="emg-alert">
-    <p><strong>Free browser alerts are being built first for wildfires.</strong> The first version checks the wildfire snapshot every 15 seconds while the page is open. It is not an official warning and cannot wake a closed browser. A proper push/SMS service needs a backend and is the next step.</p>
+    <p><strong>Free browser alerts are being built first for wildfires.</strong> The wildfire board checks its snapshot every 15 seconds and NASA FIRMS hotspots every 10 seconds while the page is open. It is not an official warning and cannot wake a closed browser. A proper push/SMS service needs a backend and is the next step.</p>
     <p><a href="hazards-wildfires.html">Open the wildfire board and enable alerts →</a></p>
   </div>
 </section>
 <section class="sector-panel">
   <h2>Emergency boards</h2>
   <div class="sector-grid">
-    <a class="sector-card" href="hazards-wildfires.html"><h2>Wildfires</h2><p>Today's GDACS fire notifications, open NASA EONET fires, notification boxes and source links.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-wildfires.html"><h2>Wildfires</h2><p>Today's GDACS fire notifications, open NASA EONET fires, NASA FIRMS hotspots, notification boxes and source links.</p><span class="sector-tag">Live</span></a>
     <a class="sector-card" href="hazards-flood-watch.html"><h2>Floods</h2><p>National flood feeds, GloFAS river-flow watch and GDACS flood alert areas on the globe.</p><span class="sector-tag">Live</span></a>
     <a class="sector-card" href="hazards-earthquakes.html"><h2>Earthquakes</h2><p>USGS events with magnitude, place, depth and source.</p><span class="sector-tag">Live</span></a>
     <a class="sector-card" href="hazards-gdacs.html"><h2>Cyclones, volcanoes &amp; more</h2><p>GDACS global alerts with alert level and official report links.</p><span class="sector-tag">Live</span></a>
@@ -81,9 +82,10 @@
     get("data/globe/wildfires.json").catch(function () { return null; }),
     get("data/hazard-live.json").catch(function () { return null; }),
     get("data/globe/gdacs.json").catch(function () { return null; }),
-    get("data/globe/warnings.json").catch(function () { return null; })
+    get("data/globe/warnings.json").catch(function () { return null; }),
+    get("data/globe/fire-hotspots-meta.json").catch(function () { return null; })
   ]).then(function (rows) {
-    var fires = rows[0], live = rows[1], gdacs = rows[2], warnings = rows[3];
+    var fires = rows[0], live = rows[1], gdacs = rows[2], warnings = rows[3], hotspots = rows[4];
     if (fires && fires.counts) {
       set("emg-fires", fires.counts.notifications_today == null ? "unknown" : fires.counts.notifications_today);
       set("emg-fire-current", fires.counts.current_events == null ? "unknown" : fires.counts.current_events);
@@ -94,7 +96,8 @@
     set("emg-quakes", live && live.counts && live.counts.earthquakes_last_hour != null ? live.counts.earthquakes_last_hour : "unknown");
     set("emg-gdacs", gdacs && gdacs.count != null ? gdacs.count : "unknown");
     set("emg-warnings", warnings && warnings.count != null ? warnings.count : "unknown");
-    var stamps = [fires && fires.generated_utc, live && live.generated_utc, gdacs && gdacs.generated_utc, warnings && warnings.generated_utc].filter(Boolean);
+    set("emg-hotspots", hotspots && hotspots.count != null ? Number(hotspots.count).toLocaleString() : "unknown");
+    var stamps = [fires && fires.generated_utc, live && live.generated_utc, gdacs && gdacs.generated_utc, warnings && warnings.generated_utc, hotspots && hotspots.generated_utc].filter(Boolean);
     status.textContent = "Snapshots read " + (stamps.length ? stamps.sort().slice(-1)[0] : "unknown time") + ". A failed source shows unknown, never a quiet green.";
   }).catch(function (error) {
     status.textContent = "The emergency summary failed: " + error.message;

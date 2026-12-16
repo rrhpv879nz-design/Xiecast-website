@@ -40,8 +40,8 @@
 <section class="sector-hero">
   <p class="sector-kicker">XieEmergency · Wildfire watch</p>
   <h1>What is burning today.</h1>
-  <p class="sector-lead">GDACS forest-fire notifications and NASA EONET open wildfires, in one place. Green is a low-impact notification, not a no-risk statement. This page relays the source; it does not issue an evacuation order.</p>
-  <div class="sector-badges"><span class="sector-badge">GDACS</span><span class="sector-badge">NASA EONET</span><span class="sector-badge">Source link on every row</span><span class="sector-badge">New-today flags</span></div>
+  <p class="sector-lead">GDACS forest-fire notifications, NASA EONET open wildfires and NASA FIRMS satellite hotspots, in one place. Green is a low-impact notification, not a no-risk statement. This page relays the source; it does not issue an evacuation order.</p>
+  <div class="sector-badges"><span class="sector-badge">GDACS</span><span class="sector-badge">NASA EONET</span><span class="sector-badge">NASA FIRMS hotspots</span><span class="sector-badge">Source link on every row</span><span class="sector-badge">New-today flags</span></div>
 </section>
 <section class="sector-panel">
   <div class="subnav"><a href="hazards-live.html">Live feed</a><a href="hazards-earthquakes.html">Earthquakes</a><a href="hazards-events.html">Events</a><a href="hazards-wildfires.html" aria-current="page">Wildfires</a><a href="hazards-gdacs.html">GDACS</a><a href="hazards-flood-watch.html">Flood watch</a><a href="hazards-services.html">Services</a></div>
@@ -51,6 +51,11 @@
     <p><strong>Free browser alert — first step.</strong> This can notify you when a new fire row appears while this page is open. It is not an official warning and it cannot wake a closed browser. Mobile notifications need the page open and permission allowed.</p>
     <button type="button" id="fire-alert-button">Enable browser alerts</button>
     <p id="fire-alert-status" aria-live="polite">No alert permission requested yet.</p>
+  </div>
+  <div class="fire-alert-box" id="hotspot-alert-box">
+    <p><strong>Satellite hotspot alerts — second step.</strong> This watches NASA FIRMS high-confidence thermal detections every 10 seconds while the page is open. If you allow location, it can limit alerts to about 150 km around you. A hotspot is a heat detection, not a fire perimeter, and this is not an official warning.</p>
+    <button type="button" id="hotspot-alert-button">Enable hotspot alerts</button>
+    <p id="hotspot-alert-status" aria-live="polite">No hotspot alert permission requested yet.</p>
   </div>
   <div class="fire-tools" aria-label="Wildfire filters">
     <button type="button" data-fire-filter="today" aria-pressed="true">New today</button>
@@ -77,6 +82,11 @@
   var alertTimer = null;
   var knownIds = null;
   var lastGenerated = "";
+  var hotspotMeta = "";
+  var hotspotRows = [];
+  var hotspotKnown = null;
+  var hotspotTimer = null;
+  var userPosition = null;
   function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
   function when(value) { if (!value) return "—"; var d = new Date(value); return isNaN(d.getTime()) ? String(value) : d.toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
   function bboxText(bbox) {
@@ -123,12 +133,15 @@
       '<div class="enso-stat"><span class="enso-label">New-today rows</span><strong>' + esc(c.events_today || 0) + '</strong><small>in this snapshot</small></div>',
       '<div class="enso-stat"><span class="enso-label">Current events</span><strong>' + esc(c.current_events || 0) + '</strong><small>open in the feed</small></div>',
       '<div class="enso-stat"><span class="enso-label">Orange / Red</span><strong>' + esc(c.orange_red || 0) + '</strong><small>need a human read</small></div>',
-      '<div class="enso-stat"><span class="enso-label">Countries</span><strong>' + esc(c.countries || 0) + '</strong><small>with a row</small></div>'
+      '<div class="enso-stat"><span class="enso-label">Countries</span><strong>' + esc(c.countries || 0) + '</strong><small>with a row</small></div>',
+      '<div class="enso-stat"><span class="enso-label">Satellite hotspots</span><strong id="hotspot-count">—</strong><small>NASA FIRMS 1 km, high confidence</small></div>'
     ].join("");
     summary.hidden = false;
-    status.textContent = "Snapshot " + (data.generated_utc || "unknown time") + " · " + (data.count || rows.length) + " unique wildfire rows · " + (data.source || "GDACS and NASA EONET") + " · page checks every 15 s";
+    status.textContent = "Snapshot " + (data.generated_utc || "unknown time") + " · " + (data.count || rows.length) + " unique wildfire rows · " + (data.source || "GDACS and NASA EONET") + " · page checks every 15 s · hotspots every 10 s";
     status.className = "board-status";
     document.getElementById("fire-note").textContent = data.limits || document.getElementById("fire-note").textContent;
+    var hotspotCount = document.getElementById("hotspot-count");
+    if (hotspotCount) hotspotCount.textContent = hotspotRows.length ? Number(hotspotRows.length).toLocaleString() : "—";
     draw();
   }
   function load() {
@@ -137,6 +150,71 @@
         lastGenerated = data.generated_utc || "";
         render(data);
       }
+    });
+  }
+  function distanceKm(a, b) {
+    var rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad;
+    var dLon = (b.lon - a.lon) * rad;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  function loadHotspots() {
+    return fetch("data/globe/fire-hotspots-meta.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (meta) {
+      if (meta.generated_utc === hotspotMeta) return null;
+      return fetch("data/globe/fire-hotspots.json", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (data) {
+        hotspotMeta = meta.generated_utc || "";
+        hotspotRows = (data.features || []).filter(function (item) { return item.geometry && item.properties; });
+        var count = document.getElementById("hotspot-count");
+        if (count) count.textContent = Number(hotspotRows.length).toLocaleString();
+        if (!hotspotKnown || !hotspotKnown.size) { hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; })); return; }
+        var fresh = hotspotRows.filter(function (item) {
+          var p = item.properties || {};
+          if (hotspotKnown.has(p.id)) return false;
+          if (Number(p.confidence) < 80 || Number(p.frp) < 20) return false;
+          if (userPosition) {
+            return distanceKm(userPosition, { lat: item.geometry.coordinates[1], lon: item.geometry.coordinates[0] }) <= 150;
+          }
+          return true;
+        });
+        hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; }));
+        if (!fresh.length) return;
+        var strongest = fresh.slice().sort(function (a, b) { return Number(b.properties.frp) - Number(a.properties.frp); })[0];
+        var message = fresh.length + " new high-confidence hotspot" + (fresh.length === 1 ? "" : "s") + (userPosition ? " within 150 km" : " worldwide") + ". Strongest " + Number(strongest.properties.frp).toFixed(1) + " MW at " + strongest.geometry.coordinates[1].toFixed(2) + ", " + strongest.geometry.coordinates[0].toFixed(2) + ".";
+        try { new Notification("XieEmergency satellite hotspot alert", { body: message, tag: "xie-hotspot" }); } catch (error) { /* notification API unavailable */ }
+        document.getElementById("hotspot-alert-status").textContent = message;
+      });
+    }).catch(function () {
+      var note = document.getElementById("hotspot-alert-status");
+      if (note) note.textContent = "The hotspot check could not read the snapshot. It will try again.";
+    });
+  }
+  function enableHotspotAlerts() {
+    var button = document.getElementById("hotspot-alert-button");
+    var note = document.getElementById("hotspot-alert-status");
+    if (!("Notification" in window)) { note.textContent = "This browser does not offer notifications."; button.disabled = true; return; }
+    Notification.requestPermission().then(function (permission) {
+      if (permission !== "granted") { note.textContent = "Permission was not granted. The page will not ask again unless you press the button."; return; }
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function (position) {
+          userPosition = { lat: position.coords.latitude, lon: position.coords.longitude };
+          note.textContent = "Alerts are on while this page stays open. Location is used only in this browser to limit alerts to about 150 km. Checking every 10 seconds.";
+        }, function () {
+          note.textContent = "Alerts are on while this page stays open, worldwide because location was not available. Checking every 10 seconds.";
+        }, { timeout: 8000, maximumAge: 300000 });
+      }
+      hotspotKnown = new Set(hotspotRows.map(function (item) { return item.properties.id; }));
+      button.disabled = true;
+      button.textContent = "Hotspot alerts on";
+      if (hotspotTimer) clearInterval(hotspotTimer);
+      hotspotTimer = setInterval(function () { if (!document.hidden) loadHotspots(); }, 10000);
+      loadHotspots();
     });
   }
   function enableAlerts() {
@@ -169,6 +247,9 @@
   });
   search.addEventListener("input", draw);
   document.getElementById("fire-alert-button").addEventListener("click", enableAlerts);
+  document.getElementById("hotspot-alert-button").addEventListener("click", enableHotspotAlerts);
+  loadHotspots().catch(function () {});
+  setInterval(function () { if (!document.hidden) loadHotspots(); }, 10000);
   load().catch(function (error) {
     status.textContent = "The wildfire snapshot failed: " + error.message;
     status.className = "board-status bad";

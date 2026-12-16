@@ -18,6 +18,7 @@
     quakes: ["quakes"],
     events: ["events", "event-storm", "event-labels"],
     wildfires: ["wildfire-area-fill", "wildfire-area-line", "wildfire-glow", "wildfire-symbol"],
+    hotspots: ["hotspot-glow", "hotspot-point"],
     areas: ["area-fill", "area-line"],
     cities: ["city-temp", "city-labels"],
     towns: ["town-temp", "town-labels"],
@@ -26,7 +27,7 @@
     snow: ["city-snow"],
     iss: ["iss", "iss-label"]
   };
-  var counts = { flood: 0, river: 0, quakes: 0, events: 0, wildfires: 0, areas: 0, cities: 0, towns: 0, rain: 0, hackers: 0 };
+  var counts = { flood: 0, river: 0, quakes: 0, events: 0, wildfires: 0, areas: 0, hotspots: 0, cities: 0, towns: 0, rain: 0, hackers: 0 };
   var floodFeatures = [];
   var powerOutages = [];
   var cityFC = { type: "FeatureCollection", features: [] };
@@ -961,6 +962,21 @@
     return html;
   }
 
+  function hotspotPopupHtml(props) {
+    var detail = [];
+    if (props.frp != null) detail.push(Number(props.frp).toFixed(1) + " MW fire radiative power");
+    if (props.confidence != null) detail.push(Number(props.confidence) + "% confidence");
+    if (props.acq_utc) detail.push(when(props.acq_utc));
+    if (props.satellite) detail.push(props.satellite);
+    var html = "<div class='xie-popup'>";
+    html += "<div class='xie-popup-kicker'>Satellite hotspot · NASA FIRMS</div>";
+    html += "<strong class='xie-popup-title'>Thermal detection</strong>";
+    html += "<div class='xie-popup-sub'>" + esc(detail.join(" · ")) + "</div>";
+    html += "<div class='xie-popup-note'>A 1 km MODIS thermal anomaly. It can be a wildfire, crop burning or industrial heat. It is not a measured fire perimeter.</div>";
+    html += "<a class='xie-popup-link' href='https://firms.modaps.eosdis.nasa.gov/' target='_blank' rel='noopener'>Open NASA FIRMS</a>";
+    html += "</div>";
+    return html;
+  }
   function wildfirePopupHtml(props) {
     var alert = props.alertlevel || "Open";
     var detail = [alert];
@@ -1011,6 +1027,10 @@
     }
     if (layerId === "wildfire-glow" || layerId === "wildfire-symbol" || layerId === "wildfire-area-fill" || layerId === "wildfire-area-line") {
       showPopup(wildfirePopupHtml(props), event.lngLat);
+      return;
+    }
+    if (layerId === "hotspot-glow" || layerId === "hotspot-point") {
+      showPopup(hotspotPopupHtml(props), event.lngLat);
       return;
     }
     if (layerId === "area-fill" || layerId === "area-line") {
@@ -1085,6 +1105,7 @@
     map.addSource("events", { type: "geojson", data: EMPTY });
     map.addSource("wildfires", { type: "geojson", data: EMPTY });
     map.addSource("areas", { type: "geojson", data: EMPTY });
+    map.addSource("hotspots", { type: "geojson", data: EMPTY });
     map.addSource("cities", { type: "geojson", data: EMPTY });
     map.addSource("towns", { type: "geojson", data: EMPTY });
     map.addSource("power", { type: "geojson", data: EMPTY });
@@ -1496,6 +1517,21 @@
     });
 
     map.addLayer({
+      id: "hotspot-glow", type: "circle", source: "hotspots",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.5, 5, 7, 9, 10],
+        "circle-color": "#ef4444", "circle-opacity": 0.10, "circle-blur": 1
+      }
+    });
+    map.addLayer({
+      id: "hotspot-point", type: "circle", source: "hotspots",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.0, 5, 3.2, 9, 5.0],
+        "circle-color": ["interpolate", ["linear"], ["get", "frp"], 0, "#fbbf24", 20, "#fb923c", 80, "#ef4444", 250, "#b91c1c"],
+        "circle-stroke-color": "#fff7ed", "circle-stroke-width": 0.4, "circle-opacity": 0.78
+      }
+    });
+    map.addLayer({
       id: "area-fill", type: "fill", source: "areas",
       paint: {
         "fill-color": ["match", ["get", "eventtype"], "FL", "#38bdf8", "TC", "#fb923c", "VO", "#c084fc", "WF", "#ef4444", "EQ", "#facc15", "TS", "#22d3ee", "#94a3b8"],
@@ -1656,7 +1692,7 @@
       paint: { "text-color": "#f5d0fe", "text-halo-color": "rgba(2,8,14,.92)", "text-halo-width": 1.1 }
     });
 
-    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "event-storm", "area-fill", "area-line", "wildfire-area-fill", "wildfire-area-line", "wildfire-glow", "wildfire-symbol", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol", "hacker-glow", "hacker-spy", "hacker-count"].forEach(function (id) {
+    ["flood-symbol", "flood-fill", "flood-line", "quakes", "events", "event-storm", "hotspot-glow", "hotspot-point", "area-fill", "area-line", "wildfire-area-fill", "wildfire-area-line", "wildfire-glow", "wildfire-symbol", "city-temp", "city-labels", "city-snow", "city-rain", "city-condition", "town-temp", "town-labels", "town-condition", "town-hit", "iss", "power-ring", "power-symbol", "hacker-glow", "hacker-spy", "hacker-count"].forEach(function (id) {
       map.on("click", id, popupFor);
       map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
@@ -1859,6 +1895,24 @@
     }).catch(function () { counts.events = -1; });
   }
 
+  var hotspotMeta = "";
+  var hotspotBusy = false;
+  function loadHotspots() {
+    if (hotspotBusy) return Promise.resolve();
+    return getJSON("data/globe/fire-hotspots-meta.json").then(function (meta) {
+      if (meta.generated_utc === hotspotMeta) return null;
+      hotspotBusy = true;
+      return getJSON("data/globe/fire-hotspots.json").then(function (data) {
+        hotspotMeta = meta.generated_utc || "";
+        var features = (data.features || []).filter(function (item) {
+          return item.geometry && item.geometry.type === "Point" && item.properties;
+        });
+        counts.hotspots = features.length;
+        setData("hotspots", { type: "FeatureCollection", features: features });
+      });
+    }).catch(function () { counts.hotspots = -1; }).then(function () { hotspotBusy = false; });
+  }
+
   function loadGdacsAreas() {
     return getJSON("data/globe/gdacs.json").then(function (data) {
       var features = (data.features || []).filter(function (item) {
@@ -2031,6 +2085,7 @@
     parts.push(counts.events < 0 ? tr("events") + " " + tr("failed") : counts.events + " " + tr("events"));
     parts.push(counts.wildfires < 0 ? tr("wildfires") + " " + tr("failed") : counts.wildfires + " " + tr("wildfires"));
     parts.push(counts.areas < 0 ? tr("areas") + " " + tr("failed") : counts.areas + " " + tr("areas"));
+    parts.push(counts.hotspots < 0 ? tr("hotspots") + " " + tr("failed") : Number(counts.hotspots).toLocaleString() + " " + tr("hotspots"));
     parts.push(counts.cities < 0 ? tr("cities") + " " + tr("failed") : counts.cities + " " + tr("cities"));
     parts.push(counts.towns < 0 ? tr("towns") + " " + tr("failed") : Number(counts.towns).toLocaleString() + " " + tr("towns"));
     parts.push(counts.hackers < 0 ? tr("hackers") + " " + tr("failed") : counts.hackers + " " + tr("hackers"));
@@ -2067,7 +2122,7 @@
 
   function loadAll() {
     setStatus("Loading public feeds…");
-    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadWildfires(), loadGdacsAreas(), loadCities(), loadTowns(), loadISS(), loadPowerOutages(), loadHackers()]).then(refreshStatus);
+    Promise.all([loadFlood(), loadQuakes(), loadEvents(), loadWildfires(), loadHotspots(), loadGdacsAreas(), loadCities(), loadTowns(), loadISS(), loadPowerOutages(), loadHackers()]).then(refreshStatus);
   }
 
   function bindGlobeSearch() {
@@ -2270,6 +2325,10 @@
       loadWildfires();
       loadGdacsAreas();
     }, 15000);
+    setInterval(function () {
+      if (!feedsStarted || document.hidden) return;
+      loadHotspots();
+    }, 10000);
     ready = true;
     readyQueue.splice(0).forEach(function (fn) { fn(); });
   });
