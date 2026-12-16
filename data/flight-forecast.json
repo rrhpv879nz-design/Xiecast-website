@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-16T23:35:32Z",
+  "generated_utc": "2026-12-16T23:40:52Z",
   "model": "cascade-v1",
   "note": "Risk score is a transparent estimate from current airport-board delays, earlier-flight cascade, time of day and live ADS-B state. It is not an official delay prediction.",
   "counts": {
-    "future": 3,
+    "future": 4,
     "high": 0,
     "medium": 3,
-    "low": 0,
-    "observed": 19,
+    "low": 1,
+    "observed": 18,
     "tail_known": 0
   },
   "airline_stats": {
@@ -25,11 +25,6 @@
       "n": 5,
       "late": 2,
       "rate": 40
-    },
-    "El Al": {
-      "n": 1,
-      "late": 0,
-      "rate": 0
     },
     "JET2.COM": {
       "n": 1,
@@ -89,9 +84,9 @@
       "rate": 100
     },
     "LHR": {
-      "n": 12,
+      "n": 11,
       "late": 3,
-      "rate": 25
+      "rate": 27
     },
     "MAN": {
       "n": 2,
@@ -114,15 +109,15 @@
       "destination_name": "Dubai",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": null,
-      "minutes_until": 19,
-      "risk_score": 39,
+      "minutes_until": 14,
+      "risk_score": 40,
       "risk_label": "medium",
       "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/19 late",
-        "airport 6/19 late",
-        "network 6/19 late",
+        "airline 6/18 late",
+        "airport 6/18 late",
+        "network 6/18 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -132,7 +127,7 @@
       "tail_label": "fleet A6-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 19,
+      "route_sample": 18,
       "regular_route": true
     },
     {
@@ -144,15 +139,15 @@
       "destination_name": "Chisinau",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00.000Z",
-      "minutes_until": 19,
-      "risk_score": 39,
+      "minutes_until": 14,
+      "risk_score": 40,
       "risk_label": "medium",
       "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/19 late",
-        "airport 6/19 late",
-        "network 6/19 late",
+        "airline 6/18 late",
+        "airport 6/18 late",
+        "network 6/18 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -162,7 +157,7 @@
       "tail_label": "not visible",
       "tail_confidence": "unknown",
       "live_callsign": null,
-      "route_sample": 19,
+      "route_sample": 18,
       "regular_route": true
     },
     {
@@ -174,15 +169,15 @@
       "destination_name": "DUBLIN",
       "scheduled_local": "2026-12-16T23:55:00",
       "scheduled_utc": "2026-12-16T23:55:00Z",
-      "minutes_until": 19,
-      "risk_score": 39,
+      "minutes_until": 14,
+      "risk_score": 40,
       "risk_label": "medium",
       "expected_delay_min": 27,
       "confidence": "high",
       "factors": [
-        "airline 6/19 late",
-        "airport 6/19 late",
-        "network 6/19 late",
+        "airline 6/18 late",
+        "airport 6/18 late",
+        "network 6/18 late",
         "time pressure 18%"
       ],
       "cascade_from": null,
@@ -192,7 +187,37 @@
       "tail_label": "fleet EI-/SP-/9H-",
       "tail_confidence": "fleet",
       "live_callsign": null,
-      "route_sample": 19,
+      "route_sample": 18,
+      "regular_route": true
+    },
+    {
+      "airport": "EDI",
+      "airport_name": "EDI",
+      "flight_id": "KL922",
+      "airline": "KLM",
+      "destination": null,
+      "destination_name": "Amsterdam",
+      "scheduled_local": "2026-12-17T05:40:00",
+      "scheduled_utc": "2026-12-17T05:40:00Z",
+      "minutes_until": 359,
+      "risk_score": 22,
+      "risk_label": "low",
+      "expected_delay_min": 17,
+      "confidence": "high",
+      "factors": [
+        "airline 6/18 late",
+        "airport 6/18 late",
+        "network 6/18 late",
+        "time pressure 0%"
+      ],
+      "cascade_from": null,
+      "cascade_minutes": 0,
+      "cascade_kind": null,
+      "registration": null,
+      "tail_label": "fleet PH-",
+      "tail_confidence": "fleet",
+      "live_callsign": null,
+      "route_sample": 18,
       "regular_route": true
     }
   ]
