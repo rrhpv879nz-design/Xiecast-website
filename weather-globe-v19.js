@@ -2244,12 +2244,27 @@
     return;
   }
 
+  function applyWorldScan(detail) {
+    if (!map || !detail || !map.getSource("quakes")) return;
+    if (detail.quakes && detail.feeds && detail.feeds.usgs && detail.feeds.usgs.ok) {
+      counts.quakes = detail.quakes.length;
+      setData("quakes", { type: "FeatureCollection", features: detail.quakes });
+    }
+    if (detail.events && detail.feeds && detail.feeds.eonet && detail.feeds.eonet.ok) {
+      counts.events = detail.events.length;
+      setData("events", { type: "FeatureCollection", features: detail.events });
+    }
+    refreshStatus();
+  }
+  window.addEventListener("xie:worldscan", function (event) { applyWorldScan(event.detail); });
+
   window.XIE_GLOBE = {
     map: null,
     cityPopup: cityPopup,
     onReady: function (fn) { if (ready) fn(); else readyQueue.push(fn); },
     setStatus: setStatus,
-    refreshStatus: refreshStatus
+    refreshStatus: refreshStatus,
+    applyWorldScan: applyWorldScan
   };
   map = new maplibregl.Map({
     container: "xie-globe",

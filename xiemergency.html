@@ -38,6 +38,7 @@
 <section class="sector-panel">
   <h2>Today at a glance</h2>
   <p class="emg-status" id="emg-status">Reading the live snapshots…</p>
+  <p class="emg-status" data-worldscan-status>World scan starting…</p>
   <div class="emg-summary">
     <div class="emg-stat"><span>Wildfire notifications today</span><strong id="emg-fires">—</strong><small>GDACS forest-fire rows</small></div>
     <div class="emg-stat"><span>Open wildfire events</span><strong id="emg-fire-current">—</strong><small>GDACS + NASA EONET</small></div>
@@ -45,6 +46,11 @@
     <div class="emg-stat"><span>GDACS events</span><strong id="emg-gdacs">—</strong><small>cyclone, flood, volcano, fire</small></div>
     <div class="emg-stat"><span>Official weather warnings</span><strong id="emg-warnings">—</strong><small>NOAA NWS active alerts</small></div>
     <div class="emg-stat"><span>Satellite fire hotspots</span><strong id="emg-hotspots">—</strong><small>NASA FIRMS 1 km, high confidence</small></div>
+  </div>
+  <div class="emg-alert">
+    <p><strong>World-scan browser alerts.</strong> This page scans global USGS earthquakes every 15 seconds, NASA EONET events every 30 seconds, and US NWS and England EA official warnings every 60 seconds while it stays open. It can send one browser notification for a new M4.5+ quake, open event or severe warning. It is not an official warning and cannot wake a closed browser.</p>
+    <button type="button" data-worldscan-alert-button>Enable world-scan alerts</button>
+    <p data-worldscan-alert-status>No world-scan alert permission requested yet.</p>
   </div>
   <div class="emg-alert">
     <p><strong>Free browser alerts are being built first for wildfires.</strong> The wildfire board checks its snapshot every 15 seconds and NASA FIRMS hotspots every 10 seconds while the page is open. It is not an official warning and cannot wake a closed browser. A proper push/SMS service needs a backend and is the next step.</p>
@@ -104,6 +110,7 @@
   });
 })();
 </script>
+<script src="world-scan.js" defer></script>
 <script src="i18n/i18n-v2.js" defer></script>
 </body>
 </html>
