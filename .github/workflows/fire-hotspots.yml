@@ -1,0 +1,41 @@
+name: Fire hotspot refresh
+# FIRMS updates its global 24 h CSV roughly every 3 hours. This job checks
+# every 10 minutes; the page checks the small meta file every 10 seconds.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fire-hotspot-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read NASA FIRMS global 24 h CSV
+        run: python3 scripts/build_fire_hotspots.py .
+      - name: Commit if changed
+        timeout-minutes: 4
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git config user.name "XieCast fire bot"
+          git config user.email "hello@xiecast.com"
+          git add data/globe/fire-hotspots.json data/globe/fire-hotspots-meta.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Refresh NASA FIRMS fire hotspots"
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              git pull --rebase -X ours origin main
+            done
+            exit 1
+          fi

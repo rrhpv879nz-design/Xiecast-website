@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xie Hacker Tracker | XieCast</title>
+<meta name="description" content="Worldwide cyber incident reports, known threat groups, techniques and exploited vulnerabilities. Rough country location only. News reports are unverified.">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="maplibre-gl-5.15.0.css">
+<link rel="stylesheet" href="hacker-tracker.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+<script src="i18n/i18n-v2.js" defer></script>
+</head>
+<body class="hacker-page">
+<header class="site-header hacker-header">
+  <a class="brand" href="index.html"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="hacker-nav" aria-label="Sections">
+    <a href="index.html">Home</a>
+    <a href="weather.html">Weather globe</a>
+    <a href="legal.html">Terms</a>
+  </nav>
+</header>
+
+<main class="hacker-main">
+  <section class="hacker-hero">
+    <p class="hacker-kicker">XieCast intelligence</p>
+    <h1>Xie Hacker Tracker</h1>
+    <p>Worldwide cyber incident reports, known threat groups, techniques and exploited vulnerabilities. The map shows the <strong>last 24 hours</strong> with one hacker symbol per reported country; the report archive keeps every report this tracker has seen. The location is a <strong>rough country location</strong> from the news report. It is not the attacker's location, and a news report is not proof that an organisation was breached.</p>
+    <div class="hacker-status">
+      <span id="hacker-feed-badge" class="hacker-badge">Loading</span>
+      <span id="hacker-updated">Reading the feed…</span>
+      <button type="button" id="hacker-refresh" class="hacker-refresh" aria-label="Refresh the hacker feed now">↻ Refresh</button>
+    </div>
+  </section>
+
+  <section class="hacker-stats" aria-label="Hacker tracker totals">
+    <div class="hacker-stat"><span class="k">Last 24 h</span><span class="v" id="stat-reports">—</span><span class="s" id="stat-window">reports on the map</span></div>
+    <div class="hacker-stat"><span class="k">Archive</span><span class="v" id="stat-archive">—</span><span class="s">all retained reports</span></div>
+    <div class="hacker-stat"><span class="k">Countries</span><span class="v" id="stat-countries">—</span><span class="s">with a report</span></div>
+    <div class="hacker-stat"><span class="k">Sources</span><span class="v" id="stat-sources">—</span><span class="s">news outlets</span></div>
+    <div class="hacker-stat"><span class="k">Threat groups</span><span class="v" id="stat-groups">—</span><span class="s">MITRE ATT&amp;CK</span></div>
+    <div class="hacker-stat"><span class="k">Techniques</span><span class="v" id="stat-techniques">—</span><span class="s">MITRE ATT&amp;CK</span></div>
+    <div class="hacker-stat"><span class="k">Exploited CVEs</span><span class="v" id="stat-vulns">—</span><span class="s">CISA KEV</span></div>
+  </section>
+
+  <section class="hacker-card-block" aria-label="Cyber incident map">
+    <div class="hacker-block-head">
+      <div>
+        <h2>Reported cyber incidents (last 24 hours)</h2>
+        <p>One hacker symbol per country with a report in the last 24 hours. The number is the report count. Click a symbol for the latest headlines and source links.</p>
+      </div>
+      <div class="hacker-legend"><span class="mask">&gt;_</span><span>Reported country</span><span id="hacker-map-status">Loading…</span></div>
+    </div>
+    <div id="hacker-map" role="application" aria-label="3D globe of reported cyber incidents by country"></div>
+    <div class="hacker-map-foot">
+      <span>Rough country location, not the attacker. Reports are unverified.</span>
+      <span>Source: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a></span>
+    </div>
+  </section>
+
+  <section class="hacker-detail" aria-label="Detailed hacker tracker">
+    <div class="hacker-tabs" role="tablist" aria-label="Hacker tracker sections">
+      <button type="button" class="hacker-tab active" role="tab" aria-selected="true" data-tab="reports">Report archive <span class="n" id="tab-reports">—</span></button>
+      <button type="button" class="hacker-tab" role="tab" aria-selected="false" data-tab="groups">Threat groups <span class="n" id="tab-groups">—</span></button>
+      <button type="button" class="hacker-tab" role="tab" aria-selected="false" data-tab="techniques">Techniques <span class="n" id="tab-techniques">—</span></button>
+      <button type="button" class="hacker-tab" role="tab" aria-selected="false" data-tab="vulnerabilities">Exploited CVEs <span class="n" id="tab-vulns">—</span></button>
+    </div>
+    <div class="hacker-toolbar">
+      <input id="hacker-search" type="search" autocomplete="off" placeholder="Search reports by title, country or source…" aria-label="Search the hacker tracker">
+      <select id="hacker-filter" aria-label="Filter the hacker tracker"><option value="">All countries</option></select>
+      <span class="count" id="hacker-count">—</span>
+    </div>
+    <div id="hacker-list" class="hacker-list" aria-live="polite"></div>
+    <button type="button" id="hacker-more" class="hacker-more" hidden>Show more</button>
+  </section>
+
+  <section class="hacker-sources">
+    <h2>Sources and method</h2>
+    <p><strong>Live reports:</strong> <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>, a global news index. GDELT is free for commercial use with attribution. The build reads the latest 24 hours of 15-minute GDELT GKG files, keeps news items with a cyber-attack theme and an attack word in the title, and groups the last 24 hours by the rough country named in the report. The report archive keeps every report this tracker has seen, up to 5,000, so older entries stay searchable after they leave the map.</p>
+    <p><strong>Threat groups and techniques:</strong> <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK Enterprise</a>, CC BY 4.0. Most groups do not publish an origin country, so the group list does not claim one.</p>
+    <p><strong>Exploited vulnerabilities:</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a>, a US Government public-domain work.</p>
+    <p><strong>Update rate:</strong> the page checks the incident feed every 60 seconds. GDELT publishes a new file every 15 minutes, and the GitHub Action rebuilds hourly with the last 24 hours. The badge shows the source time, not a promise that every report is 60 seconds old.</p>
+    <p class="warn"><strong>Limits:</strong> rough country location is the place named in the news report, not the attacker's location. Reports are unverified and may be duplicated across outlets. The archive is what this tracker has seen, not a complete history of every cyber attack. No dark-web sites are linked. ransomware.live is not used because its disclaimer prohibits commercial reuse without permission. This page is an intelligence index, not a live sensor and not a claim that every cyber attack in the world is listed.</p>
+  </section>
+</main>
+
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="weather.html">Weather globe</a> · <a href="hacker-tracker.html">Hacker tracker</a> · <a href="legal.html">Terms</a></p></footer>
+
+<script src="maplibre-gl-5.15.0.js"></script>
+<script src="hacker-tracker.js"></script>
+</body>
+</html>
