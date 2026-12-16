@@ -3,12 +3,15 @@
   "use strict";
 
   var INCIDENTS_URL = "data/security/hacker-incidents.json";
+  var HISTORY_URL = "data/security/hacker-history.json";
   var REFERENCE_URL = "data/security/hacker-reference.json";
   var PAGE_SIZE = 60;
 
   var state = {
     data: null,
     incidents: [],
+    history: [],
+    archiveReady: false,
     countries: [],
     groups: [],
     techniques: [],
@@ -73,7 +76,7 @@
     var kind = "ok";
     var label = "Feed OK";
     if (ageMin == null) { kind = "stale"; label = "Time unknown"; }
-    else if (ageMin > 45) { kind = "stale"; label = "Stale"; }
+    else if (ageMin > 90) { kind = "stale"; label = "Stale"; }
     setBadge(kind, label);
     var checked = state.loadedAt ? state.loadedAt.toLocaleTimeString("en-GB", { hour12: false }) : "—";
     var sourceText = source && !isNaN(source.getTime())
@@ -88,17 +91,36 @@
     }
   }
 
+  function reportRows() {
+    return state.history.length ? state.history : state.incidents;
+  }
+
+  function reportCountries() {
+    var by = {};
+    reportRows().forEach(function (row) {
+      var key = row.country_code || row.country || "Unknown";
+      by[key] = { country: row.country || key, country_code: row.country_code || "", count: 0 };
+    });
+    reportRows().forEach(function (row) {
+      var key = row.country_code || row.country || "Unknown";
+      if (by[key]) by[key].count += 1;
+    });
+    return Object.keys(by).map(function (key) { return by[key]; }).sort(function (a, b) { return b.count - a.count; });
+  }
+
   function updateStats() {
     var data = state.data || {};
     var n = state.incidents.length;
+    var archived = reportRows().length;
     if (el.statReports) el.statReports.textContent = n;
-    if (el.statWindow) el.statWindow.textContent = data.window_hours ? "last " + data.window_hours + " h" : "current window";
+    if (el.statWindow) el.statWindow.textContent = data.window_hours ? "last " + data.window_hours + " h" : "last 24 h";
+    if (el.statArchive) el.statArchive.textContent = archived;
     if (el.statCountries) el.statCountries.textContent = state.countries.length || uniqueCountries();
     if (el.statSources) el.statSources.textContent = (data.stats && data.stats.sources) || uniqueSources();
     if (el.statGroups) el.statGroups.textContent = state.groups.length || "—";
     if (el.statTechniques) el.statTechniques.textContent = state.techniques.length || "—";
     if (el.statVulns) el.statVulns.textContent = state.vulns.length || "—";
-    if (el.tabReports) el.tabReports.textContent = n;
+    if (el.tabReports) el.tabReports.textContent = archived;
     if (el.tabGroups) el.tabGroups.textContent = state.groups.length || "—";
     if (el.tabTechniques) el.tabTechniques.textContent = state.techniques.length || "—";
     if (el.tabVulns) el.tabVulns.textContent = state.vulns.length || "—";
@@ -121,6 +143,7 @@
     fetchJson(INCIDENTS_URL).then(function (data) {
       state.data = data;
       state.incidents = Array.isArray(data.incidents) ? data.incidents : [];
+      if (!state.history.length) state.history = state.incidents.slice();
       state.countries = Array.isArray(data.countries) ? data.countries : [];
       state.loadedAt = new Date();
       updateStatus(data);
@@ -135,6 +158,20 @@
           : "The incident feed is unavailable. The page will retry in 60 seconds.";
       }
       setMapStatus("Feed unavailable");
+      render();
+    });
+  }
+
+  function loadHistory() {
+    fetchJson(HISTORY_URL).then(function (data) {
+      state.history = data && Array.isArray(data.incidents) ? data.incidents : [];
+      state.archiveReady = true;
+      updateStats();
+      updateFilterOptions();
+      render();
+    }).catch(function () {
+      state.archiveReady = true;
+      updateStats();
       render();
     });
   }
@@ -324,7 +361,7 @@
     var html = "<div class=\"hacker-popup\">" +
       "<div class=\"kicker\">Reported cyber incident</div>" +
       "<h3>" + esc(props.country) + "</h3>" +
-      "<p class=\"sub\">" + esc(props.count) + " report" + (Number(props.count) === 1 ? "" : "s") + " in this window</p>" +
+      "<p class=\"sub\">" + esc(props.count) + " report" + (Number(props.count) === 1 ? "" : "s") + " in the last 24 hours</p>" +
       "<ul>" + (items || "<li><span>No report details.</span></li>") + "</ul>" +
       "<p class=\"note\">Rough country location from the news report, not the attacker's location. Reports are unverified.</p>" +
       "</div>";
@@ -354,7 +391,7 @@
     var options = [];
     if (state.tab === "reports") {
       options.push("<option value=\"\">All countries</option>");
-      var sorted = state.countries.slice().sort(function (a, b) { return (b.count || 0) - (a.count || 0); });
+      var sorted = reportCountries();
       sorted.forEach(function (c) {
         options.push("<option value=\"" + esc(c.country_code || c.country) + "\">" + esc(c.country) + " (" + esc(c.count) + ")</option>");
       });
@@ -386,7 +423,7 @@
     var query = state.search.trim().toLowerCase();
     var filter = state.filter;
     if (state.tab === "reports") {
-      return state.incidents.filter(function (r) {
+      return reportRows().filter(function (r) {
         if (filter && String(r.country_code || r.country) !== filter) return false;
         if (!query) return true;
         return [r.title, r.country, r.source, r.summary].join(" ").toLowerCase().indexOf(query) !== -1;
@@ -413,8 +450,10 @@
   }
 
   function cardReport(r) {
+    var published = new Date(r.published).getTime();
+    var recent = isFinite(published) && Date.now() - published <= 24 * 60 * 60 * 1000;
     return "<article class=\"hacker-item\">" +
-      "<div class=\"row\"><span class=\"tag\">Report</span><span class=\"when\">" + esc(fmtDate(r.published)) + "</span></div>" +
+      "<div class=\"row\"><span class=\"tag\">" + (recent ? "Last 24 h" : "Archive") + "</span><span class=\"when\">" + esc(fmtDate(r.published)) + "</span></div>" +
       "<h3>" + esc(r.title) + "</h3>" +
       "<p><strong>" + esc(r.country) + "</strong> · " + esc(r.source) + "</p>" +
       "<p class=\"summary\">" + esc(r.summary) + "</p>" +
@@ -461,8 +500,8 @@
     if (!el.list) return;
     var rows = filtered();
     var cards = [];
-    if (state.tab === "reports" && !state.incidents.length) {
-      el.list.innerHTML = "<p class=\"hacker-empty\">No reports in the current window. GDELT publishes a new file every 15 minutes; the page checks again in 60 seconds.</p>";
+    if (state.tab === "reports" && !reportRows().length) {
+      el.list.innerHTML = "<p class=\"hacker-empty\">No archived reports yet. The map fills from GDELT every hour; the page checks again in 60 seconds.</p>";
       if (el.count) el.count.textContent = "0 reports";
       if (el.more) el.more.hidden = true;
       return;
@@ -499,6 +538,7 @@
     el.more = $("hacker-more");
     el.statReports = $("stat-reports");
     el.statWindow = $("stat-window");
+    el.statArchive = $("stat-archive");
     el.statCountries = $("stat-countries");
     el.statSources = $("stat-sources");
     el.statGroups = $("stat-groups");
@@ -544,6 +584,7 @@
     bind();
     updateFilterOptions();
     loadReference();
+    loadHistory();
     loadIncidents();
     initMap();
     setInterval(loadIncidents, 60000);

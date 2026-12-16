@@ -67,6 +67,10 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
 .xie-globe-layers label { display: flex; gap: .38rem; align-items: center; cursor: pointer; }
 .xie-globe-layers input { accent-color: #38bdf8; }
 .xie-globe-layers .globe-buttons { grid-column: 1 / -1; display: flex; gap: .3rem; margin-top: .2rem; }
+.globe-hacker-link { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem; padding: .42rem .6rem; border: 1px solid rgba(255,77,94,.38); border-radius: 9px; background: rgba(42,10,18,.5); color: #fecdd3; text-decoration: none; font-size: .74rem; font-weight: 700; }
+.globe-hacker-link:hover, .globe-hacker-link:focus-visible { border-color: #ff4d5e; color: #fff; }
+.globe-hacker-link small { color: #fda4af; font-size: .62rem; font-weight: 600; }
+.globe-hacker-mark { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.35rem; border: 1px solid rgba(255,77,94,.55); border-radius: 50%; background: rgba(255,77,94,.12); color: #fbbf24; font: 700 .64rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .xie-globe-layers button { flex: 1; border: 1px solid rgba(125,211,252,.28); border-radius: 7px; background: rgba(14,79,120,.55); color: #dff4ff; font: inherit; padding: .25rem .3rem; cursor: pointer; }
 .xie-globe-layers button:hover { background: rgba(56,189,248,.32); }
 .radar-bar { display: flex; align-items: center; gap: .55rem; margin: .55rem auto 0; max-width: 44rem; color: var(--muted); font-size: .72rem; }
@@ -175,6 +179,7 @@ body.weather-page #xie-language-select { position: static; right: auto; bottom: 
     <label><input type="checkbox" data-globe-extra="population"><span data-globe-i18n="population">Population</span></label>
     <label><input type="checkbox" data-globe-extra="extra" checked><span data-globe-i18n="extra">Tsunami / volcano / aurora</span></label>
     <div class="globe-buttons"><button type="button" data-globe-reset><span data-globe-i18n="reset">Reset</span></button><button type="button" data-globe-find-floods><span data-globe-i18n="floods">Floods</span></button></div>
+    <a class="globe-hacker-link" href="hacker-tracker.html"><span class="globe-hacker-mark" aria-hidden="true">&gt;_</span> Hacker tracker <small>separate page →</small></a>
     <div class="radar-bar notranslate" translate="no" aria-label="Radar time slider">
       <span id="radar-label" data-globe-i18n="radar">Radar</span>
       <input id="radar-slider" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Radar time">

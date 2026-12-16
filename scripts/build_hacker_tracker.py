@@ -29,7 +29,8 @@ CYBER_THEMES = {
     "TAX_FNCACT_HACKERS",
 }
 UA = {"User-Agent": "XieCast-hacker-tracker/1.0"}
-MAX_INCIDENTS = 500
+MAX_INCIDENTS = 5000
+HISTORY_MAX = 5000
 ATTACK_RE = re.compile(r"\b(attack|attacks|breach|breached|ransomware|hack|hacked|hacker|hackers|malware|phishing|exploit|exploited|ddos|cyberattack|cyber-attack|cyber attack|stolen|compromised|data leak|leaked|spyware|trojan|botnet|cyber fraud|cybercrime|scam)\b", re.I)
 BUSINESS_RE = re.compile(r"\b(tender offer|acquisition|merger|appoints|appointment|partnership|funding|investment|stock|shares|revenue|earnings|market size|spending|contract award|launches|unveils|hiring|job|conference|webinar|award|ranking|rankings|index|survey|report|study|forecast|outlook|market|jobs|careers|salary|summit|training|course|certification|wants|urges|law|sanctioned|bill|congress|senate|parliament|regulators|policy|regulation|boost|capabilities|help)\b", re.I)
 
@@ -216,6 +217,31 @@ def build_incidents(files, fips):
     return rows, sources, latest
 
 
+def load_history(path):
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return []
+    rows = data.get("incidents") if isinstance(data, dict) else data
+    return rows if isinstance(rows, list) else []
+
+
+def merge_history(existing, current):
+    by_key = {}
+    for row in list(existing) + list(current):
+        if not isinstance(row, dict):
+            continue
+        key = row.get("id") or row.get("source_url")
+        if not key:
+            continue
+        previous = by_key.get(key)
+        if previous is None or str(row.get("published") or "") > str(previous.get("published") or ""):
+            by_key[key] = row
+    rows = sorted(by_key.values(), key=lambda r: str(r.get("published") or ""), reverse=True)
+    return rows[:HISTORY_MAX]
+
+
 def load_reference(root):
     ref = {}
     for name, key in [("mitre-groups.json", "groups"), ("mitre-techniques.json", "techniques"), ("cisa-kev.json", "vulnerabilities"), ("fips-country.json", "fips")]:
@@ -229,18 +255,34 @@ def load_reference(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", nargs="?", default=".")
-    parser.add_argument("--files", type=int, default=12, help="number of 15-minute GDELT files (default 12 = 3 hours)")
+    parser.add_argument("--files", type=int, default=96, help="number of 15-minute GDELT files (default 96 = 24 hours)")
     args = parser.parse_args()
     root = os.path.abspath(args.root)
     out_dir = os.path.join(root, "data", "security")
     os.makedirs(out_dir, exist_ok=True)
 
     ref = load_reference(root)
-    incidents, sources, latest = build_incidents(max(1, args.files), ref["fips"])
+    incidents, all_sources, latest = build_incidents(max(1, args.files), ref["fips"])
+    history_source_rows = list(incidents)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     generated = now.isoformat().replace("+00:00", "Z")
     source_updated = latest.isoformat().replace("+00:00", "Z") if latest else None
-    window_hours = round(args.files * 15 / 60, 1)
+    window_hours = 24.0
+    cutoff = (latest or now) - dt.timedelta(hours=window_hours)
+    current = []
+    for row in incidents:
+        published = parse_gkg_ts(str(row.get("published") or "").replace("-", "").replace(":", "").replace("T", "").replace("Z", ""))
+        if published is None:
+            try:
+                published = dt.datetime.fromisoformat(str(row.get("published") or "").replace("Z", "+00:00"))
+            except ValueError:
+                published = None
+        if published is not None and published >= cutoff:
+            current.append(row)
+    if not current:
+        current = incidents[:500]
+    sources = sorted({r.get("source") for r in current if r.get("source")})
+    incidents = current
 
     countries = {}
     for row in incidents:
@@ -282,6 +324,23 @@ def main():
     with open(os.path.join(out_dir, "hacker-incidents.json"), "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
 
+    history_path = os.path.join(out_dir, "hacker-history.json")
+    history_rows = merge_history(load_history(history_path), history_source_rows)
+    history_payload = {
+        "generated_at": generated,
+        "source_updated_at": source_updated,
+        "retained": len(history_rows),
+        "first_published": history_rows[-1].get("published") if history_rows else None,
+        "last_published": history_rows[0].get("published") if history_rows else None,
+        "incidents": history_rows,
+        "attribution": payload["attribution"],
+        "notes": payload["notes"] + [
+            "The archive retains reports seen by this tracker; it is not a complete history of every cyber attack.",
+        ],
+    }
+    with open(history_path, "w", encoding="utf-8") as fh:
+        json.dump(history_payload, fh, ensure_ascii=False, separators=(",", ":"))
+
     reference = {
         "generated_at": ref["groups"].get("retrieved_at") or generated,
         "groups": ref["groups"],
@@ -303,6 +362,7 @@ def main():
         "groups": ref["groups"].get("count"),
         "techniques": ref["techniques"].get("count"),
         "vulnerabilities": ref["vulnerabilities"].get("count"),
+        "archive": len(history_rows),
     }
     with open(os.path.join(out_dir, "hacker-tracker-report.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)

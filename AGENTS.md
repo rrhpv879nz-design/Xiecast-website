@@ -196,15 +196,23 @@ The compact brief is regenerated on every build and is committed. The full searc
 - City and town popups are centered in the map with `.xie-city-popup`; hazard and power popups stay anchored to their feature.
 ## Xie Hacker Tracker (2026-12-16)
 - Page: `hacker-tracker.html` + `hacker-tracker.js` + `hacker-tracker.css`. It is a separate
-  page, not a layer on the weather globe. It has a 3D globe block, one hacker-symbol marker per
-  reported country, a detail popup, and detailed report/group/technique/vulnerability sections.
-- Data: `data/security/hacker-incidents.json` (GDELT news reports, 3-hour window) and
-  `data/security/hacker-reference.json` (MITRE groups/techniques + CISA KEV). `scripts/build_hacker_tracker.py`
-  builds the feed; `scripts/build_hacker_reference.py` refreshes MITRE, CISA and FIPS country names.
-- `.github/workflows/hacker-tracker.yml` runs every 15 minutes. `.github/workflows/hacker-reference.yml`
-  runs weekly. The page polls the incident feed every 60 seconds; GDELT itself updates every 15 minutes.
+  page, not a layer on the weather globe. It has a 3D globe block, one spy/mask symbol per
+  reported country, a detail popup, and report/group/technique/vulnerability sections.
+- The map is the **last 24 hours** only. The **Report archive** tab keeps every report this
+  tracker has seen, currently seeded with seven days and capped at 5,000. The archive is not a
+  complete history of every cyber attack; say so on the page.
+- Data: `data/security/hacker-incidents.json` (GDELT reports, 24-hour map), `data/security/hacker-history.json`
+  (retained archive), and `data/security/hacker-reference.json` (MITRE groups/techniques + CISA KEV).
+  `scripts/build_hacker_tracker.py` builds the feed; `scripts/build_hacker_reference.py` refreshes
+  MITRE, CISA and FIPS country names.
+- `.github/workflows/hacker-tracker.yml` runs hourly with `--files 96` (24 hours) and commits the
+  archive. `.github/workflows/hacker-reference.yml` runs weekly and also rebuilds with 96 files.
+  The page polls the incident feed every 60 seconds; GDELT itself updates every 15 minutes.
+- The weather globe Layers panel carries a **Hacker tracker** link to this separate page. It is a
+  link, not a globe layer; do not turn it into a fake toggle.
 - Legal boundary: GDELT is free for commercial use with attribution; MITRE ATT&CK is CC BY 4.0;
   CISA KEV is public domain. `ransomware.live` is **not** used because its disclaimer prohibits
   commercial reuse without permission. No dark-web links. The rough location is the country/place
   named in the report, not the attacker's location. News reports are unverified.
-- PR #6 (`feature/hacker-tracker`) is open. Do not merge or publish without owner approval.
+- Recovered onto `recover/world-towns-20k-night-symbols` from `feature/hacker-tracker`; PR #6
+  remains open. Do not merge either branch to `main` or publish without owner approval.
