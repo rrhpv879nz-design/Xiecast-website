@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XieEmergency — live natural-hazard centre | XieCast</title>
+<meta name="description" content="XieEmergency is the free emergency centre for wildfires, floods, earthquakes, cyclones, volcanoes and tsunamis. Live signals, official source links and clear limits.">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="sector.css">
+<link rel="stylesheet" href="hazards-page.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="icon-192.png">
+<style>
+.emg-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:.8rem 0 1rem; }
+.emg-stat { border:1px solid var(--line); border-radius:12px; padding:.8rem; background:rgba(255,255,255,.015); }
+.emg-stat span { display:block; color:var(--muted); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; }
+.emg-stat strong { display:block; font-size:1.35rem; margin:.15rem 0; color:#fecaca; }
+.emg-stat small { color:var(--muted); font-size:.72rem; }
+.emg-alert { border:1px solid rgba(251,191,36,.4); border-radius:12px; padding:.8rem .9rem; background:rgba(120,53,15,.18); margin:.8rem 0; }
+.emg-alert p { margin:.25rem 0; color:#fde68a; font-size:.82rem; }
+.emg-alert a { color:#fef3c7; font-weight:700; }
+.emg-status { color:var(--muted); font-size:.78rem; margin:.4rem 0 0; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" style="text-decoration:none"><img class="brain-mark" src="icon-192.png" alt="XIE brain logo" width="38" height="38"><span class="wordmark">XieCast</span></a>
+  <nav class="sector-topnav"><a href="sectors.html">All sectors</a><a href="xiemergency.html" aria-current="page">XieEmergency</a><a href="weather.html">Weather globe</a><a href="xiepower.html">XiePower</a><a href="pricing.html">Pricing</a></nav>
+</header>
+<main class="sector-main">
+<section class="sector-hero">
+  <p class="sector-kicker">XieEmergency · live natural-hazard centre</p>
+  <h1>See what is happening now.</h1>
+  <p class="sector-lead">Wildfires, floods, earthquakes, cyclones, volcanoes and tsunamis in one place. Every row names its official source and time. This is a free relay and screening service, not a warning authority and not an evacuation order.</p>
+  <div class="sector-badges"><span class="sector-badge">Free for natural disasters</span><span class="sector-badge">Official source on every row</span><span class="sector-badge">Honest gaps</span><span class="sector-badge">Updated continuously</span></div>
+</section>
+<section class="sector-panel">
+  <h2>Today at a glance</h2>
+  <p class="emg-status" id="emg-status">Reading the live snapshots…</p>
+  <p class="emg-status" data-worldscan-status>World scan starting…</p>
+  <div class="emg-summary">
+    <div class="emg-stat"><span>Wildfire notifications today</span><strong id="emg-fires">—</strong><small>GDACS forest-fire rows</small></div>
+    <div class="emg-stat"><span>Open wildfire events</span><strong id="emg-fire-current">—</strong><small>GDACS + NASA EONET</small></div>
+    <div class="emg-stat"><span>Earthquakes last hour</span><strong id="emg-quakes">—</strong><small>USGS all magnitudes</small></div>
+    <div class="emg-stat"><span>GDACS events</span><strong id="emg-gdacs">—</strong><small>cyclone, flood, volcano, fire</small></div>
+    <div class="emg-stat"><span>Official weather warnings</span><strong id="emg-warnings">—</strong><small>NOAA NWS active alerts</small></div>
+    <div class="emg-stat"><span>Satellite fire hotspots</span><strong id="emg-hotspots">—</strong><small>NASA FIRMS 1 km, high confidence</small></div>
+  </div>
+  <div class="emg-alert">
+    <p><strong>World-scan browser alerts.</strong> This page scans global USGS earthquakes every 15 seconds, NASA EONET events every 30 seconds, and US NWS and England EA official warnings every 60 seconds while it stays open. It can send one browser notification for a new M4.5+ quake, open event or severe warning. It is not an official warning and cannot wake a closed browser.</p>
+    <button type="button" data-worldscan-alert-button>Enable world-scan alerts</button>
+    <p data-worldscan-alert-status>No world-scan alert permission requested yet.</p>
+  </div>
+  <div class="emg-alert">
+    <p><strong>Free browser alerts are being built first for wildfires.</strong> The wildfire board checks its snapshot every 15 seconds and NASA FIRMS hotspots every 10 seconds while the page is open. It is not an official warning and cannot wake a closed browser. A proper push/SMS service needs a backend and is the next step.</p>
+    <p><a href="hazards-wildfires.html">Open the wildfire board and enable alerts →</a></p>
+  </div>
+</section>
+<section class="sector-panel">
+  <h2>Emergency boards</h2>
+  <div class="sector-grid">
+    <a class="sector-card" href="hazards-wildfires.html"><h2>Wildfires</h2><p>Today's GDACS fire notifications, open NASA EONET fires, NASA FIRMS hotspots, notification boxes and source links.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-flood-watch.html"><h2>Floods</h2><p>National flood feeds, GloFAS river-flow watch and GDACS flood alert areas on the globe.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-earthquakes.html"><h2>Earthquakes</h2><p>USGS events with magnitude, place, depth and source.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-gdacs.html"><h2>Cyclones, volcanoes &amp; more</h2><p>GDACS global alerts with alert level and official report links.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-events.html"><h2>Natural events</h2><p>NASA EONET storms, volcanoes, fires and other open events.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-live.html"><h2>Live feed</h2><p>Earthquakes, natural events and floods checked every 60 seconds.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards-services.html"><h2>Official services</h2><p>The agency that owns each warning, with direct links.</p><span class="sector-tag">Reference</span></a>
+    <a class="sector-card" href="weather.html"><h2>Weather globe</h2><p>Wildfire symbols, alert areas, floods, quakes and storms on the 3D globe.</p><span class="sector-tag">Live</span></a>
+    <a class="sector-card" href="hazards.html"><h2>All boards</h2><p>The full XieEmergency board list, including cameras, ENSO and the watch list.</p><span class="sector-tag">Index</span></a>
+  </div>
+</section>
+<section class="sector-panel">
+  <h2>What this does — and what it does not</h2>
+  <p class="board-note">XieEmergency relays public feeds. It can show a fire point, a published notification box or a flood alert area. It cannot see every fire, every flooded street or every person in danger. A blank row means the free feed returned no row; it is not a quiet claim. When a feed fails, the board says unknown instead of green. Always follow the official emergency service for your area.</p>
+  <p class="board-note">The next step is a real alert service: a backend that watches the same feeds, de-duplicates events, sends push/SMS/email, and keeps a human-readable audit trail. That is the part that can save time. The map is the visible layer; the alert pipeline is the life-saving layer.</p>
+</section>
+</main>
+<footer class="sector-footer"><p>XieCast — <a href="index.html">Home</a> · <a href="hazards.html">All boards</a> · <a href="weather.html">Weather globe</a> · <a href="legal.html">Terms</a></p></footer>
+<script>
+(function(){
+  "use strict";
+  function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+  function get(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
+  var status = document.getElementById("emg-status");
+  Promise.all([
+    get("data/globe/wildfires.json").catch(function () { return null; }),
+    get("data/hazard-live.json").catch(function () { return null; }),
+    get("data/globe/gdacs.json").catch(function () { return null; }),
+    get("data/globe/warnings.json").catch(function () { return null; }),
+    get("data/globe/fire-hotspots-meta.json").catch(function () { return null; })
+  ]).then(function (rows) {
+    var fires = rows[0], live = rows[1], gdacs = rows[2], warnings = rows[3], hotspots = rows[4];
+    if (fires && fires.counts) {
+      set("emg-fires", fires.counts.notifications_today == null ? "unknown" : fires.counts.notifications_today);
+      set("emg-fire-current", fires.counts.current_events == null ? "unknown" : fires.counts.current_events);
+    } else {
+      set("emg-fires", "unknown");
+      set("emg-fire-current", "unknown");
+    }
+    set("emg-quakes", live && live.counts && live.counts.earthquakes_last_hour != null ? live.counts.earthquakes_last_hour : "unknown");
+    set("emg-gdacs", gdacs && gdacs.count != null ? gdacs.count : "unknown");
+    set("emg-warnings", warnings && warnings.count != null ? warnings.count : "unknown");
+    set("emg-hotspots", hotspots && hotspots.count != null ? Number(hotspots.count).toLocaleString() : "unknown");
+    var stamps = [fires && fires.generated_utc, live && live.generated_utc, gdacs && gdacs.generated_utc, warnings && warnings.generated_utc, hotspots && hotspots.generated_utc].filter(Boolean);
+    status.textContent = "Snapshots read " + (stamps.length ? stamps.sort().slice(-1)[0] : "unknown time") + ". A failed source shows unknown, never a quiet green.";
+  }).catch(function (error) {
+    status.textContent = "The emergency summary failed: " + error.message;
+  });
+})();
+</script>
+<script src="world-scan.js" defer></script>
+<script src="i18n/i18n-v2.js" defer></script>
+</body>
+</html>
