@@ -18,8 +18,11 @@ EARTH_KM = 6371.0
 CELL = 1.0
 
 
-def load_places(path: Path) -> list[dict]:
+def load_places(path: Path, county_path: Path) -> list[dict]:
     data = json.loads(path.read_text())
+    county_map = {}
+    if county_path.exists():
+        county_map = json.loads(county_path.read_text()).get("places", {})
     places = []
     for row in data.get("places", []):
         try:
@@ -27,6 +30,7 @@ def load_places(path: Path) -> list[dict]:
             lon = float(row[6])
         except (TypeError, ValueError, IndexError):
             continue
+        county = county_map.get(row[0], {})
         places.append({
             "name": row[1],
             "region": row[2],
@@ -35,6 +39,8 @@ def load_places(path: Path) -> list[dict]:
             "lat": lat,
             "lon": lon,
             "pop": row[7] if len(row) > 7 else 0,
+            "county": county.get("county"),
+            "county_country": county.get("country"),
         })
     return places
 
@@ -91,6 +97,9 @@ def attach(props: dict, place: dict, km: float, scope: str) -> None:
     props["nearest_lon"] = round(place["lon"], 4)
     props["distance_km"] = round(km, 1)
     props["location_scope"] = scope
+    county_ok = km <= 100.0
+    props["nearest_county"] = place.get("county") if county_ok else None
+    props["nearest_county_country"] = place.get("county_country") if county_ok else None
 
 
 def enrich_wildfires(path: Path, grid: dict, places: list[dict]) -> int:
@@ -122,8 +131,11 @@ def enrich_wildfires(path: Path, grid: dict, places: list[dict]) -> int:
     data["enriched_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data["location_note"] = (
         "nearest_place is the closest named place in the GeoNames list. "
-        "It is a locator, not a county boundary or a fire perimeter. "
-        "For GDACS rows it is measured from the centre of the published box."
+        "nearest_county is that place's admin-2 county or district. "
+        "Neither is a boundary polygon or a fire perimeter. "
+        "For GDACS rows both are measured from the centre of the published box. "
+        "A county is set only when the nearest named place is within 100 km; "
+        "a remote fire has no county."
     )
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     return count
@@ -147,7 +159,10 @@ def enrich_hotspots(path: Path, grid: dict, places: list[dict]) -> int:
     data["enriched_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data["location_note"] = (
         "nearest_place is the closest named place in the GeoNames list. "
-        "It is a locator, not a county boundary or a fire perimeter."
+        "nearest_county is that place's admin-2 county or district. "
+        "Neither is a boundary polygon or a fire perimeter. "
+        "A county is set only when the nearest named place is within 100 km; "
+        "a remote fire has no county."
     )
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     return count
@@ -159,7 +174,7 @@ def main() -> None:
     parser.add_argument("--only", choices=("wildfires", "hotspots", "all"), default="all")
     args = parser.parse_args()
     site = Path(args.site).resolve()
-    places = load_places(site / "data/weather/mini.json")
+    places = load_places(site / "data/weather/mini.json", site / "data/weather/place-counties.json")
     grid = build_grid(places)
     print(f"places {len(places)}")
     if args.only in ("wildfires", "all"):
