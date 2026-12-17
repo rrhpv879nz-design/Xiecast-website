@@ -5560,6 +5560,7 @@
       chartBox.appendChild(sparkSvg(c.sparkline_7d, 640, 180, "cb-spark-big"));
     }
     box.appendChild(chartBox);
+    if (window.XieFlow) { try { window.XieFlow.mount(box, c); } catch (e) {} }
     if (c.sparkline_7d && c.sparkline_7d.length > 1) {
       var lo = Math.min.apply(null, c.sparkline_7d);
       var hi = Math.max.apply(null, c.sparkline_7d);
