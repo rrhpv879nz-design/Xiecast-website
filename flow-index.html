@@ -153,6 +153,7 @@
         <div class="meta">
           <span>hour <b id="m-hour">—</b></span>
           <span>banked <b id="m-hours">—</b></span>
+          <span>character <b id="m-character">—</b></span>
           <span>method <b id="m-method">—</b></span>
           <span>built <b id="m-built">—</b></span>
         </div>
@@ -172,7 +173,7 @@
         <div class="card">
           <h3>Machine or people</h3>
           <p id="card-machine">not measured yet</p>
-          <div class="why">This is the clause the panel voted for unanimously — and the store cannot support it until recipients are recorded.</div>
+          <div class="why" id="card-machine-why">Classified by asking the chain whether each large recipient is code or a wallet.</div>
         </div>
       </div>
     </section>
@@ -188,11 +189,12 @@
         <thead>
           <tr>
             <th>Chain</th><th>State</th><th style="text-align:right">Per minute</th>
-            <th style="text-align:right">vs median</th><th>Pace</th><th style="text-align:right">Transfers</th>
+            <th style="text-align:right">vs median</th><th>Pace</th>
+            <th style="text-align:right">On contracts</th><th style="text-align:right">Transfers</th>
           </tr>
         </thead>
         <tbody id="chain-rows">
-          <tr><td colspan="6" class="skeleton">Loading the measured hour…</td></tr>
+          <tr><td colspan="7" class="skeleton">Loading the measured hour…</td></tr>
         </tbody>
       </table>
     </section>
@@ -214,7 +216,7 @@
           <li>Not a <b>signal</b>. Flow against its own pace did not predict the next hour when we tested it.</li>
           <li>Not a <b>forecast</b>. It describes the hour that was measured.</li>
           <li>Not <b>advice</b>, and not a recommendation about any token.</li>
-          <li>Not <b>complete</b> until machine share is inside it. Until then the number is a curiosity, and we say so.</li>
+          <li>Not <b>complete</b>. This hour covers the chains that answered, and every character reading states the share of value it classified.</li>
         </ul>
       </div>
     </section>
@@ -228,7 +230,7 @@
       <table>
         <thead><tr><th>Reading</th><th>Answers</th><th style="text-align:right">Panel vote</th><th style="text-align:right">State</th></tr></thead>
         <tbody>
-          <tr><td class="chain">Settlement character</td><td>Did the money land on a machine or a person?</td><td class="num">8 / 8</td><td class="num"><span class="tag warn">next</span></td></tr>
+          <tr><td class="chain">Settlement character</td><td>Did the money land on a machine or a person?</td><td class="num">8 / 8</td><td class="num"><span class="tag ok">live</span></td></tr>
           <tr><td class="chain">Flow pace</td><td>How much moved, against its own recent pace?</td><td class="num">8 / 8</td><td class="num"><span class="tag ok">live</span></td></tr>
           <tr><td class="chain">Stablecoin velocity</td><td>How many times does each dollar turn over in a day?</td><td class="num">6 / 8</td><td class="num"><span class="tag">queued</span></td></tr>
           <tr><td class="chain">Issuance and burn</td><td>How much new supply was created or destroyed?</td><td class="num">5 / 8</td><td class="num"><span class="tag">queued</span></td></tr>
@@ -300,6 +302,8 @@
 
     el("m-hour").textContent = (payload.hour || "—").replace("T", " ").replace("Z", " UTC");
     el("m-hours").textContent = num(payload.history_hours) + " h";
+    el("m-character").textContent = (payload.character_hour || "none yet")
+      .replace("T", " ").replace("Z", " UTC");
     el("m-method").textContent = payload.method_version || "—";
     el("m-built").textContent = (payload.built_at || "—").replace("T", " ").replace("Z", " UTC");
 
@@ -323,9 +327,22 @@
     }
 
     var machine = payload.machine_share || {};
-    el("card-machine").textContent = machine.state === "measured"
-      ? (machine.machine_share_pct.toFixed(1) + "% on machines")
-      : "not measured yet";
+    if (machine.state === "measured") {
+      el("card-machine").textContent = machine.machine_share_pct.toFixed(1) + "% on machines";
+      var covered = (payload.chains || []).filter(function (c) {
+        return typeof c.character_coverage_pct === "number";
+      }).map(function (c) { return c.character_coverage_pct; });
+      var coverText = covered.length
+        ? " It classified " + Math.min.apply(null, covered).toFixed(1) + "% of the hour's value."
+        : "";
+      el("card-machine-why").textContent =
+        "Share of classified value landing on contracts rather than wallets. A contract is a " +
+        "machine by the only definition a ledger supports: it is code." + coverText;
+    } else {
+      el("card-machine").textContent = "not measured yet";
+      el("card-machine-why").textContent = machine.reason ||
+        "No hour holds a character reading that covers enough of its value.";
+    }
 
     var rows = el("chain-rows");
     rows.innerHTML = "";
@@ -370,6 +387,18 @@
       tdBar.appendChild(bar);
       tr.appendChild(tdBar);
 
+      var tdShare = document.createElement("td");
+      tdShare.className = "num";
+      if (typeof chain.contract_share_pct === "number") {
+        tdShare.textContent = chain.contract_share_pct.toFixed(1) + "%";
+        if (typeof chain.character_coverage_pct === "number") {
+          tdShare.title = "covering " + chain.character_coverage_pct + "% of the hour's value";
+        }
+      } else {
+        tdShare.textContent = "—";
+      }
+      tr.appendChild(tdShare);
+
       var tdCount = document.createElement("td");
       tdCount.className = "num";
       tdCount.textContent = num(chain.transfers);
@@ -381,7 +410,7 @@
     if (!(payload.chains || []).length) {
       var tr = document.createElement("tr");
       var td = document.createElement("td");
-      td.colSpan = 6;
+      td.colSpan = 7;
       td.className = "skeleton";
       td.textContent = "No chain has been measured yet. The collector banks a row every hour.";
       tr.appendChild(td);
