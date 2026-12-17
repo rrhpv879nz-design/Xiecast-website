@@ -44,11 +44,11 @@
     "BRS": {
       "airlines": [
         {
-          "count": 9,
+          "count": 12,
           "name": "easyJet"
         },
         {
-          "count": 3,
+          "count": 4,
           "name": "Ryanair"
         },
         {
@@ -65,43 +65,37 @@
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
-        "on_time": 14,
-        "total": 14,
+        "on_time": 18,
+        "total": 18,
         "unknown": 0
       },
       "code": "BRS",
       "delayed_flights": [],
-      "ground": 0,
-      "ground_aircraft": [],
-      "name": "Bristol",
-      "next_inbound": [
+      "ground": 1,
+      "ground_aircraft": [
         {
-          "airline": "easyJet",
-          "alt_ft": 9000,
           "callsign": "EZY2914",
-          "eta_utc": "2026-12-17T01:07:27Z",
-          "minutes_remaining": 6,
-          "origin": "HRG",
-          "origin_name": "Hurghada",
           "registration": "G-UZLZ",
-          "route_suspect": false
+          "type": "A20N"
         }
       ],
+      "name": "Bristol",
+      "next_inbound": [],
       "next_outbound": [],
       "sky": {
         "domestic": 0,
-        "inbound": 1,
+        "inbound": 0,
         "outbound": 0
       }
     },
     "DUB": {
       "airlines": [
         {
-          "count": 23,
+          "count": 25,
           "name": "Ryanair"
         },
         {
-          "count": 19,
+          "count": 25,
           "name": "Aer Lingus"
         },
         {
@@ -122,8 +116,8 @@
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
-        "on_time": 48,
-        "total": 48,
+        "on_time": 56,
+        "total": 56,
         "unknown": 0
       },
       "code": "DUB",
@@ -131,9 +125,9 @@
       "ground": 1,
       "ground_aircraft": [
         {
-          "callsign": "00000000",
-          "registration": "TWR",
-          "type": "TWR"
+          "callsign": "DAA R15",
+          "registration": null,
+          "type": null
         }
       ],
       "name": "Dublin",
@@ -141,12 +135,12 @@
       "next_outbound": [
         {
           "airline": "HiSky Europe",
-          "alt_ft": 26900,
+          "alt_ft": 35000,
           "callsign": "HYS474",
           "destination": "RMO",
           "destination_name": "Chi\u015fin\u0103u",
-          "eta_utc": "2026-12-17T03:42:10Z",
-          "minutes_remaining": 161,
+          "eta_utc": "2026-12-17T03:43:56Z",
+          "minutes_remaining": 136,
           "registration": "YR-WOW",
           "route_suspect": false
         }
@@ -182,9 +176,9 @@
       "ground": 1,
       "ground_aircraft": [
         {
-          "callsign": "MNB9393",
-          "registration": "S5-ABX",
-          "type": "A306"
+          "callsign": "NPT4N",
+          "registration": "G-NPTA",
+          "type": "B738"
         }
       ],
       "name": "East Midlands",
@@ -209,80 +203,51 @@
       },
       "code": "LGW",
       "delayed_flights": [],
-      "ground": 5,
+      "ground": 4,
       "ground_aircraft": [
         {
-          "callsign": "LEADER 4",
+          "callsign": "WUK8859",
+          "registration": "G-WUKX",
+          "type": "A21N"
+        },
+        {
+          "callsign": "@@@@@@@@",
+          "registration": "LY-BGS",
+          "type": "B733"
+        },
+        {
+          "callsign": "ROVER 1",
           "registration": null,
           "type": null
         },
         {
-          "callsign": "ROVER 2",
-          "registration": null,
-          "type": null
-        },
-        {
-          "callsign": ".G-EJCD",
-          "registration": "G-EJCD",
-          "type": "A320"
-        },
-        {
-          "callsign": "GUZLS",
-          "registration": "G-UZLS",
-          "type": "A20N"
-        },
-        {
-          "callsign": "LEADER 3",
+          "callsign": null,
           "registration": null,
           "type": null
         }
       ],
       "name": "Gatwick",
-      "next_inbound": [
-        {
-          "airline": "Unknown",
-          "alt_ft": 875,
-          "callsign": "EXS6570",
-          "eta_utc": "2026-12-17T03:00:07Z",
-          "minutes_remaining": 119,
-          "origin": "TIA",
-          "origin_name": "Tirana",
-          "registration": "G-JZHJ",
-          "route_suspect": false
-        }
-      ],
-      "next_outbound": [
-        {
-          "airline": "Wizz Air UK",
-          "alt_ft": 7725,
-          "callsign": "WUK407",
-          "destination": "LTN",
-          "destination_name": "London",
-          "eta_utc": "2026-12-17T01:04:43Z",
-          "minutes_remaining": 3,
-          "registration": "G-WUKT",
-          "route_suspect": false
-        }
-      ],
+      "next_inbound": [],
+      "next_outbound": [],
       "sky": {
         "domestic": 0,
-        "inbound": 1,
-        "outbound": 1
+        "inbound": 0,
+        "outbound": 0
       }
     },
     "LHR": {
       "airlines": [
         {
-          "count": 24,
+          "count": 39,
           "name": "British Airways"
+        },
+        {
+          "count": 3,
+          "name": "SAS - Scandinavian Airlines"
         },
         {
           "count": 2,
           "name": "Swiss International Airlines"
-        },
-        {
-          "count": 2,
-          "name": "SAS - Scandinavian Airlines"
         },
         {
           "count": 1,
@@ -295,15 +260,23 @@
       ],
       "board": {
         "boarding": 0,
-        "cancelled": 2,
-        "delayed": 1,
+        "cancelled": 3,
+        "delayed": 2,
         "departed": 0,
-        "on_time": 34,
-        "total": 37,
+        "on_time": 50,
+        "total": 55,
         "unknown": 0
       },
       "code": "LHR",
       "delayed_flights": [
+        {
+          "airline": "American Airlines",
+          "delay_minutes": 30,
+          "destination": "CLT",
+          "flight_id": "AA731",
+          "scheduled_local": "2026-12-17T09:55:00",
+          "status": "Delayed 10:25, check-in Zone E"
+        },
         {
           "airline": "British Airways",
           "delay_minutes": 12,
@@ -313,17 +286,17 @@
           "status": "Delayed 12:22, check-in Zone D"
         }
       ],
-      "ground": 5,
+      "ground": 8,
       "ground_aircraft": [
         {
-          "callsign": "SQUID34",
-          "registration": null,
-          "type": null
+          "callsign": null,
+          "registration": "TWR",
+          "type": "TWR"
         },
         {
-          "callsign": "TELS1",
-          "registration": null,
-          "type": null
+          "callsign": "ASD",
+          "registration": "LDR5",
+          "type": "SERV"
         },
         {
           "callsign": null,
@@ -331,14 +304,29 @@
           "type": "TWR"
         },
         {
-          "callsign": null,
-          "registration": "TWR",
-          "type": "TWR"
+          "callsign": "AOPS",
+          "registration": "LDR7",
+          "type": "SERV"
         },
         {
           "callsign": "G-VWHO",
           "registration": "G-VWHO",
           "type": "B789"
+        },
+        {
+          "callsign": "JBU1107",
+          "registration": "N4073J",
+          "type": "A21N"
+        },
+        {
+          "callsign": "SQUID29",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "SQUID28",
+          "registration": null,
+          "type": null
         }
       ],
       "name": "Heathrow",
@@ -353,7 +341,7 @@
     "LPL": {
       "airlines": [
         {
-          "count": 7,
+          "count": 8,
           "name": "easyJet"
         },
         {
@@ -362,24 +350,18 @@
         }
       ],
       "board": {
-        "boarding": 10,
+        "boarding": 12,
         "cancelled": 0,
         "delayed": 0,
-        "departed": 1,
+        "departed": 0,
         "on_time": 0,
-        "total": 11,
+        "total": 12,
         "unknown": 0
       },
       "code": "LPL",
       "delayed_flights": [],
-      "ground": 1,
-      "ground_aircraft": [
-        {
-          "callsign": "BRO230B",
-          "registration": "G-SWRD",
-          "type": "B733"
-        }
-      ],
+      "ground": 0,
+      "ground_aircraft": [],
       "name": "Liverpool",
       "next_inbound": [],
       "next_outbound": [],
@@ -392,7 +374,7 @@
     "LTN": {
       "airlines": [
         {
-          "count": 21,
+          "count": 28,
           "name": "Unknown"
         }
       ],
@@ -401,8 +383,8 @@
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
-        "on_time": 21,
-        "total": 21,
+        "on_time": 28,
+        "total": 28,
         "unknown": 0
       },
       "code": "LTN",
@@ -413,13 +395,13 @@
       "next_inbound": [
         {
           "airline": "Wizz Air UK",
-          "alt_ft": 7725,
-          "callsign": "WUK407",
-          "eta_utc": "2026-12-17T01:04:43Z",
-          "minutes_remaining": 3,
-          "origin": "LGW",
-          "origin_name": "London",
-          "registration": "G-WUKT",
+          "alt_ft": 7550,
+          "callsign": "WUK7RD",
+          "eta_utc": "2026-12-17T01:34:49Z",
+          "minutes_remaining": 7,
+          "origin": "HRG",
+          "origin_name": "Hurghada",
+          "registration": "G-WUKV",
           "route_suspect": false
         }
       ],
@@ -433,11 +415,11 @@
     "MAN": {
       "airlines": [
         {
-          "count": 11,
+          "count": 17,
           "name": "EASYJET"
         },
         {
-          "count": 8,
+          "count": 10,
           "name": "RYANAIR"
         },
         {
@@ -445,26 +427,26 @@
           "name": "TUI"
         },
         {
-          "count": 2,
-          "name": "LUFTHANSA"
+          "count": 3,
+          "name": "JET2.COM"
         },
         {
           "count": 2,
-          "name": "JET2.COM"
+          "name": "LUFTHANSA"
         }
       ],
       "board": {
-        "boarding": 32,
+        "boarding": 41,
         "cancelled": 1,
         "delayed": 0,
         "departed": 0,
         "on_time": 0,
-        "total": 33,
+        "total": 42,
         "unknown": 0
       },
       "code": "MAN",
       "delayed_flights": [],
-      "ground": 6,
+      "ground": 5,
       "ground_aircraft": [
         {
           "callsign": null,
@@ -487,22 +469,29 @@
           "type": "TWR"
         },
         {
-          "callsign": "RUK1CP",
-          "registration": "G-RUKF",
-          "type": "B738"
-        },
-        {
           "callsign": null,
           "registration": "TWR",
           "type": "TWR"
         }
       ],
       "name": "Manchester",
-      "next_inbound": [],
+      "next_inbound": [
+        {
+          "airline": "easyJet",
+          "alt_ft": 38000,
+          "callsign": "EZY93UT",
+          "eta_utc": "2026-12-17T01:45:50Z",
+          "minutes_remaining": 18,
+          "origin": "HRG",
+          "origin_name": "Hurghada",
+          "registration": "G-UZMB",
+          "route_suspect": false
+        }
+      ],
       "next_outbound": [],
       "sky": {
         "domestic": 0,
-        "inbound": 0,
+        "inbound": 1,
         "outbound": 0
       }
     },
@@ -562,7 +551,7 @@
     "STN": {
       "airlines": [
         {
-          "count": 30,
+          "count": 37,
           "name": "RYANAIR"
         },
         {
@@ -572,25 +561,43 @@
         {
           "count": 1,
           "name": "JET2.COM"
+        },
+        {
+          "count": 1,
+          "name": "ROYAL AIR MAROC"
+        },
+        {
+          "count": 1,
+          "name": "AJET"
         }
       ],
       "board": {
-        "boarding": 32,
+        "boarding": 42,
         "cancelled": 0,
         "delayed": 0,
         "departed": 0,
         "on_time": 0,
-        "total": 32,
+        "total": 42,
         "unknown": 0
       },
       "code": "STN",
       "delayed_flights": [],
-      "ground": 1,
+      "ground": 3,
       "ground_aircraft": [
         {
-          "callsign": "BCS2210",
-          "registration": "OE-LND",
+          "callsign": "BCS76P",
+          "registration": "OE-LNC",
           "type": "B752"
+        },
+        {
+          "callsign": null,
+          "registration": "EI-EXD",
+          "type": "B738"
+        },
+        {
+          "callsign": "RANGER",
+          "registration": null,
+          "type": null
         }
       ],
       "name": "Stansted",
@@ -604,54 +611,36 @@
     }
   },
   "counts": {
-    "airborne": 27,
-    "airborne_routed": 21,
+    "airborne": 21,
+    "airborne_routed": 15,
     "airports": 12,
-    "board_cancelled": 3,
-    "board_delayed": 2,
-    "board_departures": 243,
-    "ground": 20,
-    "route_suspect": 3,
+    "board_cancelled": 4,
+    "board_delayed": 3,
+    "board_departures": 313,
+    "ground": 23,
+    "route_suspect": 2,
     "route_unknown": 6
   },
-  "generated_utc": "2026-12-17T01:01:46Z",
+  "generated_utc": "2026-12-17T01:28:34Z",
   "note": "Official airport boards grouped with visible ADS-B traffic. Ground counts are aircraft within 10 nautical miles of the airport and transmitting on the ground. Sky groups use the callsign route lookup; route mismatch is shown.",
   "sky_groups": {
     "by_airline": [
       {
-        "count": 7,
-        "inbound": 1,
+        "count": 6,
+        "inbound": 0,
         "name": "Unknown",
         "outbound": 0
       },
       {
-        "count": 3,
-        "inbound": 0,
-        "name": "Turkish Airlines",
-        "outbound": 0
-      },
-      {
-        "count": 3,
+        "count": 5,
         "inbound": 0,
         "name": "Etihad Airways",
         "outbound": 0
       },
       {
         "count": 2,
-        "inbound": 1,
-        "name": "easyJet",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 1,
-        "name": "Wizz Air UK",
-        "outbound": 1
-      },
-      {
-        "count": 1,
         "inbound": 0,
-        "name": "Zimex Aviation",
+        "name": "Turkish Airlines",
         "outbound": 0
       },
       {
@@ -662,14 +651,20 @@
       },
       {
         "count": 1,
-        "inbound": 0,
-        "name": "AeroLogic",
+        "inbound": 1,
+        "name": "Wizz Air UK",
+        "outbound": 0
+      },
+      {
+        "count": 1,
+        "inbound": 1,
+        "name": "easyJet",
         "outbound": 0
       },
       {
         "count": 1,
         "inbound": 0,
-        "name": "Air Mobility Command",
+        "name": "Zimex Aviation",
         "outbound": 0
       },
       {
@@ -693,39 +688,25 @@
       {
         "count": 1,
         "inbound": 0,
-        "name": "ASL Airlines Belgium",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 0,
-        "name": "Tower Air",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 0,
         "name": "Israir Airlines",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 0,
-        "name": "European Air Transport",
         "outbound": 0
       }
     ],
     "by_destination": [
       {
         "code": "AUH",
-        "count": 3
+        "count": 5
+      },
+      {
+        "code": "BFS",
+        "count": 1
       },
       {
         "code": "LTN",
         "count": 1
       },
       {
-        "code": "BRS",
+        "code": "MAN",
         "count": 1
       },
       {
@@ -733,35 +714,11 @@
         "count": 1
       },
       {
-        "code": "GLA",
-        "count": 1
-      },
-      {
-        "code": "BFS",
-        "count": 1
-      },
-      {
-        "code": "LEJ",
-        "count": 1
-      },
-      {
-        "code": "RMS",
-        "count": 1
-      },
-      {
         "code": "MUC",
         "count": 1
       },
       {
-        "code": "LGW",
-        "count": 1
-      },
-      {
         "code": "VNO",
-        "count": 1
-      },
-      {
-        "code": "IST",
         "count": 1
       },
       {
@@ -773,23 +730,11 @@
         "count": 1
       },
       {
-        "code": "JFK",
-        "count": 1
-      },
-      {
-        "code": "SID",
-        "count": 1
-      },
-      {
-        "code": "ESB",
-        "count": 1
-      },
-      {
         "code": "TLV",
         "count": 1
       },
       {
-        "code": "BLQ",
+        "code": "ESB",
         "count": 1
       }
     ],
@@ -799,11 +744,7 @@
         "count": 2
       },
       {
-        "code": "YYZ",
-        "count": 2
-      },
-      {
-        "code": "LGW",
+        "code": "IAH",
         "count": 1
       },
       {
@@ -811,23 +752,7 @@
         "count": 1
       },
       {
-        "code": "IAH",
-        "count": 1
-      },
-      {
-        "code": "CVG",
-        "count": 1
-      },
-      {
-        "code": "AVB",
-        "count": 1
-      },
-      {
         "code": "NRT",
-        "count": 1
-      },
-      {
-        "code": "TIA",
         "count": 1
       },
       {
@@ -835,15 +760,7 @@
         "count": 1
       },
       {
-        "code": "ORD",
-        "count": 1
-      },
-      {
         "code": "DUB",
-        "count": 1
-      },
-      {
-        "code": "ANC",
         "count": 1
       },
       {
@@ -855,11 +772,19 @@
         "count": 1
       },
       {
-        "code": "BZZ",
+        "code": "YYZ",
         "count": 1
       },
       {
-        "code": "BJV",
+        "code": "ORD",
+        "count": 1
+      },
+      {
+        "code": "DFW",
+        "count": 1
+      },
+      {
+        "code": "CLT",
         "count": 1
       },
       {
@@ -867,7 +792,7 @@
         "count": 1
       },
       {
-        "code": "MXP",
+        "code": "BJV",
         "count": 1
       }
     ]
