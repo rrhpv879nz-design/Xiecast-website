@@ -7,6 +7,7 @@ a dark disc; a plate carries the lane mark and the place number, and the
 photograph's credit sits under it. Seeded from the place number, so place 42
 always draws the same picture.
 """
+import argparse
 import base64
 import html
 import io
@@ -14,7 +15,6 @@ import json
 import pathlib
 import random
 
-from PIL import Image
 from xml.sax.saxutils import escape
 
 OUT = pathlib.Path("nft")
@@ -22,6 +22,19 @@ CAP = 100
 
 SKIES = ["pillars", "deepfield", "cliffs", "quintet", "ring",
          "tarantula", "phantom", "cartwheel", "ringnebula", "jupiter"]
+
+SKY_NAMES = {
+    "pillars": "Pillars of Creation",
+    "deepfield": "Webb's First Deep Field",
+    "cliffs": "Cosmic Cliffs",
+    "quintet": "Stephan's Quintet",
+    "ring": "Southern Ring Nebula",
+    "tarantula": "Tarantula Nebula",
+    "phantom": "Phantom Galaxy",
+    "cartwheel": "Cartwheel Galaxy",
+    "ringnebula": "Ring Nebula (M57)",
+    "jupiter": "Jupiter",
+}
 
 EMBLEMS = {
     "rain": '<path d="M-10 2a4 4 0 014-4 5 5 0 0110 0 4 4 0 01-1 8h-9a4 4 0 01-4-4z"/>'
@@ -68,6 +81,7 @@ CROPS = {}
 
 
 def crop_sky(slug, zoom, fx, fy, size=720, quality=82):
+    from PIL import Image  # only the artwork needs Pillow; metadata does not
     """Zoom into a different corner of the photograph and inline it as a data URI."""
     key = (slug, round(zoom, 3), round(fx, 3), round(fy, 3))
     if key in CROPS:
@@ -173,12 +187,58 @@ def crest(n, credits):
 '''
 
 
+DEFAULT_SITE = "https://rrhpv879nz-design.github.io/Xiecast-website"
+
+DESCRIPTION = (
+    "A founder crest of XieCast, from a fixed run of one hundred. The photograph set into the "
+    "crest is a real James Webb Space Telescope image, published by NASA, ESA and the Canadian "
+    "Space Agency, embedded whole inside the artwork rather than linked. It marks founder "
+    "membership of XieCast: weather and hazard information gathered from official sources and "
+    "shown with the source named. It is given free to the first hundred founders and is not sold. "
+    "It is a keepsake, not an investment, and no value is promised or implied."
+)
+
+
+def metadata(n, credits, site, ipfs_base):
+    sky = SKIES[(n - 1) % len(SKIES)]
+    credit = credits.get(sky, {})
+    subject = SUBJECTS[(n * 7) % len(SUBJECTS)]
+    if ipfs_base:
+        image = ipfs_base.rstrip("/") + f"/{n:03d}.svg"
+    else:
+        image = f"{site}/nft/{n:03d}.svg"
+    return {
+        "name": f"XieCast Founder #{n:03d} \u2014 {subject.title()}",
+        "description": DESCRIPTION,
+        "image": image,
+        "external_url": f"{site}/founders-crests.html",
+        "attributes": [
+            {"trait_type": "Collection", "value": "XieCast Founders"},
+            {"trait_type": "Edition", "value": f"{n} of {CAP}"},
+            {"trait_type": "Sky", "value": SKY_NAMES.get(sky, sky)},
+            {"trait_type": "Subject", "value": subject.title()},
+            {"trait_type": "Telescope", "value": "James Webb Space Telescope"},
+            {"trait_type": "Image credit", "value": html.unescape(credit.get("credit") or credit.get("artist") or "")},
+            {"trait_type": "Image licence", "value": credit.get("license", "")},
+            {"trait_type": "Source", "value": (credit.get("page") or credit.get("source", "")).split("?")[0]},
+        ],
+    }
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default=DEFAULT_SITE, help="public site root used in metadata links")
+    ap.add_argument("--ipfs-base", default="", help="ipfs://<CID> once the crests are pinned")
+    ap.add_argument("--metadata-only", action="store_true", help="rewrite the JSON, leave the artwork alone")
+    args = ap.parse_args()
+
     OUT.mkdir(exist_ok=True)
+    (OUT / "metadata").mkdir(exist_ok=True)
     credits = json.loads((OUT / "sky" / "credits.json").read_text())
     manifest = {"cap": CAP, "pieces": [], "skies": credits}
     for n in range(1, CAP + 1):
-        (OUT / f"{n:03d}.svg").write_text(crest(n, credits))
+        if not args.metadata_only:
+            (OUT / f"{n:03d}.svg").write_text(crest(n, credits))
         manifest["pieces"].append({
             "token": n,
             "file": f"nft/{n:03d}.svg",
@@ -186,8 +246,11 @@ def main():
             "subject": SUBJECTS[(n * 7) % len(SUBJECTS)],
             "name": f"XieCast Founder #{n:03d} \u2014 {SUBJECTS[(n * 7) % len(SUBJECTS)].title()}",
         })
+        (OUT / "metadata" / f"{n:03d}.json").write_text(
+            json.dumps(metadata(n, credits, args.site, args.ipfs_base), indent=1, ensure_ascii=False) + "\n"
+        )
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"wrote {CAP} crests")
+    print(f"wrote {CAP} crests and {CAP} metadata files")
 
 
 if __name__ == "__main__":
