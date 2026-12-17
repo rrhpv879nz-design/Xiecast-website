@@ -42,6 +42,8 @@ jobs:
           python3 scripts/capture_space_extra.py
           python3 scripts/capture_space_core.py
           python3 scripts/capture_space_candidates.py
+      - name: Build the running lead-time ledger
+        run: python3 scripts/build_flight_lead_ledger.py
       - name: Commit if changed
         timeout-minutes: 4
         env:
@@ -54,7 +56,7 @@ jobs:
             data/airport-status-history.jsonl data/flight-predictions.json \
             data/flight-verifications.json \
             data/flight-predictions-state.json data/flight-predictions-history.jsonl \
-            data/flight-time-comparison.json data/flight-eta-list.json \
+            data/flight-time-comparison.json data/flight-lead-ledger.json data/flight-eta-list.json \
             data/route-cache.json data/flight-forecast.json data/airport-traffic.json \
             data/comets.json data/fireballs.json data/debris.json data/iss.json \
             data/asteroids.json data/aurora.json data/space-weather.json data/deep-sky.json \
