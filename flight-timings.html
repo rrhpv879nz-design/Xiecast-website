@@ -52,6 +52,16 @@
     <div class="card"><span>Best ADS-B lead</span><strong id="lead">—</strong></div>
   </div>
 
+  <h2 style="margin:30px 0 6px;font-size:1.05rem;">Running record</h2>
+  <p class="note" style="margin-top:0;">Every disruption the watcher has recorded, kept so a lead time is measured once and not lost between runs. Only a prediction written before the board's first delayed or cancelled status counts as a lead.</p>
+  <div class="cards">
+    <div class="card"><span>Disruptions recorded</span><strong id="ledger-total">—</strong></div>
+    <div class="card"><span>Flagged before the board</span><strong id="ledger-before">—</strong></div>
+    <div class="card"><span>Median lead</span><strong id="ledger-median">—</strong></div>
+    <div class="card"><span>Never flagged</span><strong id="ledger-never">—</strong></div>
+  </div>
+  <div id="ledger" class="empty">Loading the running record…</div>
+
   <div id="content" class="empty">Loading the latest comparison…</div>
   <p class="note">Positive lead means our timestamp was earlier than the airport’s first delayed or cancelled status. The first run is a baseline; real lead times appear after a later status change. This is evidence, not a guarantee. Airport status is the official source.</p>
 </div>
@@ -91,6 +101,45 @@
     })
     .catch(function () {
       document.getElementById("content").textContent = "Timing comparison is not available yet.";
+    });
+})();
+</script>
+<script>
+(function () {
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function time(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    return isNaN(d) ? value : d.toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  fetch("data/flight-lead-ledger.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      var s = data.summary || {};
+      document.getElementById("ledger-total").textContent = s.official_disruptions || 0;
+      document.getElementById("ledger-before").textContent = s.flagged_before_board || 0;
+      document.getElementById("ledger-median").textContent = s.median_lead_minutes == null ? "—" : s.median_lead_minutes + " min";
+      document.getElementById("ledger-never").textContent = s.never_flagged || 0;
+      var rows = (data.cases || []).filter(function (c) { return c.verdict === "before" || c.verdict === "after"; });
+      var box = document.getElementById("ledger");
+      if (!rows.length) {
+        box.textContent = "No prediction has yet coincided with a disruption. Every recorded disruption so far was either missed or seen after the board.";
+        return;
+      }
+      var html = "<table><thead><tr><th>Airport</th><th>Flight</th><th>Scheduled</th><th>Official first seen</th><th>Our prediction</th><th>Lead</th><th>Verdict</th></tr></thead><tbody>";
+      rows.slice(0, 100).forEach(function (c) {
+        var lead = c.lead_minutes;
+        html += "<tr><td>" + esc(c.airport) + "</td><td>" + esc(c.flight_id) + "</td><td>" + esc(time(c.scheduled_local)) + "</td><td>" + esc(time(c.official_first_seen_utc)) + "</td><td>" + esc(time(c.our_first_seen_utc)) + "</td><td class=\"" + (lead > 0 ? "good" : "bad") + "\">" + (lead == null ? "—" : lead + " min") + "</td><td>" + esc(c.verdict === "before" ? "Before the board" : "After the board") + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      box.outerHTML = html;
+    })
+    .catch(function () {
+      document.getElementById("ledger").textContent = "The running record is not available yet.";
     });
 })();
 </script>
