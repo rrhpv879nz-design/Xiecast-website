@@ -57,23 +57,33 @@
     document.dispatchEvent(new CustomEvent("xie:language", { detail: { code: code } }));
   }
   function market() {
+    var product = document.body.getAttribute("data-product") || "membership";
     fetch("i18n/markets.json").then(function (r) { return r.json(); }).then(function (m) {
-      var entry = m.launch.concat(m.hold).filter(function (x) { return x.code === COUNTRY_SEEN; })[0];
-      var paid = !!(entry && entry.paid);
-      document.body.setAttribute("data-market", entry ? entry.code : "unknown");
-      document.body.setAttribute("data-paid", paid ? "yes" : "no");
-      var gates = document.querySelectorAll("[data-paid]:not(body)");
-      for (var i = 0; i < gates.length; i++) gates[i].style.display = paid ? "" : "none";
-      var frees = document.querySelectorAll("[data-free-only]");
-      for (var j = 0; j < frees.length; j++) frees[j].style.display = paid ? "none" : "block";
+      var paid = allowed(m, product, COUNTRY_SEEN);
+      document.body.setAttribute("data-market", COUNTRY_SEEN || "unknown");
+      applyGate(paid);
     }).catch(function () {
       /* Fail closed: if the market file cannot be read, sell nothing. */
-      var gates = document.querySelectorAll("[data-paid]:not(body)");
-      for (var i = 0; i < gates.length; i++) gates[i].style.display = "none";
-      var frees = document.querySelectorAll("[data-free-only]");
-      for (var j = 0; j < frees.length; j++) frees[j].style.display = "block";
-      document.body.setAttribute("data-paid", "no");
+      applyGate(false);
     });
+  }
+  function allowed(m, product, code) {
+    if (!code) return false;
+    var products = m.products || {};
+    var entry = products[product] || products[m.default_product || "membership"];
+    if (!entry) return false;
+    if ((entry.paid || []).indexOf(code) !== -1) return true;
+    if ((entry.vat_pending || []).indexOf(code) !== -1) {
+      return !!(m.merchant_of_record && m.merchant_of_record.live);
+    }
+    return false;
+  }
+  function applyGate(paid) {
+    document.body.setAttribute("data-paid", paid ? "yes" : "no");
+    var gates = document.querySelectorAll("[data-paid]:not(body)");
+    for (var i = 0; i < gates.length; i++) gates[i].style.display = paid ? "" : "none";
+    var frees = document.querySelectorAll("[data-free-only]");
+    for (var j = 0; j < frees.length; j++) frees[j].style.display = paid ? "none" : "block";
   }
   function switcher(register, current) {
     var ready = register.filter(function (l) { return l.ready; });

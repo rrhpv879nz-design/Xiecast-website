@@ -321,3 +321,16 @@ The compact brief is regenerated on every build and is committed. The full searc
   into the ledger, and accumulates the scorecard.
 - The four sports AI jobs remain pending. The three-model racing panel is
   not run and must not generate production win probabilities.
+
+## Product gate and Lemon Squeezy (17 Dec 2026)
+- `i18n/markets.json` is now per product, not one country list: `products.membership`,
+  `.hazards`, `.weather`, `.flights`, `.racing`, each with `paid`, `vat_pending` and `hold` code
+  lists. A page names its product with `<body data-product="...">`; the default is `membership`.
+- `vat_pending` means lawful but sales tax is due from the first sale. Those countries open
+  automatically when `merchant_of_record.live` is true. Do not flip it before checkout works.
+- The free tier is worldwide in every product. `free_worldwide` records that and nothing gates it.
+- Lemon Squeezy is the merchant of record. `data/lemonsqueezy.json` holds the checkout URL per
+  product; `lemonsqueezy.js` enables a `[data-checkout-product]` button only when the gate says
+  paid, the config says live and a URL exists. Otherwise the button stays inert.
+- The founder crest is a keepsake page, not a minted token. Do not sell it as an NFT: Lemon
+  Squeezy's terms do not allow NFT sales, and the £29 is a membership, not a cryptoasset.
