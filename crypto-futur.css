@@ -1,0 +1,257 @@
+/* Crypto board — the futuristic skin, scoped to this page only.
+ *
+ * Every rule starts at body.cb-future, so no other page changes. The numbers stay
+ * readable: one accent family, tabular figures, and nothing animated that carries
+ * meaning.
+ */
+
+body.cb-future {
+  --cb-ink: #e9f1ff;
+  --cb-dim: #8fa3c4;
+  --cb-line: rgba(140, 190, 255, .16);
+  --cb-glass: rgba(16, 24, 40, .62);
+  --cb-glass-2: rgba(12, 19, 32, .82);
+  --cb-cyan: #38e8ff;
+  --cb-violet: #8b7cff;
+  --cb-mint: #4ade9b;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(56, 232, 255, .13), transparent 60%),
+    radial-gradient(900px 520px at 88% 4%, rgba(139, 124, 255, .14), transparent 62%),
+    radial-gradient(700px 700px at 50% 110%, rgba(56, 232, 255, .07), transparent 60%),
+    #05070d;
+  color: var(--cb-ink);
+  min-height: 100vh;
+}
+
+/* a fine grid, drawn behind everything and never in the way */
+body.cb-future::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(120, 180, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 180, 255, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 20%, #000 0%, transparent 78%);
+}
+body.cb-future > * { position: relative; z-index: 1; }
+
+body.cb-future .site-header {
+  background: rgba(6, 10, 18, .72);
+  border-bottom: 1px solid var(--cb-line);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+body.cb-future .wordmark {
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: .02em;
+}
+
+body.cb-future .hero { padding: 1.4rem 1.25rem .2rem; }
+body.cb-future .hero h1 {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  margin: 0 0 .5rem;
+  background: linear-gradient(96deg, #ffffff 12%, var(--cb-cyan) 58%, var(--cb-violet) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.cb-future .hero .lede { color: #b9c9e4; font-size: 1.02rem; line-height: 1.6; max-width: 62ch; }
+body.cb-future .hero .fineprint { color: var(--cb-dim); }
+
+body.cb-future .panel,
+body.cb-future .cb-tool,
+body.cb-future .tier-card,
+body.cb-future .xs-panel {
+  background: linear-gradient(180deg, rgba(22, 32, 52, .72), rgba(10, 16, 28, .72));
+  border: 1px solid var(--cb-line);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .05) inset,
+    0 18px 40px -28px rgba(0, 0, 0, .9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body.cb-future .panel:hover,
+body.cb-future .cb-tool:hover { border-color: rgba(56, 232, 255, .3); }
+
+body.cb-future h2,
+body.cb-future h3 { letter-spacing: -.01em; }
+body.cb-future h2 { font-size: 1.32rem; }
+
+/* the four levels */
+body.cb-future .tier-grid { gap: 1rem; }
+body.cb-future .tier-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .18s ease, border-color .18s ease;
+}
+body.cb-future .tier-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cb-cyan), var(--cb-violet), transparent);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+body.cb-future .tier-card:hover { transform: translateY(-3px); border-color: rgba(56, 232, 255, .34); }
+body.cb-future .tier-card:hover::after { opacity: 1; }
+body.cb-future .tier-card .tier-price {
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1rem;
+}
+body.cb-future .tier-card .tier-now {
+  border-color: rgba(74, 222, 155, .45);
+  color: var(--cb-mint);
+  background: rgba(74, 222, 155, .08);
+}
+body.cb-future .tier-card .tier-now:not(:empty) { box-shadow: 0 0 0 1px rgba(74, 222, 155, .12); }
+body.cb-future .tier-card ul { color: var(--cb-dim); }
+body.cb-future .tier-card li::marker { color: rgba(56, 232, 255, .6); }
+
+/* the live strip */
+body.cb-future .cb-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border-radius: 999px;
+  padding: .2rem .6rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #04121a;
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-mint));
+}
+body.cb-future .cb-live-badge::before {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: #04121a;
+  animation: cb-pulse 1.8s ease-in-out infinite;
+}
+@keyframes cb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* tables: figures line up, rows stay calm */
+body.cb-future .flow-table,
+body.cb-future table { font-variant-numeric: tabular-nums; }
+body.cb-future .flow-table thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(9, 14, 24, .96);
+  backdrop-filter: blur(6px);
+  color: var(--cb-dim);
+  z-index: 2;
+}
+body.cb-future .flow-table tbody tr { transition: background .14s ease; }
+body.cb-future .flow-table tbody tr:hover { background: rgba(56, 232, 255, .07); }
+body.cb-future .flow-coin { color: #ffffff; letter-spacing: .01em; }
+body.cb-future .flow-bar { background: rgba(248, 113, 113, .38); }
+body.cb-future .flow-bar-buy { background: linear-gradient(90deg, var(--cb-mint), var(--cb-cyan)); }
+
+body.cb-future .flow-chip {
+  background: rgba(18, 27, 44, .8);
+  border: 1px solid var(--cb-line);
+  color: #cddcf4;
+  transition: border-color .15s ease, color .15s ease, transform .15s ease;
+}
+body.cb-future .flow-chip:hover { border-color: rgba(56, 232, 255, .45); transform: translateY(-1px); }
+body.cb-future .flow-chip.active {
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-violet));
+  border-color: transparent;
+  color: #050912;
+  font-weight: 700;
+}
+body.cb-future .flow-read {
+  border-color: rgba(56, 232, 255, .35);
+  color: var(--cb-cyan);
+  border-radius: 999px;
+  transition: background .15s ease, color .15s ease;
+}
+body.cb-future .flow-read:hover { background: rgba(56, 232, 255, .14); }
+
+/* inputs and buttons */
+body.cb-future input,
+body.cb-future select,
+body.cb-future .tx-input,
+body.cb-future .tx-select,
+body.cb-future .xs-form input {
+  background: rgba(9, 14, 24, .9);
+  border: 1px solid var(--cb-line);
+  color: var(--cb-ink);
+  border-radius: 12px;
+}
+body.cb-future input:focus,
+body.cb-future select:focus {
+  outline: none;
+  border-color: rgba(56, 232, 255, .6);
+  box-shadow: 0 0 0 3px rgba(56, 232, 255, .12);
+}
+body.cb-future .tx-go,
+body.cb-future .xs-go {
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-violet));
+  color: #050912;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.cb-future .cb-viewbtn {
+  border-radius: 999px;
+  border: 1px solid var(--cb-line);
+  background: rgba(14, 21, 35, .8);
+  color: #c3d3ea;
+}
+body.cb-future .cb-viewbtn[aria-pressed="true"] {
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-violet));
+  color: #050912;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* the question-mark bubbles, one shade brighter here */
+body.cb-future .ex-bubble {
+  border-color: rgba(56, 232, 255, .7);
+  color: var(--cb-cyan);
+}
+body.cb-future .ex-bubble:hover {
+  background: linear-gradient(92deg, var(--cb-cyan), var(--cb-violet));
+  color: #050912;
+  border-color: transparent;
+}
+body.cb-future .ex-pop {
+  background: linear-gradient(180deg, #101a2c, #0a1220);
+  border-color: rgba(56, 232, 255, .45);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .95);
+}
+body.cb-future .ex-pop p { color: #b7c7e0; }
+
+body.cb-future .cellbox,
+body.cb-future .status-line { color: #b7c7e0; }
+
+body.cb-future a { color: var(--cb-cyan); }
+
+/* scrollbars, quietly */
+body.cb-future ::-webkit-scrollbar { height: 10px; width: 10px; }
+body.cb-future ::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); }
+body.cb-future ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 232, 255, .5), rgba(139, 124, 255, .5));
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cb-future *,
+  body.cb-future *::before,
+  body.cb-future *::after { animation: none !important; transition: none !important; }
+}
