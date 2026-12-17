@@ -32,7 +32,9 @@
     font: "11px ui-monospace, SFMono-Regular, Menlo, monospace",
     averageWindow: 5,
     bandLast: 0,
-    xLabels: null
+    xLabels: null,
+    overlays: [],
+    levels: []
   };
 
   function merge(a, b) {
@@ -256,6 +258,50 @@
 
     var state = { points: series, box: null };
 
+    function drawOverlays(ctx, box) {
+      (opts.overlays || []).forEach(function (overlay) {
+        var line = (overlay.series || []);
+        if (!line.length) return;
+        ctx.save();
+        ctx.strokeStyle = overlay.color || opts.average;
+        ctx.lineWidth = overlay.width || 1.5;
+        ctx.setLineDash(overlay.dash || []);
+        ctx.beginPath();
+        var started = false;
+        for (var i = 0; i < line.length; i++) {
+          var v = line[i];
+          if (typeof v !== "number" || !isFinite(v)) { started = false; continue; }
+          var x = box.left + (line.length === 1 ? 0 : (i / (line.length - 1)) * box.width);
+          var y = box.top + box.height - ((v - box.lo) / (box.hi - box.lo)) * box.height;
+          if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      (opts.levels || []).forEach(function (level) {
+        var v = level.value;
+        if (typeof v !== "number" || !isFinite(v)) return;
+        if (v < box.lo || v > box.hi) return;
+        var y = box.top + box.height - ((v - box.lo) / (box.hi - box.lo)) * box.height;
+        ctx.save();
+        ctx.strokeStyle = level.color || opts.grid;
+        ctx.lineWidth = 1;
+        ctx.setLineDash(level.dash || [4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(box.left, y);
+        ctx.lineTo(box.left + box.width, y);
+        ctx.stroke();
+        if (level.label) {
+          ctx.setLineDash([]);
+          ctx.fillStyle = level.color || opts.text;
+          ctx.font = opts.font;
+          ctx.fillText(level.label, box.left + 4, y - 4);
+        }
+        ctx.restore();
+      });
+    }
+
     function draw(hoverIndex) {
       var sized = sizeCanvas(canvas);
       var ctx = sized.ctx;
@@ -285,6 +331,7 @@
         drawAverage(ctx, box, opts, movingAverage(series, opts.averageWindow), lo, hi);
       }
       drawReference(ctx, box, opts, median(series), opts.median, "7-day median", true);
+      drawOverlays(ctx, box);
 
       if (hoverIndex !== null && hoverIndex !== undefined) {
         var x = scale.xOf(hoverIndex);

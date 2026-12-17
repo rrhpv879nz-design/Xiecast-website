@@ -25,6 +25,18 @@
 
   var FIRST_ISSUE_TEXT = "Monday 14 December, 06:00 UTC";
 
+
+  function explainBubble(key) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ex-bubble";
+    b.setAttribute("data-explain", key);
+    b.setAttribute("aria-label", "What this means");
+    b.textContent = "?";
+    if (window.XieExplain && window.XieExplain.attach) window.XieExplain.attach(b, key);
+    return b;
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -5547,18 +5559,37 @@
       cv.setAttribute("aria-label",
         String(c.name || c.symbol) + " 7-day price path with the 7-day median");
       chartBox.appendChild(cv);
+      var spark = c.sparkline_7d;
+      var ma20 = window.XieCharts.movingAverage(spark, 20);
+      var ma50 = window.XieCharts.movingAverage(spark, 50);
+      var recent = spark.slice(-24);
+      var low24 = Math.min.apply(null, recent);
+      var high24 = Math.max.apply(null, recent);
       window.XieCharts.render(cv, {
-        series: c.sparkline_7d,
+        series: spark,
         asOf: c.last_updated,
         source: "CoinGecko sparkline, as published",
         staleHours: 12,
-        averageWindow: 5,
+        averageWindow: 0,
         bandLast: 3,
-        format: fmtPrice
+        format: fmtPrice,
+        overlays: [
+          { series: ma20, color: "#f59e0b", width: 1.6 },
+          { series: ma50, color: "#a78bfa", width: 1.6 }
+        ],
+        levels: [
+          { value: high24, color: "#fb7185", label: "24 h high " + fmtPrice(high24) },
+          { value: low24, color: "#34d399", label: "24 h low " + fmtPrice(low24) }
+        ]
       });
     } else {
       chartBox.appendChild(sparkSvg(c.sparkline_7d, 640, 180, "cb-spark-big"));
     }
+    var chartCap = el("p", "cb-chart-cap");
+    chartCap.appendChild(document.createTextNode("Price, last 7 days · MA20 and MA50 · 24 h range"));
+    chartCap.appendChild(explainBubble("moving-average"));
+    chartCap.appendChild(explainBubble("levels"));
+    box.appendChild(chartCap);
     box.appendChild(chartBox);
     if (window.XieFlow) { try { window.XieFlow.mount(box, c); } catch (e) {} }
     if (c.sparkline_7d && c.sparkline_7d.length > 1) {
