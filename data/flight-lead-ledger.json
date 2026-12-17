@@ -1,15 +1,20 @@
 {
- "generated_utc": "2026-12-17T19:39:43Z",
+ "generated_utc": "2026-12-17T23:04:25Z",
  "source": "airport-status-history.jsonl and flight-predictions-history.jsonl",
  "note": "Positive lead means our prediction was written before the airport board first showed that flight as delayed or cancelled. A flight the board had already flagged when we predicted is counted as after, not as a lead. This is a measurement, not a guarantee, and the board remains the official source.",
  "summary": {
-  "official_disruptions": 551,
+  "official_disruptions": 552,
   "flagged_before_board": 2,
   "flagged_after_board": 3,
-  "never_flagged": 546,
+  "never_flagged": 547,
   "median_lead_minutes": 16,
   "best_lead_minutes": 16,
   "by_airport": {
+   "LPL": {
+    "disruptions": 8,
+    "before": 0,
+    "best_lead_minutes": null
+   },
    "LHR": {
     "disruptions": 197,
     "before": 2,
@@ -27,11 +32,6 @@
    },
    "STN": {
     "disruptions": 73,
-    "before": 0,
-    "best_lead_minutes": null
-   },
-   "LPL": {
-    "disruptions": 7,
     "before": 0,
     "best_lead_minutes": null
    },
@@ -83,6 +83,20 @@
   }
  },
  "cases": [
+  {
+   "airport": "LPL",
+   "flight_id": "LS3243",
+   "scheduled_local": "2026-12-18T09:00:00",
+   "official_status_class": "delayed",
+   "official_status": "Gate open",
+   "official_first_seen_utc": "2026-12-17T23:03:57Z",
+   "official_delay_minutes": 115,
+   "our_first_seen_utc": null,
+   "our_confidence": null,
+   "board_when_we_predicted": null,
+   "lead_minutes": null,
+   "verdict": "never_flagged"
+  },
   {
    "airport": "LHR",
    "flight_id": "LM676",
@@ -4263,20 +4277,6 @@
    "official_status": "Departing at 11:25",
    "official_first_seen_utc": "2026-12-16T09:55:25Z",
    "official_delay_minutes": 25,
-   "our_first_seen_utc": null,
-   "our_confidence": null,
-   "board_when_we_predicted": null,
-   "lead_minutes": null,
-   "verdict": "never_flagged"
-  },
-  {
-   "airport": "LHR",
-   "flight_id": "BA778",
-   "scheduled_local": "2026-12-16T10:55:00",
-   "official_status_class": "delayed",
-   "official_status": "Delayed 11:06, check-in Zone D",
-   "official_first_seen_utc": "2026-12-16T09:52:20Z",
-   "official_delay_minutes": 11,
    "our_first_seen_utc": null,
    "our_confidence": null,
    "board_when_we_predicted": null,
