@@ -1,8 +1,8 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-17T00:24:19Z",
-    "registry_generated_utc": "2026-12-17T00:24:05Z",
+    "observations_generated_utc": "2026-12-17T06:27:09Z",
+    "registry_generated_utc": "2026-12-17T06:26:58Z",
     "total": 5589
   },
   "flight_verifications": {
@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-17T06:24:21Z"
+    "generated_utc": "2026-12-17T06:28:14Z"
   },
-  "generated_utc": "2026-12-17T06:26:41Z",
+  "generated_utc": "2026-12-17T06:30:04Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-17T05:23:15Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1780
       },
       "failed": 6,
       "known": 5,
       "new": 1,
       "passed": {
-        "consistency": 74,
+        "consistency": 68,
         "reader": 1780
       },
       "resolved": 1,
       "run_utc": "2026-12-17T06:26:41Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1780
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 75,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-17T06:30:04Z"
     }
   ],
   "issues": [
@@ -324,13 +324,6 @@
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
       "message": "per-airport board totals do not add up",
-      "severity": "medium"
-    },
-    {
-      "area": "cameras",
-      "id": "consistency:425a5fa8a8",
-      "lane": "consistency",
-      "message": "camera observations are older than six hours or have no timestamp",
       "severity": "medium"
     },
     {
@@ -365,14 +358,14 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 6,
-      "passed": 68
+      "failed": 5,
+      "passed": 69
     },
     "learner": {
-      "checks": 7,
-      "failed": 1,
+      "checks": 6,
+      "failed": 0,
       "known": 5,
-      "new": 1,
+      "new": 0,
       "passed": 1,
       "resolved": 1
     },
@@ -420,7 +413,8 @@
         "severity": "high"
       }
     ],
-    "new": [
+    "new": [],
+    "resolved": [
       {
         "area": "cameras",
         "id": "consistency:425a5fa8a8",
@@ -428,18 +422,9 @@
         "message": "camera observations are older than six hours or have no timestamp",
         "severity": "medium"
       }
-    ],
-    "resolved": [
-      {
-        "area": "airport-status-summary",
-        "id": "consistency:64f41c714d",
-        "lane": "consistency",
-        "message": "board reported errors: [{'airport': 'NWI', 'error': 'The read operation timed out'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
-        "severity": "medium"
-      }
     ]
   },
-  "run": 737,
+  "run": 738,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -453,17 +438,17 @@
       "team": 7,
       "tools": 48
     },
-    "generated_utc": "2026-12-17T06:26:41Z"
+    "generated_utc": "2026-12-17T06:30:03Z"
   },
   "summary": {
     "checks": 1860,
-    "failed": 6,
+    "failed": 5,
     "high": 4,
     "known": 5,
     "low": 0,
-    "medium": 2,
-    "new": 1,
-    "passed": 1854,
+    "medium": 1,
+    "new": 0,
+    "passed": 1855,
     "resolved": 1
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -475,7 +460,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-17T06:26:41Z",
+    "generated_utc": "2026-12-17T06:30:04Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -484,17 +469,17 @@
       "ai_red_team": "rules_only",
       "assigned": 22,
       "challenges": 0,
-      "checks": 323,
+      "checks": 325,
       "concepts": 24,
-      "failed": 17,
+      "failed": 15,
       "failing": 4,
       "manager": 1,
       "passing": 18,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 6,
+      "schedule_failed": 4,
       "schedule_jobs": 49,
-      "schedule_passed": 41,
+      "schedule_passed": 43,
       "workers": 5
     }
   }
