@@ -95,20 +95,38 @@
 (function () {
   var INDEX = null, BY_SIRE = null, BY_DAM = null, MAX = 40;
 
+  function index(d) {
+    INDEX = d;
+    BY_SIRE = {}; BY_DAM = {};
+    d.dogs.forEach(function (row) {
+      if (row[1]) (BY_SIRE[row[1]] = BY_SIRE[row[1]] || []).push(row[0]);
+      if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
+    });
+    var total = (d.counts && d.counts.named_dogs) || d.dogs.length;
+    document.getElementById("ped-total").textContent = total.toLocaleString("en-GB");
+    document.getElementById("ped-count").textContent = d.partial
+      ? "Search covers the " + d.dogs.length + " named dogs in the published sample; the books hold " +
+        total.toLocaleString("en-GB") + " between them."
+      : total.toLocaleString("en-GB") + " dogs in the index";
+    return d;
+  }
+
+  // The full index was never built, so fall back to the pedigree artefact and say plainly
+  // that search covers its sample rather than the whole archive.
   function load() {
     return fetch("data/sports/book-pedigree-index.json", { cache: "force-cache" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        INDEX = d;
-        BY_SIRE = {}; BY_DAM = {};
-        d.dogs.forEach(function (row) {
-          if (row[1]) (BY_SIRE[row[1]] = BY_SIRE[row[1]] || []).push(row[0]);
-          if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
-        });
-        document.getElementById("ped-total").textContent = d.dogs.length.toLocaleString("en-GB");
-        document.getElementById("ped-count").textContent =
-          d.dogs.length.toLocaleString("en-GB") + " dogs in the index";
-        return d;
+      .then(function (r) { if (!r.ok) throw new Error("no index"); return r.json(); })
+      .then(index)
+      .catch(function () {
+        return fetch("data/sports/book-pedigrees.json", { cache: "force-cache" })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            return index({
+              dogs: (d.sample || []).map(function (row) { return [row.dog, row.sire, row.dam]; }),
+              counts: d.counts,
+              partial: true
+            });
+          });
       });
   }
 
