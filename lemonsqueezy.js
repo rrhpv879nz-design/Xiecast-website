@@ -45,7 +45,7 @@
         button.setAttribute("rel", "noopener");
         button.setAttribute("data-checkout", "live");
         var note = document.getElementById("join-note");
-        if (note) note.textContent = "You will be taken to Lemon Squeezy, the seller of record. They take the card, handle the tax and email your receipt. No card is charged before 24 December 2026.";
+        if (note) note.textContent = "You will be taken to Lemon Squeezy, the seller of record. They take the card, handle the tax and email your receipt. No card is charged before 26 December 2026.";
       } else {
         button.setAttribute("href", "#join-notify");
         button.setAttribute("aria-disabled", "true");
