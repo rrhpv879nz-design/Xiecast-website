@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 18,
-    "lessons": 26,
+    "lessons": 25,
     "notes": 83,
     "pages": 73,
     "sources": 21,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 644 board rows, 59 airborne contacts and 14 aircraft on the ground.",
+      "statement": "The airport view has 721 board rows, 57 airborne contacts and 14 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 59 contacts and 50 with an arrival estimate.",
+      "statement": "The airborne list has 57 contacts and 49 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 629 future departures, 472 high risk and 143 medium risk.",
+      "statement": "The later-day forecast has 702 future departures, 553 high risk and 129 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1854 of 1860 checks with 6 open issues.",
+      "statement": "The last AI test run passed 1855 of 1860 checks with 5 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-17T04:23:43Z",
+  "generated_utc": "2026-12-17T04:27:00Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -480,32 +480,20 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-17T04:23:43Z",
-      "seen_count": 513,
+      "last_seen": "2026-12-17T04:27:00Z",
+      "seen_count": 514,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
     },
     {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-17T04:23:43Z",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T04:23:43Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
-    },
-    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-17T04:23:43Z",
-      "seen_count": 513,
+      "last_seen": "2026-12-17T04:27:00Z",
+      "seen_count": 514,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -516,8 +504,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-17T04:23:43Z",
-      "seen_count": 511,
+      "last_seen": "2026-12-17T04:27:00Z",
+      "seen_count": 512,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -528,8 +516,8 @@
       "first_seen": "2026-12-16T23:14:52Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-17T04:23:43Z",
-      "seen_count": 89,
+      "last_seen": "2026-12-17T04:27:00Z",
+      "seen_count": 90,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -540,21 +528,12 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-17T04:23:43Z",
-      "seen_count": 513,
+      "last_seen": "2026-12-17T04:27:00Z",
+      "seen_count": 514,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
     },
     {
       "area": "flight-forecast",
@@ -717,6 +696,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "airport-traffic.json is older than one hour or has no timestamp"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
     },
     {
       "area": "airport-status-summary",
