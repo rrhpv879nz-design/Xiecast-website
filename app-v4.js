@@ -5533,10 +5533,32 @@
     grid.appendChild(statBox("24h volume", fmtCap(c.volume_24h_usd)));
     box.appendChild(grid);
     box.appendChild(el("p", "cb-detail-chartlabel cellbox",
-      "Its 7-day chart \u2014 CoinGecko's sparkline as published " +
-      "at the snapshot, at 6-hour resolution"));
+      "Its 7-day chart \u2014 CoinGecko's sparkline as published at the " +
+      "snapshot, at 6-hour resolution. The dashed line is the 7-day median, " +
+      "the amber line a five-point average, and the shaded band the last day."));
     var chartBox = el("div", "cb-detail-chart cellbox");
-    chartBox.appendChild(sparkSvg(c.sparkline_7d, 640, 180, "cb-spark-big"));
+    if (window.XieCharts && c.sparkline_7d && c.sparkline_7d.length > 2) {
+      var cv = document.createElement("canvas");
+      cv.className = "xie-chart";
+      cv.style.width = "100%";
+      cv.style.height = "220px";
+      cv.style.display = "block";
+      cv.setAttribute("role", "img");
+      cv.setAttribute("aria-label",
+        String(c.name || c.symbol) + " 7-day price path with the 7-day median");
+      chartBox.appendChild(cv);
+      window.XieCharts.render(cv, {
+        series: c.sparkline_7d,
+        asOf: c.last_updated,
+        source: "CoinGecko sparkline, as published",
+        staleHours: 12,
+        averageWindow: 5,
+        bandLast: 3,
+        format: fmtPrice
+      });
+    } else {
+      chartBox.appendChild(sparkSvg(c.sparkline_7d, 640, 180, "cb-spark-big"));
+    }
     box.appendChild(chartBox);
     if (c.sparkline_7d && c.sparkline_7d.length > 1) {
       var lo = Math.min.apply(null, c.sparkline_7d);
