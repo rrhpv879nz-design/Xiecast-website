@@ -37,7 +37,7 @@
     "brand": 8,
     "facts": 24,
     "journal": 18,
-    "lessons": 29,
+    "lessons": 25,
     "notes": 83,
     "pages": 73,
     "sources": 21,
@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 1004 board rows, 201 airborne contacts and 62 aircraft on the ground.",
+      "statement": "The airport view has 1012 board rows, 227 airborne contacts and 71 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 201 contacts and 181 with an arrival estimate.",
+      "statement": "The airborne list has 227 contacts and 197 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 816 future departures, 75 high risk and 62 medium risk.",
+      "statement": "The later-day forecast has 820 future departures, 84 high risk and 63 medium risk.",
       "topic": "Data"
     },
     {
@@ -186,11 +186,11 @@
     {
       "id": "fact:test-count",
       "source": "data/ai-test-report.json",
-      "statement": "The last AI test run passed 1851 of 1860 checks with 9 open issues.",
+      "statement": "The last AI test run passed 1855 of 1860 checks with 5 open issues.",
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-17T06:43:11Z",
+  "generated_utc": "2026-12-17T06:46:25Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -480,44 +480,20 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 555,
+      "last_seen": "2026-12-17T06:46:25Z",
+      "seen_count": 556,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
     },
     {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "lesson:consistency:926aa4f025",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "traffic outbound 60 does not match ETA routes 59"
-    },
-    {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "lesson:consistency:96773418f1",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 1,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "traffic airborne count does not match the ETA list"
-    },
-    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 555,
+      "last_seen": "2026-12-17T06:46:25Z",
+      "seen_count": 556,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -528,32 +504,20 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 553,
+      "last_seen": "2026-12-17T06:46:25Z",
+      "seen_count": 554,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "XieFlight and XieCamera are not both active concepts"
     },
     {
-      "area": "flight-eta",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "lesson:consistency:dce76dc13e",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 1,
-      "severity": "high",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "airborne count does not match the aircraft list"
-    },
-    {
       "area": "airport-traffic",
       "first_seen": "2026-12-16T23:14:52Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 131,
+      "last_seen": "2026-12-17T06:46:25Z",
+      "seen_count": 132,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -564,60 +528,12 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 555,
+      "last_seen": "2026-12-17T06:46:25Z",
+      "seen_count": 556,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "flight-forecast",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "lesson:consistency:f915f7100c",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "seen_count": 1,
-      "severity": "low",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "forecast future count does not match its rows"
-    },
-    {
-      "area": "airport-traffic",
-      "id": "lesson:consistency:e7c21a8835",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "per-airport board totals do not add up"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'LPL', 'error': 'HTTP Error 503: Service Unavailable'}, {'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]"
-    },
-    {
-      "area": "cameras",
-      "id": "lesson:consistency:425a5fa8a8",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "camera observations are older than six hours or have no timestamp"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]"
     },
     {
       "area": "flight-forecast",
@@ -762,6 +678,42 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:926aa4f025",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic outbound 60 does not match ETA routes 59"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "lesson:consistency:96773418f1",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "traffic airborne count does not match the ETA list"
+    },
+    {
+      "area": "flight-eta",
+      "id": "lesson:consistency:dce76dc13e",
+      "lane": "consistency",
+      "severity": "high",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "airborne count does not match the aircraft list"
+    },
+    {
+      "area": "flight-forecast",
+      "id": "lesson:consistency:f915f7100c",
+      "lane": "consistency",
+      "severity": "low",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "forecast future count does not match its rows"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",

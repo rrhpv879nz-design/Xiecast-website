@@ -13,21 +13,6 @@
         "reader": 1780
       },
       "resolved": 0,
-      "run_utc": "2026-12-17T05:39:34Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
       "run_utc": "2026-12-17T05:42:55Z"
     },
     {
@@ -299,6 +284,21 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-17T06:43:11Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "failed": 5,
+      "known": 5,
+      "new": 0,
+      "passed": {
+        "consistency": 69,
+        "reader": 1780
+      },
+      "resolved": 4,
+      "run_utc": "2026-12-17T06:46:25Z"
     }
   ],
   "issues": {
@@ -307,29 +307,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
+      "last_seen": "2026-12-17T06:46:25Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 555,
-      "severity": "high"
-    },
-    "consistency:926aa4f025": {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "consistency:926aa4f025",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "message": "traffic outbound 60 does not match ETA routes 59",
-      "seen_count": 1,
-      "severity": "medium"
-    },
-    "consistency:96773418f1": {
-      "area": "airport-traffic",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "consistency:96773418f1",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "message": "traffic airborne count does not match the ETA list",
-      "seen_count": 1,
+      "seen_count": 556,
       "severity": "high"
     },
     "consistency:b5cba351e8": {
@@ -337,9 +317,9 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
+      "last_seen": "2026-12-17T06:46:25Z",
       "message": "a scheduled job failed",
-      "seen_count": 555,
+      "seen_count": 556,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -347,19 +327,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
+      "last_seen": "2026-12-17T06:46:25Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 553,
-      "severity": "high"
-    },
-    "consistency:dce76dc13e": {
-      "area": "flight-eta",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "consistency:dce76dc13e",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "message": "airborne count does not match the aircraft list",
-      "seen_count": 1,
+      "seen_count": 554,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -367,9 +337,9 @@
       "first_seen": "2026-12-16T23:14:52Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
+      "last_seen": "2026-12-17T06:46:25Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 131,
+      "seen_count": 132,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -377,51 +347,13 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
+      "last_seen": "2026-12-17T06:46:25Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 555,
+      "seen_count": 556,
       "severity": "high"
-    },
-    "consistency:f915f7100c": {
-      "area": "flight-forecast",
-      "first_seen": "2026-12-17T06:43:11Z",
-      "id": "consistency:f915f7100c",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:43:11Z",
-      "message": "forecast future count does not match its rows",
-      "seen_count": 1,
-      "severity": "low"
     }
   },
   "resolved": [
-    {
-      "area": "airport-traffic",
-      "id": "consistency:e7c21a8835",
-      "lane": "consistency",
-      "message": "per-airport board totals do not add up",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'LPL', 'error': 'HTTP Error 503: Service Unavailable'}, {'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]",
-      "severity": "medium"
-    },
-    {
-      "area": "cameras",
-      "id": "consistency:425a5fa8a8",
-      "lane": "consistency",
-      "message": "camera observations are older than six hours or have no timestamp",
-      "severity": "medium"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'SNN', 'error': 'HTTP Error 503: Service Unavailable'}]",
-      "severity": "medium"
-    },
     {
       "area": "flight-forecast",
       "id": "consistency:f8bbd067df",
@@ -533,8 +465,36 @@
       "lane": "consistency",
       "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
       "severity": "medium"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:926aa4f025",
+      "lane": "consistency",
+      "message": "traffic outbound 60 does not match ETA routes 59",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-traffic",
+      "id": "consistency:96773418f1",
+      "lane": "consistency",
+      "message": "traffic airborne count does not match the ETA list",
+      "severity": "high"
+    },
+    {
+      "area": "flight-eta",
+      "id": "consistency:dce76dc13e",
+      "lane": "consistency",
+      "message": "airborne count does not match the aircraft list",
+      "severity": "high"
+    },
+    {
+      "area": "flight-forecast",
+      "id": "consistency:f915f7100c",
+      "lane": "consistency",
+      "message": "forecast future count does not match its rows",
+      "severity": "low"
     }
   ],
-  "runs": 742,
-  "updated_utc": "2026-12-17T06:43:11Z"
+  "runs": 743,
+  "updated_utc": "2026-12-17T06:46:25Z"
 }
