@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T10:33:14Z",
+  "generated_utc": "2026-12-17T16:56:20Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,11 +70,11 @@
     "assigned": 22,
     "passing": 10,
     "failing": 12,
-    "checks": 307,
-    "failed": 31,
+    "checks": 304,
+    "failed": 34,
     "schedule_jobs": 49,
-    "schedule_passed": 33,
-    "schedule_failed": 13,
+    "schedule_passed": 31,
+    "schedule_failed": 15,
     "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -148,7 +148,7 @@
           "issues": [
             {
               "severity": "challenge",
-              "message": "2 alerts have no official match; do not publish them as confirmed"
+              "message": "3 alerts have no official match; do not publish them as confirmed"
             },
             {
               "severity": "challenge",
@@ -193,11 +193,20 @@
         {
           "id": "wallet-reader",
           "name": "Read wallets and transactions",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "memory-5",
-          "checks": 7,
-          "failed": 0,
-          "issues": []
+          "checks": 5,
+          "failed": 2,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the XieScan page has no honesty wording"
+            },
+            {
+              "severity": "high",
+              "message": "the XieScan page does not load its app"
+            }
+          ]
         },
         {
           "id": "multichain-wallets",
@@ -310,11 +319,16 @@
         {
           "id": "coin-board",
           "name": "Read the coin board and chain tools",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "flight-evidence-1",
-          "checks": 7,
-          "failed": 0,
-          "issues": []
+          "checks": 6,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the crypto page does not link the live board"
+            }
+          ]
         }
       ]
     },
@@ -883,8 +897,8 @@
       ],
       "load": 5,
       "jobs_done": 5,
-      "checks": 28,
-      "failed": 1,
+      "checks": 27,
+      "failed": 2,
       "status": "fail"
     },
     {
@@ -1009,8 +1023,8 @@
       ],
       "load": 11,
       "jobs_done": 11,
-      "checks": 50,
-      "failed": 13,
+      "checks": 48,
+      "failed": 15,
       "status": "fail"
     },
     {
@@ -1147,10 +1161,19 @@
       "workload": "wallet-reader",
       "check": "xiescan",
       "assigned_to": "memory-5",
-      "checks": 7,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 5,
+      "failed": 2,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the XieScan page has no honesty wording"
+        },
+        {
+          "severity": "high",
+          "message": "the XieScan page does not load its app"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-xiesea-nft"
     },
     {
@@ -1289,10 +1312,15 @@
       "workload": "coin-board",
       "check": "crypto",
       "assigned_to": "flight-evidence-1",
-      "checks": 7,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 6,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the crypto page does not link the live board"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-market-search"
     },
     {
@@ -1771,7 +1799,7 @@
       "issues": [
         {
           "severity": "challenge",
-          "message": "2 alerts have no official match; do not publish them as confirmed"
+          "message": "3 alerts have no official match; do not publish them as confirmed"
         },
         {
           "severity": "challenge",
