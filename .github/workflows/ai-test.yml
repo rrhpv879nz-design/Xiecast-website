@@ -63,22 +63,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/dispatch_due_refreshes.py
-      - name: Hold the five-minute cadence
-        if: always()
-        timeout-minutes: 4
-        run: sleep 180
-      - name: Queue the next flight refresh
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for attempt in 1 2 3 4 5; do
-            code=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/flight-refresh.yml/dispatches" \
-              -d '{"ref":"main"}')
-            if [ "$code" = "204" ]; then echo "next flight refresh queued"; exit 0; fi
-            echo "dispatch attempt $attempt returned $code"; sleep 10
-          done
-          echo "next flight refresh dispatch failed after retries"; exit 0
