@@ -28,6 +28,23 @@
 .cb-tool { margin: 1.2rem 0; padding: 1rem; border: 1px solid var(--line);
   border-radius: 14px; background: var(--panel-2); }
 .cb-tool h3 { margin: 0 0 .35rem; }
+#flow-board { overflow-x: auto; }
+.flow-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .6rem; }
+.flow-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: .76rem;
+  text-transform: uppercase; letter-spacing: .04em; padding: .4rem .5rem;
+  border-bottom: 1px solid var(--line); white-space: nowrap; }
+.flow-table td { padding: .42rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.flow-table tbody tr:hover { background: rgba(56,189,248,.05); }
+.flow-coin { font-weight: 600; white-space: nowrap; }
+.flow-pair { color: var(--muted); font-weight: 400; font-size: .8rem; }
+.flow-bar { display: inline-block; width: 5rem; height: .5rem; border-radius: 999px;
+  background: rgba(248,113,113,.55); overflow: hidden; vertical-align: middle; }
+.flow-bar-buy { display: block; height: 100%; background: rgba(52,211,153,.9); }
+.flow-side-label { margin-left: .45rem; color: var(--muted); font-size: .8rem; }
+.flow-up { color: #34d399; }
+.flow-down { color: #fb923c; }
+.flow-limit { color: var(--muted); font-size: .82rem; margin: .5rem 0 0; }
+.flow-table td a { color: var(--blue-bright); text-decoration: none; }
 .tx-form { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .8rem 0; }
 .tx-label { color: var(--muted); font-size: .85rem; }
 .tx-select, .tx-input { background: var(--panel); color: var(--text);
@@ -151,7 +168,7 @@
         <span class="lb-sub">Rain odds, sea, UV, air</span>
         <span class="lb-tag">Live</span>
       </a>
-      <a class="lane-block" href="#crypto-board">
+      <a class="lane-block" href="crypto-board.html">
         <svg class="lb-ico" viewBox="0 0 24 24" aria-hidden="true">
           <g fill="#ffc14d"><rect x="3" y="13" width="3.6" height="8" rx="1"/>
           <rect x="10.2" y="8" width="3.6" height="13" rx="1"/>
@@ -429,7 +446,7 @@
       <span class="rail-name">Markets</span>
       <span class="rail-tag">Coming later</span>
     </span>
-    <a class="rail-item rail-link" href="#crypto-board">
+    <a class="rail-item rail-link" href="crypto-board.html">
       <span class="rail-name">Crypto</span>
       <span class="rail-tag tag-testing">In testing</span>
     </a>
@@ -1047,109 +1064,20 @@
       </div>
     </section>
 
-    <section id="crypto-board" class="panel crypto-board">
-      <h2>The Crypto Board</h2>
-      <p class="crypto-strapline cellbox">Every token
-      CoinGecko lists, in the open: Bitcoin and Ethereum in
-      full, the whole market&rsquo;s figures, every token with
-      its price and its own 7-day chart, and the cross-market
-      picture &mdash; US Treasury yields and the ECB&rsquo;s
-      dollar fixings &mdash; that crypto trades against.
-      Indicators carry their records, or the label that they
-      have none yet.</p>
-      <div class="cb-viewtoggle cellbox" role="group" aria-label="Reading level for the crypto board">
-        <span class="cb-viewlabel">View:</span>
-        <button id="cb-view-beginner" class="cb-viewbtn is-on" type="button" aria-pressed="true">Beginner &mdash; with explanations</button>
-        <button id="cb-view-pro" class="cb-viewbtn" type="button" aria-pressed="false">Professional &mdash; numbers only</button>
-      </div>
-      <p id="crypto-board-status" class="status-line cellbox">Loading the crypto board&hellip;</p>
-      <div id="crypto-board-body"></div>
-
-      <div class="cb-tool" id="token-explorer">
-        <h3>Multi-chain token explorer</h3>
-        <p class="cellbox">Paste a token contract and read it on one chain or
-        all seven at once. The name, symbol, decimals and total supply come
-        from the contract itself through public RPC endpoints &mdash; no
-        account, no key, no marketplace.</p>
-        <form id="tx-form" class="tx-form">
-          <label class="tx-label" for="tx-chain">Chain</label>
-          <select id="tx-chain" class="tx-select">
-            <option value="all" selected>All seven chains</option>
-            <option value="ethereum">Ethereum</option>
-            <option value="base">Base</option>
-            <option value="optimism">Optimism</option>
-            <option value="arbitrum">Arbitrum</option>
-            <option value="polygon">Polygon</option>
-            <option value="bnbchain">BNB Chain</option>
-            <option value="avalanche">Avalanche</option>
-          </select>
-          <input id="tx-address" class="tx-input" type="text"
-            placeholder="0x… token contract address"
-            autocomplete="off" autocapitalize="none" spellcheck="false"
-            aria-label="Token contract address">
-          <button type="submit" class="tx-go">Read token</button>
-        </form>
-        <p class="status-line cellbox" id="tx-status">Waiting for a contract address.</p>
-        <div id="tx-results" aria-live="polite"></div>
-      </div>
-
-      <div class="cb-tool" id="cb-tokenfeed">
-        <h3>Daily token releases &mdash; every network</h3>
-        <p class="status-line cellbox" id="cb-tokenfeed-status">Reading the last 24 hours&hellip;</p>
-        <div id="cb-tokenfeed-rows" aria-live="polite"></div>
-        <h4>Upcoming token releases &mdash; what is needed</h4>
-        <p class="status-line cellbox" id="cb-token-upcoming-status">Reading the watchlist&hellip;</p>
-        <div id="cb-token-upcoming" aria-live="polite"></div>
-        <p class="fineprint">NFT releases and the NFT archive live on the
-        <a href="nft-archive.html">NFT page</a>, not here.</p>
-      </div>
-
-      <div class="cb-dexflow">
-        <h3>DEX Flow &mdash; the part that can&rsquo;t be hidden</h3>
-        <p class="df-strapline cellbox">Decentralised exchanges
-        keep no order book and hide nothing: every trade settles
-        in the open, on the chain, where anyone can read it.
-        This panel reads that flow &mdash; buys, sells, volume
-        and pool liquidity for the biggest decentralised pairs,
-        plus one major pool read directly from the Ethereum
-        chain itself. Flow, not a book: an
-        automated-market-maker pool has no bids and offers
-        waiting in a queue, and this panel never dresses flow
-        up as one.</p>
-        <p id="dex-flow-status" class="status-line cellbox">Loading DEX flow&hellip;</p>
-        <div id="dex-flow-body"></div>
-        <p class="fineprint">DEX flow values are displayed
-        inside XieCast&rsquo;s own product under DexScreener&rsquo;s
-        API terms, which permit commercial use; the API itself
-        is never proxied or re-served. The chain reading is
-        XieCast arithmetic on the Ethereum chain&rsquo;s own
-        published state, read via public RPC endpoints. A leg
-        that cannot be built says so and shows its reason
-        rather than older data.</p>
-      </div>
-      <p class="fineprint">Nothing on this board is advice,
-      and nothing on it is a tip. XieCast offers no paid
-      buy/sell signals, no personalised recommendations, no
-      trade execution, no custody, no portfolio management
-      and no copy trading; its scored indicators, when they
-      publish, are published research with records, not
-      signals for sale. Prices in the full list are
-      CoinGecko&rsquo;s, shown under the paid plan&rsquo;s terms
-      as a credited snapshot. The top-250 strip adds
-      near-instant OKX/Coinbase ticks. No figure is displayed
-      as current beyond its own fetch time. Yields
-      are the US Treasury&rsquo;s Daily Treasury Par Yield
-      Curve Rates. Fixings are the ECB&rsquo;s daily reference
-      rates, reproduced unmodified. A panel that cannot be
-      built says so and shows its reason rather than older
-      data.</p>
+    <section id="crypto-board" class="panel" style="max-width:1180px;margin:1.2rem auto">
+      <h2>The crypto board has its own page</h2>
+      <p class="cellbox">The coin board, the live price strip, the on-chain flow table, the
+      multi-chain token explorer and the daily token releases now live on
+      <a href="crypto-board.html">the crypto board page</a>. They are not weather, and mixing
+      the two on one page was confusing.</p>
+      <p><a class="button" href="crypto-board.html">Open the crypto board</a></p>
     </section>
 
     <section id="crypto" class="panel">
       <h2>Crypto, called in the open</h2>
       <p class="status-line accent">In testing — proof phase. No live calls are
       published yet.</p>
-      <p class="cellbox">Looking for the live prices? <a href="#crypto-board">Open
+      <p class="cellbox">Looking for the live prices? <a href="crypto-board.html">Open
       the Crypto Board</a> — every token we can list, with Bitcoin and Ethereum
       in full.</p>
       <p>From Monday, XieCast adds weekly direction probabilities for
