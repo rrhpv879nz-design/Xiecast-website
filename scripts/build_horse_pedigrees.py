@@ -11,6 +11,7 @@ BOOKS = [
     ("generalstudbookc02fair", "The General Stud Book, Vol. II", 1839),
     ("generalstudbookc03fair", "The General Stud Book, Vol. III", 1839),
     ("generalstudbookc04fair", "The General Stud Book, Vol. IV", 1839),
+    ("generalstudbook11unkngoog", "The General Stud Book, Vol. XI", 1883),
 ]
 OWNER_WORDS = r"(?:Ld|L|U|D|Lord|Mr|Mrs|Miss|Col|Colonel|Duke|Earl|Capt|Captain|Hon|Lady|Esq|Jlr|JIr|3Ir|Mv)"
 
@@ -76,7 +77,7 @@ def parse(text):
                 dam = clean_name(match.group(1))
         name = clean_name(heading)
         if name and (sire or dam):
-            rows.append([name, sire, dam])
+            rows.append([name, sire, dam, None])
 
         previous_sire = ""
         for line in lines[start + 1:end]:
@@ -85,6 +86,7 @@ def parse(text):
                 line, re.I)
             if not match:
                 continue
+            foal_year = int(match.group(1))
             rest = match.group(2)
             match = re.match(r"(.+?)[,;]?\s+(?:by|hy)\s+(.+)$", rest, re.I)
             if not match:
@@ -99,7 +101,7 @@ def parse(text):
             else:
                 previous_sire = foal_sire
             if foal and foal_sire and name:
-                rows.append([foal, foal_sire, name])
+                rows.append([foal, foal_sire, name, foal_year])
 
     seen = set()
     unique = []
@@ -120,6 +122,20 @@ def read_book(book_id, text_dir):
         return response.read().decode("utf-8", errors="replace")
 
 
+def confidence(name, sire, dam):
+    """OCR text cannot be a certificate. Flag names the scan may have broken."""
+    def suspect(value):
+        if not value:
+            return False
+        letters = re.sub(r"[^A-Za-z]", "", value)
+        if not letters or not re.search(r"[aeiouy]", letters, re.I):
+            return True
+        return bool(re.search(r"(.)\1{2,}", letters)) or len(letters) > 24
+    if any(suspect(v) for v in (name, sire, dam)):
+        return "ocr_low"
+    return "ocr_named"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("site_root", nargs="?", default=".")
@@ -130,7 +146,7 @@ def main():
     books = []
     for book_id, title, year in BOOKS:
         rows = parse(read_book(book_id, args.text_dir))
-        all_rows.extend(rows)
+        all_rows.extend([row + [book_id, confidence(*row[:3])] for row in rows])
         books.append({"id": book_id, "title": title, "year": year, "entries": len(rows)})
         print(f"{book_id}: {len(rows)} entries")
     seen = set()
@@ -142,17 +158,21 @@ def main():
             horses.append(row)
     horses.sort(key=lambda row: row[0].lower())
     payload = {
-        "schema": 1,
+        "schema": 2,
         "kind": "sports-signal-horse-pedigrees",
-        "source": "The General Stud Book, Vols. I-IV, Internet Archive",
+        "source": "The General Stud Book, Vols. I-IV (1834-1839) and Vol. XI (1883), Internet Archive",
         "licence": "Public domain",
-        "coverage": {"books": len(books), "from": "earliest accounts", "to": 1835},
+        "coverage": {"books": len(books), "from": "earliest accounts", "to": 1883},
         "counts": {
             "horses": len(horses),
             "sires": len({row[1] for row in horses if row[1]}),
             "dams": len({row[2] for row in horses if row[2]}),
             "lines": len(horses),
+            "ocr_named": sum(1 for row in horses if row[5] == "ocr_named"),
+            "ocr_low": sum(1 for row in horses if row[5] == "ocr_low"),
+            "with_year": sum(1 for row in horses if row[3]),
         },
+        "columns": ["name", "sire", "dam", "year", "book", "confidence"],
         "books": books,
         "horses": horses,
     }
