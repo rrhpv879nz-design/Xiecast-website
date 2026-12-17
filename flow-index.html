@@ -201,6 +201,31 @@
       </table>
     </section>
 
+    <section class="block">
+      <div class="card">
+        <h3>Every hour it has measured
+          <span class="tag" style="margin-left:8px">preview &middot; backfill running</span>
+        </h3>
+        <p class="lead" style="margin-top:6px">
+          Each point is one UTC hour read from chain logs. An hour with no reading is drawn as a
+          <b>gap in the line</b>, never filled in &mdash; a line through a missing hour would be a
+          measurement nobody took. The dashed rule is the median of the hours shown, drawn as a
+          comparison, not a forecast. Hollow markers are hours re-derived from chain history after a
+          fault in the earlier reader.
+        </p>
+        <div class="chart-wrap" style="position:relative">
+          <canvas id="flow-chart" role="img" aria-label="Hourly stablecoin settlement flow, one point per UTC hour, gaps left as gaps"></canvas>
+          <div id="flow-tip" style="position:absolute;opacity:0;transition:opacity .12s;pointer-events:none;background:rgba(10,16,28,.96);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;max-width:230px"></div>
+        </div>
+        <p class="why" id="flow-caption">Loading the hourly series&hellip;</p>
+        <p class="why">
+          <a href="data/crypto/flow-series.json">Download the series</a> &mdash; one JSON file, one point
+          per hour, no key and no attribution required. Hours not yet measured are absent rather than
+          estimated.
+        </p>
+      </div>
+    </section>
+
     <section class="block split">
       <div class="card method">
         <h3>How the number is made</h3>
@@ -211,6 +236,22 @@
           <li><b>Refuse</b> — under six hours of history the index states no pace at all rather than invent a baseline from three.</li>
         </ol>
       </div>
+      <div class="card">
+        <h3>One correction, stated rather than hidden</h3>
+        <p>
+          Until 17 December the reader counted a fixed number of blocks instead of finding each hour
+          by its timestamp, so <b>every hour it stored was labelled one hour late</b>. The window
+          labelled 18:00 held 17:00 to 17:59. The number published here as <b>$58.34m</b> was really
+          the 17:00 hour; the true 18:00 is <b>$51.94m</b>.
+        </p>
+        <p class="why">
+          Every affected hour has been re-read from chain history, and each replaced value is kept in
+          <a href="data/crypto/flow-corrections.json">the correction log</a> with the old value, the new
+          one and the reason. Hours re-derived this way are marked hollow on the chart above. A number
+          corrected in public is worth more than a number nobody checked.
+        </p>
+      </div>
+
       <div class="card verdict">
         <h3>What this is not</h3>
         <p class="state" id="verdict-state">no-edge</p>
@@ -271,5 +312,6 @@
 </div>
 
 <script src="flow-index.js"></script>
+<script src="flow-chart.js"></script>
 </body>
 </html>
