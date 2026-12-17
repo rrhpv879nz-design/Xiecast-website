@@ -230,19 +230,63 @@
     el("ui-horse-distance").innerHTML = table((horses.by_distance || []).slice(0, 6), "band", "Distance", 2);
   }
 
+  function renderUKLive(live) {
+    var host = el("ui-uk-live");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!live || !live.winners || !live.winners.length) {
+      host.textContent = "The GBGB live results feed has not answered yet. " +
+        "This block fills itself when it does; it never shows an older day as if it were today.";
+      return;
+    }
+    var head = document.createElement("h4");
+    head.textContent = "Latest GBGB results, " + live.winners.length + " winners";
+    host.appendChild(head);
+
+    var stamp = document.createElement("p");
+    stamp.className = "ui-note";
+    stamp.textContent = "Read from the board's public results feed at " + (live.generated_utc || "an unknown time") +
+      ". Each row is a winner: the feed carries no beaten runners.";
+    host.appendChild(stamp);
+
+    var table = document.createElement("table");
+    table.className = "ui-table";
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    ["Time", "Track", "Race", "Trap", "Dog", "Class", "Metres"].forEach(function (label) {
+      var th = document.createElement("th"); th.textContent = label; hr.appendChild(th);
+    });
+    thead.appendChild(hr); table.appendChild(thead);
+
+    var body = document.createElement("tbody");
+    live.winners.slice(0, 40).forEach(function (w) {
+      var tr = document.createElement("tr");
+      [w.raceDate + " " + w.raceTime, w.trackName, w.raceNumber, w.trapNumber,
+       w.dogName, w.raceClass, w.raceDistance].forEach(function (value) {
+        var td = document.createElement("td"); td.textContent = value === undefined ? "" : value;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    host.appendChild(table);
+  }
+
   Promise.all([
     get("data/sports/gri-results.json").catch(function () { return null; }),
     get("data/sports/gbgb.json").catch(function () { return null; }),
     get("data/sports/horses.json").catch(function () { return null; }),
     get("data/sports/gri-cards.json").catch(function () { return null; }),
     get("data/sports/gri-form.json").catch(function () { return null; }),
-    get("data/sports/racing-predictions.json").catch(function () { return null; })
+    get("data/sports/racing-predictions.json").catch(function () { return null; }),
+    get("data/sports/gbgb-live.json").catch(function () { return null; })
   ]).then(function (data) {
     var gri = data[0], gbgb = data[1], horses = data[2], cards = data[3], form = data[4], predictions = data[5];
     if (gri) { renderIreland(gri); renderCalibration(gri.meetings); }
     else { el("ui-ie-figures").textContent = "The Irish snapshot did not load."; }
     if (gbgb) renderUKDogs(gbgb);
     else { el("ui-uk-figures").textContent = "The UK snapshot did not load."; }
+    renderUKLive(data[6]);
     if (horses) renderHorses(horses);
     else { el("ui-horse-figures").textContent = "The horse snapshot did not load."; }
     if (cards) renderCards(cards, form, predictions);
