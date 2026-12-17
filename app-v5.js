@@ -5733,8 +5733,8 @@
     var wrap = el("div", "cb-live");
     wrap.id = "cb-live";
     var head = el("div", "cb-live-head");
-    var badge = el("span", "cb-live-badge", "15 MIN");
-    var note = el("span", "cb-live-note", "Top 250 coins from the paid CoinGecko build, refreshed about every 15 minutes. The snapshot below is older.");
+    var badge = el("span", "cb-live-badge", "LIVE");
+    var note = el("span", "cb-live-note", "Top 250 coins tick instantly from OKX and Coinbase. If that lane drops, this shows the last build rather than a guessed price.");
     head.appendChild(badge);
     head.appendChild(note);
     var strip = el("div", "cb-live-strip");
@@ -5786,10 +5786,10 @@
 
     function updateFastBadge() {
       var active = fastStatus.okx || fastStatus.coinbase || fastSeen.OKX || fastSeen.Coinbase;
-      badge.textContent = active ? "LIVE" : "15 MIN";
+      badge.textContent = active ? "LIVE" : "SNAPSHOT";
       note.textContent = active
-        ? "Top 250: near-instant OKX/Coinbase ticks. Everything below the top 250 is the 15-minute build, which is all the rest needs."
-        : "Top 250 coins from the paid CoinGecko build, refreshed about every 15 minutes. The snapshot below is older.";
+        ? "Top 250: instant ticks from OKX and Coinbase. Everything below the top 250 refreshes every 15 minutes."
+        : "Top 250 coins tick instantly from OKX and Coinbase. If that lane drops, this shows the last build rather than a guessed price.";
     }
 
     function stamp() {
