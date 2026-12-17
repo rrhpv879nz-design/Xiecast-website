@@ -1,7 +1,7 @@
 /* XieScan — the multi-chain scanner.
  *
  * One implementation, three mounts, so they can never
- * disagree: the dedicated page (xiescan.html), the floating
+ * disagree: the crypto board page (crypto-board.html#xiescan), the floating
  * pop-up on the main page, and — via a plain form hand-off —
  * the compact front-screen box.
  *

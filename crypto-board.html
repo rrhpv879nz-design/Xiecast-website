@@ -43,6 +43,45 @@
 .flow-side-label { margin-left: .45rem; color: var(--muted); font-size: .8rem; }
 .flow-up { color: #34d399; }
 .flow-down { color: #fb923c; }
+.ex-bubble { display: inline-flex; align-items: center; justify-content: center;
+  width: 1.05rem; height: 1.05rem; margin-left: .4rem; border-radius: 50%; padding: 0;
+  border: 1px solid var(--blue-bright); background: transparent; color: var(--blue-bright);
+  font: inherit; font-size: .7rem; font-weight: 700; line-height: 1; cursor: pointer;
+  vertical-align: middle; }
+.ex-bubble:hover { background: var(--blue-bright); color: #04060c; }
+.ex-pop { position: absolute; z-index: 60; width: 20rem; max-width: calc(100vw - 24px);
+  background: #0b1220; border: 1px solid var(--blue-bright); border-radius: 12px;
+  padding: .8rem .9rem; box-shadow: 0 12px 32px rgba(0,0,0,.55); }
+.ex-pop-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.ex-pop-head strong { color: var(--text); font-size: .92rem; }
+.ex-pop-close { background: transparent; border: 0; color: var(--muted); font-size: 1.1rem;
+  line-height: 1; cursor: pointer; }
+.ex-pop p { margin: .5rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.tier-strip { max-width: 1180px; margin: 1.2rem auto; padding: 0 1.25rem; }
+.tier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.tier-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: .9rem 1rem; }
+.tier-card h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.tier-card .tier-price { color: var(--blue-bright); font-weight: 700; font-size: .9rem; }
+.tier-card .tier-now { display: inline-block; margin-top: .35rem; font-size: .7rem;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; }
+.tier-card ul { margin: .5rem 0 0; padding-left: 1.05rem; color: var(--muted); font-size: .82rem; }
+.tier-card li { margin: .25rem 0; }
+@media (max-width: 860px) { .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tier-grid { grid-template-columns: 1fr; } }
+.flow-chain { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.flow-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 .2rem; }
+.flow-chip { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: .3rem .7rem; font: inherit; font-size: .8rem; cursor: pointer; }
+.flow-chip.active { background: var(--blue-bright); color: #04060c; border-color: var(--blue-bright);
+  font-weight: 700; }
+.flow-actions { white-space: nowrap; }
+.flow-read { background: transparent; color: var(--blue-bright); border: 1px solid var(--line);
+  border-radius: 8px; padding: .2rem .55rem; font: inherit; font-size: .78rem; cursor: pointer; }
+.flow-read:hover { border-color: var(--blue-bright); }
+.flow-out { margin-left: .45rem; color: var(--muted); text-decoration: none; font-size: .85rem; }
+.flow-out:hover { color: var(--blue-bright); }
 .flow-limit { color: var(--muted); font-size: .82rem; margin: .5rem 0 0; }
 .flow-table td a { color: var(--blue-bright); text-decoration: none; }
 .tx-form { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .8rem 0; }
@@ -166,8 +205,61 @@
     </section>
 
 <main>
+
+    <section class="tier-strip" aria-label="The four levels">
+      <h2 style="font-size:1.05rem;margin:0 0 .5rem">Four levels, and the free one is the teaching one
+        <span class="ex-bubble" data-explain="tiers"></span>
+      </h2>
+      <p class="cellbox" style="margin:0 0 .8rem">Free stays free and explains itself: press any
+      blue question mark on this page and it says in ordinary words what the number means.
+      The paid levels add depth, history and the experimental readings, each with its own record.</p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <h3>Free</h3>
+          <p class="tier-price">£0, forever</p>
+          <span class="tier-now">Live today</span>
+          <ul>
+            <li>The board and the top 250 coins</li>
+            <li>On-chain flow on every chain we can verify</li>
+            <li>Token explorer and wallet scan</li>
+            <li>Plain-word explanations on every panel</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <h3>Level 1 &mdash; Member</h3>
+          <p class="tier-price">£9/mo or £90/yr</p>
+          <span class="tier-now">Not on sale yet</span>
+          <ul>
+            <li>Every coin on the board, not just the top 250</li>
+            <li>Longer price history and the full flow record</li>
+            <li>Saved watch lists</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <h3>Level 2 &mdash; Analyst</h3>
+          <p class="tier-price">£29/mo or £290/yr</p>
+          <span class="tier-now">Not on sale yet</span>
+          <ul>
+            <li>The experimental indicators, each with its scorecard</li>
+            <li>Flow signatures across pools, not one pool at a time</li>
+            <li>Alerts and data export</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <h3>Level 3 &mdash; Industry</h3>
+          <p class="tier-price">£149/mo or £1,490/yr</p>
+          <span class="tier-now">Not on sale yet</span>
+          <ul>
+            <li>Bulk and API access</li>
+            <li>Commercial use of the derived readings</li>
+            <li>Named contact and a written service level</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="crypto-board" class="panel crypto-board" style="max-width:1180px;margin:1.2rem auto">
-      <h2>The Crypto Board</h2>
+      <h2>The Crypto Board <span class="ex-bubble" data-explain="this-page"></span></h2>
       <p class="crypto-strapline cellbox">Every token
       CoinGecko lists, in the open: Bitcoin and Ethereum in
       full, the whole market&rsquo;s figures, every token with
@@ -185,7 +277,7 @@
       <div id="crypto-board-body"></div>
 
       <div class="cb-tool" id="token-explorer">
-        <h3>Multi-chain token explorer</h3>
+        <h3>Multi-chain token explorer <span class="ex-bubble" data-explain="read"></span></h3>
         <p class="cellbox">Paste a token contract and read it on one chain or
         all seven at once. The name, symbol, decimals and total supply come
         from the contract itself through public RPC endpoints &mdash; no
@@ -211,6 +303,60 @@
         <p class="status-line cellbox" id="tx-status">Waiting for a contract address.</p>
         <div id="tx-results" aria-live="polite"></div>
       </div>
+
+  <section class="panel xs-panel" id="xiescan" style="max-width:1180px;margin:1.2rem auto">
+    <h2>XieScan — every wallet, every chain <span class="ex-bubble" data-explain="scan"></span></h2>
+    <p class="cellbox xs-explainer">Every network makes you go to its
+    own scanner to check a wallet. XieScan reads seven EVM chains in
+    one place: paste a wallet or a transaction hash, and it asks each
+    chain directly through public RPC endpoints. No account, no API
+    key, no middleman. Every chain row carries its own explorer link,
+    so you can check the wallet at the source.</p>
+    <p class="cellbox">For a wallet it reads the native balance and the
+    number of outgoing transactions on each chain. A contract address
+    is identified as code and points to the Crypto Board's token
+    explorer for name, symbol, decimals and supply. For a transaction
+    it reads the receipt, block and status. NFTs are a separate search
+    on <a href="xiesea.html">XieSea</a>. Bitcoin, Solana, Tron and Sui
+    are not EVM, so those keep their explorer links rather than a
+    guessed answer.</p>
+
+    <div class="cb-viewtoggle" role="group" aria-label="View">
+      <span class="cb-viewlabel cellbox">View:</span>
+      <button type="button" id="xs-view-beginner" class="cb-viewbtn" aria-pressed="true">Beginner — everything explained</button>
+      <button type="button" id="xs-view-pro" class="cb-viewbtn" aria-pressed="false">Professional — just the routes</button>
+    </div>
+
+    <form id="xs-page-form" class="xs-form" action="crypto-board.html" method="get">
+      <input type="text" id="xs-page-input" name="q"
+        placeholder="Paste any wallet address or transaction hash…"
+        aria-label="Wallet address or transaction hash"
+        autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button type="submit" class="xs-go">Scan it</button>
+    </form>
+
+    <div id="xs-page-results" aria-live="polite"></div>
+
+    <h3>Verify it yourself</h3>
+    <p class="cellbox xs-explainer">An explorer is the public
+    record-keeper's window for one network: every address, every
+    transaction, written where anyone can read it. When any page —
+    including this site — shows you a number that came from a
+    network, the explorer is where you check whether it is true.
+    That is why every chain-derived figure on XieCast carries a
+    "check it on the explorer" link, and why XieScan exists: don't
+    take our word for anything you can read first-hand.</p>
+    <p class="cellbox">Networks read directly: Ethereum, Base, Optimism,
+    Arbitrum, Polygon, BNB Chain and Avalanche. Explorer routes also cover
+    the Blockscan all-chain search, Solana, Bitcoin, Tron and Sui. An
+    address shape XieScan does not recognise gets an honest answer, never
+    a guessed link.</p>
+    <p class="cellbox">Looking for a token contract? Use the
+    <a href="weather.html#token-explorer">multi-chain token explorer on the
+    Crypto Board</a>. Looking for NFTs? Use <a href="xiesea.html">XieSea</a>
+    or the <a href="nft-archive.html">NFT archive</a>.</p>
+    <p class="cellbox"><a href="index.html">← Back to XieCast</a></p>
+  </section>
 
       <div class="cb-tool" id="flow-board-wrap">
         <div id="flow-board" aria-live="polite">
@@ -286,11 +432,12 @@
   <p class="footer-brand">XieCast — Powered by XIE — Expert Intelligent Engine</p>
 </footer>
 
+<script src="xie-explain.js"></script>
 <script src="fast-prices.js"></script>
 <script src="xie-charts.js"></script>
-<script src="app-v4.js"></script>
+<script src="app-v5.js"></script>
 <script src="crypto-tools.js"></script>
-<script src="xie-flow-board.js"></script>
+<script src="xie-flow-multichain.js"></script>
 <script src="xiescan-app-v3.js"></script>
 <script src="weather-chip-v2.js" defer></script>
 <script src="i18n/i18n-v2.js" defer></script>
