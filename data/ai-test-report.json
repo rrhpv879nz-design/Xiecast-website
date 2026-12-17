@@ -15,23 +15,8 @@
     },
     "generated_utc": "2026-12-17T01:28:33Z"
   },
-  "generated_utc": "2026-12-17T02:27:43Z",
+  "generated_utc": "2026-12-17T02:31:02Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-17T01:15:11Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,26 +289,83 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1780
       },
       "failed": 5,
       "known": 5,
       "new": 0,
       "passed": {
-        "consistency": 75,
+        "consistency": 69,
         "reader": 1780
       },
       "resolved": 0,
       "run_utc": "2026-12-17T02:27:43Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1780
+      },
+      "failed": 11,
+      "known": 5,
+      "new": 6,
+      "passed": {
+        "consistency": 73,
+        "reader": 1775
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-17T02:31:02Z"
     }
   ],
   "issues": [
+    {
+      "area": "flight-eta-list.json",
+      "id": "reader:265796392b",
+      "lane": "reader",
+      "message": "flight-eta-list.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
+    {
+      "area": "flight-forecast.json",
+      "id": "reader:4376aa6b61",
+      "lane": "reader",
+      "message": "flight-forecast.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-traffic.json",
+      "id": "reader:b820741ee3",
+      "lane": "reader",
+      "message": "airport-traffic.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary.json",
+      "id": "reader:1da83b7020",
+      "lane": "reader",
+      "message": "airport-status-summary.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
+    {
+      "area": "flight-verifications.json",
+      "id": "reader:917e1912da",
+      "lane": "reader",
+      "message": "flight-verifications.json is older than one hour or has no timestamp",
+      "severity": "medium"
+    },
     {
       "area": "airport-traffic",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
       "message": "per-airport board totals do not add up",
+      "severity": "medium"
+    },
+    {
+      "area": "flight-verifications",
+      "id": "consistency:a74a740e21",
+      "lane": "consistency",
+      "message": "the official check is older than one hour or has no timestamp",
       "severity": "medium"
     },
     {
@@ -353,26 +395,33 @@
       "lane": "consistency",
       "message": "a scheduled job failed",
       "severity": "high"
+    },
+    {
+      "area": "flight-verifications",
+      "id": "consistency:a74a740e21",
+      "lane": "consistency",
+      "message": "the official check is older than one hour or has no timestamp",
+      "severity": "medium"
     }
   ],
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 5,
-      "passed": 69
+      "failed": 6,
+      "passed": 68
     },
     "learner": {
-      "checks": 5,
-      "failed": 0,
+      "checks": 11,
+      "failed": 6,
       "known": 5,
-      "new": 0,
+      "new": 6,
       "passed": 0,
       "resolved": 0
     },
     "reader": {
       "checks": 1780,
-      "failed": 0,
-      "passed": 1780
+      "failed": 5,
+      "passed": 1775
     }
   },
   "learning": {
@@ -413,10 +462,53 @@
         "severity": "high"
       }
     ],
-    "new": [],
+    "new": [
+      {
+        "area": "flight-eta-list.json",
+        "id": "reader:265796392b",
+        "lane": "reader",
+        "message": "flight-eta-list.json is older than one hour or has no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "flight-forecast.json",
+        "id": "reader:4376aa6b61",
+        "lane": "reader",
+        "message": "flight-forecast.json is older than one hour or has no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "airport-traffic.json",
+        "id": "reader:b820741ee3",
+        "lane": "reader",
+        "message": "airport-traffic.json is older than one hour or has no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "airport-status-summary.json",
+        "id": "reader:1da83b7020",
+        "lane": "reader",
+        "message": "airport-status-summary.json is older than one hour or has no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "flight-verifications.json",
+        "id": "reader:917e1912da",
+        "lane": "reader",
+        "message": "flight-verifications.json is older than one hour or has no timestamp",
+        "severity": "medium"
+      },
+      {
+        "area": "flight-verifications",
+        "id": "consistency:a74a740e21",
+        "lane": "consistency",
+        "message": "the official check is older than one hour or has no timestamp",
+        "severity": "medium"
+      }
+    ],
     "resolved": []
   },
-  "run": 665,
+  "run": 666,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
@@ -430,17 +522,17 @@
       "team": 7,
       "tools": 48
     },
-    "generated_utc": "2026-12-17T02:27:42Z"
+    "generated_utc": "2026-12-17T02:31:01Z"
   },
   "summary": {
     "checks": 1860,
-    "failed": 5,
+    "failed": 12,
     "high": 4,
     "known": 5,
     "low": 0,
-    "medium": 1,
-    "new": 0,
-    "passed": 1855,
+    "medium": 7,
+    "new": 6,
+    "passed": 1848,
     "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
@@ -452,7 +544,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-17T02:27:43Z",
+    "generated_utc": "2026-12-17T02:31:02Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -460,18 +552,18 @@
       "ai_manager": "rules_only",
       "ai_red_team": "rules_only",
       "assigned": 22,
-      "challenges": 0,
-      "checks": 325,
+      "challenges": 1,
+      "checks": 313,
       "concepts": 24,
-      "failed": 15,
-      "failing": 4,
+      "failed": 26,
+      "failing": 7,
       "manager": 1,
-      "passing": 18,
+      "passing": 15,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 4,
+      "schedule_failed": 8,
       "schedule_jobs": 49,
-      "schedule_passed": 43,
+      "schedule_passed": 38,
       "workers": 5
     }
   }
