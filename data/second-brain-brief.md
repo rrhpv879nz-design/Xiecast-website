@@ -1,6 +1,6 @@
 # XIE second-brain brief
 
-Generated: 2026-12-17T00:04:30Z
+Generated: 2026-12-17T00:07:49Z
 
 Read this before changing the site. It is the compact memory for the owner and the AI team. The full searchable brain is `data/second-brain.json`; the owner's notes are `data/second-brain-journal.json`.
 
