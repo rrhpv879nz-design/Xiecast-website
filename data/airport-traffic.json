@@ -27,10 +27,10 @@
         "boarding": 0,
         "cancelled": 0,
         "delayed": 0,
-        "departed": 4,
+        "departed": 5,
         "on_time": 12,
         "total": 17,
-        "unknown": 1
+        "unknown": 0
       },
       "code": "ABZ",
       "delayed_flights": [],
@@ -201,7 +201,7 @@
       "sky": {
         "domestic": 0,
         "inbound": 2,
-        "outbound": 7
+        "outbound": 8
       }
     },
     "DUB": {
@@ -228,7 +228,7 @@
         }
       ],
       "board": {
-        "boarding": 16,
+        "boarding": 15,
         "cancelled": 0,
         "delayed": 3,
         "departed": 2,
@@ -361,6 +361,17 @@
           "origin": "LTN",
           "origin_name": "London",
           "registration": "9H-VVQ",
+          "route_suspect": false
+        },
+        {
+          "airline": "Ethiopian Airlines",
+          "alt_ft": 36000,
+          "callsign": "ETH552",
+          "eta_utc": "2026-12-17T06:57:19Z",
+          "minutes_remaining": 17,
+          "origin": "ADD",
+          "origin_name": "Addis Ababa",
+          "registration": "ET-AVE",
           "route_suspect": false
         }
       ],
@@ -531,9 +542,24 @@
           "type": null
         },
         {
-          "callsign": "CES201",
-          "registration": "B-227T",
-          "type": "B789"
+          "callsign": "FIRE 1",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "FIRE 5",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "FIRE 4",
+          "registration": null,
+          "type": null
+        },
+        {
+          "callsign": "EZY63CD",
+          "registration": "G-EJCL",
+          "type": "A320"
         },
         {
           "callsign": "FIRE 1",
@@ -610,6 +636,17 @@
           "origin": "DXB",
           "origin_name": "Dubai",
           "registration": "A6-EUO",
+          "route_suspect": false
+        },
+        {
+          "airline": "easyJet",
+          "alt_ft": 21675,
+          "callsign": "EZY75CP",
+          "eta_utc": "2026-12-17T06:46:46Z",
+          "minutes_remaining": 7,
+          "origin": "IBZ",
+          "origin_name": "Ibiza",
+          "registration": "G-EZDM",
           "route_suspect": false
         },
         {
@@ -706,12 +743,12 @@
           "name": "American Airlines"
         },
         {
-          "count": 7,
-          "name": "Aer Lingus"
+          "count": 8,
+          "name": "Delta Air Lines"
         }
       ],
       "board": {
-        "boarding": 29,
+        "boarding": 31,
         "cancelled": 10,
         "delayed": 16,
         "departed": 15,
@@ -731,6 +768,22 @@
         },
         {
           "airline": "British Airways",
+          "delay_minutes": 103,
+          "destination": "BLL",
+          "flight_id": "BA820",
+          "scheduled_local": "2026-12-17T09:20:00",
+          "status": "Delayed 11:03, check-in Zone D"
+        },
+        {
+          "airline": "British Airways",
+          "delay_minutes": 72,
+          "destination": "LIS",
+          "flight_id": "BA510",
+          "scheduled_local": "2026-12-17T14:50:00",
+          "status": "Delayed 16:02, check-in Zone D"
+        },
+        {
+          "airline": "British Airways",
           "delay_minutes": 56,
           "destination": "JER",
           "flight_id": "BA1348",
@@ -744,22 +797,6 @@
           "flight_id": "UA004",
           "scheduled_local": "2026-12-17T12:05:00",
           "status": "Delayed 13:00, check-in Zone D"
-        },
-        {
-          "airline": "British Airways",
-          "delay_minutes": 48,
-          "destination": "DXB",
-          "flight_id": "BA105",
-          "scheduled_local": "2026-12-17T20:00:00",
-          "status": "Delayed 20:48, check-in Zone D"
-        },
-        {
-          "airline": "United Airlines",
-          "delay_minutes": 45,
-          "destination": "IAD",
-          "flight_id": "UA919",
-          "scheduled_local": "2026-12-17T12:05:00",
-          "status": "Delayed 12:50, check-in Zone D"
         }
       ],
       "ground": 28,
@@ -884,6 +921,17 @@
           "eta_utc": "2026-12-17T07:33:07Z",
           "minutes_remaining": 54,
           "registration": "G-EUUL",
+          "route_suspect": false
+        },
+        {
+          "airline": "Air France",
+          "alt_ft": 2350,
+          "callsign": "AFR51QB",
+          "destination": "CDG",
+          "destination_name": "Paris",
+          "eta_utc": "2026-12-17T08:06:57Z",
+          "minutes_remaining": 87,
+          "registration": "F-HPNZ",
           "route_suspect": false
         },
         {
@@ -1020,7 +1068,7 @@
     "LTN": {
       "airlines": [
         {
-          "count": 77,
+          "count": 78,
           "name": "Unknown"
         }
       ],
@@ -1181,12 +1229,17 @@
       },
       "code": "MAN",
       "delayed_flights": [],
-      "ground": 11,
+      "ground": 8,
       "ground_aircraft": [
         {
           "callsign": null,
           "registration": "TWR",
           "type": "TWR"
+        },
+        {
+          "callsign": "UAE1KM",
+          "registration": "A6-EOW",
+          "type": "A388"
         },
         {
           "callsign": null,
@@ -1292,6 +1345,17 @@
           "eta_utc": "2026-12-17T07:03:37Z",
           "minutes_remaining": 25,
           "registration": "F-HPNM",
+          "route_suspect": false
+        },
+        {
+          "airline": "Brussels Airlines",
+          "alt_ft": 15850,
+          "callsign": "BEL9HZ",
+          "destination": "BRU",
+          "destination_name": "Brussels",
+          "eta_utc": "2026-12-17T07:22:41Z",
+          "minutes_remaining": 43,
+          "registration": "OO-SSU",
           "route_suspect": false
         },
         {
@@ -1667,7 +1731,7 @@
         "outbound": 17
       },
       {
-        "count": 12,
+        "count": 13,
         "inbound": 3,
         "name": "United Airlines",
         "outbound": 0
@@ -1734,8 +1798,8 @@
       },
       {
         "count": 3,
-        "inbound": 3,
-        "name": "Virgin Atlantic Airways",
+        "inbound": 1,
+        "name": "easyJet Europe",
         "outbound": 0
       },
       {
@@ -1783,7 +1847,7 @@
       {
         "count": 2,
         "inbound": 1,
-        "name": "easyJet Europe",
+        "name": "Singapore Airlines",
         "outbound": 0
       },
       {
@@ -1832,10 +1896,14 @@
       },
       {
         "code": "LGW",
-        "count": 7
+        "count": 9
       },
       {
         "code": "STN",
+        "count": 8
+      },
+      {
+        "code": "MAN",
         "count": 7
       },
       {
@@ -1863,7 +1931,11 @@
         "count": 3
       },
       {
-        "code": "KEF",
+        "code": "BCN",
+        "count": 3
+      },
+      {
+        "code": "LIS",
         "count": 3
       },
       {
@@ -1905,6 +1977,14 @@
       {
         "code": "ACE",
         "count": 2
+      },
+      {
+        "code": "LGG",
+        "count": 2
+      },
+      {
+        "code": "BFS",
+        "count": 2
       }
     ],
     "by_origin": [
@@ -1926,6 +2006,10 @@
       },
       {
         "code": "BRS",
+        "count": 8
+      },
+      {
+        "code": "BHX",
         "count": 7
       },
       {
