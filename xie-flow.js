@@ -21,9 +21,11 @@
     return Promise.all([
       getJSON("data/crypto/flow-forecast.json").catch(function () { return { pools: [] }; }),
       getJSON("data/crypto/expert-briefs.json").catch(function () { return { briefs: [] }; }),
-      getJSON("data/crypto/technicals.json").catch(function () { return { pools: [] }; })
+      getJSON("data/crypto/technicals.json").catch(function () { return { pools: [] }; }),
+      getJSON("data/crypto/flow-live.json").catch(function () { return { pools: [] }; })
     ]).then(function (parts) {
       cache.forecast = parts[0]; cache.briefs = parts[1]; cache.technicals = parts[2];
+      cache.live = parts[3];
       cache.at = now;
       return cache;
     });
@@ -209,7 +211,9 @@
     if (!container || !coin) return;
     var symbol = coin.symbol || coin.base;
     load().then(function (data) {
-      var pool = find(data.forecast.pools || [], "label", symbol);
+      // The minute-refreshed file wins for the chart; the forecast keeps the brief.
+      var pool = find((data.live && data.live.pools) || [], "label", symbol) ||
+                 find(data.forecast.pools || [], "label", symbol);
       var brief = find(data.briefs.briefs || [], "label", symbol);
       var tech = find(data.technicals.pools || [], "label", symbol);
       if (!pool && !brief) return;
@@ -217,7 +221,8 @@
       var wrap = document.createElement("section");
       wrap.className = "flow-panel cellbox";
       var title = document.createElement("h3");
-      title.textContent = "Pool flow, last " + ((pool && pool.hours) || 0) + " hours";
+      title.textContent = "Pool flow, last " + ((pool && (pool.hours || (pool.series || []).length)) || 0) + " hours" +
+        (data.live && data.live.generated_at ? " · read " + data.live.generated_at : "");
       wrap.appendChild(title);
 
       if (pool && pool.closes && pool.series && pool.closes.length > 2) {
