@@ -124,7 +124,7 @@
       },
       "code": "DUB",
       "delayed_flights": [],
-      "ground": 2,
+      "ground": 3,
       "ground_aircraft": [
         {
           "callsign": "TKJ6602",
@@ -135,6 +135,11 @@
           "callsign": "00000000",
           "registration": "TWR",
           "type": "TWR"
+        },
+        {
+          "callsign": "DAA R15",
+          "registration": null,
+          "type": null
         }
       ],
       "name": "Dublin",
@@ -146,8 +151,8 @@
           "callsign": "NPT421",
           "destination": "BHX",
           "destination_name": "Birmingham",
-          "eta_utc": "2026-12-17T03:28:28Z",
-          "minutes_remaining": 23,
+          "eta_utc": "2026-12-17T03:28:30Z",
+          "minutes_remaining": 20,
           "registration": "G-NPTG",
           "route_suspect": false
         }
@@ -189,8 +194,13 @@
           "status": "Departing at 07:45"
         }
       ],
-      "ground": 4,
+      "ground": 3,
       "ground_aircraft": [
+        {
+          "callsign": "BCS5QC",
+          "registration": "D-AEAQ",
+          "type": "A306"
+        },
         {
           "callsign": "DHK442",
           "registration": "G-DHLS",
@@ -200,16 +210,6 @@
           "callsign": "DHK801",
           "registration": "G-DHMD",
           "type": "B77L"
-        },
-        {
-          "callsign": "MUK6978",
-          "registration": "G-MACY",
-          "type": "B762"
-        },
-        {
-          "callsign": "BCS5QC",
-          "registration": "D-AEAQ",
-          "type": "A306"
         }
       ],
       "name": "East Midlands",
@@ -221,8 +221,8 @@
           "callsign": "DHK368",
           "destination": "CVG",
           "destination_name": "Cincinnati / Covington",
-          "eta_utc": "2026-12-17T10:19:47Z",
-          "minutes_remaining": 434,
+          "eta_utc": "2026-12-17T10:19:02Z",
+          "minutes_remaining": 430,
           "registration": "G-DHLR",
           "route_suspect": false
         }
@@ -254,9 +254,9 @@
           "type": "A21N"
         },
         {
-          "callsign": "ENU1495",
-          "registration": "CS-TGD",
-          "type": "A332"
+          "callsign": "LEADER 4",
+          "registration": null,
+          "type": null
         }
       ],
       "name": "Gatwick",
@@ -320,23 +320,28 @@
         },
         {
           "airline": "British Airways",
+          "delay_minutes": 15,
+          "destination": "ARN",
+          "flight_id": "BA784",
+          "scheduled_local": "2026-12-17T19:40:00",
+          "status": "Delayed 19:55, check-in Zone D"
+        },
+        {
+          "airline": "British Airways",
           "delay_minutes": 12,
           "destination": "BSL",
           "flight_id": "BA758",
           "scheduled_local": "2026-12-17T12:10:00",
           "status": "Delayed 12:22, check-in Zone D"
-        },
-        {
-          "airline": "British Airways",
-          "delay_minutes": 11,
-          "destination": "ARN",
-          "flight_id": "BA784",
-          "scheduled_local": "2026-12-17T19:40:00",
-          "status": "Delayed 19:51, check-in Zone D"
         }
       ],
-      "ground": 4,
+      "ground": 5,
       "ground_aircraft": [
+        {
+          "callsign": "SQUID24",
+          "registration": null,
+          "type": null
+        },
         {
           "callsign": null,
           "registration": "TWR",
@@ -353,7 +358,7 @@
           "type": "A21N"
         },
         {
-          "callsign": "SQUID24",
+          "callsign": "TELS 2",
           "registration": null,
           "type": null
         }
@@ -616,23 +621,23 @@
       "ground_aircraft": [
         {
           "callsign": null,
-          "registration": "EI-EFH",
-          "type": "B738"
-        },
-        {
-          "callsign": "RANGER",
           "registration": null,
           "type": null
+        },
+        {
+          "callsign": null,
+          "registration": "EI-EFH",
+          "type": "B738"
         }
       ],
       "name": "Stansted",
       "next_inbound": [
         {
           "airline": "European Air Transport",
-          "alt_ft": 3450,
+          "alt_ft": 1200,
           "callsign": "BCS2204",
-          "eta_utc": "2026-12-17T03:09:19Z",
-          "minutes_remaining": 4,
+          "eta_utc": "2026-12-17T03:10:16Z",
+          "minutes_remaining": 2,
           "origin": "MXP",
           "origin_name": "Milan",
           "registration": "OE-LNF",
@@ -642,12 +647,12 @@
       "next_outbound": [
         {
           "airline": "European Air Transport",
-          "alt_ft": 14500,
+          "alt_ft": 23225,
           "callsign": "BCS2219",
           "destination": "LEJ",
           "destination_name": "Leipzig",
-          "eta_utc": "2026-12-17T04:15:16Z",
-          "minutes_remaining": 70,
+          "eta_utc": "2026-12-17T04:04:58Z",
+          "minutes_remaining": 56,
           "registration": "OE-LNC",
           "route_suspect": false
         }
@@ -660,17 +665,17 @@
     }
   },
   "counts": {
-    "airborne": 24,
-    "airborne_routed": 20,
+    "airborne": 25,
+    "airborne_routed": 21,
     "airports": 12,
     "board_cancelled": 5,
     "board_delayed": 6,
     "board_departures": 572,
-    "ground": 19,
-    "route_suspect": 1,
+    "ground": 20,
+    "route_suspect": 2,
     "route_unknown": 4
   },
-  "generated_utc": "2026-12-17T03:05:48Z",
+  "generated_utc": "2026-12-17T03:09:04Z",
   "note": "Official airport boards grouped with visible ADS-B traffic. Ground counts are aircraft within 10 nautical miles of the airport and transmitting on the ground. Sky groups use the callsign route lookup; route mismatch is shown.",
   "sky_groups": {
     "by_airline": [
@@ -681,16 +686,16 @@
         "outbound": 1
       },
       {
+        "count": 3,
+        "inbound": 0,
+        "name": "Lufthansa",
+        "outbound": 0
+      },
+      {
         "count": 2,
         "inbound": 1,
         "name": "European Air Transport",
         "outbound": 1
-      },
-      {
-        "count": 2,
-        "inbound": 0,
-        "name": "Lufthansa",
-        "outbound": 0
       },
       {
         "count": 2,
@@ -719,19 +724,13 @@
       {
         "count": 1,
         "inbound": 0,
-        "name": "FedEx Express",
+        "name": "Swiss International Air Lines",
         "outbound": 0
       },
       {
         "count": 1,
         "inbound": 0,
         "name": "Neos",
-        "outbound": 0
-      },
-      {
-        "count": 1,
-        "inbound": 0,
-        "name": "United Airlines",
         "outbound": 0
       },
       {
@@ -767,21 +766,23 @@
       {
         "count": 1,
         "inbound": 0,
-        "name": "My Freighter LLC",
+        "name": "ASL Airlines Belgium",
+        "outbound": 0
+      },
+      {
+        "count": 1,
+        "inbound": 0,
+        "name": "Europe Airpost",
         "outbound": 0
       }
     ],
     "by_destination": [
       {
         "code": "FRA",
-        "count": 3
+        "count": 4
       },
       {
         "code": "CDG",
-        "count": 2
-      },
-      {
-        "code": "EWR",
         "count": 2
       },
       {
@@ -801,11 +802,11 @@
         "count": 1
       },
       {
-        "code": "KEF",
+        "code": "ZRH",
         "count": 1
       },
       {
-        "code": "BLL",
+        "code": "KEF",
         "count": 1
       },
       {
@@ -821,6 +822,10 @@
         "count": 1
       },
       {
+        "code": "EWR",
+        "count": 1
+      },
+      {
         "code": "ATL",
         "count": 1
       },
@@ -833,25 +838,29 @@
         "count": 1
       },
       {
-        "code": "NBO",
+        "code": "STR",
+        "count": 1
+      },
+      {
+        "code": "KUN",
         "count": 1
       }
     ],
     "by_origin": [
       {
         "code": "JFK",
-        "count": 2
+        "count": 3
       },
       {
         "code": "BOS",
         "count": 2
       },
       {
-        "code": "HND",
+        "code": "DTW",
         "count": 2
       },
       {
-        "code": "CGN",
+        "code": "HND",
         "count": 2
       },
       {
@@ -860,10 +869,6 @@
       },
       {
         "code": "DUB",
-        "count": 1
-      },
-      {
-        "code": "DTW",
         "count": 1
       },
       {
@@ -879,11 +884,11 @@
         "count": 1
       },
       {
-        "code": "TLV",
+        "code": "CAI",
         "count": 1
       },
       {
-        "code": "CAI",
+        "code": "CGN",
         "count": 1
       },
       {
@@ -899,7 +904,11 @@
         "count": 1
       },
       {
-        "code": "DWC",
+        "code": "NUE",
+        "count": 1
+      },
+      {
+        "code": "CPH",
         "count": 1
       }
     ]
