@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T23:58:07Z",
+ "generated_utc": "2026-12-17T00:02:15Z",
  "note": "Official flood and rain warnings where a public feed answered, plus a global river-flow model. A blank list is not a claim that no flood exists.",
  "alerts": [
   {
@@ -977,11 +977,11 @@
  ],
  "river_watch": [
   {
-   "lat": -10,
-   "lon": -70,
-   "peak_m3s": 1.42,
-   "p75_m3s": 0.09,
-   "ratio": 15.78
+   "lat": 0,
+   "lon": 120,
+   "peak_m3s": 3.81,
+   "p75_m3s": 0.12,
+   "ratio": 31.75
   },
   {
    "lat": -30,
@@ -989,6 +989,13 @@
    "peak_m3s": 0.12,
    "p75_m3s": 0.01,
    "ratio": 12.0
+  },
+  {
+   "lat": -10,
+   "lon": -70,
+   "peak_m3s": 1.42,
+   "p75_m3s": 0.13,
+   "ratio": 10.92
   },
   {
    "lat": 60,
@@ -1008,15 +1015,8 @@
    "lat": -10,
    "lon": 120,
    "peak_m3s": 19.89,
-   "p75_m3s": 4.14,
-   "ratio": 4.8
-  },
-  {
-   "lat": 50,
-   "lon": 30,
-   "peak_m3s": 1.25,
-   "p75_m3s": 0.29,
-   "ratio": 4.31
+   "p75_m3s": 4.46,
+   "ratio": 4.46
   },
   {
    "lat": 0,
@@ -1047,11 +1047,25 @@
    "ratio": 3.4
   },
   {
+   "lat": 30,
+   "lon": -90,
+   "peak_m3s": 3.29,
+   "p75_m3s": 1.05,
+   "ratio": 3.13
+  },
+  {
+   "lat": -30,
+   "lon": -70,
+   "peak_m3s": 2.66,
+   "p75_m3s": 0.95,
+   "ratio": 2.8
+  },
+  {
    "lat": -30,
    "lon": 30,
-   "peak_m3s": 0.69,
-   "p75_m3s": 0.25,
-   "ratio": 2.76
+   "peak_m3s": 0.77,
+   "p75_m3s": 0.29,
+   "ratio": 2.66
   },
   {
    "lat": 0,
@@ -1061,11 +1075,18 @@
    "ratio": 2.27
   },
   {
+   "lat": 50,
+   "lon": 30,
+   "peak_m3s": 1.63,
+   "p75_m3s": 0.77,
+   "ratio": 2.12
+  },
+  {
    "lat": -10,
    "lon": -60,
    "peak_m3s": 0.31,
-   "p75_m3s": 0.14,
-   "ratio": 2.21
+   "p75_m3s": 0.15,
+   "ratio": 2.07
   },
   {
    "lat": 10,
@@ -1093,7 +1114,7 @@
    "status": "working",
    "alerts": 2,
    "note": "official warning polygons",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ca-eccc",
@@ -1105,7 +1126,7 @@
    "status": "working",
    "alerts": 5,
    "note": "official warning polygons",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "gb-ea",
@@ -1117,7 +1138,7 @@
    "status": "working",
    "alerts": 3,
    "note": "official warning polygons",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ie-met",
@@ -1129,19 +1150,19 @@
    "status": "working",
    "alerts": 0,
    "note": "weather warnings; flood maps are on floodinfo.ie",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "global-gdacs",
    "country": "Global",
    "agency": "GDACS / European Commission JRC",
    "url": "https://www.gdacs.org/",
-   "api": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=FL&fromDate=2026-12-09&toDate=2026-12-16",
+   "api": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=FL&fromDate=2026-12-10&toDate=2026-12-17",
    "kind": "global flood events",
-   "status": "working",
+   "status": "error",
    "alerts": 0,
-   "note": "global flood events",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "note": "fetch failed: GDACS: The read operation timed out",
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "global-glofas",
@@ -1151,9 +1172,9 @@
    "api": "https://flood-api.open-meteo.com/v1/flood",
    "kind": "river-flow model, not a warning",
    "status": "working",
-   "alerts": 15,
+   "alerts": 18,
    "note": "river-flow model, not a warning",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "gb-sepa",
@@ -1165,7 +1186,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: no public JSON found",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "gb-nrw",
@@ -1177,7 +1198,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: no public JSON found",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "gb-ni",
@@ -1189,7 +1210,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: no public JSON found",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "th-tmd",
@@ -1201,7 +1222,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warning page",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "th-thaiwater",
@@ -1213,7 +1234,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: flood and water map",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "th-ddpm",
@@ -1225,7 +1246,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: flood reports",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "th-rid",
@@ -1237,7 +1258,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: river and dam data",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "br-cemaden",
@@ -1249,7 +1270,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: landslide and flood monitoring",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "br-inmet",
@@ -1261,7 +1282,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "blocked from this host",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "pe-senamhi",
@@ -1273,7 +1294,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ec-inamhi",
@@ -1285,7 +1306,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "au-bom",
@@ -1297,7 +1318,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "blocked from this host (HTTP 403)",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "jp-jma",
@@ -1309,7 +1330,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "raw warning map; area geometry needs a separate join",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "in-imd",
@@ -1321,7 +1342,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ph-pagasa",
@@ -1333,7 +1354,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "id-bmkg",
@@ -1345,7 +1366,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "bd-bmd",
@@ -1357,7 +1378,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "za-saws",
@@ -1369,7 +1390,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ar-smn",
@@ -1381,7 +1402,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "cl-dmc",
@@ -1393,7 +1414,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "co-ideam",
@@ -1405,7 +1426,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "mx-conagua",
@@ -1417,7 +1438,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "cn-cma",
@@ -1429,7 +1450,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "tw-cwa",
@@ -1441,7 +1462,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "kr-kma",
@@ -1453,7 +1474,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "vn-vnmha",
@@ -1465,7 +1486,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "pk-pmd",
@@ -1477,7 +1498,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ng-nimet",
@@ -1489,7 +1510,7 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   },
   {
    "id": "ke-met",
@@ -1501,8 +1522,10 @@
    "status": "manual",
    "alerts": 0,
    "note": "manual: warnings",
-   "checked_utc": "2026-12-16T23:58:07Z"
+   "checked_utc": "2026-12-17T00:02:15Z"
   }
  ],
- "errors": []
+ "errors": [
+  "GDACS: The read operation timed out"
+ ]
 }
