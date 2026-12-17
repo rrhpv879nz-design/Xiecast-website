@@ -150,19 +150,19 @@
     {
       "id": "fact:traffic-count",
       "source": "data/airport-traffic.json",
-      "statement": "The airport view has 970 board rows, 188 airborne contacts and 64 aircraft on the ground.",
+      "statement": "The airport view has 972 board rows, 199 airborne contacts and 67 aircraft on the ground.",
       "topic": "Data"
     },
     {
       "id": "fact:eta-count",
       "source": "data/flight-eta-list.json",
-      "statement": "The airborne list has 188 contacts and 167 with an arrival estimate.",
+      "statement": "The airborne list has 199 contacts and 176 with an arrival estimate.",
       "topic": "Data"
     },
     {
       "id": "fact:forecast-count",
       "source": "data/flight-forecast.json",
-      "statement": "The later-day forecast has 823 future departures, 78 high risk and 110 medium risk.",
+      "statement": "The later-day forecast has 823 future departures, 91 high risk and 91 medium risk.",
       "topic": "Data"
     },
     {
@@ -190,7 +190,7 @@
       "topic": "Tests"
     }
   ],
-  "generated_utc": "2026-12-17T06:23:27Z",
+  "generated_utc": "2026-12-17T06:26:41Z",
   "journal": [
     {
       "date": "2026-12-15",
@@ -476,36 +476,36 @@
   ],
   "lessons": [
     {
+      "area": "cameras",
+      "first_seen": "2026-12-17T06:26:41Z",
+      "id": "lesson:consistency:425a5fa8a8",
+      "lane": "consistency",
+      "last_seen": "2026-12-17T06:26:41Z",
+      "seen_count": 1,
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "open",
+      "title": "camera observations are older than six hours or have no timestamp"
+    },
+    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "seen_count": 549,
+      "last_seen": "2026-12-17T06:26:41Z",
+      "seen_count": 550,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "one or more active worker jobs is failing"
     },
     {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-17T06:23:27Z",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "seen_count": 1,
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "open",
-      "title": "board reported errors: [{'airport': 'NWI', 'error': 'The read operation timed out'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]"
-    },
-    {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "seen_count": 549,
+      "last_seen": "2026-12-17T06:26:41Z",
+      "seen_count": 550,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -516,8 +516,8 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "lesson:consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "seen_count": 547,
+      "last_seen": "2026-12-17T06:26:41Z",
+      "seen_count": 548,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -528,8 +528,8 @@
       "first_seen": "2026-12-16T23:14:52Z",
       "id": "lesson:consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "seen_count": 125,
+      "last_seen": "2026-12-17T06:26:41Z",
+      "seen_count": 126,
       "severity": "medium",
       "source": "data/ai-test-memory.json",
       "status": "open",
@@ -540,21 +540,12 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "lesson:consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "seen_count": 549,
+      "last_seen": "2026-12-17T06:26:41Z",
+      "seen_count": 550,
       "severity": "high",
       "source": "data/ai-test-memory.json",
       "status": "open",
       "title": "a voting worker has no passing workload"
-    },
-    {
-      "area": "airport-status-summary",
-      "id": "lesson:consistency:64f41c714d",
-      "lane": "consistency",
-      "severity": "medium",
-      "source": "data/ai-test-memory.json",
-      "status": "fixed",
-      "title": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
     },
     {
       "area": "airport-traffic",
@@ -726,6 +717,15 @@
       "source": "data/ai-test-memory.json",
       "status": "fixed",
       "title": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "lesson:consistency:64f41c714d",
+      "lane": "consistency",
+      "severity": "medium",
+      "source": "data/ai-test-memory.json",
+      "status": "fixed",
+      "title": "board reported errors: [{'airport': 'NWI', 'error': 'The read operation timed out'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]"
     }
   ],
   "note": "Generated second brain. Every entry names the file it came from. Use it to find the source, not to replace the source.",

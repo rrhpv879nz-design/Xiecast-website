@@ -13,21 +13,6 @@
         "reader": 1780
       },
       "resolved": 0,
-      "run_utc": "2026-12-17T05:19:55Z"
-    },
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
       "run_utc": "2026-12-17T05:23:15Z"
     },
     {
@@ -299,37 +284,52 @@
       },
       "resolved": 0,
       "run_utc": "2026-12-17T06:23:27Z"
+    },
+    {
+      "checks": {
+        "consistency": 74,
+        "reader": 1780
+      },
+      "failed": 6,
+      "known": 5,
+      "new": 1,
+      "passed": {
+        "consistency": 68,
+        "reader": 1780
+      },
+      "resolved": 1,
+      "run_utc": "2026-12-17T06:26:41Z"
     }
   ],
   "issues": {
+    "consistency:425a5fa8a8": {
+      "area": "cameras",
+      "first_seen": "2026-12-17T06:26:41Z",
+      "id": "consistency:425a5fa8a8",
+      "lane": "consistency",
+      "last_seen": "2026-12-17T06:26:41Z",
+      "message": "camera observations are older than six hours or have no timestamp",
+      "seen_count": 1,
+      "severity": "medium"
+    },
     "consistency:633d1c5512": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:633d1c5512",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
+      "last_seen": "2026-12-17T06:26:41Z",
       "message": "one or more active worker jobs is failing",
-      "seen_count": 549,
+      "seen_count": 550,
       "severity": "high"
-    },
-    "consistency:64f41c714d": {
-      "area": "airport-status-summary",
-      "first_seen": "2026-12-17T06:23:27Z",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
-      "message": "board reported errors: [{'airport': 'NWI', 'error': 'The read operation timed out'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
-      "seen_count": 1,
-      "severity": "medium"
     },
     "consistency:b5cba351e8": {
       "area": "ai-workforce",
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:b5cba351e8",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
+      "last_seen": "2026-12-17T06:26:41Z",
       "message": "a scheduled job failed",
-      "seen_count": 549,
+      "seen_count": 550,
       "severity": "high"
     },
     "consistency:bfac9c39dd": {
@@ -337,9 +337,9 @@
       "first_seen": "2026-12-15T23:28:35Z",
       "id": "consistency:bfac9c39dd",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
+      "last_seen": "2026-12-17T06:26:41Z",
       "message": "XieFlight and XieCamera are not both active concepts",
-      "seen_count": 547,
+      "seen_count": 548,
       "severity": "high"
     },
     "consistency:e7c21a8835": {
@@ -347,9 +347,9 @@
       "first_seen": "2026-12-16T23:14:52Z",
       "id": "consistency:e7c21a8835",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
+      "last_seen": "2026-12-17T06:26:41Z",
       "message": "per-airport board totals do not add up",
-      "seen_count": 125,
+      "seen_count": 126,
       "severity": "medium"
     },
     "consistency:eababa4b47": {
@@ -357,20 +357,13 @@
       "first_seen": "2026-12-15T23:22:08Z",
       "id": "consistency:eababa4b47",
       "lane": "consistency",
-      "last_seen": "2026-12-17T06:23:27Z",
+      "last_seen": "2026-12-17T06:26:41Z",
       "message": "a voting worker has no passing workload",
-      "seen_count": 549,
+      "seen_count": 550,
       "severity": "high"
     }
   },
   "resolved": [
-    {
-      "area": "airport-status-summary",
-      "id": "consistency:64f41c714d",
-      "lane": "consistency",
-      "message": "board reported errors: [{'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
-      "severity": "medium"
-    },
     {
       "area": "airport-traffic",
       "id": "consistency:e7c21a8835",
@@ -503,8 +496,15 @@
       "lane": "consistency",
       "message": "board reported errors: [{'airport': 'NWI', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}, {'airport': 'EDI', 'error': 'HTTP Error 403: Forbidden'}]",
       "severity": "medium"
+    },
+    {
+      "area": "airport-status-summary",
+      "id": "consistency:64f41c714d",
+      "lane": "consistency",
+      "message": "board reported errors: [{'airport': 'NWI', 'error': 'The read operation timed out'}, {'airport': 'BOH', 'error': 'HTTP Error 500: Internal Server Error'}]",
+      "severity": "medium"
     }
   ],
-  "runs": 736,
-  "updated_utc": "2026-12-17T06:23:27Z"
+  "runs": 737,
+  "updated_utc": "2026-12-17T06:26:41Z"
 }
