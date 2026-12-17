@@ -9,7 +9,7 @@ racing and greyhound racing are separate lanes and separate pages.
 
 | Source | What it gives | Licence | Where it is used |
 |---|---|---|---|
-| English Wikipedia race pages | Winners, year, trainer, owner, jockey and sometimes sire/dam | CC BY-SA 4.0 | `data/sports/wiki-race-winners.json`, `racing-winners.html` |
+| English Wikipedia race pages | Winners, year, trainer, owner, jockey and sometimes sire/dam | CC BY-SA 4.0 | `data/sports/wiki-race-winners.json`, `data/sports/horse-bloodlines.json`, `data/sports/greyhound-bloodlines.json`, `racing-winners.html` |
 | Wikidata | Horse identity and parent links where present | CC0 | Not collected yet |
 | GBGB race-level deposit, Cobb & Coghlan, Zenodo 19842376 | 1,225,957 runner rows, 216,972 races, 30,992 dogs, 22 tracks, 2022-01-01 to 2026-03-31 | CC-BY-4.0 | `data/sports/gbgb.json`, `greyhounds.html` |
 | Queensland greyhound open data (PandaVision) | Sectionals, weights, results | ODC-BY 1.0 | `data/sports/greyhounds.json` |
@@ -29,16 +29,31 @@ licence and attribution. The race table stores facts and links, not prose.
 
 `scripts/collect_wikipedia_racing.py` reads named race pages and stores:
 
-- 17 race pages;
-- 1,981 winner rows;
-- 860 rows with a sire or dam published by the source;
-- 623 rows enriched from the winner's Wikipedia infobox.
+- 122 race pages: an exact 50-race horse checklist (25 Flat, 25 National Hunt)
+  plus 72 greyhound competitions;
+- 8,643 winner rows;
+- 5,232 rows with a sire or dam published by the source;
+- 1,399 rows enriched from the winner's Wikipedia infobox;
+- 4,272 horse rows and 4,371 greyhound rows.
 
-The 17 pages are the five British Classics, the US Triple Crown, the Prix de
-l'Arc de Triomphe, the Grand National, the English and Irish Greyhound Derbies,
-the Welsh and Scottish Greyhound Derbies, the Golden Jacket, and the races that
-were found. `Melbourne Cup` and `Cheltenham Gold Cup` returned no table with the
-current parser; that is a parser gap, not a claim that no winners exist.
+The 50 horse races are the five British Classics, the main Royal Ascot races,
+the Irish Classics and the championship National Hunt races at Cheltenham,
+Aintree, Kempton, Leopardstown, Punchestown and Fairyhouse. Registered names
+are mapped to the public race names: the Ryanair Chase is the Festival Trophy
+Chase, the Betfair Chase is the Lancashire Chase, and the Juddmonte
+International is the International Stakes.
+
+`data/sports/top-50-races.json` is the auditable checklist: 25 Flat and 25
+National Hunt races, with the public name, source title and source URL.
+`scripts/build_racing_bloodlines.py` writes the chains where both parents were
+published: 1,367 horse chains across all 50 horse races and 3,865 greyhound
+chains. A chain is only written when both a sire and a dam exist; a one-parent
+row is counted, not guessed.
+
+The parser now reads standard winner tables, the `Jockey colours row` template
+used by several championship pages, and the `alternating rows table` template
+used by the Melbourne Cup winners list. A non-held or abandoned year is not
+written as a winner.
 
 ## Gaps that remain
 
