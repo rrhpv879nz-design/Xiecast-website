@@ -97,7 +97,7 @@
 
   function load() {
     return fetch("data/sports/horse-pedigree-index.json?v=20261215b", { cache: "force-cache" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
         INDEX = d;
         BY_SIRE = {}; BY_DAM = {};
@@ -233,7 +233,7 @@
 
   load().catch(function () {
     document.getElementById("ped-count").textContent =
-      "The horse pedigree index did not load. Try again in a moment.";
+      "The searchable horse pedigree index is held privately and is not published in this public build. The counts above are from the public-domain stud books.";
   });
 })();
 </script>

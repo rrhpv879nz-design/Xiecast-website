@@ -69,7 +69,7 @@
     <p class="cellbox xs-explainer">Stud books are the oldest records in the
     sport: every entry names a dog, its sire and its dam. XieCast has read 77
     of them from the Internet Archive, printed mostly between 1878 and 1935,
-    and pulled out <strong id="ped-total">21,971</strong> named dogs and
+    and pulled out <strong id="ped-total-copy">21,971</strong> named dogs and
     <strong id="ped-lines">139,783</strong> descent lines.</p>
     <p class="cellbox">Type a name to see its sire and dam. Where the books
     record a dog as a sire, the entry also lists the offspring they name.</p>
@@ -97,7 +97,7 @@
 
   function load() {
     return fetch("data/sports/book-pedigree-index.json", { cache: "force-cache" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
         INDEX = d;
         BY_SIRE = {}; BY_DAM = {};
@@ -106,6 +106,7 @@
           if (row[2]) (BY_DAM[row[2]] = BY_DAM[row[2]] || []).push(row[0]);
         });
         document.getElementById("ped-total").textContent = d.dogs.length.toLocaleString("en-GB");
+        document.getElementById("ped-total-copy").textContent = d.dogs.length.toLocaleString("en-GB");
         document.getElementById("ped-count").textContent =
           d.dogs.length.toLocaleString("en-GB") + " dogs in the index";
         return d;
@@ -220,7 +221,7 @@
 
   load().catch(function () {
     document.getElementById("ped-count").textContent =
-      "The pedigree index did not load. Try again in a moment.";
+      "The searchable greyhound pedigree index is held privately and is not published in this public build. The counts above are from the public-domain stud books.";
   });
 })();
 </script>
