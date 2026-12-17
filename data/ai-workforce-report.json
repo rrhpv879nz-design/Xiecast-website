@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T02:54:21Z",
+  "generated_utc": "2026-12-17T02:57:47Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 9,
     "active_workloads": 22,
     "assigned": 22,
-    "passing": 14,
-    "failing": 8,
-    "checks": 312,
-    "failed": 27,
+    "passing": 15,
+    "failing": 7,
+    "checks": 321,
+    "failed": 18,
     "schedule_jobs": 49,
-    "schedule_passed": 37,
-    "schedule_failed": 9,
+    "schedule_passed": 39,
+    "schedule_failed": 7,
     "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -232,16 +232,11 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 1,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "the live hazard snapshot is older than 15 minutes"
-            }
-          ]
+          "checks": 12,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "threshold-check",
@@ -738,44 +733,11 @@
         {
           "id": "space-data",
           "name": "Refresh the space boards",
-          "status": "fail",
+          "status": "pass",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 8,
-          "issues": [
-            {
-              "severity": "medium",
-              "message": "data/comets.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/fireballs.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/debris.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/iss.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/asteroids.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/aurora.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/space-weather.json is older than one hour"
-            },
-            {
-              "severity": "medium",
-              "message": "data/deep-sky.json is older than one hour"
-            }
-          ]
+          "checks": 20,
+          "failed": 0,
+          "issues": []
         },
         {
           "id": "asteroid-watch",
@@ -952,8 +914,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 174,
-      "failed": 10,
+      "checks": 183,
+      "failed": 1,
       "status": "fail"
     },
     {
@@ -1162,15 +1124,10 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 1,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "the live hazard snapshot is older than 15 minutes"
-        }
-      ],
-      "status": "fail",
+      "checks": 12,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-mobile-alert-relay"
     },
     {
@@ -1206,43 +1163,10 @@
       "workload": "space-data",
       "check": "space",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 8,
-      "issues": [
-        {
-          "severity": "medium",
-          "message": "data/comets.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/fireballs.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/debris.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/iss.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/asteroids.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/aurora.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/space-weather.json is older than one hour"
-        },
-        {
-          "severity": "medium",
-          "message": "data/deep-sky.json is older than one hour"
-        }
-      ],
-      "status": "fail",
+      "checks": 20,
+      "failed": 0,
+      "issues": [],
+      "status": "pass",
       "next_job": "job-asteroid-watch"
     },
     {
