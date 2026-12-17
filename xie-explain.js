@@ -22,6 +22,30 @@
           "If a panel cannot load, it says so instead of showing an old number as today's."
       ]
     },
+    "moving-average": {
+      title: "The two smooth lines (MA20 and MA50)",
+      lines: [
+        "MA means moving average. The orange line is the average price over the last 20 hours, " +
+          "the purple line the average over the last 50 hours. Each point is the middle of the " +
+          "price, so the line is calmer than the jagged price itself.",
+        "Read it as a trend, not a signal. Price above the line means the last day has been " +
+          "stronger than the last two days. Price below it means the reverse. That is all it says.",
+        "Nobody knows where price goes next. A crossing line is a description of what already " +
+          "happened, and plenty of them are followed by nothing at all."
+      ]
+    },
+    "levels": {
+      title: "The dashed lines (24 hour high and low)",
+      lines: [
+        "The red dashed line is the highest price in the last 24 hours. The green dashed line is " +
+          "the lowest. Traders call these resistance and support because price has recently turned " +
+          "near them.",
+        "They are measured facts: this is where the price actually went. They are not walls and " +
+          "they are not promises. Price goes through them all the time, especially on news.",
+        "A simple way to use them: they tell you whether you are buying near the top of the recent " +
+          "range or near the bottom, which is useful context before you decide anything."
+      ]
+    },
     "price": {
       title: "Price",
       lines: [
