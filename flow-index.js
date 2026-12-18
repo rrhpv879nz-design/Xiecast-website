@@ -60,8 +60,27 @@
       if (!row.label) link.style.fontFamily = "ui-monospace, monospace";
       address.appendChild(link);
       var kind = document.createElement("td");
-      kind.textContent = row.machine === true ? "holds code" :
-                         row.machine === false ? "no code" : "not answered";
+      if (row.label) {
+        kind.textContent = row.label;
+        if (row.label_source) {
+          var src = document.createElement("a");
+          src.href = row.label_source;
+          src.rel = "noopener nofollow";
+          src.textContent = " \u2197";
+          src.title = "The project publishes this address here";
+          kind.appendChild(src);
+        }
+      } else if (row.self_state === "names_itself" && (row.self_name || row.self_symbol)) {
+        kind.textContent = "calls itself " + (row.self_name || row.self_symbol);
+        kind.title = "Read from the contract's own name() or symbol(). This is not an owner.";
+      } else if (row.machine === false) {
+        kind.textContent = "no code";
+      } else if (row.self_state === "does_not_name_itself") {
+        kind.textContent = "contract, unnamed";
+        kind.title = "The contract holds code and does not answer name() or symbol(). No project has published it.";
+      } else {
+        kind.textContent = "holds code";
+      }
       var received = document.createElement("td");
       received.className = "num";
       received.textContent = money(row.usd);
@@ -75,7 +94,10 @@
       body.appendChild(tr);
     });
     if (note) {
-      note.textContent = data.hours_used + " hours, " + (data.first_hour || "").replace("T", " ").replace("Z", " UTC") +
+      var named = data.named_by_source == null ? 0 : data.named_by_source;
+      note.textContent = (named ? named + " of the " + data.addresses.length +
+        " addresses here is named by the project's own published documentation; the rest are described only " +
+        "by what the chain answers. " : "") + data.hours_used + " hours, " + (data.first_hour || "").replace("T", " ").replace("Z", " UTC") +
         " to " + (data.last_hour || "").replace("T", " ").replace("Z", " UTC") + ". " + (data.note || "");
     }
   }
