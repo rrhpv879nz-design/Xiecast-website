@@ -203,6 +203,28 @@
 
     <section class="block">
       <div class="card">
+        <h3>Who is settling
+          <span class="tag" style="margin-left:8px">largest recipients</span>
+        </h3>
+        <p class="lead" style="margin-top:6px">
+          The biggest recipients of stablecoin value in the last hour measured, largest first.
+          <b>Machine</b> means the address holds code; <b>wallet</b> means it does not. That verdict is
+          read from the chain, not assumed. We do not attach an owner's name to an address, because an
+          address does not carry one &mdash; guessing who is behind it would be the first thing this
+          site got wrong.
+        </p>
+        <table>
+          <thead><tr><th>#</th><th>Address</th><th>What it is</th><th style="text-align:right">Value</th><th style="text-align:right">Share of hour</th></tr></thead>
+          <tbody id="settling-rows">
+            <tr><td colSpan="5" class="skeleton">Loading the last measured hour&hellip;</td></tr>
+          </tbody>
+        </table>
+        <p class="why" id="settling-note"></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="card">
         <h3>Every hour it has measured
           <span class="tag" style="margin-left:8px">preview &middot; backfill running</span>
         </h3>

@@ -22,6 +22,56 @@
     return Math.round((Date.now() - then) / 60000);
   };
 
+
+  function renderSettling(payload) {
+    var body = el("settling-rows");
+    var note = el("settling-note");
+    if (!body) return;
+    var settling = payload.settling || {};
+    var recipients = settling.recipients || [];
+    body.innerHTML = "";
+    if (!recipients.length) {
+      var empty = document.createElement("tr");
+      var cell = document.createElement("td");
+      cell.colSpan = 5;
+      cell.className = "skeleton";
+      cell.textContent =
+        "No recipient list for this hour yet. The character reader names recipients from the next hour it measures, so this fills in without anything being invented for the hours already past.";
+      empty.appendChild(cell);
+      body.appendChild(empty);
+      if (note) note.textContent = "";
+      return;
+    }
+    recipients.forEach(function (row) {
+      var tr = document.createElement("tr");
+      var rank = document.createElement("td");
+      rank.className = "num";
+      rank.textContent = row.rank;
+      var address = document.createElement("td");
+      var link = document.createElement("a");
+      link.href = "https://etherscan.io/address/" + row.address;
+      link.rel = "noopener nofollow";
+      link.textContent = row.address.slice(0, 10) + "\u2026" + row.address.slice(-6);
+      link.style.fontFamily = "ui-monospace, monospace";
+      address.appendChild(link);
+      var kind = document.createElement("td");
+      kind.textContent = row.machine === true ? "machine (code)" :
+                         row.machine === false ? "wallet (no code)" : "not answered";
+      var value = document.createElement("td");
+      value.className = "num";
+      value.textContent = money(row.usd);
+      var share = document.createElement("td");
+      share.className = "num";
+      share.textContent = (row.share_pct == null ? "\u2014" : row.share_pct.toFixed(1) + "%");
+      [rank, address, kind, value, share].forEach(function (td) { tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    if (note) {
+      note.textContent = "Hour " + (settling.hour || "").replace("T", " ").replace("Z", " UTC") +
+        ". " + (settling.note || "");
+    }
+  }
+
   function render(payload) {
     if (!payload || !payload.state) {
       setStatus("off", "index unavailable");
@@ -145,6 +195,8 @@
       tr.appendChild(td);
       rows.appendChild(tr);
     }
+
+    renderSettling(payload);
 
     el("foot-method").textContent = payload.method_version || "flow-index-v1";
 
