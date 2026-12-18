@@ -156,12 +156,15 @@
 
     var caption = document.getElementById("flow-caption");
     if (caption) {
-      var gaps = state.points.length - values.length;
+      var awaiting = data.awaiting_reread_hours || 0;
+      var gaps = state.points.length - values.length - awaiting;
       caption.innerHTML =
         "<b>" + values.length + " hours measured</b> from " +
         (data.first || "").replace("T", " ").replace("Z", " UTC") + " to " +
         (data.last || "").replace("T", " ").replace("Z", " UTC") +
-        (gaps ? " · " + gaps + " hour" + (gaps === 1 ? "" : "s") + " with no reading, drawn as gaps" : "") +
+        (gaps > 0 ? " · " + gaps + " hour" + (gaps === 1 ? "" : "s") + " with no reading, drawn as gaps" : "") +
+        (awaiting > 0 ? " · " + awaiting + " hour" + (awaiting === 1 ? "" : "s") +
+          " withheld until a clean re-read, drawn as gaps rather than shown short" : "") +
         (state.built ? " · series built " + state.built.replace("T", " ").replace("Z", " UTC") : "");
     }
     draw();
