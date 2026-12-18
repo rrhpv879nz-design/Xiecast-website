@@ -1,7 +1,7 @@
 {
  "method_version": "flow-index-v1",
  "hour": "2026-12-18T01:00Z",
- "character_hour": "2026-12-17T22:00Z",
+ "character_hour": "2026-12-18T00:00Z",
  "history_hours": 644,
  "hours_needed_for_30_day_pace": 720,
  "chains": [
@@ -47,88 +47,92 @@
  ],
  "machine_share": {
   "state": "measured",
-  "machine_share_pct": 50.9,
-  "usd_classified": 795774573.69,
+  "machine_share_pct": 64.9,
+  "usd_classified": 1508822506.72,
   "chains": 1,
   "definition": "share of classified value landing on contracts rather than wallets"
  },
  "settlement_split": {
-  "hour": "2026-12-17T22:00Z",
-  "total_usd": 1219865198.71,
-  "between_parties_usd": 1188014199.84,
-  "minted_usd": 13589320.58,
-  "burned_usd": 18261678.28,
-  "between_parties_pct": 97.39,
-  "note": "settlement means value moved from one address to another; mint and burn are shown separately because they create or destroy a balance rather than settle it"
+  "hour": "2026-12-18T00:00Z",
+  "largest_transfer_usd": 140001685.14,
+  "largest_share_pct": 7.3,
+  "top10_share_pct": 39.45,
+  "transfers_counted": 44868,
+  "total_usd": 1916529787.65,
+  "between_parties_usd": 1850631019.53,
+  "minted_usd": 17231962.41,
+  "burned_usd": 48666805.7,
+  "between_parties_pct": 96.56,
+  "note": "settlement means value moved from one address to another; mint and burn are shown separately because they create or destroy a balance rather than settle it. The total is gross: a dollar moved three times in the hour is counted three times, so an hour of large round trips reads higher than the stock of money that changed hands"
  },
  "settling": {
-  "hour": "2026-12-17T22:00Z",
+  "hour": "2026-12-18T00:00Z",
   "recipients": [
    {
     "chain": "ethereum",
     "rank": 1,
+    "address": "0xce43851485f437005ef3c1821e250c4d3c53b946",
+    "usd": 265256883.08,
+    "share_pct": 14.2,
+    "machine": true
+   },
+   {
+    "chain": "ethereum",
+    "rank": 2,
     "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
-    "usd": 87339200.31,
-    "share_pct": 7.27,
+    "usd": 164250067.14,
+    "share_pct": 8.79,
     "machine": true,
     "label": "Morpho Blue",
     "label_source": "https://docs.morpho.org/get-started/resources/addresses/"
    },
    {
     "chain": "ethereum",
-    "rank": 2,
-    "address": "0x7966319bab61f7d6473a64277897885893c2ee94",
-    "usd": 81780520.46,
-    "share_pct": 6.81,
-    "machine": true
-   },
-   {
-    "chain": "ethereum",
     "rank": 3,
-    "address": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
-    "usd": 67017299.25,
-    "share_pct": 5.58,
-    "machine": false
+    "address": "0x38aaef3782910bdd9ea3566c839788af6ff9b200",
+    "usd": 140001685.14,
+    "share_pct": 7.5,
+    "machine": true
    },
    {
     "chain": "ethereum",
     "rank": 4,
     "address": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
-    "usd": 50932435.94,
-    "share_pct": 4.24,
+    "usd": 93845105.06,
+    "share_pct": 5.02,
     "machine": true
    },
    {
     "chain": "ethereum",
     "rank": 5,
-    "address": "0xcd531ae9efcce479654c4926dec5f6209531ca7b",
-    "usd": 45496123.6,
-    "share_pct": 3.79,
-    "machine": false
+    "address": "0x0ea041260095b20feda41ef4fdbef7d801f4c438",
+    "usd": 92887343.16,
+    "share_pct": 4.97,
+    "machine": true
    },
    {
     "chain": "ethereum",
     "rank": 6,
-    "address": "0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4",
-    "usd": 43265172.15,
-    "share_pct": 3.6,
-    "machine": false
+    "address": "0x7966319bab61f7d6473a64277897885893c2ee94",
+    "usd": 82475765.44,
+    "share_pct": 4.42,
+    "machine": true
    },
    {
     "chain": "ethereum",
     "rank": 7,
-    "address": "0x517ce9b6d1fcffd29805c3e19b295247fcd94aef",
-    "usd": 37253493.95,
-    "share_pct": 3.1,
+    "address": "0xaa8ba7d4611437141192e7ceced531bc0a133efb",
+    "usd": 58626950.58,
+    "share_pct": 3.14,
     "machine": false
    },
    {
     "chain": "ethereum",
     "rank": 8,
-    "address": "0xce43851485f437005ef3c1821e250c4d3c53b946",
-    "usd": 31485666.51,
-    "share_pct": 2.62,
-    "machine": true
+    "address": "0xea6df897fc8ea83d2b81391abec672ae1cfbae1c",
+    "usd": 52460683.7,
+    "share_pct": 2.81,
+    "machine": false
    }
   ],
   "note": "largest recipients of stablecoin value in that hour; machine means the address held code at that block, wallet means it did not; an owner is named only where a primary source publishes the name",
@@ -140,6 +144,6 @@
  "trailing_median_usd_per_minute": 28112907.5,
  "vs_trailing_pct": 629.5,
  "pace_basis_hours": 24,
- "built_at": "2026-12-18T04:11:17Z",
- "headline": "$205,069,802 per minute, 629.5% above its 24-hour median, 50.9% landing on machines."
+ "built_at": "2026-12-18T04:19:39Z",
+ "headline": "$205,069,802 per minute, 629.5% above its 24-hour median, 64.9% landing on machines."
 }

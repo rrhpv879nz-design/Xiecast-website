@@ -1,0 +1,69 @@
+{
+ "version": "flow-recurrence-v1",
+ "built_at": "2026-12-18T04:19:22Z",
+ "chain": "ethereum",
+ "hours": 644,
+ "shuffles": 400,
+ "is_accusation": false,
+ "method": "each shape is compared with the same statistic on 400 shuffled versions of the same series; a shape only counts as repeating when the observed rate beats the cloud at p<=0.05 and exceeds its own base rate",
+ "results": [
+  {
+   "kind": "character_shift",
+   "hours": 644,
+   "times_seen": 20,
+   "base_rate_pct": 3.11,
+   "repeat_rate_pct": 25.0,
+   "lift_vs_base": 8.05,
+   "shuffled_p_value": "<0.0025",
+   "verdict": "repeats more than chance",
+   "next_hour": {
+    "n_after": 20,
+    "n_elsewhere": 623,
+    "median_ratio_after": 1.14,
+    "median_ratio_elsewhere": 1.01
+   },
+   "next_hour_note": "the hour after tends higher (1.14x against 1.01x elsewhere)"
+  },
+  {
+   "kind": "quiet",
+   "hours": 644,
+   "times_seen": 18,
+   "base_rate_pct": 2.8,
+   "repeat_rate_pct": 0.0,
+   "lift_vs_base": 0.0,
+   "shuffled_p_value": 1.0,
+   "verdict": "no edge over chance",
+   "next_hour": {
+    "n_after": 18,
+    "n_elsewhere": 625,
+    "median_ratio_after": 2.071,
+    "median_ratio_elsewhere": 0.988
+   },
+   "next_hour_note": "the hour after tends higher (2.07x against 0.99x elsewhere)"
+  },
+  {
+   "kind": "surge",
+   "hours": 644,
+   "times_seen": 16,
+   "base_rate_pct": 2.48,
+   "repeat_rate_pct": 33.33,
+   "lift_vs_base": 13.42,
+   "shuffled_p_value": "<0.0025",
+   "verdict": "repeats more than chance",
+   "next_hour": {
+    "n_after": 15,
+    "n_elsewhere": 628,
+    "median_ratio_after": 0.34,
+    "median_ratio_elsewhere": 1.023
+   },
+   "next_hour_note": "the hour after tends lower (0.34x against 1.02x elsewhere)"
+  }
+ ],
+ "tested_yet": true,
+ "confounds": [
+  "the shape is defined from the same series it is tested on, so the hour after a surge is lower partly because a surge raises the median it is measured against",
+  "16 to 20 events is a thin sample: a single run of two consecutive surges moves the repeat rate by several points",
+  "this says a shape clusters in time, not that it predicts a direction anyone can trade"
+ ],
+ "status": "candidate"
+}

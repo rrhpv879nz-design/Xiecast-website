@@ -1,0 +1,1040 @@
+{
+ "version": "flow-findings-v1",
+ "built_at": "2026-12-18T04:19:22Z",
+ "is_accusation": false,
+ "note": "Every record here is a shape in the record, not a verdict on a person or a company. A surge, a lump or a mint-and-burn pair is exactly what an ordinary treasury move, a bridge, an exchange sweep or a liquidation looks like. The store exists so shapes can be counted and later tested against the base rate before anything is claimed.",
+ "rules": {
+  "surge": "the hour's value is at least 3x the median of the previous 24 hours",
+  "quiet": "the hour's value is at most 40% of the median of the previous 24 hours",
+  "one_lump": "a single transfer carried at least 15% of the hour's value",
+  "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+  "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other",
+  "character_shift": "the share landing on contracts moved 25 points or more from its 24-hour median"
+ },
+ "hours_in_store": 644,
+ "range": {
+  "first": "2026-11-17T19:00Z",
+  "last": "2026-12-18T01:00Z"
+ },
+ "counts": {
+  "quiet": 18,
+  "surge": 16,
+  "character_shift": 20
+ },
+ "total": 54,
+ "coverage": {
+  "arbitrum": {
+   "hours_read": 1,
+   "rules_tested": {
+    "surge": 0,
+    "quiet": 0,
+    "one_lump": 0,
+    "few_recipients": 0,
+    "mint_burn_pair": 0,
+    "character_shift": 0
+   },
+   "rules_not_tested": {
+    "surge": "the hour's value is at least 3x the median of the previous 24 hours",
+    "quiet": "the hour's value is at most 40% of the median of the previous 24 hours",
+    "one_lump": "a single transfer carried at least 15% of the hour's value",
+    "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+    "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other",
+    "character_shift": "the share landing on contracts moved 25 points or more from its 24-hour median"
+   }
+  },
+  "base": {
+   "hours_read": 3,
+   "rules_tested": {
+    "surge": 0,
+    "quiet": 0,
+    "one_lump": 0,
+    "few_recipients": 0,
+    "mint_burn_pair": 0,
+    "character_shift": 0
+   },
+   "rules_not_tested": {
+    "surge": "the hour's value is at least 3x the median of the previous 24 hours",
+    "quiet": "the hour's value is at most 40% of the median of the previous 24 hours",
+    "one_lump": "a single transfer carried at least 15% of the hour's value",
+    "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+    "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other",
+    "character_shift": "the share landing on contracts moved 25 points or more from its 24-hour median"
+   }
+  },
+  "bsc": {
+   "hours_read": 1,
+   "rules_tested": {
+    "surge": 0,
+    "quiet": 0,
+    "one_lump": 0,
+    "few_recipients": 0,
+    "mint_burn_pair": 0,
+    "character_shift": 0
+   },
+   "rules_not_tested": {
+    "surge": "the hour's value is at least 3x the median of the previous 24 hours",
+    "quiet": "the hour's value is at most 40% of the median of the previous 24 hours",
+    "one_lump": "a single transfer carried at least 15% of the hour's value",
+    "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+    "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other",
+    "character_shift": "the share landing on contracts moved 25 points or more from its 24-hour median"
+   }
+  },
+  "ethereum": {
+   "hours_read": 644,
+   "rules_tested": {
+    "surge": 638,
+    "quiet": 638,
+    "one_lump": 0,
+    "few_recipients": 0,
+    "mint_burn_pair": 0,
+    "character_shift": 136
+   },
+   "rules_not_tested": {
+    "one_lump": "a single transfer carried at least 15% of the hour's value",
+    "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+    "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other"
+   }
+  },
+  "optimism": {
+   "hours_read": 1,
+   "rules_tested": {
+    "surge": 0,
+    "quiet": 0,
+    "one_lump": 0,
+    "few_recipients": 0,
+    "mint_burn_pair": 0,
+    "character_shift": 0
+   },
+   "rules_not_tested": {
+    "surge": "the hour's value is at least 3x the median of the previous 24 hours",
+    "quiet": "the hour's value is at most 40% of the median of the previous 24 hours",
+    "one_lump": "a single transfer carried at least 15% of the hour's value",
+    "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+    "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other",
+    "character_shift": "the share landing on contracts moved 25 points or more from its 24-hour median"
+   }
+  },
+  "polygon": {
+   "hours_read": 1,
+   "rules_tested": {
+    "surge": 0,
+    "quiet": 0,
+    "one_lump": 0,
+    "few_recipients": 0,
+    "mint_burn_pair": 0,
+    "character_shift": 0
+   },
+   "rules_not_tested": {
+    "surge": "the hour's value is at least 3x the median of the previous 24 hours",
+    "quiet": "the hour's value is at most 40% of the median of the previous 24 hours",
+    "one_lump": "a single transfer carried at least 15% of the hour's value",
+    "few_recipients": "the ten largest recipients took at least 80% of the hour's value",
+    "mint_burn_pair": "minted and burned were both at least 5% of the hour and within 15% of each other",
+    "character_shift": "the share landing on contracts moved 25 points or more from its 24-hour median"
+   }
+  }
+ },
+ "tested_yet": false,
+ "tested_note": "No shape in this store has been tested against a base rate. Until one is, a shape is a description of an hour, not a warning about the next one.",
+ "findings": [
+  {
+   "id": "quiet:ethereum:2026-11-19T02:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-19T02:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 832417200,
+    "median_previous_24h": 2153287230,
+    "times_median": 0.39
+   },
+   "reading": "this hour moved 0.39 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-19T02:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-11-19T05:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-19T05:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 512690880,
+    "median_previous_24h": 2108396310,
+    "times_median": 0.24
+   },
+   "reading": "this hour moved 0.24 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-19T05:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-11-19T15:00Z",
+   "kind": "surge",
+   "hour": "2026-11-19T15:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 11077649040,
+    "median_previous_24h": 1861347960,
+    "times_median": 5.95
+   },
+   "reading": "this hour moved 6.0 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-19T15:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-11-23T05:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-23T05:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 578537700,
+    "median_previous_24h": 1644477120,
+    "times_median": 0.35
+   },
+   "reading": "this hour moved 0.35 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-23T05:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-11-26T05:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-26T05:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 804944340,
+    "median_previous_24h": 2055370200,
+    "times_median": 0.39
+   },
+   "reading": "this hour moved 0.39 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-26T05:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-11-26T19:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-26T19:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 586691460,
+    "median_previous_24h": 1978887480,
+    "times_median": 0.3
+   },
+   "reading": "this hour moved 0.30 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-26T19:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-11-28T12:00Z",
+   "kind": "surge",
+   "hour": "2026-11-28T12:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 19491668100,
+    "median_previous_24h": 1828010280,
+    "times_median": 10.66
+   },
+   "reading": "this hour moved 10.7 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-28T12:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-11-28T21:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-28T21:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 567569580,
+    "median_previous_24h": 1435978980,
+    "times_median": 0.4
+   },
+   "reading": "this hour moved 0.40 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-28T21:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-11-29T04:00Z",
+   "kind": "quiet",
+   "hour": "2026-11-29T04:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 242433600,
+    "median_previous_24h": 1205563710,
+    "times_median": 0.2
+   },
+   "reading": "this hour moved 0.20 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-11-29T04:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-01T14:00Z",
+   "kind": "surge",
+   "hour": "2026-12-01T14:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 7357467360,
+    "median_previous_24h": 2017644810,
+    "times_median": 3.65
+   },
+   "reading": "this hour moved 3.6 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-01T14:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-03T09:00Z",
+   "kind": "surge",
+   "hour": "2026-12-03T09:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 6059768580,
+    "median_previous_24h": 1995570930,
+    "times_median": 3.04
+   },
+   "reading": "this hour moved 3.0 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-03T09:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-04T06:00Z",
+   "kind": "surge",
+   "hour": "2026-12-04T06:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 23805096960,
+    "median_previous_24h": 2603204130,
+    "times_median": 9.14
+   },
+   "reading": "this hour moved 9.1 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-04T06:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-04T07:00Z",
+   "kind": "surge",
+   "hour": "2026-12-04T07:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 107089168260,
+    "median_previous_24h": 2783792880,
+    "times_median": 38.47
+   },
+   "reading": "this hour moved 38.5 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-04T07:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-05T08:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-05T08:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 990381780,
+    "median_previous_24h": 3050590170,
+    "times_median": 0.32
+   },
+   "reading": "this hour moved 0.32 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-05T08:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-05T22:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-05T22:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 732463620,
+    "median_previous_24h": 2255941950,
+    "times_median": 0.32
+   },
+   "reading": "this hour moved 0.32 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-05T22:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-06T04:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-06T04:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 447383040,
+    "median_previous_24h": 1751001930,
+    "times_median": 0.26
+   },
+   "reading": "this hour moved 0.26 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-06T04:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-06T07:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-06T07:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 625717800,
+    "median_previous_24h": 1642844700,
+    "times_median": 0.38
+   },
+   "reading": "this hour moved 0.38 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-06T07:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-07T15:00Z",
+   "kind": "surge",
+   "hour": "2026-12-07T15:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 8181056100,
+    "median_previous_24h": 1805419080,
+    "times_median": 4.53
+   },
+   "reading": "this hour moved 4.5 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-07T15:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-07T16:00Z",
+   "kind": "surge",
+   "hour": "2026-12-07T16:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 32484785580,
+    "median_previous_24h": 1889217150,
+    "times_median": 17.19
+   },
+   "reading": "this hour moved 17.2 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-07T16:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-08T04:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-08T04:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 852876300,
+    "median_previous_24h": 2282383800,
+    "times_median": 0.37
+   },
+   "reading": "this hour moved 0.37 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-08T04:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-09T01:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-09T01:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 559659180,
+    "median_previous_24h": 1704024630,
+    "times_median": 0.33
+   },
+   "reading": "this hour moved 0.33 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-09T01:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-09T11:00Z",
+   "kind": "surge",
+   "hour": "2026-12-09T11:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 9963556140,
+    "median_previous_24h": 2181220620,
+    "times_median": 4.57
+   },
+   "reading": "this hour moved 4.6 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-09T11:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-10T01:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-10T01:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 804484320,
+    "median_previous_24h": 2041472070,
+    "times_median": 0.39
+   },
+   "reading": "this hour moved 0.39 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-10T01:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-10T13:00Z",
+   "kind": "surge",
+   "hour": "2026-12-10T13:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 11324273400,
+    "median_previous_24h": 2010844020,
+    "times_median": 5.63
+   },
+   "reading": "this hour moved 5.6 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-10T13:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-10T14:00Z",
+   "kind": "surge",
+   "hour": "2026-12-10T14:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 44653200180,
+    "median_previous_24h": 2010844020,
+    "times_median": 22.21
+   },
+   "reading": "this hour moved 22.2 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-10T14:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-10T15:00Z",
+   "kind": "surge",
+   "hour": "2026-12-10T15:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 10618827660,
+    "median_previous_24h": 2010844020,
+    "times_median": 5.28
+   },
+   "reading": "this hour moved 5.3 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-10T15:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-10T16:00Z",
+   "kind": "surge",
+   "hour": "2026-12-10T16:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 10277477220,
+    "median_previous_24h": 2010844020,
+    "times_median": 5.11
+   },
+   "reading": "this hour moved 5.1 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-10T16:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-11T00:00Z",
+   "kind": "surge",
+   "hour": "2026-12-11T00:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 15630270360,
+    "median_previous_24h": 1999307430,
+    "times_median": 7.82
+   },
+   "reading": "this hour moved 7.8 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-11T00:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-11T12:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-11T12:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 40.3,
+    "median_previous_24h": 73.6
+   },
+   "reading": "40% landed on contracts against a recent median of 74%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-11T12:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-11T14:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-11T14:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 27.6,
+    "median_previous_24h": 71.0
+   },
+   "reading": "28% landed on contracts against a recent median of 71%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-11T14:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-12T01:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-12T01:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 92.5,
+    "median_previous_24h": 64.9
+   },
+   "reading": "93% landed on contracts against a recent median of 65%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-12T01:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-12T06:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-12T06:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 96.6,
+    "median_previous_24h": 64.9
+   },
+   "reading": "97% landed on contracts against a recent median of 65%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-12T06:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-12T11:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-12T11:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 92.9,
+    "median_previous_24h": 64.9
+   },
+   "reading": "93% landed on contracts against a recent median of 65%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-12T11:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-12T12:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-12T12:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 93.7,
+    "median_previous_24h": 67.9
+   },
+   "reading": "94% landed on contracts against a recent median of 68%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-12T12:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-12T14:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-12T14:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 381444420,
+    "median_previous_24h": 1743385110,
+    "times_median": 0.22
+   },
+   "reading": "this hour moved 0.22 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-12T14:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-13T10:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-13T10:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 386596980,
+    "median_previous_24h": 1014430200,
+    "times_median": 0.38
+   },
+   "reading": "this hour moved 0.38 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-13T10:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-13T10:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-13T10:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 60.0,
+    "median_previous_24h": 89.6
+   },
+   "reading": "60% landed on contracts against a recent median of 90%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-13T10:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-13T13:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-13T13:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 59.8,
+    "median_previous_24h": 89.6
+   },
+   "reading": "60% landed on contracts against a recent median of 90%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-13T13:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-13T14:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-13T14:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 31.6,
+    "median_previous_24h": 89.3
+   },
+   "reading": "32% landed on contracts against a recent median of 89%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-13T14:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-13T15:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-13T15:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 31.4,
+    "median_previous_24h": 88.8
+   },
+   "reading": "31% landed on contracts against a recent median of 89%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-13T15:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-13T16:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-13T16:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 49.0,
+    "median_previous_24h": 88.8
+   },
+   "reading": "49% landed on contracts against a recent median of 89%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-13T16:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-14T07:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-14T07:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 51.0,
+    "median_previous_24h": 81.8
+   },
+   "reading": "51% landed on contracts against a recent median of 82%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-14T07:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-14T13:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-14T13:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 52.3,
+    "median_previous_24h": 79.8
+   },
+   "reading": "52% landed on contracts against a recent median of 80%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-14T13:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-14T16:00Z",
+   "kind": "surge",
+   "hour": "2026-12-14T16:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 3592837740,
+    "median_previous_24h": 1128296370,
+    "times_median": 3.18
+   },
+   "reading": "this hour moved 3.2 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-14T16:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-14T18:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-14T18:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 47.8,
+    "median_previous_24h": 78.1
+   },
+   "reading": "48% landed on contracts against a recent median of 78%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-14T18:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-14T19:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-14T19:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 34.2,
+    "median_previous_24h": 78.1
+   },
+   "reading": "34% landed on contracts against a recent median of 78%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-14T19:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-15T10:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-15T10:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 31.1,
+    "median_previous_24h": 67.6
+   },
+   "reading": "31% landed on contracts against a recent median of 68%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-15T10:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-15T19:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-15T19:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 19.3,
+    "median_previous_24h": 60.5
+   },
+   "reading": "19% landed on contracts against a recent median of 61%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-15T19:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-17T01:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-17T01:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 694596180,
+    "median_previous_24h": 2110274070,
+    "times_median": 0.33
+   },
+   "reading": "this hour moved 0.33 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-17T01:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-17T03:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-17T03:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 26.6,
+    "median_previous_24h": 61.5
+   },
+   "reading": "27% landed on contracts against a recent median of 62%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-17T03:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "quiet:ethereum:2026-12-17T05:00Z",
+   "kind": "quiet",
+   "hour": "2026-12-17T05:00Z",
+   "rule": "the hour's value is at most 40% of the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 568011120,
+    "median_previous_24h": 1979093040,
+    "times_median": 0.29
+   },
+   "reading": "this hour moved 0.29 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-17T05:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-17T12:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-17T12:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 31.2,
+    "median_previous_24h": 57.3
+   },
+   "reading": "31% landed on contracts against a recent median of 57%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-17T12:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "character_shift:ethereum:2026-12-17T17:00Z",
+   "kind": "character_shift",
+   "hour": "2026-12-17T17:00Z",
+   "rule": "the share landing on contracts moved 25 points or more from its 24-hour median",
+   "evidence": {
+    "contract_share_pct": 22.0,
+    "median_previous_24h": 52.0
+   },
+   "reading": "22% landed on contracts against a recent median of 52%",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-17T17:00Z",
+   "occurrences": 2
+  },
+  {
+   "id": "surge:ethereum:2026-12-18T01:00Z",
+   "kind": "surge",
+   "hour": "2026-12-18T01:00Z",
+   "rule": "the hour's value is at least 3x the median of the previous 24 hours",
+   "evidence": {
+    "value_usd": 12304188120,
+    "median_previous_24h": 1686774450,
+    "times_median": 7.29
+   },
+   "reading": "this hour moved 7.3 times its own recent median",
+   "is_accusation": false,
+   "meaning": "a shape in the record; the same shape appears in ordinary treasury, bridge, exchange and liquidation activity, so it is evidence of a pattern and never of wrongdoing",
+   "chain": "ethereum",
+   "first_seen": "2026-12-18T01:00Z",
+   "occurrences": 2
+  }
+ ]
+}
