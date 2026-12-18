@@ -86,6 +86,55 @@
     }
   }
 
+  function loadRecurrence() {
+    fetch("data/crypto/flow-recurrence.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderRecurrence)
+      .catch(function () { renderRecurrence(null); });
+  }
+
+  function renderRecurrence(data) {
+    var body = el("repeat-rows");
+    var note = el("repeat-note");
+    if (!body) return;
+    body.innerHTML = "";
+    if (!data || !data.results || !data.results.length) {
+      var empty = document.createElement("tr");
+      var cell = document.createElement("td");
+      cell.colSpan = 6;
+      cell.className = "skeleton";
+      cell.textContent = "Not tested yet.";
+      empty.appendChild(cell);
+      body.appendChild(empty);
+      return;
+    }
+    data.results.forEach(function (row) {
+      var tr = document.createElement("tr");
+      var name = document.createElement("td");
+      name.textContent = row.kind.replace(/_/g, " ");
+      var seen = document.createElement("td");
+      seen.className = "num";
+      seen.textContent = String(row.times_seen);
+      var base = document.createElement("td");
+      base.className = "num";
+      base.textContent = row.base_rate_pct.toFixed(1) + "%";
+      var repeat = document.createElement("td");
+      repeat.className = "num";
+      repeat.textContent = row.repeat_rate_pct.toFixed(1) + "%";
+      var test = document.createElement("td");
+      test.textContent = row.verdict + (row.shuffled_p_value != null ? " (p " + row.shuffled_p_value + ")" : "");
+      var after = document.createElement("td");
+      after.textContent = row.next_hour_note;
+      tr.appendChild(name); tr.appendChild(seen); tr.appendChild(base);
+      tr.appendChild(repeat); tr.appendChild(test); tr.appendChild(after);
+      body.appendChild(tr);
+    });
+    if (note) {
+      note.textContent = "Tested on " + data.hours + " hours of " + data.chain + ", " + data.shuffles +
+        " shuffles. " + (data.confounds ? data.confounds.join("; ") + "." : "");
+    }
+  }
+
   function renderWeek(data) {
     var body = el("week-rows");
     var note = el("week-note");
@@ -357,6 +406,7 @@
     renderSettling(payload);
     loadWeek();
   loadTrends();
+  loadRecurrence();
 
     el("foot-method").textContent = payload.method_version || "flow-index-v1";
 
