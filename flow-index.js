@@ -23,6 +23,21 @@
   };
 
 
+  function renderSplit(payload) {
+    var line = el("settlement-split");
+    if (!line) return;
+    var split = payload.settlement_split;
+    if (!split || split.between_parties_pct == null) {
+      line.textContent = "";
+      return;
+    }
+    line.innerHTML = "Of that hour, <b>" + split.between_parties_pct.toFixed(1) +
+      "% of the value moved between two parties</b>. " +
+      money(split.minted_usd) + " was minted and " + money(split.burned_usd) +
+      " was burned &mdash; both are shown apart from settlement, because creating or destroying a " +
+      "balance is not one party paying another.";
+  }
+
   function renderSettling(payload) {
     var body = el("settling-rows");
     var note = el("settling-note");
@@ -66,6 +81,7 @@
       [rank, address, kind, value, share].forEach(function (td) { tr.appendChild(td); });
       body.appendChild(tr);
     });
+    renderSplit(payload);
     if (note) {
       note.textContent = "Hour " + (settling.hour || "").replace("T", " ").replace("Z", " UTC") +
         ". " + (settling.note || "");
