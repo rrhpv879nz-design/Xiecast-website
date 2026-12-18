@@ -56,8 +56,8 @@
       var link = document.createElement("a");
       link.href = "https://etherscan.io/address/" + row.address;
       link.rel = "noopener nofollow";
-      link.textContent = row.label || (row.address.slice(0, 10) + "\u2026" + row.address.slice(-6));
-      if (!row.label) link.style.fontFamily = "ui-monospace, monospace";
+      link.textContent = row.address.slice(0, 10) + "\u2026" + row.address.slice(-6);
+      link.style.fontFamily = "ui-monospace, monospace";
       address.appendChild(link);
       var kind = document.createElement("td");
       if (row.label) {
@@ -114,7 +114,14 @@
       "% of the value moved between two parties</b>. " +
       money(split.minted_usd) + " was minted and " + money(split.burned_usd) +
       " was burned &mdash; both are shown apart from settlement, because creating or destroying a " +
-      "balance is not one party paying another.";
+      "balance is not one party paying another." +
+      (split.largest_transfer_usd
+        ? " The largest single transfer was " + money(split.largest_transfer_usd) + " (" +
+          split.largest_share_pct.toFixed(1) + "% of the hour) and the ten largest were " +
+          split.top10_share_pct.toFixed(1) +
+          "%: this total is gross, so a dollar moved three times is counted three times and an hour of " +
+          "round trips reads high."
+        : "");
   }
 
   function renderSettling(payload) {
@@ -149,8 +156,8 @@
       link.style.fontFamily = "ui-monospace, monospace";
       address.appendChild(link);
       var kind = document.createElement("td");
-      kind.textContent = row.machine === true ? "machine (code)" :
-                         row.machine === false ? "wallet (no code)" : "not answered";
+      kind.textContent = row.machine === true ? "contract" :
+                         row.machine === false ? "no code" : "not answered";
       var value = document.createElement("td");
       value.className = "num";
       value.textContent = money(row.usd);
