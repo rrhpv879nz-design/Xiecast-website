@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T05:55:17Z",
+  "generated_utc": "2026-12-18T11:50:47Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -70,11 +70,11 @@
     "assigned": 22,
     "passing": 10,
     "failing": 12,
-    "checks": 305,
-    "failed": 34,
+    "checks": 303,
+    "failed": 36,
     "schedule_jobs": 49,
-    "schedule_passed": 31,
-    "schedule_failed": 15,
+    "schedule_passed": 29,
+    "schedule_failed": 17,
     "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -163,20 +163,30 @@
         {
           "id": "camera-registry",
           "name": "Keep the camera registry real and current",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 0,
-          "issues": []
+          "checks": 10,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "camera observations are older than six hours"
+            }
+          ]
         },
         {
           "id": "camera-sample",
           "name": "Measure a rotating camera sample",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 11,
-          "failed": 0,
-          "issues": []
+          "checks": 10,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "camera observations are older than six hours"
+            }
+          ]
         }
       ]
     },
@@ -986,8 +996,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 170,
-      "failed": 14,
+      "checks": 168,
+      "failed": 16,
       "status": "fail"
     },
     {
@@ -1131,10 +1141,15 @@
       "workload": "camera-registry",
       "check": "camera",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 10,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "camera observations are older than six hours"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-memory-keeper"
     },
     {
@@ -1746,10 +1761,15 @@
       "workload": "camera-sample",
       "check": "camera",
       "assigned_to": "camera-4",
-      "checks": 11,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 10,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "camera observations are older than six hours"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-world-power-outages"
     },
     {
@@ -1889,7 +1909,7 @@
         "agent": "camera-4",
         "name": "Camera Watch",
         "job": "job-camera-registry",
-        "vote": "yes"
+        "vote": "no"
       },
       {
         "agent": "memory-5",
@@ -1899,12 +1919,12 @@
       }
     ],
     "counts": {
-      "yes": 3,
-      "no": 2,
+      "yes": 2,
+      "no": 3,
       "abstain": 0
     },
-    "result": "3-2",
-    "rule": "escalate",
+    "result": "2-3",
+    "rule": "blocked",
     "official_board_pass": false,
     "red_team": "challenge",
     "manager": "manager-0",
