@@ -23,6 +23,63 @@
   };
 
 
+  function loadWeek() {
+    fetch("data/crypto/settling-week.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderWeek)
+      .catch(function () { renderWeek(null); });
+  }
+
+  function renderWeek(data) {
+    var body = el("week-rows");
+    var note = el("week-note");
+    if (!body) return;
+    body.innerHTML = "";
+    if (!data || data.state !== "measured" || !(data.addresses || []).length) {
+      var empty = document.createElement("tr");
+      var cell = document.createElement("td");
+      cell.colSpan = 6;
+      cell.className = "skeleton";
+      cell.textContent =
+        "No weekly reading yet. It is built from the hours that already name their largest recipients, so it fills in as those hours accumulate.";
+      empty.appendChild(cell);
+      body.appendChild(empty);
+      if (note) note.textContent = "";
+      return;
+    }
+    data.addresses.forEach(function (row, index) {
+      var tr = document.createElement("tr");
+      var rank = document.createElement("td");
+      rank.className = "num";
+      rank.textContent = index + 1;
+      var address = document.createElement("td");
+      var link = document.createElement("a");
+      link.href = "https://etherscan.io/address/" + row.address;
+      link.rel = "noopener nofollow";
+      link.textContent = row.label || (row.address.slice(0, 10) + "\u2026" + row.address.slice(-6));
+      if (!row.label) link.style.fontFamily = "ui-monospace, monospace";
+      address.appendChild(link);
+      var kind = document.createElement("td");
+      kind.textContent = row.machine === true ? "holds code" :
+                         row.machine === false ? "no code" : "not answered";
+      var received = document.createElement("td");
+      received.className = "num";
+      received.textContent = money(row.usd);
+      var hours = document.createElement("td");
+      hours.className = "num";
+      hours.textContent = row.hours_present + " of " + data.hours_used;
+      var share = document.createElement("td");
+      share.className = "num";
+      share.textContent = row.share_pct == null ? "\u2014" : row.share_pct.toFixed(1) + "%";
+      [rank, address, kind, received, hours, share].forEach(function (td) { tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    if (note) {
+      note.textContent = data.hours_used + " hours, " + (data.first_hour || "").replace("T", " ").replace("Z", " UTC") +
+        " to " + (data.last_hour || "").replace("T", " ").replace("Z", " UTC") + ". " + (data.note || "");
+    }
+  }
+
   function renderSplit(payload) {
     var line = el("settlement-split");
     if (!line) return;
@@ -213,6 +270,7 @@
     }
 
     renderSettling(payload);
+    loadWeek();
 
     el("foot-method").textContent = payload.method_version || "flow-index-v1";
 
