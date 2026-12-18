@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T00:05:51Z",
+  "generated_utc": "2026-12-18T05:55:17Z",
   "mode": "supervised",
   "local_team": false,
   "supervisor": "human owner + assistant",
@@ -68,13 +68,13 @@
     "active_concepts": 9,
     "active_workloads": 22,
     "assigned": 22,
-    "passing": 14,
-    "failing": 8,
-    "checks": 317,
-    "failed": 22,
+    "passing": 10,
+    "failing": 12,
+    "checks": 305,
+    "failed": 34,
     "schedule_jobs": 49,
-    "schedule_passed": 36,
-    "schedule_failed": 10,
+    "schedule_passed": 31,
+    "schedule_failed": 15,
     "picked_up": 25,
     "challenges": 1,
     "ai_manager": "rules_only",
@@ -241,11 +241,16 @@
         {
           "id": "hazard-live",
           "name": "Poll the official hazard feeds every 60 seconds",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 12,
-          "failed": 0,
-          "issues": []
+          "checks": 11,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the live hazard snapshot is older than 15 minutes"
+            }
+          ]
         },
         {
           "id": "threshold-check",
@@ -349,11 +354,16 @@
         {
           "id": "weather-refresh",
           "name": "Refresh the named city forecasts",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 13,
-          "failed": 0,
-          "issues": []
+          "checks": 12,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the city weather refresh is older than 20 minutes"
+            }
+          ]
         },
         {
           "id": "weather-board",
@@ -686,11 +696,16 @@
         {
           "id": "camera-snapshot",
           "name": "Take alert-review camera snapshots",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 9,
-          "failed": 0,
-          "issues": []
+          "checks": 8,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the alert camera snapshot is older than 20 minutes"
+            }
+          ]
         },
         {
           "id": "camera-alert-plan",
@@ -704,11 +719,16 @@
         {
           "id": "smoke-watch",
           "name": "Screen a fixed camera sample for possible smoke",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 14,
-          "failed": 0,
-          "issues": []
+          "checks": 13,
+          "failed": 1,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "the smoke screening is older than 20 minutes"
+            }
+          ]
         },
         {
           "id": "smoke-live",
@@ -747,11 +767,44 @@
         {
           "id": "space-data",
           "name": "Refresh the space boards",
-          "status": "pass",
+          "status": "fail",
           "assigned_to": "camera-4",
-          "checks": 20,
-          "failed": 0,
-          "issues": []
+          "checks": 12,
+          "failed": 8,
+          "issues": [
+            {
+              "severity": "medium",
+              "message": "data/comets.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/fireballs.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/debris.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/iss.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/asteroids.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/aurora.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/space-weather.json is older than one hour"
+            },
+            {
+              "severity": "medium",
+              "message": "data/deep-sky.json is older than one hour"
+            }
+          ]
         },
         {
           "id": "asteroid-watch",
@@ -933,8 +986,8 @@
       ],
       "load": 21,
       "jobs_done": 20,
-      "checks": 182,
-      "failed": 2,
+      "checks": 170,
+      "failed": 14,
       "status": "fail"
     },
     {
@@ -1152,10 +1205,15 @@
       "workload": "hazard-live",
       "check": "hazard_live",
       "assigned_to": "camera-4",
-      "checks": 12,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 11,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the live hazard snapshot is older than 15 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-mobile-alert-relay"
     },
     {
@@ -1191,10 +1249,43 @@
       "workload": "space-data",
       "check": "space",
       "assigned_to": "camera-4",
-      "checks": 20,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 12,
+      "failed": 8,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "data/comets.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/fireballs.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/debris.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/iss.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/asteroids.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/aurora.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/space-weather.json is older than one hour"
+        },
+        {
+          "severity": "medium",
+          "message": "data/deep-sky.json is older than one hour"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-asteroid-watch"
     },
     {
@@ -1261,10 +1352,15 @@
       "workload": "weather-refresh",
       "check": "weather_refresh",
       "assigned_to": "camera-4",
-      "checks": 13,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 12,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the city weather refresh is older than 20 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-weather-alerts"
     },
     {
@@ -1593,10 +1689,15 @@
       "workload": "camera-snapshot",
       "check": "camera_alert_snapshot",
       "assigned_to": "camera-4",
-      "checks": 9,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 8,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the alert camera snapshot is older than 20 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-weather-symbols"
     },
     {
@@ -1720,10 +1821,15 @@
       "workload": "smoke-watch",
       "check": "smoke_watch",
       "assigned_to": "camera-4",
-      "checks": 14,
-      "failed": 0,
-      "issues": [],
-      "status": "pass",
+      "checks": 13,
+      "failed": 1,
+      "issues": [
+        {
+          "severity": "medium",
+          "message": "the smoke screening is older than 20 minutes"
+        }
+      ],
+      "status": "fail",
       "next_job": "job-smoke-live"
     },
     {

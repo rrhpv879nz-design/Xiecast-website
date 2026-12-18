@@ -1,8 +1,8 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-17T22:18:51Z",
-    "registry_generated_utc": "2026-12-17T22:18:39Z",
+    "observations_generated_utc": "2026-12-18T05:40:01Z",
+    "registry_generated_utc": "2026-12-18T05:39:48Z",
     "total": 5589
   },
   "flight_verifications": {
@@ -15,23 +15,8 @@
     },
     "generated_utc": "2026-12-17T23:04:22Z"
   },
-  "generated_utc": "2026-12-18T00:05:51Z",
+  "generated_utc": "2026-12-18T05:55:17Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-17T07:16:40Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1829
       },
       "failed": 15,
       "known": 14,
       "new": 1,
       "passed": {
-        "consistency": 73,
+        "consistency": 68,
         "reader": 1820
       },
       "resolved": 2,
       "run_utc": "2026-12-18T00:05:51Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1854
+      },
+      "failed": 16,
+      "known": 16,
+      "new": 0,
+      "passed": {
+        "consistency": 73,
+        "reader": 1844
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-18T05:55:17Z"
     }
   ],
   "issues": [
@@ -339,6 +339,13 @@
       "lane": "reader",
       "message": "flow-index.html points at missing file flow.html",
       "severity": "high"
+    },
+    {
+      "area": "xiegroup.html",
+      "id": "reader:6704927a65",
+      "lane": "reader",
+      "message": "xiegroup.html does not load the shared language file",
+      "severity": "low"
     },
     {
       "area": "xiescan.html",
@@ -439,17 +446,17 @@
       "passed": 68
     },
     "learner": {
-      "checks": 17,
-      "failed": 1,
-      "known": 14,
-      "new": 1,
-      "passed": 2,
-      "resolved": 2
+      "checks": 16,
+      "failed": 0,
+      "known": 16,
+      "new": 0,
+      "passed": 0,
+      "resolved": 0
     },
     "reader": {
-      "checks": 1829,
-      "failed": 9,
-      "passed": 1820
+      "checks": 1854,
+      "failed": 10,
+      "passed": 1844
     }
   },
   "learning": {
@@ -474,6 +481,13 @@
         "lane": "reader",
         "message": "flow-index.html points at missing file flow.html",
         "severity": "high"
+      },
+      {
+        "area": "xiegroup.html",
+        "id": "reader:6704927a65",
+        "lane": "reader",
+        "message": "xiegroup.html does not load the shared language file",
+        "severity": "low"
       },
       {
         "area": "xiescan.html",
@@ -518,6 +532,13 @@
         "severity": "medium"
       },
       {
+        "area": "flight-forecast",
+        "id": "consistency:f8bbd067df",
+        "lane": "consistency",
+        "message": "forecast observed count is larger than its rows",
+        "severity": "low"
+      },
+      {
         "area": "flight-verifications",
         "id": "consistency:a74a740e21",
         "lane": "consistency",
@@ -553,58 +574,35 @@
         "severity": "high"
       }
     ],
-    "new": [
-      {
-        "area": "flight-forecast",
-        "id": "consistency:f8bbd067df",
-        "lane": "consistency",
-        "message": "forecast observed count is larger than its rows",
-        "severity": "low"
-      }
-    ],
-    "resolved": [
-      {
-        "area": "cameras",
-        "id": "consistency:425a5fa8a8",
-        "lane": "consistency",
-        "message": "camera observations are older than six hours or have no timestamp",
-        "severity": "medium"
-      },
-      {
-        "area": "airport-traffic",
-        "id": "consistency:e7c21a8835",
-        "lane": "consistency",
-        "message": "per-airport board totals do not add up",
-        "severity": "medium"
-      }
-    ]
+    "new": [],
+    "resolved": []
   },
-  "run": 771,
+  "run": 772,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 18,
-      "lessons": 34,
+      "lessons": 33,
       "notes": 84,
-      "pages": 75,
+      "pages": 76,
       "sources": 21,
       "team": 7,
       "tools": 49
     },
-    "generated_utc": "2026-12-18T00:05:51Z"
+    "generated_utc": "2026-12-18T05:55:16Z"
   },
   "summary": {
-    "checks": 1909,
-    "failed": 16,
+    "checks": 1934,
+    "failed": 17,
     "high": 6,
-    "known": 14,
-    "low": 3,
+    "known": 16,
+    "low": 4,
     "medium": 6,
-    "new": 1,
-    "passed": 1893,
-    "resolved": 2
+    "new": 0,
+    "passed": 1917,
+    "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -615,7 +613,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-18T00:05:51Z",
+    "generated_utc": "2026-12-18T05:55:17Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -624,17 +622,17 @@
       "ai_red_team": "rules_only",
       "assigned": 22,
       "challenges": 1,
-      "checks": 317,
+      "checks": 305,
       "concepts": 24,
-      "failed": 22,
-      "failing": 8,
+      "failed": 34,
+      "failing": 12,
       "manager": 1,
-      "passing": 14,
+      "passing": 10,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 10,
+      "schedule_failed": 15,
       "schedule_jobs": 49,
-      "schedule_passed": 36,
+      "schedule_passed": 31,
       "workers": 5
     }
   }
