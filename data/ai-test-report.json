@@ -1,37 +1,22 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-17T13:32:34Z",
-    "registry_generated_utc": "2026-12-17T13:32:21Z",
+    "observations_generated_utc": "2026-12-17T22:18:51Z",
+    "registry_generated_utc": "2026-12-17T22:18:39Z",
     "total": 5589
   },
   "flight_verifications": {
     "counts": {
-      "alerts": 1,
+      "alerts": 0,
       "official_cancelled": 0,
       "official_delayed": 0,
-      "unverified": 1,
+      "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-17T19:39:40Z"
+    "generated_utc": "2026-12-17T23:04:22Z"
   },
-  "generated_utc": "2026-12-17T20:55:13Z",
+  "generated_utc": "2026-12-18T00:05:51Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-17T07:13:21Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1826
       },
       "failed": 16,
       "known": 13,
       "new": 3,
       "passed": {
-        "consistency": 72,
+        "consistency": 67,
         "reader": 1817
       },
       "resolved": 0,
       "run_utc": "2026-12-17T20:55:13Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1829
+      },
+      "failed": 15,
+      "known": 14,
+      "new": 1,
+      "passed": {
+        "consistency": 73,
+        "reader": 1820
+      },
+      "resolved": 2,
+      "run_utc": "2026-12-18T00:05:51Z"
     }
   ],
   "issues": [
@@ -383,24 +383,17 @@
       "severity": "medium"
     },
     {
-      "area": "airport-traffic",
-      "id": "consistency:e7c21a8835",
+      "area": "flight-forecast",
+      "id": "consistency:f8bbd067df",
       "lane": "consistency",
-      "message": "per-airport board totals do not add up",
-      "severity": "medium"
+      "message": "forecast observed count is larger than its rows",
+      "severity": "low"
     },
     {
       "area": "flight-verifications",
       "id": "consistency:a74a740e21",
       "lane": "consistency",
       "message": "the official check is older than one hour or has no timestamp",
-      "severity": "medium"
-    },
-    {
-      "area": "cameras",
-      "id": "consistency:425a5fa8a8",
-      "lane": "consistency",
-      "message": "camera observations are older than six hours or have no timestamp",
       "severity": "medium"
     },
     {
@@ -442,21 +435,21 @@
   "lanes": {
     "consistency": {
       "checks": 74,
-      "failed": 7,
-      "passed": 67
+      "failed": 6,
+      "passed": 68
     },
     "learner": {
-      "checks": 16,
-      "failed": 3,
-      "known": 13,
-      "new": 3,
-      "passed": 0,
-      "resolved": 0
+      "checks": 17,
+      "failed": 1,
+      "known": 14,
+      "new": 1,
+      "passed": 2,
+      "resolved": 2
     },
     "reader": {
-      "checks": 1826,
+      "checks": 1829,
       "failed": 9,
-      "passed": 1817
+      "passed": 1820
     }
   },
   "learning": {
@@ -467,6 +460,20 @@
         "lane": "reader",
         "message": "flow-index.html does not load the shared language file",
         "severity": "low"
+      },
+      {
+        "area": "flow-index.html",
+        "id": "reader:bc995dbb8d",
+        "lane": "reader",
+        "message": "flow-index.html points at missing file flow.html",
+        "severity": "high"
+      },
+      {
+        "area": "flow-index.html",
+        "id": "reader:bc995dbb8d",
+        "lane": "reader",
+        "message": "flow-index.html points at missing file flow.html",
+        "severity": "high"
       },
       {
         "area": "xiescan.html",
@@ -511,13 +518,6 @@
         "severity": "medium"
       },
       {
-        "area": "airport-traffic",
-        "id": "consistency:e7c21a8835",
-        "lane": "consistency",
-        "message": "per-airport board totals do not add up",
-        "severity": "medium"
-      },
-      {
         "area": "flight-verifications",
         "id": "consistency:a74a740e21",
         "lane": "consistency",
@@ -555,55 +555,56 @@
     ],
     "new": [
       {
-        "area": "flow-index.html",
-        "id": "reader:bc995dbb8d",
-        "lane": "reader",
-        "message": "flow-index.html points at missing file flow.html",
-        "severity": "high"
-      },
-      {
-        "area": "flow-index.html",
-        "id": "reader:bc995dbb8d",
-        "lane": "reader",
-        "message": "flow-index.html points at missing file flow.html",
-        "severity": "high"
-      },
+        "area": "flight-forecast",
+        "id": "consistency:f8bbd067df",
+        "lane": "consistency",
+        "message": "forecast observed count is larger than its rows",
+        "severity": "low"
+      }
+    ],
+    "resolved": [
       {
         "area": "cameras",
         "id": "consistency:425a5fa8a8",
         "lane": "consistency",
         "message": "camera observations are older than six hours or have no timestamp",
         "severity": "medium"
+      },
+      {
+        "area": "airport-traffic",
+        "id": "consistency:e7c21a8835",
+        "lane": "consistency",
+        "message": "per-airport board totals do not add up",
+        "severity": "medium"
       }
-    ],
-    "resolved": []
+    ]
   },
-  "run": 770,
+  "run": 771,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 18,
-      "lessons": 32,
+      "lessons": 34,
       "notes": 84,
       "pages": 75,
       "sources": 21,
       "team": 7,
       "tools": 49
     },
-    "generated_utc": "2026-12-17T20:55:13Z"
+    "generated_utc": "2026-12-18T00:05:51Z"
   },
   "summary": {
-    "checks": 1906,
-    "failed": 17,
+    "checks": 1909,
+    "failed": 16,
     "high": 6,
-    "known": 13,
-    "low": 2,
-    "medium": 8,
-    "new": 3,
-    "passed": 1889,
-    "resolved": 0
+    "known": 14,
+    "low": 3,
+    "medium": 6,
+    "new": 1,
+    "passed": 1893,
+    "resolved": 2
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -614,7 +615,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-17T20:55:13Z",
+    "generated_utc": "2026-12-18T00:05:51Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -623,17 +624,17 @@
       "ai_red_team": "rules_only",
       "assigned": 22,
       "challenges": 1,
-      "checks": 306,
+      "checks": 317,
       "concepts": 24,
-      "failed": 32,
+      "failed": 22,
       "failing": 8,
       "manager": 1,
       "passing": 14,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 13,
+      "schedule_failed": 10,
       "schedule_jobs": 49,
-      "schedule_passed": 33,
+      "schedule_passed": 36,
       "workers": 5
     }
   }
