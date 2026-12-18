@@ -30,6 +30,55 @@
       .catch(function () { renderWeek(null); });
   }
 
+  function loadTrends() {
+    fetch("data/crypto/flow-trends.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(renderTrends)
+      .catch(function () { renderTrends(null); });
+  }
+
+  function renderTrends(data) {
+    var body = el("trend-rows");
+    var note = el("trend-note");
+    if (!body) return;
+    body.innerHTML = "";
+    if (!data || !data.findings || !data.findings.length) {
+      var empty = document.createElement("tr");
+      var cell = document.createElement("td");
+      cell.colSpan = 4;
+      cell.className = "skeleton";
+      cell.textContent = "The record is too thin to say anything yet.";
+      empty.appendChild(cell);
+      body.appendChild(empty);
+      if (note) note.textContent = "";
+      return;
+    }
+    data.findings.forEach(function (finding) {
+      var row = document.createElement("tr");
+      var name = document.createElement("td");
+      name.textContent = finding.claim;
+      var evidence = document.createElement("td");
+      evidence.textContent = finding.evidence + (finding.caveat ? " " + finding.caveat : "");
+      var hours = document.createElement("td");
+      hours.className = "num";
+      hours.textContent = finding.n ? String(finding.n) : "\u2014";
+      var state = document.createElement("td");
+      state.textContent = finding.verdict;
+      state.className = "verdict-" + String(finding.verdict).replace(/ /g, "-");
+      row.appendChild(name);
+      row.appendChild(evidence);
+      row.appendChild(hours);
+      row.appendChild(state);
+      body.appendChild(row);
+    });
+    if (note) {
+      note.textContent = "Built from " + data.hours_in_store + " hours, " +
+        (data.range && data.range.first ? data.range.first.slice(0, 16).replace("T", " ") + " UTC" : "") +
+        " to " + (data.range && data.range.last ? data.range.last.slice(0, 16).replace("T", " ") + " UTC" : "") +
+        ". " + (data.rule || "");
+    }
+  }
+
   function renderWeek(data) {
     var body = el("week-rows");
     var note = el("week-note");
@@ -300,6 +349,7 @@
 
     renderSettling(payload);
     loadWeek();
+  loadTrends();
 
     el("foot-method").textContent = payload.method_version || "flow-index-v1";
 
