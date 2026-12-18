@@ -243,6 +243,26 @@
 
     <section class="block">
       <div class="card">
+        <h3>Does it repeat?
+          <span class="tag" style="margin-left:8px">tested against 400 shuffles</span>
+        </h3>
+        <p class="lead" style="margin-top:6px">
+          A shape counts as repeating only when it happens after itself more often than the same
+          statistic on shuffled copies of the same series. That is a statement about clustering in time,
+          not a forecast: it does not say the next hour can be traded.
+        </p>
+        <table>
+          <thead><tr><th>Shape</th><th style="text-align:right">Seen</th><th style="text-align:right">Base rate</th><th style="text-align:right">After itself</th><th>Test</th><th>The hour after</th></tr></thead>
+          <tbody id="repeat-rows">
+            <tr><td colSpan="6" class="skeleton">Testing the record&hellip;</td></tr>
+          </tbody>
+        </table>
+        <p class="why" id="repeat-note"></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="card">
         <h3>Who is settling
           <span class="tag" style="margin-left:8px">largest recipients</span>
         </h3>
