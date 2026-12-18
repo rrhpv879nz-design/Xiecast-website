@@ -53,7 +53,7 @@
       if (note) note.textContent = "";
       return;
     }
-    data.findings.forEach(function (finding) {
+    data.findings.filter(function (finding) { return finding.n !== 0; }).forEach(function (finding) {
       var row = document.createElement("tr");
       var name = document.createElement("td");
       name.textContent = finding.claim;
@@ -71,6 +71,13 @@
       row.appendChild(state);
       body.appendChild(row);
     });
+    var range = el("card-machine-range");
+    if (range && data.character && data.character.hourly_range) {
+      range.textContent = "Across the record this reading runs " +
+        data.character.hourly_range[0] + "% to " + data.character.hourly_range[1] +
+        "% hour to hour (" + data.character.hours +
+        " hours), so the figure above is one hour, not a level the market holds.";
+    }
     if (note) {
       note.textContent = "Built from " + data.hours_in_store + " hours, " +
         (data.range && data.range.first ? data.range.first.slice(0, 16).replace("T", " ") + " UTC" : "") +
