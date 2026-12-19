@@ -1,8 +1,8 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-19T05:30:29Z",
-    "registry_generated_utc": "2026-12-19T05:30:08Z",
+    "observations_generated_utc": "2026-12-19T12:36:07Z",
+    "registry_generated_utc": "2026-12-19T12:35:44Z",
     "total": 5604
   },
   "flight_verifications": {
@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-19T07:01:33Z"
+    "generated_utc": "2026-12-19T13:01:37Z"
   },
-  "generated_utc": "2026-12-19T11:18:56Z",
+  "generated_utc": "2026-12-19T16:02:58Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-17T07:39:49Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,18 +289,33 @@
     },
     {
       "checks": {
-        "consistency": 80,
+        "consistency": 74,
         "reader": 1854
       },
       "failed": 16,
       "known": 16,
       "new": 0,
       "passed": {
-        "consistency": 73,
+        "consistency": 68,
         "reader": 1844
       },
       "resolved": 1,
       "run_utc": "2026-12-19T11:18:56Z"
+    },
+    {
+      "checks": {
+        "consistency": 80,
+        "reader": 1858
+      },
+      "failed": 17,
+      "known": 17,
+      "new": 0,
+      "passed": {
+        "consistency": 73,
+        "reader": 1847
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-19T16:02:58Z"
     }
   ],
   "issues": [
@@ -339,6 +339,13 @@
       "lane": "reader",
       "message": "flow-index.html points at missing file flow.html",
       "severity": "high"
+    },
+    {
+      "area": "predictions.html",
+      "id": "reader:6704927a65",
+      "lane": "reader",
+      "message": "predictions.html does not load the shared language file",
+      "severity": "low"
     },
     {
       "area": "xiegroup.html",
@@ -448,15 +455,15 @@
     "learner": {
       "checks": 17,
       "failed": 0,
-      "known": 16,
+      "known": 17,
       "new": 0,
-      "passed": 1,
-      "resolved": 1
+      "passed": 0,
+      "resolved": 0
     },
     "reader": {
-      "checks": 1854,
-      "failed": 10,
-      "passed": 1844
+      "checks": 1858,
+      "failed": 11,
+      "passed": 1847
     }
   },
   "learning": {
@@ -481,6 +488,13 @@
         "lane": "reader",
         "message": "flow-index.html points at missing file flow.html",
         "severity": "high"
+      },
+      {
+        "area": "predictions.html",
+        "id": "reader:6704927a65",
+        "lane": "reader",
+        "message": "predictions.html does not load the shared language file",
+        "severity": "low"
       },
       {
         "area": "xiegroup.html",
@@ -575,42 +589,34 @@
       }
     ],
     "new": [],
-    "resolved": [
-      {
-        "area": "flight-forecast",
-        "id": "consistency:f8bbd067df",
-        "lane": "consistency",
-        "message": "forecast observed count is larger than its rows",
-        "severity": "low"
-      }
-    ]
+    "resolved": []
   },
-  "run": 778,
+  "run": 779,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 18,
-      "lessons": 34,
+      "lessons": 33,
       "notes": 84,
-      "pages": 76,
+      "pages": 77,
       "sources": 21,
       "team": 7,
       "tools": 49
     },
-    "generated_utc": "2026-12-19T11:18:55Z"
+    "generated_utc": "2026-12-19T16:02:58Z"
   },
   "summary": {
-    "checks": 1934,
-    "failed": 17,
+    "checks": 1938,
+    "failed": 18,
     "high": 6,
-    "known": 16,
-    "low": 3,
+    "known": 17,
+    "low": 4,
     "medium": 7,
     "new": 0,
-    "passed": 1917,
-    "resolved": 1
+    "passed": 1920,
+    "resolved": 0
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -621,7 +627,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-19T11:18:56Z",
+    "generated_utc": "2026-12-19T16:02:58Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
