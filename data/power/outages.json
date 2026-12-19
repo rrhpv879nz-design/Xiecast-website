@@ -1,17 +1,17 @@
 {
  "board": "XiePower live outages",
  "register": "Utility feeds, shown with the source's own words.",
- "generated_utc": "2026-12-19T01:24:50Z",
+ "generated_utc": "2026-12-19T05:52:20Z",
  "status": "ok",
  "coverage": "UK Power Networks: London, South East and East of England. ESB Networks: Republic of Ireland.",
  "source_note": "Only outages affecting more than ten properties are shown by ESB Networks. UK Power Networks publishes live faults for its own area. This is not a complete list for Great Britain, Ireland or the world.",
  "attribution": "Data: UK Power Networks live faults and ESB Networks PowerCheck. XieCast is not affiliated with or endorsed by either network.",
  "counts": {
-  "total": 22,
-  "unplanned": 20,
+  "total": 33,
+  "unplanned": 31,
   "planned": 2,
-  "customers_affected": 423,
-  "mapped": 21
+  "customers_affected": 750,
+  "mapped": 31
  },
  "sources": [
   {
@@ -20,7 +20,7 @@
    "coverage": "London, South East and East of England",
    "url": "https://www.ukpowernetworks.co.uk/power-cut/map",
    "dataset": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-live-faults/records",
-   "count": 16
+   "count": 27
   },
   {
    "name": "ESB Networks",
@@ -33,6 +33,24 @@
  ],
  "errors": [],
  "outages": [
+  {
+   "id": "ukpn:INCD-473759-G",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 51.02201,
+   "lon": -0.34915,
+   "location": "West Sussex Zone",
+   "postcodes": "RH13 6;RH13 7;RH13 9",
+   "customers": 130,
+   "started_local": "2026-12-19T03:17:48.24",
+   "estimated_restore_local": "2026-12-19T05:30:00",
+   "message": "We are aware of an incident caused by 11kV OH Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 05:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
   {
    "id": "esb:2896163",
    "network": "ESB Networks",
@@ -49,25 +67,25 @@
    "message": "We apologise for the loss of supply. We are currently working to repair a fault affecting your premises and will restore power as quickly as possible.",
    "source": "ESB Networks PowerCheck",
    "source_url": "https://powercheck.esbnetworks.ie/",
-   "fetched_utc": "2026-12-19T01:24:50Z"
+   "fetched_utc": "2026-12-19T05:52:20Z"
   },
   {
-   "id": "ukpn:INCD-473741-G",
+   "id": "ukpn:INCD-108998-V",
    "network": "UK Power Networks",
    "country": "GB",
    "type": "unplanned",
    "status": "active",
-   "lat": 51.44098,
-   "lon": -0.33343,
-   "location": "Kingston Zone",
-   "postcodes": "TW1 4",
-   "customers": 63,
-   "started_local": "2026-12-18T18:33:39.43",
-   "estimated_restore_local": "2026-12-19T03:30:00",
-   "message": "We are aware of an incident caused by LV UG Network Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 03:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "lat": null,
+   "lon": null,
+   "location": "East Kent Zone",
+   "postcodes": "TN28 8",
+   "customers": 73,
+   "started_local": "2026-12-19T01:20:17.57",
+   "estimated_restore_local": "2026-12-19T05:30:00",
+   "message": "We are currently experiencing problems with the electricity supply in your area.  Our engineers have attended the fault, and have made an emergency repair to restore power to as many premises as possible.  It is our intention to return to make a permanent repair as soon as we can.  I'm sorry, but we can't give you a time for this at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "esb:2896161",
@@ -81,11 +99,47 @@
    "postcodes": "",
    "customers": 49,
    "started_local": "18/12/2026 22:34",
-   "estimated_restore_local": "19/12/2026 03:45",
-   "message": "We apologise for the loss of supply. We are currently working to repair a fault affecting your premises and will restore power as quickly as possible.",
+   "estimated_restore_local": "19/12/2026 08:15",
+   "message": "We apologise for the loss of supply.  We are currently working to repair a fault affecting your premises and will restore power as quickly as possible.",
    "source": "ESB Networks PowerCheck",
    "source_url": "https://powercheck.esbnetworks.ie/",
-   "fetched_utc": "2026-12-19T01:24:50Z"
+   "fetched_utc": "2026-12-19T05:52:20Z"
+  },
+  {
+   "id": "ukpn:INCD-655062-Z",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 51.93301,
+   "lon": 0.71711,
+   "location": "CLACTON",
+   "postcodes": "CO6 2",
+   "customers": 38,
+   "started_local": "2026-12-19T03:27:10.077",
+   "estimated_restore_local": "2026-12-19T08:30:00",
+   "message": "We are aware of an incident caused by LV 3rd Party Overhead Damage affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 08:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-473760-G",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 51.0867,
+   "lon": -0.03633,
+   "location": "West Sussex Zone",
+   "postcodes": "RH17 6;RH19 4",
+   "customers": 36,
+   "started_local": "2026-12-19T03:55:51.613",
+   "estimated_restore_local": "2026-12-19T06:00:00",
+   "message": "We are aware of an incident caused by 11kV OH Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 06:00.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-84720-N",
@@ -97,31 +151,85 @@
    "lon": -0.0322,
    "location": "NORTH EAST",
    "postcodes": "E14 7;E14 8",
-   "customers": 23,
+   "customers": 35,
    "started_local": "2026-12-18T22:39:55",
-   "estimated_restore_local": "To be confirmed",
-   "message": "We are aware of an incident caused by LV UG Network Fault affecting the electricity supply in your area. Our engineers are dealing with this, but we are sorry we can't give you a time for the restoration of supply at present.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "estimated_restore_local": "2026-12-19T08:30:00",
+   "message": "We are aware of an incident caused by LV UG Network Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 08:30.  Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
-   "id": "ukpn:INCD-655010-Z",
+   "id": "ukpn:INCD-473746-G",
    "network": "UK Power Networks",
    "country": "GB",
    "type": "unplanned",
    "status": "active",
-   "lat": 51.91113,
-   "lon": 0.14671,
-   "location": "CAMBRIDGE",
-   "postcodes": "CB11 4;CM23 1",
-   "customers": 22,
-   "started_local": "2026-12-18T15:41:55.357",
-   "estimated_restore_local": "2026-12-19T05:00:00",
-   "message": "We are aware of an incident caused by 11kV OH Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 05:00.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "lat": 51.34398,
+   "lon": -0.01435,
+   "location": "Croydon Zone",
+   "postcodes": "CR0 0",
+   "customers": 33,
+   "started_local": "2026-12-18T21:11:36.587",
+   "estimated_restore_local": "2026-12-19T12:00:00",
+   "message": "We are aware of an incident caused by LV UG Network Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 12:00.  Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-473754-G",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 51.33245,
+   "lon": -0.53803,
+   "location": "Kingston Zone",
+   "postcodes": "GU21 1;GU21 2;GU21 5;GU24 0;GU24 9",
+   "customers": 31,
+   "started_local": "2026-12-19T02:16:40.55",
+   "estimated_restore_local": "2026-12-19T04:30:00",
+   "message": "We are aware of an incident caused by 11kV OH Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 04:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-109000-V",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 51.04223,
+   "lon": 0.54697,
+   "location": "East Sussex Zone",
+   "postcodes": "TN18 5",
+   "customers": 26,
+   "started_local": "2026-12-19T03:30:02.33",
+   "estimated_restore_local": "2026-12-19T12:00:00",
+   "message": "We are aware of an incident caused by 11kV OH Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 12:00.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-473753-G",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 50.81967,
+   "lon": 0.32459,
+   "location": "East Sussex Zone",
+   "postcodes": "BN24 5",
+   "customers": 26,
+   "started_local": "2026-12-19T02:15:16.893",
+   "estimated_restore_local": "2026-12-19T06:30:00",
+   "message": "We are aware of an incident caused by LV Fuse Replacement/Linking affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 06:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "esb:2896008",
@@ -139,25 +247,25 @@
    "message": "We apologise for the loss of supply.  We are currently working to repair a fault affecting your premises and will restore power as quickly as possible.",
    "source": "ESB Networks PowerCheck",
    "source_url": "https://powercheck.esbnetworks.ie/",
-   "fetched_utc": "2026-12-19T01:24:50Z"
+   "fetched_utc": "2026-12-19T05:52:20Z"
   },
   {
-   "id": "ukpn:INCD-655053-Z",
+   "id": "ukpn:INCD-473756-G",
    "network": "UK Power Networks",
    "country": "GB",
    "type": "unplanned",
    "status": "active",
-   "lat": null,
-   "lon": null,
-   "location": "STEVENAGE",
-   "postcodes": "AL6 9;SG8 4",
-   "customers": 11,
-   "started_local": "2026-12-19T00:29:34.16",
-   "estimated_restore_local": "2026-12-19T02:30:00",
-   "message": "We are aware of an incident caused by LV Fuse Replacement/Linking affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 02:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "lat": 51.28408,
+   "lon": -0.30856,
+   "location": "West Sussex Zone",
+   "postcodes": "KT20 7;KT22 8;RH4 1;RH5 4;RH5 6",
+   "customers": 13,
+   "started_local": "2026-12-19T02:39:11.97",
+   "estimated_restore_local": "2026-12-19T12:00:00",
+   "message": "We are aware of an incident caused by 11kV UG Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 12:00.  Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "esb:2895935",
@@ -175,7 +283,43 @@
    "message": "We apologise for the loss of supply.  We are currently working to repair a fault affecting your premises and will restore power as quickly as possible.",
    "source": "ESB Networks PowerCheck",
    "source_url": "https://powercheck.esbnetworks.ie/",
-   "fetched_utc": "2026-12-19T01:24:50Z"
+   "fetched_utc": "2026-12-19T05:52:20Z"
+  },
+  {
+   "id": "ukpn:INCD-108996-V",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 50.86775,
+   "lon": -0.41143,
+   "location": "Brighton Zone",
+   "postcodes": "BN14 0",
+   "customers": 4,
+   "started_local": "2026-12-18T23:23:21.12",
+   "estimated_restore_local": "2026-12-19T11:00:00",
+   "message": "We are aware of an incident caused by LV OH Network Fault affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 11:00.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-655056-Z",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": null,
+   "lon": null,
+   "location": "ENFIELD",
+   "postcodes": "N15 4",
+   "customers": 2,
+   "started_local": "2026-12-19T01:01:55.517",
+   "estimated_restore_local": "To be confirmed",
+   "message": "We are currently experiencing problems with the electricity supply in your area.  Our engineers have attended the fault, and have made an emergency repair to restore power to as many premises as possible.  It is our intention to return to make a permanent repair as soon as we can.  I'm sorry, but we can't give you a time for this at present. Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-655040-Z",
@@ -193,7 +337,7 @@
    "message": "We are aware of an incident caused by LV UG Network Fault affecting the electricity supply in your area. Our engineers are dealing with this, but we are sorry we can't give you a time for the restoration of supply at present.  Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-654998-Z",
@@ -211,7 +355,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-654979-Z",
@@ -229,61 +373,115 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  Our engineers have attended the fault, and have made an emergency repair to restore power to as many premises as possible.  It is our intention to return to make a permanent repair as soon as we can.  I'm sorry, but we can't give you a time for this at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
-   "id": "ukpn:INCD-422741-J",
+   "id": "ukpn:INCD-109001-V",
    "network": "UK Power Networks",
    "country": "GB",
    "type": "unplanned",
    "status": "active",
-   "lat": 51.54487,
-   "lon": 0.00361,
-   "location": "NORTH EAST",
-   "postcodes": "E15 1",
-   "customers": 1,
-   "started_local": "2026-12-17T17:13:10",
+   "lat": 51.28816,
+   "lon": -0.35289,
+   "location": "Kingston Zone",
+   "postcodes": "KT22 9",
+   "customers": 0,
+   "started_local": "2026-12-19T05:44:32.527",
    "estimated_restore_local": "To be confirmed",
    "message": "We are currently experiencing problems with the electricity supply in your area.  Our engineers have attended the fault, and have made an emergency repair to restore power to as many premises as possible.  It is our intention to return to make a permanent repair as soon as we can.  I'm sorry, but we can't give you a time for this at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
-   "id": "ukpn:INCD-108998-V",
+   "id": "ukpn:INCD-655073-Z",
    "network": "UK Power Networks",
    "country": "GB",
    "type": "unplanned",
    "status": "active",
-   "lat": 50.98557,
-   "lon": 0.94244,
-   "location": "East Kent Zone",
-   "postcodes": "TN28 8",
+   "lat": 51.55749,
+   "lon": 0.20024,
+   "location": "HAROLD HILL",
+   "postcodes": "RM12 4",
    "customers": 0,
-   "started_local": "2026-12-19T01:20:17.57",
+   "started_local": "2026-12-19T05:42:15.657",
    "estimated_restore_local": "To be confirmed",
    "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
-   "id": "ukpn:INCD-108996-V",
+   "id": "ukpn:INCD-655067-Z",
    "network": "UK Power Networks",
    "country": "GB",
    "type": "unplanned",
    "status": "active",
-   "lat": 50.86775,
-   "lon": -0.41143,
-   "location": "Brighton Zone",
-   "postcodes": "BN14 0",
+   "lat": 52.74697,
+   "lon": 1.13664,
+   "location": "NORWICH",
+   "postcodes": "NR10 4",
    "customers": 0,
-   "started_local": "2026-12-18T23:23:21.12",
+   "started_local": "2026-12-19T04:18:37.96",
    "estimated_restore_local": "To be confirmed",
-   "message": "We are aware of an incident caused by LV OH Network Fault affecting the electricity supply in your area. Our engineers are dealing with this, but we are sorry we can't give you a time for the restoration of supply at present.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "message": "We are aware of an incident caused by LV Fuse Replacement/Linking affecting the electricity supply in your area. Our engineers are dealing with this, but we are sorry we can't give you a time for the restoration of supply at present.  Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-655065-Z",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 51.9201,
+   "lon": -0.66281,
+   "location": "LUTON",
+   "postcodes": "LU7 1",
+   "customers": 0,
+   "started_local": "2026-12-19T04:17:59.953",
+   "estimated_restore_local": "2026-12-19T08:30:00",
+   "message": "We are aware of an incident caused by LV Fuse Replacement/Linking affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 08:30.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-473761-G",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 50.97488,
+   "lon": 0.09508,
+   "location": "East Sussex Zone",
+   "postcodes": "TN22 1",
+   "customers": 0,
+   "started_local": "2026-12-19T04:08:44.36",
+   "estimated_restore_local": "2026-12-19T10:00:00",
+   "message": "We are aware of an incident caused by LV Fuse Replacement/Linking affecting the electricity supply in your area. Our engineers are dealing with this and we estimate that most supplies will be restored by 19-DEC-2026 10:00.  Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
+  },
+  {
+   "id": "ukpn:INCD-655063-Z",
+   "network": "UK Power Networks",
+   "country": "GB",
+   "type": "unplanned",
+   "status": "active",
+   "lat": 52.23163,
+   "lon": 0.7174,
+   "location": "BURY ST EDMUNDS",
+   "postcodes": "IP33 2",
+   "customers": 0,
+   "started_local": "2026-12-19T03:53:18.777",
+   "estimated_restore_local": "To be confirmed",
+   "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
+   "source": "UK Power Networks live faults",
+   "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-473738-G",
@@ -301,7 +499,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-473693-G",
@@ -319,7 +517,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-654937-Z",
@@ -337,7 +535,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  Our engineers have attended the fault, and have made an emergency repair to restore power to as many premises as possible.  It is our intention to return to make a permanent repair as soon as we can.  I'm sorry, but we can't give you a time for this at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-473492-G",
@@ -355,7 +553,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-108662-V",
@@ -373,7 +571,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  Our engineers have attended the fault, and have made an emergency repair to restore power to as many premises as possible.  It is our intention to return to make a permanent repair as soon as we can.  I'm sorry, but we can't give you a time for this at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "ukpn:INCD-106981-V",
@@ -391,7 +589,7 @@
    "message": "We are currently experiencing problems with the electricity supply in your area.  We are arranging to have engineers investigate the fault.  We are sorry we can't give you a time for the restoration of supply at present. Please accept our sincere apologies for any inconvenience this may cause.",
    "source": "UK Power Networks live faults",
    "source_url": "https://www.ukpowernetworks.co.uk/power-cut/map",
-   "fetched_utc": "2026-12-19T01:24:48Z"
+   "fetched_utc": "2026-12-19T05:52:18Z"
   },
   {
    "id": "esb:2894727",
@@ -409,7 +607,7 @@
    "message": "We apologise for the loss of supply.  We are carrying out essential improvement / maintenance works in your area and will restore power as quickly as possible.",
    "source": "ESB Networks PowerCheck",
    "source_url": "https://powercheck.esbnetworks.ie/",
-   "fetched_utc": "2026-12-19T01:24:50Z"
+   "fetched_utc": "2026-12-19T05:52:20Z"
   },
   {
    "id": "esb:2894595",
@@ -427,7 +625,7 @@
    "message": "We apologise for the loss of supply.  We are carrying out essential improvement / maintenance works in your area and will restore power as quickly as possible.",
    "source": "ESB Networks PowerCheck",
    "source_url": "https://powercheck.esbnetworks.ie/",
-   "fetched_utc": "2026-12-19T01:24:50Z"
+   "fetched_utc": "2026-12-19T05:52:20Z"
   }
  ]
 }
