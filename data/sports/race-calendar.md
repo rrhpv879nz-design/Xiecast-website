@@ -1,6 +1,6 @@
 # Race calendar
 
-Generated 2026-12-19T12:39:32Z. Target: Boxing Day 2026-12-26.
+Generated 2026-12-19T12:45:08Z. Target: Boxing Day 2026-12-26.
 
 ## Upcoming meetings
 
