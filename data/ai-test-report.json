@@ -1,9 +1,9 @@
 {
   "cameras": {
     "networks": 3,
-    "observations_generated_utc": "2026-12-18T13:05:28Z",
-    "registry_generated_utc": "2026-12-18T13:05:17Z",
-    "total": 5589
+    "observations_generated_utc": "2026-12-18T22:14:12Z",
+    "registry_generated_utc": "2026-12-18T22:13:51Z",
+    "total": 5599
   },
   "flight_verifications": {
     "counts": {
@@ -13,25 +13,10 @@
       "unverified": 0,
       "verified": 0
     },
-    "generated_utc": "2026-12-18T19:23:13Z"
+    "generated_utc": "2026-12-18T22:54:14Z"
   },
-  "generated_utc": "2026-12-18T21:18:46Z",
+  "generated_utc": "2026-12-19T00:53:44Z",
   "history": [
-    {
-      "checks": {
-        "consistency": 74,
-        "reader": 1780
-      },
-      "failed": 5,
-      "known": 5,
-      "new": 0,
-      "passed": {
-        "consistency": 69,
-        "reader": 1780
-      },
-      "resolved": 0,
-      "run_utc": "2026-12-17T07:29:52Z"
-    },
     {
       "checks": {
         "consistency": 74,
@@ -304,6 +289,21 @@
     },
     {
       "checks": {
+        "consistency": 74,
+        "reader": 1854
+      },
+      "failed": 17,
+      "known": 16,
+      "new": 1,
+      "passed": {
+        "consistency": 67,
+        "reader": 1844
+      },
+      "resolved": 0,
+      "run_utc": "2026-12-18T21:18:46Z"
+    },
+    {
+      "checks": {
         "consistency": 80,
         "reader": 1854
       },
@@ -314,8 +314,8 @@
         "consistency": 72,
         "reader": 1844
       },
-      "resolved": 0,
-      "run_utc": "2026-12-18T21:18:46Z"
+      "resolved": 1,
+      "run_utc": "2026-12-19T00:53:44Z"
     }
   ],
   "issues": [
@@ -397,17 +397,17 @@
       "severity": "medium"
     },
     {
+      "area": "flight-forecast",
+      "id": "consistency:f8bbd067df",
+      "lane": "consistency",
+      "message": "forecast observed count is larger than its rows",
+      "severity": "low"
+    },
+    {
       "area": "flight-verifications",
       "id": "consistency:a74a740e21",
       "lane": "consistency",
       "message": "the official check is older than one hour or has no timestamp",
-      "severity": "medium"
-    },
-    {
-      "area": "cameras",
-      "id": "consistency:425a5fa8a8",
-      "lane": "consistency",
-      "message": "camera observations are older than six hours or have no timestamp",
       "severity": "medium"
     },
     {
@@ -453,12 +453,12 @@
       "passed": 67
     },
     "learner": {
-      "checks": 17,
+      "checks": 18,
       "failed": 1,
       "known": 16,
       "new": 1,
-      "passed": 0,
-      "resolved": 0
+      "passed": 1,
+      "resolved": 1
     },
     "reader": {
       "checks": 1854,
@@ -583,41 +583,49 @@
     ],
     "new": [
       {
+        "area": "flight-forecast",
+        "id": "consistency:f8bbd067df",
+        "lane": "consistency",
+        "message": "forecast observed count is larger than its rows",
+        "severity": "low"
+      }
+    ],
+    "resolved": [
+      {
         "area": "cameras",
         "id": "consistency:425a5fa8a8",
         "lane": "consistency",
         "message": "camera observations are older than six hours or have no timestamp",
         "severity": "medium"
       }
-    ],
-    "resolved": []
+    ]
   },
-  "run": 775,
+  "run": 776,
   "second_brain": {
     "brief": "data/second-brain-brief.md",
     "counts": {
       "brand": 8,
       "facts": 24,
       "journal": 18,
-      "lessons": 33,
+      "lessons": 34,
       "notes": 84,
       "pages": 76,
       "sources": 21,
       "team": 7,
       "tools": 49
     },
-    "generated_utc": "2026-12-18T21:18:46Z"
+    "generated_utc": "2026-12-19T00:53:44Z"
   },
   "summary": {
     "checks": 1934,
     "failed": 18,
     "high": 6,
     "known": 16,
-    "low": 3,
-    "medium": 8,
+    "low": 4,
+    "medium": 7,
     "new": 1,
     "passed": 1916,
-    "resolved": 0
+    "resolved": 1
   },
   "team": "Three automated test lanes: Reader, Consistency and Learner. They read the site and data, compare each run with the previous run, and remember new, known and fixed issues. The checks are deterministic; no LLM is used.",
   "workforce": {
@@ -628,7 +636,7 @@
       "target_tier": 3,
       "tier_3_ready": false
     },
-    "generated_utc": "2026-12-18T21:18:46Z",
+    "generated_utc": "2026-12-19T00:53:44Z",
     "summary": {
       "active_concepts": 9,
       "active_workloads": 22,
@@ -637,17 +645,17 @@
       "ai_red_team": "rules_only",
       "assigned": 22,
       "challenges": 1,
-      "checks": 303,
+      "checks": 306,
       "concepts": 24,
-      "failed": 36,
-      "failing": 12,
+      "failed": 33,
+      "failing": 11,
       "manager": 1,
-      "passing": 10,
+      "passing": 11,
       "picked_up": 25,
       "red_team": 1,
-      "schedule_failed": 17,
+      "schedule_failed": 14,
       "schedule_jobs": 49,
-      "schedule_passed": 29,
+      "schedule_passed": 32,
       "workers": 5
     }
   }
