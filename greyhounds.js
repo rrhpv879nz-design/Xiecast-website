@@ -1,6 +1,6 @@
 /* Greyhound results board.
  *
- * Reads data/sports/greyhounds.json, built by SportSignal from the open
+ * Reads data/sports/greyhounds.json, built by the XIE engine from the open
  * Australian Racing Open Data (ODC-BY 1.0) — Queensland sectionals and
  * Victorian weights. Every figure on this page is measured at the track:
  * the 50 m split, the rail distance, the top speed. Nothing is predicted.
