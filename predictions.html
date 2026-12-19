@@ -3,70 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Locked predictions, 19 December 2026</title>
+<title>Predictions, 19 December 2026</title>
 <style>
- body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1216;color:#e8eaed}
+ body{font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1216;color:#e8eaed}
  header{padding:18px 20px;border-bottom:1px solid #232830}
- h1{font-size:19px;margin:0 0 6px}
- p{margin:4px 0;color:#aab2bd;max-width:70em}
- .warn{margin:12px 0;padding:10px 12px;border-left:3px solid #d9a13b;background:#1b1a14;color:#e9d7ae}
- table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
- th,td{padding:6px 10px;border-bottom:1px solid #1c2129;text-align:left;white-space:nowrap}
- th{position:sticky;top:0;background:#141922;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#93a0b1}
+ h1{font-size:19px;margin:0 0 8px}
+ h2{font-size:15px;margin:22px 0 6px;color:#cfd6df}
+ p,li{color:#aab2bd;max-width:70em}
+ .stop{margin:14px 0;padding:12px 14px;border-left:3px solid #c0504d;background:#1d1414;color:#f0cfcd}
+ code{color:#9fb4d0;word-break:break-all}
+ main{padding:0 20px 40px}
+ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:6px}
+ th,td{padding:6px 10px;border-bottom:1px solid #1c2129;text-align:left}
+ th{background:#141922;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#93a0b1}
  td.num{text-align:right}
- tr.missed td{color:#8a929c}
- code{color:#9fb4d0}
- .scroll{max-height:70vh;overflow:auto}
 </style>
 </head>
 <body>
 <header>
-  <h1>Locked greyhound predictions — 19 December 2026</h1>
+  <h1>Predictions — 19 December 2026</h1>
   <p id="meta">Loading…</p>
-  <div class="warn" id="warn"></div>
+  <div class="stop" id="stop" hidden></div>
 </header>
-<div class="scroll">
-<table>
-<thead><tr>
-  <th>Off</th><th>Meeting</th><th>Race</th><th>Pick</th><th class="num">P(win)</th>
-  <th>Market favourite</th><th>Locked (UTC)</th><th>Hash</th>
-</tr></thead>
-<tbody id="rows"></tbody>
-</table>
-</div>
+<main>
+  <h2>Why every race is missed</h2>
+  <div id="reasons"></div>
+  <h2>Withdrawn</h2>
+  <div id="withdrawn"></div>
+</main>
 <script>
 (function(){
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   fetch('data/sports/predictions-2026-12-19.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-    var rows=[];
-    (d.meetings||[]).forEach(function(m){
-      (m.races||[]).forEach(function(r){
-        rows.push({off:r.off_time,track:m.track,no:r.race_no,status:r.status,pick:r.pick,
-                   p:r.pick_probability,locked:r.locked_at_utc,hash:r.sha256,market:r.market_favourite});
-      });
-    });
-    rows.sort(function(a,b){return a.off<b.off?-1:a.off>b.off?1:0;});
-    var locked=rows.filter(function(r){return r.status==='LOCKED';}).length;
-    var missed=rows.length-locked;
+    var locked = (d.counts && d.counts.locked) || 0;
     document.getElementById('meta').textContent =
-      'Locked '+locked+', missed '+missed+'. Generated '+d.generated_utc+'. Model: '+d.model+'. '+d.basis;
-    document.getElementById('warn').textContent =
-      'This is a trap-only baseline, not a form model. '+d.form_coverage+
-      ' It therefore picks the trap 3 runner in every race. '+d.market+
-      ' No source for today: horses UK/IE (API key rejected), UK greyhounds (GBGB publishes winners only).';
-    var html='';
-    rows.forEach(function(r){
-      var cls = r.status==='LOCKED' ? '' : ' class="missed"';
-      html += '<tr'+cls+'><td>'+esc(r.off)+'</td><td>'+esc(r.track)+'</td><td>R'+esc(r.no)+'</td>'+
-        '<td>'+(r.status==='LOCKED'?esc(r.pick):'MISSED')+'</td>'+
-        '<td class="num">'+(r.status==='LOCKED'?(100*r.p).toFixed(1)+'%':'—')+'</td>'+
-        '<td>'+(r.status==='LOCKED'?'not available':'—')+'</td>'+
-        '<td>'+(r.locked?'<code>'+esc(r.locked)+'</code>':'—')+'</td>'+
-        '<td>'+(r.hash?'<code>'+esc(String(r.hash).slice(0,12))+'</code>':'—')+'</td></tr>';
-    });
-    document.getElementById('rows').innerHTML=html;
+      'Locked ' + locked + '. Missed ' + ((d.counts && d.counts.missed) || 0) + '. Generated ' + d.generated_utc + '.';
+    if (!locked) {
+      var s = document.getElementById('stop');
+      s.hidden = false;
+      s.textContent = 'Nothing is locked tonight. There is no prediction to score. Every race is MISSED, and the reasons are below.';
+    }
+    var r = d.no_source || {}, html = '<ul>';
+    Object.keys(r).forEach(function(k){ html += '<li><strong>' + esc(k.replace(/_/g,' ')) + '</strong>: ' + esc(r[k]) + '</li>'; });
+    document.getElementById('reasons').innerHTML = html + '</ul>';
+
+    var w = d.withdrawn;
+    if (w) {
+      var out = '<p>Withdrawn at ' + esc(w.at_utc) + ': ' + esc(w.races) + ' picks. ' + esc(w.reason) + '</p>' +
+        '<p>Kept as <code>' + esc(w.artefact) + '</code>, SHA-256 <code>' + esc(w.artefact_sha256) + '</code>.</p>' +
+        '<table><thead><tr><th>Track</th><th class="num">Races withdrawn</th></tr></thead><tbody>';
+      Object.keys(w.tracks || {}).forEach(function(t){
+        out += '<tr><td>' + esc(t) + '</td><td class="num">' + esc(w.tracks[t]) + '</td></tr>';
+      });
+      document.getElementById('withdrawn').innerHTML = out + '</tbody></table>';
+    } else {
+      document.getElementById('withdrawn').textContent = 'Nothing was withdrawn.';
+    }
   }).catch(function(e){
-    document.getElementById('meta').textContent='Could not load the locked file: '+e;
+    document.getElementById('meta').textContent = 'Could not load the file: ' + e;
   });
 })();
 </script>
