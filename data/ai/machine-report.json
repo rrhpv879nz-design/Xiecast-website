@@ -1,0 +1,68 @@
+{
+ "generated_utc": "2026-12-19T07:59:02Z",
+ "host": "runtime-zufvmvpuwghohmow-8595cfd45-vz9dp",
+ "runner": "xiecast-local-sandbox",
+ "platform": "Linux-6.8.0-1055-gke-x86_64-with-glibc2.41",
+ "python": "3.13.15",
+ "cpus": 4,
+ "ram_gb": 15.6,
+ "gpu": false,
+ "disk_free_gb": 44.3,
+ "model_dir": "/workspace/models",
+ "model_dir_present": false,
+ "team_size": 8,
+ "models_present": [],
+ "models_missing": [
+  {
+   "role": "granite",
+   "file": "granite-4.2-3b-Q4_K_M.gguf"
+  },
+  {
+   "role": "manager",
+   "file": "GLM-4-9B-0414-Q4_K_M.gguf"
+  },
+  {
+   "role": "math_auditor",
+   "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf"
+  },
+  {
+   "role": "ministral",
+   "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf"
+  },
+  {
+   "role": "phi",
+   "file": "Phi-4-mini-instruct-Q3_K_M.gguf"
+  },
+  {
+   "role": "qwen",
+   "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+  },
+  {
+   "role": "red_team",
+   "file": "gemma-3-4b-it-Q4_K_M.gguf"
+  },
+  {
+   "role": "smollm",
+   "file": "SmolLM3-3B-128K-Q4_K_M.gguf"
+  }
+ ],
+ "inference": {
+  "installed": false
+ },
+ "second_brain": {
+  "accepts_valid_go": true,
+  "rejects_self_review": true,
+  "rejects_stop": true,
+  "ok": true
+ },
+ "requirements": {
+  "min_cpus": 4,
+  "min_ram_gb": 8,
+  "min_disk_gb": 30
+ },
+ "problems": [
+  "8 of 8 team models missing",
+  "llama-cpp-python is not installed"
+ ],
+ "ready": false
+}
