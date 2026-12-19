@@ -1,6 +1,27 @@
 {
-  "generated_utc": "2026-12-19T13:01:18Z",
+  "generated_utc": "2026-12-19T17:29:32Z",
   "source": "ADS-B state comparison",
   "note": "Possible disruption evidence from two ADS-B snapshots. Not an official delay, cancellation or gate status. Verify with the airline or airport.",
-  "alerts": []
+  "alerts": [
+    {
+      "id": "grounded-406445",
+      "kind": "possible_ground_delay",
+      "callsign": "EZY35ZM",
+      "hex": "406445",
+      "message": "On the ground for 268 minutes after being airborne. Possible delay or cancellation risk.",
+      "confidence": "medium",
+      "first_seen_utc": "2026-12-19T13:01:18Z",
+      "last_seen_utc": "2026-12-19T17:29:32Z",
+      "evidence": {
+        "hex": "406445",
+        "callsign": "EZY35ZM",
+        "registration": "G-EZGH",
+        "alt_ft": "ground",
+        "ground_speed_kts": 5.8,
+        "lat": 51.160183,
+        "lon": -0.181404
+      },
+      "verify_url": "https://www.google.com/search?q=EZY35ZM+flight+status"
+    }
+  ]
 }
